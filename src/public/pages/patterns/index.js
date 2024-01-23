@@ -1,0 +1,72 @@
+/* Atrc */
+import { AtrcApplyWithItems } from 'atrc/packages/data';
+
+/* Inbuilt */
+import PatternsLists from './lists';
+
+/* Local */
+const PatternsListsWrap = (props) => {
+	const {
+		items,
+		totalPages,
+		countQueryItems,
+		queryArgs,
+		setQueryArgs,
+		categories,
+	} = props;
+
+	if (null === totalPages) {
+		return null;
+	}
+
+	const setQueryArgsWithHiddenData = (args) => {
+		setQueryArgs(args);
+	};
+
+	return (
+		<PatternsLists
+			patterns={items}
+			categories={categories}
+			totalPages={totalPages}
+			countQueryItems={countQueryItems}
+			queryArgs={queryArgs}
+			setQueryArgs={setQueryArgsWithHiddenData}
+		/>
+	);
+};
+const PatternsListsWithHoc = AtrcApplyWithItems(PatternsListsWrap);
+
+const InitPatternsLists = ({ categories }) => {
+	return (
+		<PatternsListsWithHoc
+			atrcStore='patterns-store'
+			atrcStoreKey='pwpGbp'
+			hiddenQueryArgsData={{
+				categories: categories,
+			}}
+			categories={categories}
+		/>
+	);
+};
+
+const PatternsWithCategories = (props) => {
+	const { items, totalPages } = props;
+	if (null === totalPages) {
+		return null;
+	}
+	return <InitPatternsLists categories={items} />;
+};
+
+const PatternsWithCategoriesWithHoc = AtrcApplyWithItems(
+	PatternsWithCategories
+);
+
+const InitPatternsWithCategoriesWithHoc = () => {
+	return (
+		<PatternsWithCategoriesWithHoc
+			atrcStore='patterns-store'
+			atrcStoreKey='pwpGbpCategory'
+		/>
+	);
+};
+export default InitPatternsWithCategoriesWithHoc;

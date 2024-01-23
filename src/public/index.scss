@@ -1,0 +1,10 @@
+@import '../../node_modules/atrc/build/index.css';
+
+.at-ctnr * {
+	box-sizing: border-box;
+}
+
+/* for the message: pattern copied */
+.components-modal__screen-overlay {
+	z-index: 9999;
+}

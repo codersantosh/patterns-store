@@ -1,0 +1,149 @@
+/*CSS*/
+import './admin.scss';
+
+/* WordPress */
+import { render, createContext, useContext } from '@wordpress/element';
+
+import { useCallback } from '@wordpress/element';
+
+/* Library */
+import { map, isEmpty } from 'lodash';
+
+/*Atrc*/
+import {
+	AtrcHashRouter,
+	AtrcRoute,
+	AtrcRoutes,
+	AtrcWrap,
+	AtrcNotice,
+	AtrcWrapFloating,
+	AtrcUseDelayFunction,
+} from 'atrc';
+
+import { AtrcApplyWithSettings } from 'atrc/packages/data';
+
+/*Inbuilt*/
+import AdminHeader from './components/organisms/admin-header';
+import Initlanding from './pages/landing';
+import InitSettings from './pages/settings/routes';
+
+/* Local */
+
+/* ==============Create Local Storage and Database Settings Context================== */
+export const AtrcReduxContextData = createContext();
+
+const AdminRoutes = () => {
+	const data = useContext(AtrcReduxContextData);
+	const { dbNotices, dbRemoveNotice } = data;
+
+	/*Handling notice for all list, add and edit*/
+	const useDelayedFn = useCallback(AtrcUseDelayFunction, []);
+	const { dlaFn } = useDelayedFn(dbRemoveNotice);
+
+	return (
+		<>
+			<AdminHeader />
+			<AtrcRoutes>
+				<AtrcRoute
+					index
+					element={<Initlanding />}
+				/>
+				<AtrcRoute
+					exact
+					path='/settings/*'
+					element={<InitSettings />}
+				/>
+			</AtrcRoutes>
+			{/*Notice is common for settings*/}
+			{!isEmpty(dbNotices) ? (
+				<AtrcWrapFloating>
+					{map(dbNotices, (value, key) => (
+						<AtrcNotice
+							key={key}
+							autoDismiss={false}
+							onAutoRemove={() => {
+								dlaFn(key);
+							}}
+							onRemove={() => dbRemoveNotice(key)}>
+							{value.message}
+						</AtrcNotice>
+					))}
+				</AtrcWrapFloating>
+			) : null}
+		</>
+	);
+};
+
+const InitDatabaseSettings = (props) => {
+	const {
+		isLoading,
+		canSave,
+		settings,
+		updateSetting,
+		saveSettings,
+		notices,
+		removeNotice,
+		lsSettings,
+		lsUpdateSetting,
+		lsSaveSettings,
+	} = props;
+
+	const dbProps = {
+		dbIsLoading: isLoading,
+		dbCanSave: canSave,
+		dbSettings: settings,
+		dbUpdateSetting: updateSetting,
+		dbSaveSettings: saveSettings,
+		dbNotices: notices,
+		dbRemoveNotice: removeNotice,
+		lsSettings: lsSettings,
+		lsUpdateSetting: lsUpdateSetting,
+		lsSaveSettings: lsSaveSettings,
+	};
+	return (
+		<AtrcReduxContextData.Provider value={{ ...dbProps }}>
+			<AtrcHashRouter basename='/'>
+				<AtrcWrap
+					variant='wrp'
+					className='at-box-szg at-m at-typ'>
+					<AdminRoutes />
+				</AtrcWrap>
+			</AtrcHashRouter>
+		</AtrcReduxContextData.Provider>
+	);
+};
+const InitDataBaseSettingsWithHoc = AtrcApplyWithSettings(InitDatabaseSettings);
+const InitLocalStorageSettings = (props) => {
+	const { settings, updateSetting, saveSettings } = props;
+	const defaultSettings = {
+		gs1: true /* getting started 1 */,
+	};
+	return (
+		<InitDataBaseSettingsWithHoc
+			atrcStore='patterns-store'
+			atrcStoreKey='settings'
+			lsSettings={settings || defaultSettings}
+			lsUpdateSetting={updateSetting}
+			lsSaveSettings={saveSettings}
+		/>
+	);
+};
+const InitLocalStorageSettingsWithHoc = AtrcApplyWithSettings(
+	InitLocalStorageSettings
+);
+
+document.addEventListener('DOMContentLoaded', () => {
+	// Check if the root element exists in the DOM
+	const rootElement = document.getElementById(PatternsStoreLocalize.root_id);
+
+	if (rootElement) {
+		// Render the component into the root element
+		render(
+			<InitLocalStorageSettingsWithHoc
+				atrcStore='patterns-store'
+				atrcStoreKey='patternsStoreLocal'
+			/>,
+			rootElement
+		);
+	}
+});
