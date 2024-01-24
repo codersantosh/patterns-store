@@ -1,0 +1,181 @@
+<?php // phpcs:ignore Class file names should be based on the class name with "class-" prepended.
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+/**
+ * Custom site table class
+ *
+ * This class is for interacting with the sites' database table
+ *
+ * @package Patterns Store
+ * @subpackage Patterns_Store_Table_Sites
+ * @since 1.0.0
+ */
+
+/**
+ * Everything related to site table
+ *
+ * @since 1.0.0
+ * @package    Patterns_Store
+ * @subpackage Patterns_Store_Table_Sites
+ * @author     codersantosh <codersantosh@gmail.com>
+ *
+ * @see AT_TABLE
+ */
+class Patterns_Store_Table_Sites extends AT_TABLE {
+
+	/**
+	 * Getting thing started.
+	 *
+	 * Need to define table name, table columns format, table column default, primary key, table version and cache group,
+	 * The parent class AT_TABLE does the real work
+	 *
+	 * @since 1.0.0
+	 * @access public
+	 *
+	 * @see AT_TABLE construct
+	 * @return void.
+	 */
+	public function __construct() {
+		parent::__construct();
+
+		$this->table_name = $this->wpdb->prefix . 'patterns_store_sites';
+
+		$this->table_columns          = array(
+			'id'      => '%d',
+			'title'   => '%s',
+			'url'     => '%s',
+			'author'  => '%d',
+			'created' => '%s',
+			'version' => '%s',
+		);
+		$this->table_columns_defaults = array(
+			'id'      => 0,
+			'title'   => '',
+			'url'     => '',
+			'author'  => 0,
+			'created' => gmdate( 'Y-m-d H:i:s' ),
+			'version' => 0,
+		);
+
+		$this->primary_key = 'id';
+		$this->version     = '1.0';
+		$this->cache_group = 'patterns-store-sites';
+	}
+
+	/**
+	 * Gets an instance of this object.
+	 * Prevents duplicate instances which avoid artefacts and improves performance.
+	 *
+	 * @static
+	 * @access public
+	 * @since 1.0.0
+	 * @return object
+	 */
+	public static function get_instance() {
+		// Store the instance locally to avoid private static replication.
+		static $instance = null;
+
+		// Only run these methods if they haven't been ran previously.
+		if ( null === $instance ) {
+			$instance = new self();
+		}
+
+		// Always return the instance.
+		return $instance;
+	}
+
+	/**
+	 * Delete a item from table
+	 *
+	 * @since 1.0.0
+	 * @access public
+	 *
+	 * @param boolean $id Site row id to delete.
+	 * @return boolean
+	 */
+	public function delete( $id = false ) {
+
+		if ( empty( $id ) ) {
+			return false;
+		}
+
+		$column = 'id';
+
+		$site = patterns_store_sites_query()->get_site_by( $column, $id );
+
+		if ( $site && $site->id > 0 ) {
+
+			return parent::delete( $site->id );
+
+		} else {
+			return false;
+		}
+	}
+
+	/**
+	 * Create db table column defination
+	 *
+	 * @since 1.0.0
+	 * @access public
+	 *
+	 * @param array $column_defs column defination.
+	 * @return void
+	 */
+	public function create_table( $column_defs = array() ) {
+
+		if ( empty( $column_defs ) ) {
+			foreach ( $this->table_columns as $column => $data_type ) {
+				switch ( $column ) {
+					case 'id':
+						$column_defs[] = "id smallint unsigned NOT NULL auto_increment COMMENT 'Site id'";
+						break;
+
+					case 'title':
+						$column_defs[] = "title text NOT NULL default '' COMMENT 'Site name'";
+						break;
+
+					case 'url':
+						$column_defs[] = "$column varchar(255) NOT NULL default '' COMMENT 'Site URL'";
+						break;
+
+					case 'author':
+						$column_defs[] = "author bigint(20) unsigned NOT NULL default '0' COMMENT 'Author/User id'";
+						break;
+
+					case 'created':
+						$column_defs[] = "created datetime NOT NULL default '0000-00-00 00:00:00' COMMENT 'Created date time'";
+						break;
+
+					case 'version':
+						$column_defs[] = "version varchar(255) NOT NULL DEFAULT 0 COMMENT 'Which version of plugin installed?'";
+						break;
+
+				}
+			}
+		}
+		$column_defs[] = 'PRIMARY KEY  (id)';
+		$column_defs[] = 'key title (title(10))';
+		$column_defs[] = 'key author (author)';
+		$column_defs[] = 'key created (created)';
+		$column_defs[] = 'key version (version)';
+
+		parent::create_table( $column_defs );
+
+	}
+
+}
+
+if ( ! function_exists( 'patterns_store_table_sites' ) ) {
+	/**
+	 * Return instance of  Patterns_Store_Table_Sites class
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return Patterns_Store_Table_Sites
+	 */
+	function patterns_store_table_sites() {
+		return Patterns_Store_Table_Sites::get_instance();
+	}
+}
