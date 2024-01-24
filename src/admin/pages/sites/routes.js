@@ -69,7 +69,7 @@ const SiteRouters = (props) => {
 
 const SiteRoutersWithHoc = AtrcApplyWithItems(SiteRouters);
 
-const InitCustomSites = () => {
+const InitSites = () => {
 	return (
 		<SiteRoutersWithHoc
 			atrcStore='patterns-store'
@@ -77,4 +77,4 @@ const InitCustomSites = () => {
 		/>
 	);
 };
-export default InitCustomSites;
+export default InitSites;

@@ -1,15 +1,14 @@
 /* WordPress */
 import { __ } from '@wordpress/i18n';
 
-import { useMemo } from '@wordpress/element';
-
-import { dispatch, select } from '@wordpress/data';
+import { useMemo, useContext } from '@wordpress/element';
 
 /* Library */
 import { cloneDeep } from 'lodash';
 
 /* Library */
 import classNames from 'classnames';
+import { BsX, BsTrash } from 'react-icons/bs';
 
 /*Atrc*/
 import {
@@ -32,16 +31,18 @@ import {
 	AtrcPrefix,
 } from 'atrc';
 
-/*Atrc*/
-import { BsX, BsTrash } from 'react-sites/bs';
-
 /*Inbuilt*/
 import { Card } from '../organisms';
+import { AtrcReduxContextData } from '../../../routes';
 
-import { isOdd } from '../../../../utils/functions';
-
+function isOdd(num) {
+	return num % 2;
+}
 /* Local */
-const Documentation = ({ atrcStore, atrcStoreKey, localStorage }) => {
+const Documentation = () => {
+	const data = useContext(AtrcReduxContextData);
+
+	const { lsSettings, lsSaveSettings } = data;
 	return (
 		<AtrcWireFrameHeaderContentFooter
 			headerRowProps={{
@@ -49,22 +50,21 @@ const Documentation = ({ atrcStore, atrcStoreKey, localStorage }) => {
 			}}
 			renderHeader={
 				<AtrcHeaderTitleButton
-					className={classNames(AtrcPrefix('docs-fix'))}
 					variant='docs'
 					title={__('Documentation', 'patterns-store')}
 					btnProps={{
 						onClick: () => {
-							const localStorageClone = cloneDeep(localStorage);
+							const localStorageClone = cloneDeep(lsSettings);
 							localStorageClone.siteListDocs1 =
 								!localStorageClone.siteListDocs1;
-							dispatch(atrcStore).saveSettings(atrcStoreKey, localStorageClone);
+							lsSaveSettings(localStorageClone);
 						},
 
 						children: (
 							<>
 								<AtrcIcon
 									type='bootstrap'
-									site={BsX}
+									icon={BsX}
 								/>
 							</>
 						),
@@ -165,12 +165,12 @@ const Lists = (props) => {
 			});
 		}
 	};
-	/* local storage */
-	const atrcStore = 'patterns-store';
-	const atrcStoreKey = 'atomicBuilderLocal';
-	const localStorage = select(atrcStore).getSettings(atrcStoreKey, false) || {};
 
-	const hideDocs = localStorage.siteListDocs1;
+	/* local storage */
+	const data = useContext(AtrcReduxContextData);
+	const { lsSettings } = data;
+
+	const { siteListDocs1 } = lsSettings;
 
 	return (
 		<>
@@ -209,7 +209,7 @@ const Lists = (props) => {
 									}}
 									bottomHeader={{
 										left: ['bulkCheck'],
-										right: ['pagination', 'listGrid'],
+										right: ['pagination'],
 									}}
 									custom={
 										<AtrcControlFile
@@ -380,20 +380,12 @@ const Lists = (props) => {
 							allowFooterCol={false}
 						/>
 					}
-					renderSidebar={
-						!hideDocs ? (
-							<Documentation
-								atrcStore={atrcStore}
-								atrcStoreKey={atrcStoreKey}
-								localStorage={localStorage}
-							/>
-						) : null
-					}
+					renderSidebar={!siteListDocs1 ? <Documentation /> : null}
 					rowProps={{
 						className: classNames(AtrcPrefix('m-0'), 'at-m'),
 					}}
 					contentProps={{
-						contentCol: hideDocs ? 'at-col-12' : 'at-col-9',
+						contentCol: siteListDocs1 ? 'at-col-12' : 'at-col-9',
 					}}
 					sidebarProps={{
 						sidebarCol: 'at-col-3',

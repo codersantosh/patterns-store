@@ -125,6 +125,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 		 * @return boolean
 		 */
 		public function get_items_permissions_check( $request ) {
+			return true;
 			return current_user_can( 'manage_options' );
 		}
 
@@ -165,7 +166,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 			 * We only take parameters exists on Patterns_Store_Query_Sites->query_var_defaults
 			 * set the parameter's value on the query $args.
 			*/
-			$parameter_mappings = patterns_store_sites_query()->query_var_defaults;
+			$parameter_mappings = patterns_store_query_sites()->query_var_defaults;
 
 			foreach ( $parameter_mappings as $api_param => $wp_param ) {
 				if ( isset( $registered[ $api_param ], $request[ $api_param ] ) ) {
@@ -195,14 +196,14 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 			}
 
 			$page        = (int) $query_args['page'];
-			$total_sites = $sites_query->fount_items;
+			$total_sites = $sites_query->found_items;
 
 			if ( $total_sites < 1 ) {
 				// Out-of-bounds, run the query again without LIMIT for total count.
 				unset( $query_args['page'] );
 
 				$query_args['count'] = true;
-				$total_sites         = patterns_store_sites_query()->query( $query_args );
+				$total_sites         = patterns_store_query_sites()->query( $query_args );
 			}
 
 			$max_pages = ceil( $total_sites / (int) $sites_query->query_vars['per_page'] );
@@ -221,7 +222,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 			$response->header( 'X-WP-TotalPages', (int) $max_pages );
 
 			/*All sites count without dependence of query args*/
-			$all_site_count = patterns_store_sites_query()->query(
+			$all_site_count = patterns_store_query_sites()->query(
 				array(
 					'count' => true,
 				)
@@ -301,7 +302,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 					array( 'status' => 400 )
 				);
 			}
-			$site = patterns_store_sites_query()->get_site_by( 'id', $site_id );
+			$site = patterns_store_query_sites()->get_site_by( 'id', $site_id );
 
 			/**
 			 * Fires after a single site is completely created or updated via the REST API.
@@ -346,7 +347,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 		public function delete_item( $request ) {
 			$id = $request['id'];
 
-			$site = patterns_store_sites_query()->get_site_by( 'id', $id );
+			$site = patterns_store_query_sites()->get_site_by( 'id', $id );
 			if ( ! $site ) {
 				return new WP_Error(
 					'rest_user_cannot_delete_site',
@@ -404,7 +405,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 		public function update_item( $request ) {
 			$id = $request['id'];
 
-			$site = patterns_store_sites_query()->get_site_by( 'id', $id );
+			$site = patterns_store_query_sites()->get_site_by( 'id', $id );
 			if ( ! $site ) {
 				return new WP_Error(
 					'rest_user_cannot_delete_site',
@@ -437,7 +438,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 				);
 			}
 
-			$site = patterns_store_sites_query()->get_site_by( 'id', $site_id );
+			$site = patterns_store_query_sites()->get_site_by( 'id', $site_id );
 
 			/** Same hook as insert */
 			do_action( "rest_insert_{$this->type}", $site, $request, true );
@@ -675,7 +676,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 			For update
 			*/
 			if ( isset( $request['id'] ) && $request['id'] ) {
-				$existing_site = patterns_store_sites_query()->get_site_by( 'id', $request['id'] );
+				$existing_site = patterns_store_query_sites()->get_site_by( 'id', $request['id'] );
 
 				if ( is_wp_error( $existing_site ) ) {
 					return $existing_site;

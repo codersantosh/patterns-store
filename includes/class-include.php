@@ -249,11 +249,6 @@ class Patterns_Store_Include {
 				'labels'                => apply_filters( 'patterns_store_plugin_tax_labels', $plugin_tax_labels ),
 				'show_ui'               => true,
 				'query_var'             => 'download_plugin',
-				'rewrite'               => array(
-					'slug'         => $slug . '/plugin',
-					'with_front'   => false,
-					'hierarchical' => true,
-				),
 				'show_in_rest'          => true,
 				'rest_base'             => 'required-plugins',
 				'rest_controller_class' => 'WP_REST_Terms_Controller',

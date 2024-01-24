@@ -1,12 +1,13 @@
 /* WordPress */
 import { __ } from '@wordpress/i18n';
-import { useMemo } from '@wordpress/element';
-import { dispatch, select } from '@wordpress/data';
+import { useMemo, useContext } from '@wordpress/element';
 
 /* Library */
 import classNames from 'classnames';
 
 import { cloneDeep } from 'lodash';
+
+import { BsX } from 'react-icons/bs';
 
 /*Atrc*/
 import {
@@ -24,10 +25,14 @@ import {
 	AtrcPanelRow,
 } from 'atrc';
 
-import { BsX } from 'react-sites/bs';
+/*Inbuilt*/
+import { AtrcReduxContextData } from '../../../routes';
 
 /*Local*/
-const Documentation = ({ atrcStore, atrcStoreKey, localStorage }) => {
+const Documentation = () => {
+	const data = useContext(AtrcReduxContextData);
+
+	const { lsSettings, lsSaveSettings } = data;
 	return (
 		<AtrcWireFrameHeaderContentFooter
 			headerRowProps={{
@@ -39,17 +44,17 @@ const Documentation = ({ atrcStore, atrcStoreKey, localStorage }) => {
 					title={__('Documentation', 'patterns-store')}
 					btnProps={{
 						onClick: () => {
-							const localStorageClone = cloneDeep(localStorage);
+							const localStorageClone = cloneDeep(lsSettings);
 							localStorageClone.siteEditDocs1 =
 								!localStorageClone.siteEditDocs1;
-							dispatch(atrcStore).saveSettings(atrcStoreKey, localStorageClone);
+							lsSaveSettings(localStorageClone);
 						},
 
 						children: (
 							<>
 								<AtrcIcon
 									type='bootstrap'
-									site={BsX}
+									icon={BsX}
 								/>
 							</>
 						),
@@ -102,11 +107,10 @@ const Form = (props) => {
 	}, [item]);
 
 	/* local storage */
-	const atrcStore = 'patterns-store';
-	const atrcStoreKey = 'atomicBuilderLocal';
-	const localStorage = select(atrcStore).getSettings(atrcStoreKey, false) || {};
+	const data = useContext(AtrcReduxContextData);
+	const { lsSettings } = data;
 
-	const hideDocs = localStorage.siteEditDocs1;
+	const { siteEditDocs1 } = lsSettings;
 	return (
 		<AtrcWrap className={classNames('at-ctnr-fld')}>
 			<AtrcWireFrameHeaderContentFooter
@@ -180,17 +184,9 @@ const Form = (props) => {
 									}
 								/>
 							}
-							renderSidebar={
-								!hideDocs ? (
-									<Documentation
-										atrcStore={atrcStore}
-										atrcStoreKey={atrcStoreKey}
-										localStorage={localStorage}
-									/>
-								) : null
-							}
+							renderSidebar={!siteEditDocs1 ? <Documentation /> : null}
 							contentProps={{
-								contentCol: hideDocs ? 'at-col-12' : 'at-col-9',
+								contentCol: siteEditDocs1 ? 'at-col-12' : 'at-col-9',
 							}}
 							sidebarProps={{
 								sidebarCol: 'at-col-3',

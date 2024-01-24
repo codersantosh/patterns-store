@@ -28,6 +28,10 @@ const AdminHeader = () => {
 			to: '/settings',
 			children: __('Settings', 'patterns-store'),
 		},
+		{
+			to: '/sites',
+			children: __('Sites', 'patterns-store'),
+		},
 	];
 
 	const whiteLabel = {

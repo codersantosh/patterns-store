@@ -11,5 +11,4 @@ if ( ! defined( 'WPINC' ) ) {
 	die;
 }
 
-require_once trailingslashit( __DIR__ ) . 'fonts/index.php';
-require_once trailingslashit( __DIR__ ) . 'icons/index.php';
+require_once trailingslashit( __DIR__ ) . 'sites/index.php';

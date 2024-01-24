@@ -98,6 +98,17 @@ class Patterns_Store {
 	 * @access   private
 	 */
 	private function load_dependencies() {
+		/* Library */
+		require_once PATTERNS_STORE_PATH . 'includes/lib/index.php';
+
+		/**
+		 * API
+		 * side of the site.
+		 */
+		require_once PATTERNS_STORE_PATH . 'includes/api/index.php';
+
+		/* Sites */
+		require_once PATTERNS_STORE_PATH . 'includes/db/index.php';
 
 		/**Plugin Core Functions*/
 		require_once PATTERNS_STORE_PATH . 'includes/functions.php';
@@ -134,12 +145,6 @@ class Patterns_Store {
 		 * side of the site.
 		 */
 		require_once PATTERNS_STORE_PATH . 'public/class-public.php';
-
-		/**
-		 * API
-		 * side of the site.
-		 */
-		require_once PATTERNS_STORE_PATH . 'includes/api/index.php';
 
 		$this->loader = new Patterns_Store_Loader();
 

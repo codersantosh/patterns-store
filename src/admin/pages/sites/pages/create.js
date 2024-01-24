@@ -1,8 +1,8 @@
 /* WordPress */
 import { useEffect } from '@wordpress/element';
 
-/* Library */
-import { useNavigate, useLocation } from 'react-router-dom';
+/*Atrc*/
+import { AtrcUseNavigate, AtrcUseLocation } from 'atrc';
 
 /*Inbuilt*/
 import { Form } from '../organisms';
@@ -11,8 +11,8 @@ import { Form } from '../organisms';
 const Create = (props) => {
 	const { item } = props;
 	/*Redirect to edit page if in create page and have id*/
-	const location = useLocation();
-	const navigate = useNavigate();
+	const location = AtrcUseLocation();
+	const navigate = AtrcUseNavigate();
 	useEffect(() => {
 		if (item && item.id && location.pathname.includes('create')) {
 			navigate(location.pathname.replace('create', `edit/${item.id}`));

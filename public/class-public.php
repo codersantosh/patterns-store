@@ -60,6 +60,8 @@ class Patterns_Store_Public {
 	 * @since    1.0.0
 	 */
 	public function enqueue_public_resources() {
+		$version = $this->version;
+
 		wp_enqueue_style( $this->plugin_name, PATTERNS_STORE_URL . 'build/public/public.css', array( 'wp-components' ), $version );
 
 		/*Scripts dependency files*/
@@ -67,7 +69,6 @@ class Patterns_Store_Public {
 
 		/*Fallback dependency array*/
 		$dependency = array();
-		$version    = $this->version;
 
 		/*Set dependency and version*/
 		if ( file_exists( $deps_file ) ) {

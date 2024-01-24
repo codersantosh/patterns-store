@@ -33,6 +33,8 @@ class Patterns_Store_Activator {
 	 *
 	 * @since    1.0.0
 	 */
-	public static function activate() {}
+	public static function activate() {
+		patterns_store_table_sites()->create_table();
+	}
 
 }

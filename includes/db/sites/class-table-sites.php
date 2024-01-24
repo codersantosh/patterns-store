@@ -103,7 +103,7 @@ class Patterns_Store_Table_Sites extends AT_TABLE {
 
 		$column = 'id';
 
-		$site = patterns_store_sites_query()->get_site_by( $column, $id );
+		$site = patterns_store_query_sites()->get_site_by( $column, $id );
 
 		if ( $site && $site->id > 0 ) {
 

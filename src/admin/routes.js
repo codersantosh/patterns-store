@@ -26,6 +26,7 @@ import { AtrcApplyWithSettings } from 'atrc/packages/data';
 import AdminHeader from './components/organisms/admin-header';
 import Initlanding from './pages/landing';
 import InitSettings from './pages/settings/routes';
+import InitSites from './pages/sites/routes';
 
 /* Local */
 
@@ -52,6 +53,11 @@ const AdminRoutes = () => {
 					exact
 					path='/settings/*'
 					element={<InitSettings />}
+				/>
+				<AtrcRoute
+					exact
+					path='/sites/*'
+					element={<InitSites />}
 				/>
 			</AtrcRoutes>
 			{/*Notice is common for settings*/}

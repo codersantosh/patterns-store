@@ -20,7 +20,7 @@ import {
 	AtrcPrefix,
 } from 'atrc';
 
-import { BsPencilFill, BsTrash } from 'react-sites/bs';
+import { BsPencilFill, BsTrash } from 'react-icons/bs';
 
 /*Local*/
 const SiteCard = ({
