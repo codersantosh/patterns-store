@@ -7,10 +7,12 @@
 	"scripts": {
 		"build:admin": "wp-scripts build src/admin.js --output-path=build/admin",
 		"build:public": "wp-scripts build src/public.js --webpack-copy-php --output-path=build/public",
+		"build:dashboard": "wp-scripts build src/dashboard.js --webpack-copy-php --output-path=build/dashboard",
 		"build": "npm-run-all build:admin build:public",
 		"start:admin": "wp-scripts start src/admin.js --output-path=build/admin",
 		"start:public": "wp-scripts start src/public.js --webpack-copy-php --output-path=build/public",
-		"start": "npm-run-all --parallel start:admin start:public",
+		"start:dashboard": "wp-scripts start src/dashboard.js --webpack-copy-php --output-path=build/dashboard",
+		"start": "npm-run-all --parallel start:admin start:public start:dashboard",
 		"test:unit": "echo \"No JS tests.\""
 	},
 	"dependencies": {

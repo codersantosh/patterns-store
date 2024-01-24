@@ -1,0 +1,375 @@
+//----------------------------
+//Text Shadow
+//----------------------------//
+@mixin text-shadow($x: 2px, $y: 2px, $blur: 5px, $color: rgba($default-color, .4)) {
+    text-shadow: $x $y $blur $color;
+}
+
+//----------------------------
+//Opacity
+//----------------------------//
+@mixin Opacity($value) {
+    $IEValue: $value*100;
+    opacity: $value;
+    -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity="+$IEValue+")";
+    filter: alpha(opacity=$IEValue);
+}
+
+//----------------------------
+//Clearfix
+//----------------------------//
+@mixin clearfix() {
+    &:before,
+    &:after {
+        content: "";
+        display: table;
+    }
+    &:after {
+        clear: both;
+    }
+}
+
+//----------------------------
+//Transition
+//----------------------------//
+// Single Transition
+@mixin transition($transition-property, $transition-time, $method, $delay) {
+    -webkit-transition: $transition-property $transition-time $method $delay;
+    -moz-transition: $transition-property $transition-time $method $delay;
+    -ms-transition: $transition-property $transition-time $method $delay;
+    -o-transition: $transition-property $transition-time $method $delay;
+    transition: $transition-property $transition-time $method $delay;
+}
+
+//Multiple Transition
+@mixin double-transition($property1, $duration1, $timing-function1, $delay1, $property2, $duration2, $timing-function2, $delay2) {
+    -webkit-transition: $property1 $duration1 $timing-function1 $delay1, $property2 $duration2 $timing-function2 $delay2;
+    -moz-transition: $property1 $duration1 $timing-function1 $delay1, $property2 $duration2 $timing-function2 $delay2;
+    -o-transition: $property1 $duration1 $timing-function1 $delay1, $property2 $duration2 $timing-function2 $delay2;
+    transition: $property1 $duration1 $timing-function1 $delay1, $property2 $duration2 $timing-function2 $delay2;
+}
+
+//----------------------------
+//Boxshadow
+//----------------------------//
+@mixin box-shadowXY($top, $left, $blur, $spread, $color, $inset: false) {
+    @if $inset {
+        -webkit-box-shadow: inset $top $left $blur $spread $color;
+        -moz-box-shadow: inset $top $left $blur $spread $color;
+        box-shadow: inset $top $left $blur $spread $color;
+    }
+    @else {
+        -webkit-box-shadow: $top $left $blur $spread $color;
+        -moz-box-shadow: $top $left $blur $spread $color;
+        box-shadow: $top $left $blur $spread $color;
+    }
+}
+
+@mixin box-shadow($top, $left, $blur, $color, $inset: false) {
+    @if $inset {
+        -webkit-box-shadow: inset $top $left $blur $color;
+        -moz-box-shadow: inset $top $left $blur $color;
+        box-shadow: inset $top $left $blur $color;
+    }
+    @else {
+        -webkit-box-shadow: $top $left $blur $color;
+        -moz-box-shadow: $top $left $blur $color;
+        box-shadow: $top $left $blur $color;
+    }
+}
+
+@mixin multipleBoxShadow( $shadow1, $shadow2:false, $shadow3:false, $shadow4:false, $shadow5:false, $shadow6:false, $shadow7:false, $shadow8:false, $shadow9:false) {
+    $params: $shadow1;
+    @if $shadow2 {
+        $params: $shadow1, $shadow2;
+    }
+    @if $shadow3 !=false {
+        $params: $shadow1, $shadow2, $shadow3;
+    }
+    @if $shadow4 !=false {
+        $params: $shadow1, $shadow2, $shadow3, $shadow4;
+    }
+    @if $shadow5 !=false {
+        $params: $shadow1, $shadow2, $shadow3, $shadow4, $shadow5;
+    }
+    @if $shadow6 !=false {
+        $params: $shadow1, $shadow2, $shadow3, $shadow4, $shadow5, $shadow6;
+    }
+    @if $shadow7 !=false {
+        $params: $shadow1, $shadow2, $shadow3, $shadow4, $shadow5, $shadow6, $shadow7
+    }
+    @if $shadow8 !=false {
+        $params: $shadow1, $shadow2, $shadow3, $shadow4, $shadow5, $shadow6, $shadow7, $shadow8
+    }
+    @if $shadow9 !=false {
+        $params: $shadow1, $shadow2, $shadow3, $shadow4, $shadow5, $shadow6, $shadow7, $shadow8, $shadow9
+    }
+    -webkit-box-shadow: $params;
+    -moz-box-shadow: $params;
+    box-shadow: $params;
+}
+
+//----------------------------
+//Background with Opacity
+//----------------------------//
+@mixin background-opacity($color, $opacity: 0.3) {
+    background: $color;
+    /* The Fallback */
+    background: rgba($color, $opacity);
+}
+
+//----------------------------
+// Absolute Center
+//----------------------------//
+@mixin absoluteCenter($val) {
+    top: 50%;
+    left: 50%;
+    @include translate ($val, $val);
+}
+
+@mixin absoluteCenterY($top, $val) {
+    top: $top;
+    @include translateY ($val);
+}
+
+@mixin absoluteCenterX($val) {
+    left: 50%;
+    @include translateX ($val);
+}
+
+//-------------------------------------
+// Hide/Show with Opacity & Visibility
+//-------------------------------------//
+@mixin fade($type) {
+    @if $type=='hide' {
+        visibility: hidden;
+        opacity: 0;
+    }
+    @else if $type=='show' {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+//----------------------------
+//Backface Visibility
+//----------------------------//
+//@include backface-visibility("hidden");
+@mixin backface-visibility($value) {
+    -webkit-backface-visibility: $value;
+    -moz-backface-visibility: $value;
+    backface-visibility: $value;
+}
+
+//----------------------------
+//Triangle
+//----------------------------//
+@mixin triangle($direction:up, $color:#000, $size:100px) {
+    @if ($direction==up) {
+        border-color: transparent transparent $color;
+        border-style: solid;
+        border-width: 0 $size $size;
+        height: 0;
+        width: 0;
+    }
+    @if ($direction==down) {
+        border-color: $color transparent transparent transparent;
+        border-style: solid;
+        border-width: $size;
+        height: 0;
+        width: 0;
+    }
+    @if ($direction==left) {
+        border-color: transparent $color transparent transparent;
+        border-style: solid;
+        border-width: $size $size $size 0;
+        height: 0;
+        width: 0;
+    }
+    @if ($direction==right) {
+        border-color: transparent transparent transparent $color;
+        border-style: solid;
+        border-width: $size 0 $size $size;
+        height: 0;
+        width: 0;
+    }
+    @if ($direction==bottomright) {
+        border-color: transparent transparent $color transparent;
+        border-style: solid;
+        border-width: 0 0 $size $size;
+        height: 0;
+        width: 0;
+    }
+    @if ($direction==bottomleft) {
+        border-color: transparent transparent transparent $color;
+        border-style: solid;
+        border-width: $size 0 0 $size;
+        height: 0;
+        width: 0;
+    }
+    @if ($direction==topleft) {
+        border-color: $color transparent transparent transparent;
+        border-style: solid;
+        border-width: $size $size 0 0;
+        height: 0;
+        width: 0;
+    }
+    @if ($direction==topright) {
+        border-color: transparent $color transparent transparent;
+        border-style: solid;
+        border-width: 0 $size $size 0;
+        height: 0;
+        width: 0;
+    }
+}
+
+// Center block
+@mixin center-block {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+//----------------------------
+//Image Filter Style
+//----------------------------//
+//usage: @include filter(grayscale, 100%);
+// grayscale      ex: filter: grayscale(100%);
+// sepia          ex: filter: sepia(100%);
+// saturate       ex: filter: saturate(0%);
+// hue-rotate     ex: filter: hue-rotate(45deg);
+// invert         ex: filter: invert(100%);
+// brightness     ex: filter: brightness(15%);
+// contrast       ex: filter: contrast(200%);
+// blur           ex: filter: blur(2px);
+@mixin filter($filter-type, $filter-amount) {
+    -webkit-filter: $filter-type+unquote('(#{$filter-amount})');
+    -moz-filter: $filter-type+unquote('(#{$filter-amount})');
+    -ms-filter: $filter-type+unquote('(#{$filter-amount})');
+    -o-filter: $filter-type+unquote('(#{$filter-amount})');
+    filter: $filter-type+unquote('(#{$filter-amount})');
+}
+
+//-------------------------------
+//Social Links Child Transition
+//-------------------------------//
+@mixin childTransition($numberofchild) {
+    @for $i from 1 through $numberofchild {
+        &:nth-child(#{$i}) {
+            @include transition(all, 0.3s, ease-in-out, #{$i * .1}s);
+        }
+    }
+}
+
+//–––––––––––––––––––––––––––––––––––
+//  MEDIA QUERIES
+//–––––––––––––––––––––––––––––––––––
+// A map of breakpoints.
+$breakpoints: ( xs: 576px, sm: 768px, md: 992px, lg: 1200px, xl: 1500px);
+//
+//  RESPOND ABOVE
+//––––––––––––––––––––––––––––––––––––––––––––––––––
+// @include respond-above(sm) {}
+@mixin respond-above($breakpoint) {
+    // If the breakpoint exists in the map.
+    @if map-has-key($breakpoints, $breakpoint) {
+        // Get the breakpoint value.
+        $breakpoint-value: map-get($breakpoints, $breakpoint);
+        // Write the media query.
+        @media (min-width: $breakpoint-value) {
+            @content;
+        }
+        // If the breakpoint doesn't exist in the map.
+    }
+    @else {
+        // Log a warning.
+        @warn 'Invalid breakpoint: #{$breakpoint}.';
+    }
+}
+
+//
+//  RESPOND BELOW
+//––––––––––––––––––––––––––––––––––––––––––––––––––
+// @include respond-below(sm) {}
+@mixin respond-below($breakpoint) {
+    // If the breakpoint exists in the map.
+    @if map-has-key($breakpoints, $breakpoint) {
+        // Get the breakpoint value.
+        $breakpoint-value: map-get($breakpoints, $breakpoint);
+        // Write the media query.
+        @media (max-width: ($breakpoint-value - 1)) {
+            @content;
+        }
+        // If the breakpoint doesn't exist in the map.
+    }
+    @else {
+        // Log a warning.
+        @warn 'Invalid breakpoint: #{$breakpoint}.';
+    }
+}
+
+//
+//  RESPOND BETWEEN
+//––––––––––––––––––––––––––––––––––––––––––––––––––
+// @include respond-between(sm, md) {}
+@mixin respond-between($lower, $upper) {
+    // If both the lower and upper breakpoints exist in the map.
+    @if map-has-key($breakpoints, $lower) and map-has-key($breakpoints, $upper) {
+        // Get the lower and upper breakpoints.
+        $lower-breakpoint: map-get($breakpoints, $lower);
+        $upper-breakpoint: map-get($breakpoints, $upper);
+        // Write the media query.
+        @media (min-width: $lower-breakpoint) and (max-width: ($upper-breakpoint - 1)) {
+            @content;
+        }
+        // If one or both of the breakpoints don't exist.
+    }
+    @else {
+        // If lower breakpoint is invalid.
+        @if (map-has-key($breakpoints, $lower)==false) {
+            // Log a warning.
+            @warn 'Your lower breakpoint was invalid: #{$lower}.';
+        }
+        // If upper breakpoint is invalid.
+        @if (map-has-key($breakpoints, $upper)==false) {
+            // Log a warning.
+            @warn 'Your upper breakpoint was invalid: #{$upper}.';
+        }
+    }
+}
+
+//–––––––––––––––––––––––––––––––––––
+//  Keyframe Animation
+//–––––––––––––––––––––––––––––––––––
+@mixin keyframe ($animationname) {
+    @-webkit-keyframes #{$animationname} {
+        @content;
+    }
+    @-moz-keyframes #{$animationname} {
+        @content;
+    }
+    @-o-keyframes #{$animationname} {
+        @content;
+    }
+    @keyframes #{$animationname} {
+        @content;
+    }
+}
+
+@mixin animation ($delay, $duration, $animation, $direction: forward, $fillmode: fowards) {
+    -webkit-animation-delay: $delay;
+    -webkit-animation-duration: $duration;
+    -webkit-animation-name: $animation;
+    -webkit-animation-fill-mode: $fillmode;
+    -webkit-animation-direction: $direction;
+    -moz-animation-delay: $delay;
+    -moz-animation-duration: $duration;
+    -moz-animation-name: $animation;
+    -moz-animation-fill-mode: $fillmode;
+    -moz-animation-direction: $direction;
+    animation-delay: $delay;
+    animation-duration: $duration;
+    animation-name: $animation;
+    animation-fill-mode: $fillmode;
+    animation-direction: $direction;
+}

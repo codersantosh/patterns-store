@@ -253,6 +253,8 @@ class Patterns_Store {
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_public_resources' );
 		$this->loader->add_filter( 'template_include', $plugin_public, 'single_pattern_preview' );
 
+		add_shortcode( 'patterns_store_admin_dashboard', array( $plugin_public, 'add_dashboard_shortcode' ) );
+
 	}
 
 	/**

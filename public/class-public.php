@@ -86,11 +86,11 @@ class Patterns_Store_Public {
 				rawurlencode(
 					wp_json_encode(
 						array(
-							'thumbnailVersion'  => 1, // cachebuster for the generated thumbnail image.
+							'thumbnailVersion'   => 1, // cachebuster for the generated thumbnail image.
 							'PATTERNS_STORE_URL' => PATTERNS_STORE_URL,
-							'site_url'          => esc_url( home_url() ),
-							'currentPattternId' => is_singular( patterns_store_include()->post_type ) ? intval( get_the_ID() ) : null,
-							'rest_url'          => get_rest_url(),
+							'site_url'           => esc_url( home_url() ),
+							'currentPattternId'  => is_singular( patterns_store_include()->post_type ) ? intval( get_the_ID() ) : null,
+							'rest_url'           => get_rest_url(),
 						)
 					)
 				),
@@ -118,5 +118,30 @@ class Patterns_Store_Public {
 		}
 
 		return $template;
+	}
+
+	/**
+	 * Build the dashboard shortcode
+	 *
+	 * @since 1.0.0
+	 */
+	public function add_dashboard_shortcode( $atts, $content = '' ) {
+
+		require_once PATTERNS_STORE_PATH . 'public/dashboard-function.php';
+
+		ob_start();
+		?>
+		<link rel="stylesheet" id="patterns-store-dashboard-shortcode-css" href="<?php echo esc_url( PATTERNS_STORE_URL . 'build/dashboard/dashboard.css' ); ?>" type="text/css" media="all">
+		<?php
+		if ( is_user_logged_in() ) {
+			// Customer dashboard menu.
+			require_once PATTERNS_STORE_PATH . 'public/templates/dashboard.php';
+		} else {
+			echo edd_login_form( get_permalink() );
+		}
+
+		$dashboard = ob_get_clean();
+
+		return $dashboard;
 	}
 }
