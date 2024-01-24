@@ -193,6 +193,7 @@ class Patterns_Store {
 		$this->loader->add_filter( 'edd_download_post_type_args', $plugin_include, 'update_edd_download_post_type_args' );
 		$this->loader->add_filter( 'edd_download_supports', $plugin_include, 'update_edd_download_supports' );
 		$this->loader->add_filter( 'edd_default_downloads_name', $plugin_include, 'update_edd_default_downloads_name' );
+		$this->loader->add_filter( 'edd_get_download_button_behavior', $plugin_include, 'update_to_direct' );
 
 		/* Add meta 'pwp_contains_block_types' on post update for the post type only*/
 		$this->loader->add_action( 'save_post_' . $plugin_include->post_type, $plugin_include, 'update_contains_block_types_meta' );

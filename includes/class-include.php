@@ -547,6 +547,18 @@ class Patterns_Store_Include {
 	}
 
 	/**
+	 * Direct to every patterns
+	 *
+	 * @param array $labels Download args.
+	 */
+	public function update_to_direct( $button_behavior ) {
+		if ( $this->get_settings()['products']['disableDirect'] ) {
+			return $button_behavior;
+		}
+		return 'direct';
+	}
+
+	/**
 	 * Given a post ID, parse out the block types and update the `pwp_contains_block_types` meta field.
 	 *
 	 * @param int $pattern_id Pattern ID.

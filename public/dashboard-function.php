@@ -28,9 +28,9 @@ function patterns_store_dashboard_build_menu() {
 		'name'   => __( 'Purchase History', 'patterns-store' ),
 	);
 
-	$menu['purchase-templates'] = array(
-		'action' => 'purchase-templates',
-		'name'   => __( 'Purchase Templates', 'patterns-store' ),
+	$menu['purchased-items'] = array(
+		'action' => 'purchased-items',
+		'name'   => __( 'Purchased Items', 'patterns-store' ),
 	);
 
 	$menu['favourites'] = array(
@@ -93,8 +93,8 @@ function patterns_store_dashboard_build_page_content() {
 			}
 			break;
 
-		case 'purchase-templates':
-			require_once PATTERNS_STORE_PATH . 'public/parts/purchase-templates.php';
+		case 'purchased-items':
+			require_once PATTERNS_STORE_PATH . 'public/parts/purchased-items.php';
 			break;
 
 		case 'favourite':

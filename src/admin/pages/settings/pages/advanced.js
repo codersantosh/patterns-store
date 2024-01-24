@@ -23,6 +23,7 @@ import {
 	AtrcLi,
 	AtrcWord,
 	AtrcText,
+	AtrcToggle,
 } from 'atrc';
 
 import { BsX } from 'react-icons/bs';
@@ -203,7 +204,7 @@ const MainContent = () => {
 	const { dbSettings, dbUpdateSetting } = data;
 
 	const { products = {} } = dbSettings;
-	const { eddSlug = '' } = products;
+	const { eddSlug = '', disableDirect = false } = products;
 
 	const updateSettingKey = (key, val) => {
 		const settingCloned = cloneDeep(products);
@@ -222,6 +223,20 @@ const MainContent = () => {
 					)}
 					value={eddSlug}
 					onChange={(newVal) => updateSettingKey('eddSlug', newVal)}
+				/>
+			</AtrcPanelRow>
+			<AtrcPanelRow className={classNames('at-m')}>
+				<AtrcToggle
+					label={__(
+						'Disable default "Buy Now(direct)" behavior for cart buttons',
+						'patterns-store'
+					)}
+					help={__(
+						'By default, all items\' cart buttons act as "Buy Now" or "direct". If you disable this option, they will function as normal Easy Digital Downloads (EDD) purchase buttons.',
+						'patterns-store'
+					)}
+					checked={disableDirect}
+					onChange={() => updateSettingKey('disableDirect', !disableDirect)}
 				/>
 			</AtrcPanelRow>
 		</>

@@ -27,6 +27,7 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 				'allAccess'     => 0,
 				'excluded'      => array(),
 				'eddSlug'       => defined( 'EDD_SLUG' ) ? EDD_SLUG : 'downloads',
+				'disableDirect' => false,
 			),
 			'maintenance' => array(
 				'active'   => false,

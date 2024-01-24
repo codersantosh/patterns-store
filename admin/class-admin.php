@@ -212,6 +212,9 @@ class Patterns_Store_Admin {
 						'eddSlug'     => array(
 							'type' => 'string',
 						),
+						'disableDirect'   => array(
+							'type' => 'boolean',
+						),
 					),
 				),
 				/* Maintenance */
