@@ -19,13 +19,13 @@ import { Create, Edit, Lists } from './pages';
 
 /*Local*/
 const SiteRouters = (props) => {
-	const { countAllItem, notices, removeNotice } = props;
+	const { countAllItems, notices, removeNotice } = props;
 
 	/*Handling notice for all list, add and edit*/
 	const useDelayedFn = AtrcUseCallback(AtrcUseDelayFunction, []);
 	const { dlaFn } = useDelayedFn(removeNotice);
 
-	if (countAllItem === null) {
+	if (countAllItems === null) {
 		return <AtrcSpinner />;
 	}
 
@@ -53,9 +53,12 @@ const SiteRouters = (props) => {
 					{AtrcMap(notices, (value, key) => (
 						<AtrcNotice
 							key={key}
+							status={value.type}
 							autoDismiss={5000}
 							onAutoRemove={() => {
-								dlaFn(key);
+								if ('error' !== value.type) {
+									dlaFn(key);
+								}
 							}}
 							onRemove={() => removeNotice(key)}>
 							{value.message}

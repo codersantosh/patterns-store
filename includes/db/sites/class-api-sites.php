@@ -541,7 +541,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 					),
 					'version' => array(
 						'description' => __( 'Which version of plugin is installed.', 'patterns-store' ),
-						'type'        => 'boolean',
+						'type'        => 'string',
 						'context'     => array( 'view', 'edit' ),
 					),
 				),

@@ -24,7 +24,7 @@ AtrcStore.register({
 AtrcApis.register({
 	key: 'sites',
 	path: 'patterns-store/v1/sites',
-	filterData: (data, api) => {
+	filterData: ({ data, api }) => {
 		if ('updateItem' === api.type || 'insertItem' === api.type) {
 			const siteData = {
 				version: '',

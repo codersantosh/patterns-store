@@ -18,7 +18,6 @@ import {
 	AtrcTr,
 	AtrcWrap,
 	AtrcWord,
-	AtrcControlFile,
 	AtrcModalConfirm,
 	AtrcPanelBody,
 	AtrcPagination,
@@ -127,11 +126,11 @@ const Documentation = () => {
 
 /* Local */
 const Lists = (props) => {
-	const {
+	let {
 		isLoading,
 		queryArgs,
 		items,
-		countAllItem,
+		countAllItems,
 		countQueryItems,
 		totalPages,
 		selectedItems,
@@ -146,7 +145,7 @@ const Lists = (props) => {
 		setItem,
 	} = props;
 
-	if (countAllItem === null) {
+	if (countAllItems === undefined) {
 		return '';
 	}
 
@@ -211,40 +210,6 @@ const Lists = (props) => {
 										left: ['bulkCheck'],
 										right: ['pagination'],
 									}}
-									custom={
-										<AtrcControlFile
-											label={__('Add bulk sites', 'patterns-store')}
-											value={{}}
-											onChange={(newVal) => {
-												if (newVal && newVal.data) {
-													newVal.data.forEach((itm) =>
-														insertItem({
-															title: itm.title,
-															url: itm.url,
-														})
-													);
-												}
-											}}
-											type='buttonOnly'
-											frameProps={{
-												title: __(
-													'Select or upload svg site',
-													'patterns-store'
-												),
-												button: {
-													text: __('Select site', 'patterns-store'),
-												},
-												multiple: true,
-												library: {
-													type: ['image/svg+xml'],
-												},
-											}}
-											addButtonProps={{
-												variant: 'primary',
-												text: __('Add bulk sites', 'patterns-store'),
-											}}
-										/>
-									}
 									title={{
 										children: __('Custom Icons', 'patterns-store'),
 									}}

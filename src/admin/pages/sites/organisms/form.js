@@ -106,6 +106,8 @@ const Form = (props) => {
 		return {};
 	}, [item]);
 
+	console.log(formInput);
+
 	/* local storage */
 	const data = useContext(AtrcReduxContextData);
 	const { lsSettings } = data;
