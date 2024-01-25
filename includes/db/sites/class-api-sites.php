@@ -465,9 +465,15 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 			$data['title'] = esc_html( $item->title );
 			$data['url']   = esc_url( $item->url );
 
-			$data['author'] = $this->get_user_data( $item->author );
+			$data['author'] = $item->author;
 
-			$data['created'] = array(
+			$data['created'] = esc_html( $item->created );
+
+			$data['version'] = esc_html( $item->version );
+
+			/* Extra data fro our app */
+			$data['author-details']  = $this->get_user_data( $item->author );
+			$data['created-details'] = array(
 				'date' => esc_html( $item->created ),
 				'ago'  => sprintf(
 				/* translators: time */
@@ -475,7 +481,6 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 					human_time_diff( strtotime( $item->created ) )
 				),
 			);
-			$data['version'] = esc_html( $item->version );
 
 			// Wrap the data in a response object.
 			$response = rest_ensure_response( $data );

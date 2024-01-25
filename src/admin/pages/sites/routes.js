@@ -77,6 +77,7 @@ const InitSites = () => {
 		<SiteRoutersWithHoc
 			atrcStore='patterns-store'
 			atrcStoreKey='sites'
+			refreshOnUrlChange={true}
 		/>
 	);
 };

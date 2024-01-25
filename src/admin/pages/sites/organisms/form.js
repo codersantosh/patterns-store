@@ -23,6 +23,7 @@ import {
 	AtrcPanelBody,
 	AtrcPrefix,
 	AtrcPanelRow,
+	AtrcControlSelectUser,
 } from 'atrc';
 
 /*Inbuilt*/
@@ -106,7 +107,6 @@ const Form = (props) => {
 		return {};
 	}, [item]);
 
-	console.log(formInput);
 
 	/* local storage */
 	const data = useContext(AtrcReduxContextData);
@@ -180,6 +180,18 @@ const Form = (props) => {
 													}}
 													value={formInput.url}
 													onChange={(newVal) => updateItemData('url', newVal)}
+												/>
+											</AtrcPanelRow>
+											<AtrcPanelRow className={classNames('at-m')}>
+												<AtrcControlSelectUser
+													label={__('Site author user', 'patterns-store')}
+													wrapProps={{
+														className: 'at-flx-grw-1',
+													}}
+													value={formInput.author}
+													onChange={(newVal) =>
+														updateItemData('author', newVal)
+													}
 												/>
 											</AtrcPanelRow>
 										</>

@@ -65,10 +65,10 @@ const SiteCard = ({
 			<AtrcTd className={'at-p'}>
 				<AtrcTemplateImgAndWord
 					imgProps={{
-						src: item.author.img,
+						src: item['author-details'].img,
 					}}
 					wordProps={{
-						children: item.author.name,
+						children: item['author-details'].name,
 					}}
 				/>
 			</AtrcTd>
@@ -78,7 +78,9 @@ const SiteCard = ({
 				</AtrcWord>
 			</AtrcTd>
 			<AtrcTd className={'at-p'}>
-				<AtrcTooltip text={item.created.date}>{item.created.ago}</AtrcTooltip>
+				<AtrcTooltip text={item['created-details'].date}>
+					{item['created-details'].ago}
+				</AtrcTooltip>
 			</AtrcTd>
 			<AtrcTd className={'at-p'}>
 				<AtrcButtonGroup className={classNames(AtrcPrefix('m-0'))}>
@@ -101,7 +103,7 @@ const SiteCard = ({
 							}}>
 							<AtrcIcon
 								type='bootstrap'
-								site={BsTrash}
+								icon={BsTrash}
 							/>
 						</AtrcButton>
 					</AtrcTooltip>
@@ -112,7 +114,7 @@ const SiteCard = ({
 							to={`edit/${item.id}`}>
 							<AtrcIcon
 								type='bootstrap'
-								site={BsPencilFill}
+								icon={BsPencilFill}
 							/>
 						</AtrcLink>
 					</AtrcTooltip>

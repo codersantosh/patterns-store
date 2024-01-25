@@ -211,7 +211,7 @@ const Lists = (props) => {
 										right: ['pagination'],
 									}}
 									title={{
-										children: __('Custom Icons', 'patterns-store'),
+										children: __('Sites', 'patterns-store'),
 									}}
 									addNew={{
 										to: 'create',
@@ -238,9 +238,9 @@ const Lists = (props) => {
 												tooltipProps: {
 													text: __('Delete permanently', 'patterns-store'),
 												},
-												siteProps: {
+												iconProps: {
 													type: 'bootstrap',
-													site: BsTrash,
+													icon: BsTrash,
 												},
 											},
 										],
