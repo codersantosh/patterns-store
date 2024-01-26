@@ -45,7 +45,7 @@ const Lists = (props) => {
 		setQueryArgs,
 	} = props;
 
-	if (countQueryItems === null) {
+	if (countQueryItems === undefined) {
 		return '';
 	}
 	const [catOpts, setCatOpt] = useState(false);

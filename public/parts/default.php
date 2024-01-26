@@ -51,7 +51,15 @@ $author_email = $current_user->user_email;
 			</div>
 		</div>
 		<?php
-		patterns_store_author_sites();
+
+		$query_args = array(
+			'author'   => array( $author_id ),
+			'per_page' => 6,
+		);
+
+		patterns_store_author_sites(
+			$query_args
+		);
 		if ( patterns_store_author_has_sites() ) {
 			?>
 				<div class="grid-md-12">

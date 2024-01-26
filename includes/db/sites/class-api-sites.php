@@ -125,7 +125,6 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 		 * @return boolean
 		 */
 		public function get_items_permissions_check( $request ) {
-			return true;
 			return current_user_can( 'manage_options' );
 		}
 

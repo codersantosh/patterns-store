@@ -147,48 +147,32 @@ function patterns_store_author_has_sites() {
 	return false;
 }
 
-function patterns_store_author_sites( $args = array() ) {
-	$user_id         = get_current_user_id();
-	$child_post_args = array(
-		// 'post_type'        => patterns_store_sites()->post_type,
-		'post_status'      => 'published',
-		'posts_per_page'   => isset( $args['posts_per_page'] ) ? $args['posts_per_page'] : 3,
-		'author__in'       => $user_id,
-		'suppress_filters' => true,
-	);
-	if ( isset( $args['payment'] ) ) {
-		$used_sites_info = maybe_unserialize( get_post_meta( $args['payment'], 'patterns_store_purchased_used_sites', true ) );
-		$post_in         = array();
-		if ( is_array( $used_sites_info ) && ! empty( $used_sites_info ) ) {
-			foreach ( $used_sites_info as $key => $single_info ) {
-				$post_in[] = $single_info['site_id'];
-			}
-		}
-		if ( ! empty( $post_in ) ) {
-			$child_post_args['post__in'] = $post_in;
-		}
-	}
-	$loop = new WP_Query( $child_post_args );
+function patterns_store_author_sites( $query_args = array() ) {
+
+	$sites_query = new Patterns_Store_Query_Sites( $query_args );
+
+	$total_sites = $sites_query->found_items;
+
 	echo '<div class="grid-row">';
 
-	if ( $loop->have_posts() ) :
-		while ( $loop->have_posts() ) :
-			$loop->the_post();
-			$item_site_url   = get_post_meta( get_the_ID(), 'patterns_store_site_url', true );
-			$item_site_title = get_post_meta( get_the_ID(), 'patterns_store_site_title', true );
+	if ( $sites_query->have_items() ) :
+		while ( $sites_query->have_items() ) :
+			$sites_query->the_item();
+			$item = $sites_query->item;
+
 			?>
 			<div class="grid-lg-4 grid-sm-12">
 				<div class="tb-account__details">
 					<div class="tb-connection__wrap">
 						<div class="tb-connection__pic">
-							<img src="<?php echo admin_url( 'images/w-logo-blue.png' ); ?>" alt="<?php echo esc_attr( $item_site_title ); ?>" width="80" height="80">
+							<img src="<?php echo admin_url( 'images/w-logo-blue.png' ); ?>" alt="<?php echo esc_attr( $item->title ); ?>" width="80" height="80">
 						</div>
 						<div class="tb-connection__desc">
 							<p>
-								<?php echo esc_html( $item_site_title ); ?>
-								<span>  <?php echo esc_html( $item_site_url ); ?></span>
+								<?php echo esc_html( $item->title ); ?>
+								<span>  <?php echo esc_url( $item->url ); ?></span>
 							</p>
-							<a id="pwp-d-open-manage-connection" href="<?php echo esc_url( $item_site_url ); ?>" class="tb-btn tb-btn__primary" target="_blank"><?php echo esc_html__( 'Visit Site', 'patterns-store' ); ?></a>
+							<a id="pwp-d-open-manage-connection" href="<?php echo esc_url( $item->url ); ?>" class="tb-btn tb-btn__primary" target="_blank"><?php echo esc_html__( 'Visit Site', 'patterns-store' ); ?></a>
 						</div>
 					</div>
 				</div>
@@ -202,8 +186,7 @@ function patterns_store_author_sites( $args = array() ) {
 				<?php esc_html_e( 'No sites info found', 'patterns-store' ); ?>
 			</p>
 		</div>
-							<?php
-						endif;
+		<?php
+	endif;
 	echo '</div>';
-	wp_reset_postdata();
 }

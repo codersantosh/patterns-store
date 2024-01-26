@@ -10,16 +10,16 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @since      1.0.0
  *
  * @package    Patterns_Store
- * @subpackage Patterns_Store/includes/api
+ * @subpackage Patterns_Store/Patterns_Store_Api_Pricing
  */
 
 /**
- * Dynamic content api.
+ * Pricing content api.
  *
- * This class is for api of dynamic content, which returns dynamic content based on the api params.
+ * This class is for api of Pricing content, which returns Pricing content based on the api params.
  *
  * @package    Patterns_Store
- * @subpackage Patterns_Store/includes/api
+ * @subpackage Patterns_Store/Patterns_Store_Api_Pricing
  * @author     codersantosh <codersantosh@gmail.com>
  */
 
@@ -39,7 +39,6 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 		 * @since    1.0.0
 		 */
 		private function __construct() {}
-
 
 		/**
 		 * Initialize the class

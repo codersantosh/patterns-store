@@ -6,7 +6,7 @@
  * @since      1.0.0
  *
  * @package    Patterns_Store
- * @subpackage Patterns_Store/admin
+ * @subpackage Patterns_Store/Admin
  */
 
 /**
@@ -15,7 +15,7 @@
  * Define and execute the hooks for overall functionalities of the plugin and add the admin end like loading resources and defining settings.
  *
  * @package    Patterns_Store
- * @subpackage Patterns_Store/admin
+ * @subpackage Patterns_Store/Admin
  * @author     codersantosh <codersantosh@gmail.com>
  */
 class Patterns_Store_Admin {
@@ -74,13 +74,14 @@ class Patterns_Store_Admin {
 		$this->menu_info = apply_filters(
 			'patterns_store_menu_info',
 			array(
-				'page_title' => esc_html__( 'Patterns Store Gutenberg Block Patterns Settings', 'patterns-store' ),
+				'page_title' => esc_html__( 'Patterns Store Page', 'patterns-store' ),
 				'menu_title' => esc_html__( 'Patterns Store', 'patterns-store' ),
 				'menu_slug'  => $this->plugin_name,
-				'icon_url'   => PATTERNS_STORE_URL . 'assets/img/logo-20-20-white.png',
+				'icon_url'   => PATTERNS_STORE_URL . 'assets/img/logo-20-20.png',
 				'position'   => null,
 			)
 		);
+
 		add_menu_page(
 			$this->menu_info['page_title'],
 			$this->menu_info['menu_title'],
@@ -109,18 +110,6 @@ class Patterns_Store_Admin {
 	 * @since    1.0.0
 	 */
 	public function enqueue_resources() {
-
-		/**
-		 * This function is provided for demonstration purposes only.
-		 *
-		 * An instance of this class should be passed to the run() function
-		 * defined in Patterns_Store_Loader as all of the hooks are defined
-		 * in that particular class.
-		 *
-		 * The Patterns_Store_Loader will then create the relationship
-		 * between the defined hooks and the functions defined in this
-		 * class.
-		 */
 
 		$screen              = get_current_screen();
 		$admin_scripts_bases = array( 'toplevel_page_' . $this->plugin_name );
@@ -153,16 +142,16 @@ class Patterns_Store_Admin {
 		$localize = apply_filters(
 			'patterns_store_admin_localize',
 			array(
-				'version'                                 => $version,
-				'root_id'                                 => $this->plugin_name,
-				'nonce'                                   => wp_create_nonce( 'wp_rest' ),
-				'store'                                   => 'patterns-store',
-				'rest_url'                                => get_rest_url(),
-				'base_url'                                => menu_page_url( $this->menu_info['menu_slug'], false ),
+				'version'            => $version,
+				'root_id'            => $this->plugin_name,
+				'nonce'              => wp_create_nonce( 'wp_rest' ),
+				'store'              => 'patterns-store',
+				'rest_url'           => get_rest_url(),
+				'base_url'           => menu_page_url( $this->menu_info['menu_slug'], false ),
 				'PATTERNS_STORE_URL' => PATTERNS_STORE_URL,
-				'changelog'                               => patterns_store_enqueue_parse_changelog(),
-				'has_pro'                                 => function_exists( 'run_patterns_store_pro' ),
-				'postType'                                => patterns_store_include()->post_type,
+				'changelog'          => patterns_store_enqueue_parse_changelog(),
+				'has_pro'            => function_exists( 'run_patterns_store_pro' ),
+				'postType'           => patterns_store_include()->post_type,
 			)
 		);
 
@@ -209,10 +198,10 @@ class Patterns_Store_Admin {
 								'type' => 'integer',
 							),
 						),
-						'eddSlug'     => array(
+						'eddSlug'       => array(
 							'type' => 'string',
 						),
-						'disableDirect'   => array(
+						'disableDirect' => array(
 							'type' => 'boolean',
 						),
 					),

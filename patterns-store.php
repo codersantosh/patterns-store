@@ -78,4 +78,6 @@ function run_patterns_store() {
 	$plugin->run();
 
 }
-run_patterns_store();
+if ( function_exists( 'EDD' ) ) {
+	run_patterns_store();
+}

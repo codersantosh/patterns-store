@@ -1,7 +1,11 @@
 <?php
-$args  = array(
-	'posts_per_page' => 100,
+$user_id = get_current_user_id();
+
+$query_args = array(
+	'author'   => array( $user_id ),
+	'per_page' => 6,
 );
+
 $title = __( 'Websites', 'patterns-store' );
 if ( isset( $_GET['payment'] ) ) {
 	$args['payment'] = $_GET['payment'];
@@ -9,4 +13,4 @@ if ( isset( $_GET['payment'] ) ) {
 }
 echo '<h2 class="tb-main__heading">' . $title . '</h2>';
 
-patterns_store_author_sites( $args );
+patterns_store_author_sites( $query_args );

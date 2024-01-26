@@ -64,6 +64,6 @@ AtrcApis.register({
 
 // eslint-disable-next-line no-undef
 AtrcApis.xWpNonce(PatternsStoreLocalize.nonce);
-window.atrcStore = AtrcRegisterStore('patterns-store');
+window.atrcStore = AtrcRegisterStore(PatternsStoreLocalize.store);
 
 import './admin/routes';
