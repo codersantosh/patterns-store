@@ -29,6 +29,10 @@ const AdminHeader = () => {
 			children: __('Settings', 'patterns-store'),
 		},
 		{
+			to: '/pricing',
+			children: __('Pricing', 'patterns-store'),
+		},
+		{
 			to: '/sites',
 			children: __('Sites', 'patterns-store'),
 		},

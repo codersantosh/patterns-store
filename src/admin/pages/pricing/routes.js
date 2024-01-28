@@ -1,0 +1,98 @@
+/* WordPress */
+import { __ } from '@wordpress/i18n';
+
+/*Atrc*/
+import {
+	AtrcRoute,
+	AtrcRoutes,
+	AtrcNavigate,
+	AtrcNav,
+	AtrcWireFrameSidebarContent,
+} from 'atrc';
+
+/*Inbuilt*/
+import { Template, Plan, License, Recurring } from './pages';
+
+/*Local*/
+const ItemRouters = () => {
+	return (
+		<AtrcRoutes>
+			<AtrcRoute
+				index
+				exact
+				path='template/*'
+				element={<Template />}
+			/>
+			<AtrcRoute
+				exact
+				path='plan/*'
+				element={<Plan />}
+			/>
+			<AtrcRoute
+				exact
+				path='license/*'
+				element={<License />}
+			/>
+
+			<AtrcRoute
+				exact
+				path='recurring/*'
+				element={<Recurring />}
+			/>
+			<AtrcRoute
+				path='/'
+				element={
+					<AtrcNavigate
+						to='template'
+						replace
+					/>
+				}
+			/>
+		</AtrcRoutes>
+	);
+};
+
+const InitPricing = () => {
+	return (
+		<AtrcWireFrameSidebarContent
+			wrapProps={{
+				tag: 'div',
+				className: 'at-ctnr-fld',
+			}}
+			rowProps={{}}
+			renderSidebar={
+				<AtrcNav
+					variant='vertical'
+					navs={[
+						{
+							to: 'template',
+							children: __('Template', 'patterns-store'),
+						},
+						{
+							to: 'plan',
+							children: __('Plan', 'patterns-store'),
+						},
+						{
+							to: 'license',
+							children: __('License', 'patterns-store'),
+						},
+						{
+							to: 'recurring',
+							children: __('Recurring', 'patterns-store'),
+						},
+					]}
+				/>
+			}
+			renderContent={<ItemRouters />}
+			contentProps={{
+				tag: 'div',
+				contentCol: 'at-col-10',
+			}}
+			sidebarProps={{
+				sidebarCol: 'at-col-2',
+			}}
+		/>
+	);
+};
+
+export default InitPricing;

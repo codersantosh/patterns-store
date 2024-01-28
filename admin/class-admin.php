@@ -206,6 +206,84 @@ class Patterns_Store_Admin {
 						),
 					),
 				),
+				/* Pricing */
+				'pricing'     => array(
+					'type'       => 'object',
+					'properties' => array(
+						'template'       => array(
+							'type' => 'integer',
+						),
+						'patternPlan'    => array(
+							'type'       => 'object',
+							'properties' => array(
+								'title'    => array( 'type' => 'string' ),
+								'subtitle' => array( 'type' => 'string' ),
+								'desc'     => array(
+									'type'  => 'array',
+									'items' => array( 'type' => 'string' ),
+								),
+							),
+						),
+						'patternKitPlan' => array(
+							'type'       => 'object',
+							'properties' => array(
+								'title'    => array( 'type' => 'string' ),
+								'subtitle' => array( 'type' => 'string' ),
+								'desc'     => array(
+									'type'  => 'array',
+									'items' => array( 'type' => 'string' ),
+								),
+							),
+						),
+						'allAccessPlan'  => array(
+							'type'       => 'object',
+							'properties' => array(
+								'title'    => array( 'type' => 'string' ),
+								'subtitle' => array( 'type' => 'string' ),
+								'desc'     => array(
+									'type'  => 'array',
+									'items' => array( 'type' => 'string' ),
+								),
+							),
+						),
+						'recurring'      => array(
+							'type'       => 'object',
+							'properties' => array(
+								'tabs'    => array(
+									'type'  => 'array',
+									'items' => array( 'type' => 'string' ),
+								),
+								'details' => array(
+									'type'  => 'array',
+									'items' => array(
+										'type'       => 'object',
+										'properties' => array(
+											'type' => array( 'type' => 'string' ),
+											'desc' => array(
+												'type'  => 'array',
+												'items' => array( 'type' => 'string' ),
+											),
+										),
+									),
+								),
+							),
+						),
+						'license'        => array(
+							'type'  => 'array',
+							'items' => array(
+								'type'       => 'object',
+								'properties' => array(
+									'limit' => array( 'type' => 'integer' ),
+									'desc'  => array(
+										'type'  => 'array',
+										'items' => array( 'type' => 'string' ),
+									),
+								),
+							),
+						),
+					),
+				),
+
 				/* Maintenance */
 				'maintenance' => array(
 					'type'       => 'object',
