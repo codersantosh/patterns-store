@@ -187,7 +187,7 @@ const MainContent = () => {
 						</AtrcPanelRow>
 						<AtrcPanelRow className={classNames('at-m')}>
 							<AtrcRepeater
-								label={__('Pattern descriptions', 'patterns-store')}
+								label={__('License descriptions', 'patterns-store')}
 								groups={() =>
 									map(group.desc, (item, itemIndex) => (
 										<AtrcRepeaterGroup
@@ -201,6 +201,7 @@ const MainContent = () => {
 													key3: 'desc',
 													key4: itemIndex,
 												});
+												console.log(updatedSettings);
 												dbUpdateSetting('pricing', updatedSettings);
 											}}
 											groupTitle={sprintf(
