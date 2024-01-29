@@ -171,7 +171,8 @@ class Patterns_Store_Admin {
 	 * @return void
 	 */
 	public function register_settings() {
-		$defaults           = patterns_store_default_options();
+		$defaults = patterns_store_default_options();
+
 		$options_properties = apply_filters(
 			'patterns_store_options_properties',
 			array(
@@ -213,6 +214,27 @@ class Patterns_Store_Admin {
 						'template'       => array(
 							'type' => 'integer',
 						),
+						'title'          => array( 'type' => 'string' ),
+						'subtitle'       => array( 'type' => 'string' ),
+						'planView'       => array(
+							'type'       => 'object',
+							'properties' => array(
+								'recurring'  => array(
+									'type' => 'string',
+									'enum' => array(
+										'',
+										'individual',
+									),
+								),
+								'individual' => array(
+									'type' => 'string',
+									'enum' => array(
+										'select',
+										'button',
+									),
+								),
+							),
+						),
 						'patternPlan'    => array(
 							'type'       => 'object',
 							'properties' => array(
@@ -246,6 +268,13 @@ class Patterns_Store_Admin {
 								),
 							),
 						),
+						'recView'        => array(
+							'type' => 'string',
+							'enum' => array(
+								'select',
+								'button',
+							),
+						),
 						'recurring'      => array(
 							'type'       => 'object',
 							'properties' => array(
@@ -259,7 +288,7 @@ class Patterns_Store_Admin {
 										'type'       => 'object',
 										'properties' => array(
 											'label' => array( 'type' => 'string' ),
-											'value' => array( 'type' => 'string' ),
+											'id'    => array( 'type' => 'string' ),
 											'desc'  => array(
 												'type'  => 'array',
 												'items' => array( 'type' => 'string' ),
@@ -267,6 +296,14 @@ class Patterns_Store_Admin {
 										),
 									),
 								),
+							),
+						),
+						'onLicense'      => array( 'type' => 'boolean' ),
+						'licView'        => array(
+							'type' => 'string',
+							'enum' => array(
+								'select',
+								'button',
 							),
 						),
 						'license'        => array(

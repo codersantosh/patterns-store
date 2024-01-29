@@ -26,6 +26,7 @@ import {
 	AtrcRepeater,
 	AtrcRepeaterGroup,
 	AtrcRepeaterGroupAdd,
+	AtrcToggle,
 } from 'atrc';
 
 /* Inbuilt */
@@ -36,6 +37,7 @@ import {
 	getAddedByKeyLevel3,
 	getDeletedByKeyLevel2,
 	getDeletedByKeyLevel4,
+	getUpdatedByKeyLevel1,
 	getUpdatedByKeyLevel3,
 	getUpdatedByKeyLevel4,
 } from '../utils';
@@ -143,130 +145,156 @@ const MainContent = () => {
 
 	const { pricing = {} } = dbSettings;
 
-	const { license = [] } = pricing;
+	const { onLicense = false, license = [] } = pricing;
 
 	return (
-		<AtrcRepeater
-			label={__('License group', 'patterns-store')}
-			groups={() =>
-				map(license, (group, groupIndex) => (
-					<AtrcRepeaterGroup
-						key={groupIndex}
-						groupIndex={groupIndex}
-						deleteGroup={(itmIndex) => {
-							const updatedSettings = getDeletedByKeyLevel2({
-								settings: pricing,
-								key1: 'license',
-								key2: groupIndex,
-							});
-							dbUpdateSetting('pricing', updatedSettings);
-						}}
-						groupTitle={sprintf(
-							// translators: %s: placeholder for idx
-							__('License group %d', 'patterns-store'),
-							groupIndex + 1
-						)}
-						deleteTitle={__('Remove license group', 'patterns-store')}>
-						<AtrcPanelRow className={classNames('at-m')}>
-							<AtrcText
-								label={__('Activation limit', 'patterns-store')}
-								value={group.limit}
-								type='number'
-								onChange={(newVal) => {
-									const updatedSettings = getUpdatedByKeyLevel3({
-										settings: pricing,
-										key1: 'license',
-										key2: groupIndex,
-										key3: 'limit',
-										val3: newVal,
-									});
-									dbUpdateSetting('pricing', updatedSettings);
-								}}
-							/>
-						</AtrcPanelRow>
-						<AtrcPanelRow className={classNames('at-m')}>
-							<AtrcRepeater
-								label={__('License descriptions', 'patterns-store')}
-								groups={() =>
-									map(group.desc, (item, itemIndex) => (
-										<AtrcRepeaterGroup
-											key={itemIndex}
-											groupIndex={itemIndex}
-											deleteGroup={(itmIndex) => {
-												const updatedSettings = getDeletedByKeyLevel4({
+		<>
+			<AtrcPanelRow className={classNames('at-m')}>
+				<AtrcToggle
+					label={__('Enable activation limit', 'patterns-store')}
+					help={__(
+						'Activate a limit on the number of activations for variable pricing and enable license options as well.',
+						'patterns-store'
+					)}
+					checked={onLicense}
+					onChange={() => {
+						const updatedSettings = getUpdatedByKeyLevel1({
+							settings: pricing,
+							key1: 'onLicense',
+							val1: !onLicense,
+						});
+						dbUpdateSetting('pricing', updatedSettings);
+					}}
+				/>
+			</AtrcPanelRow>
+			{onLicense ? (
+				<AtrcPanelRow className={classNames('at-m')}>
+					<AtrcRepeater
+						label={__('License group', 'patterns-store')}
+						groups={() =>
+							map(license, (group, groupIndex) => (
+								<AtrcRepeaterGroup
+									key={groupIndex}
+									groupIndex={groupIndex}
+									deleteGroup={(itmIndex) => {
+										const updatedSettings = getDeletedByKeyLevel2({
+											settings: pricing,
+											key1: 'license',
+											key2: groupIndex,
+										});
+										dbUpdateSetting('pricing', updatedSettings);
+									}}
+									groupTitle={sprintf(
+										// translators: %s: placeholder for idx
+										__('License group %d', 'patterns-store'),
+										groupIndex + 1
+									)}
+									deleteTitle={__('Remove license group', 'patterns-store')}>
+									<AtrcPanelRow className={classNames('at-m')}>
+										<AtrcText
+											label={__('Activation limit', 'patterns-store')}
+											value={group.limit}
+											type='number'
+											onChange={(newVal) => {
+												const updatedSettings = getUpdatedByKeyLevel3({
 													settings: pricing,
 													key1: 'license',
 													key2: groupIndex,
-													key3: 'desc',
-													key4: itemIndex,
+													key3: 'limit',
+													val3: newVal,
 												});
 												dbUpdateSetting('pricing', updatedSettings);
 											}}
-											groupTitle={sprintf(
-												// translators: %s: placeholder for idx
-												__('Item %d', 'patterns-store'),
-												itemIndex + 1
-											)}
-											deleteTitle={__('Remove item', 'patterns-store')}>
-											<AtrcPanelRow className={classNames('at-m')}>
-												<AtrcText
-													label={__('Item description', 'patterns-store')}
-													value={item}
-													onChange={(newVal) => {
-														const updatedSettings = getUpdatedByKeyLevel4({
+										/>
+									</AtrcPanelRow>
+									<AtrcPanelRow className={classNames('at-m')}>
+										<AtrcRepeater
+											label={__('License descriptions', 'patterns-store')}
+											groups={() =>
+												map(group.desc, (item, itemIndex) => (
+													<AtrcRepeaterGroup
+														key={itemIndex}
+														groupIndex={itemIndex}
+														deleteGroup={(itmIndex) => {
+															const updatedSettings = getDeletedByKeyLevel4({
+																settings: pricing,
+																key1: 'license',
+																key2: groupIndex,
+																key3: 'desc',
+																key4: itemIndex,
+															});
+															dbUpdateSetting('pricing', updatedSettings);
+														}}
+														groupTitle={sprintf(
+															// translators: %s: placeholder for idx
+															__('Item %d', 'patterns-store'),
+															itemIndex + 1
+														)}
+														deleteTitle={__('Remove item', 'patterns-store')}>
+														<AtrcPanelRow className={classNames('at-m')}>
+															<AtrcText
+																label={__('Item description', 'patterns-store')}
+																value={item}
+																onChange={(newVal) => {
+																	const updatedSettings = getUpdatedByKeyLevel4(
+																		{
+																			settings: pricing,
+																			key1: 'license',
+																			key2: groupIndex,
+																			key3: 'desc',
+																			key4: itemIndex,
+																			val4: newVal,
+																		}
+																	);
+																	dbUpdateSetting('pricing', updatedSettings);
+																}}
+															/>
+														</AtrcPanelRow>
+													</AtrcRepeaterGroup>
+												))
+											}
+											addGroup={() => (
+												<AtrcRepeaterGroupAdd
+													addGroup={() => {
+														const addedSettings = getAddedByKeyLevel3({
 															settings: pricing,
 															key1: 'license',
 															key2: groupIndex,
 															key3: 'desc',
-															key4: itemIndex,
-															val4: newVal,
+															val3: '',
 														});
-														dbUpdateSetting('pricing', updatedSettings);
+														dbUpdateSetting('pricing', addedSettings);
 													}}
+													tooltipText={__('Add item', 'patterns-store')}
+													label={__('Add item', 'patterns-store')}
 												/>
-											</AtrcPanelRow>
-										</AtrcRepeaterGroup>
-									))
-								}
-								addGroup={() => (
-									<AtrcRepeaterGroupAdd
-										addGroup={() => {
-											const addedSettings = getAddedByKeyLevel3({
-												settings: pricing,
-												key1: 'license',
-												key2: groupIndex,
-												key3: 'desc',
-												val3: '',
-											});
-											dbUpdateSetting('pricing', addedSettings);
-										}}
-										tooltipText={__('Add item', 'patterns-store')}
-										label={__('Add item', 'patterns-store')}
-									/>
-								)}
+											)}
+										/>
+									</AtrcPanelRow>
+								</AtrcRepeaterGroup>
+							))
+						}
+						addGroup={() => (
+							<AtrcRepeaterGroupAdd
+								addGroup={() => {
+									const addedSettings = getAddedByKeyLevel1({
+										settings: pricing,
+										key1: 'license',
+										val1: {
+											limit: 1,
+											desc: [],
+										},
+									});
+									dbUpdateSetting('pricing', addedSettings);
+								}}
+								tooltipText={__('Add license group', 'patterns-store')}
+								label={__('Add license group', 'patterns-store')}
 							/>
-						</AtrcPanelRow>
-					</AtrcRepeaterGroup>
-				))
-			}
-			addGroup={() => (
-				<AtrcRepeaterGroupAdd
-					addGroup={() => {
-						const addedSettings = getAddedByKeyLevel1({
-							settings: pricing,
-							key1: 'license',
-							val1: {
-								limit: 1,
-								desc: [],
-							},
-						});
-						dbUpdateSetting('pricing', addedSettings);
-					}}
-					tooltipText={__('Add license group', 'patterns-store')}
-					label={__('Add license group', 'patterns-store')}
-				/>
-			)}
-		/>
+						)}
+					/>
+				</AtrcPanelRow>
+			) : null}
+		</>
 	);
 };
 

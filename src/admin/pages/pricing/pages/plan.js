@@ -151,7 +151,7 @@ const MainContent = () => {
 				initialOpen={false}>
 				<AtrcPanelRow className={classNames('at-m')}>
 					<AtrcText
-						label={__('Pattern plan title', 'patterns-store')}
+						label={__('Title', 'patterns-store')}
 						value={patternPlan.title}
 						onChange={(newVal) => {
 							const updatedSettings = getUpdatedByKeyLevel2({
@@ -166,7 +166,7 @@ const MainContent = () => {
 				</AtrcPanelRow>
 				<AtrcPanelRow className={classNames('at-m')}>
 					<AtrcText
-						label={__('Pattern plan subtitle', 'patterns-store')}
+						label={__('Subtitle', 'patterns-store')}
 						value={patternPlan.subtitle}
 						onChange={(newVal) => {
 							const updatedSettings = getUpdatedByKeyLevel2({
@@ -181,7 +181,7 @@ const MainContent = () => {
 				</AtrcPanelRow>
 				<AtrcPanelRow className={classNames('at-m')}>
 					<AtrcRepeater
-						label={__('Pattern descriptions', 'patterns-store')}
+						label={__('Descriptions', 'patterns-store')}
 						groups={() =>
 							map(patternPlan.desc, (item, itemIndex) => (
 								<AtrcRepeaterGroup
@@ -245,7 +245,7 @@ const MainContent = () => {
 				initialOpen={false}>
 				<AtrcPanelRow className={classNames('at-m')}>
 					<AtrcText
-						label={__('Pattern kit plan title', 'patterns-store')}
+						label={__('Title', 'patterns-store')}
 						value={patternKitPlan.title}
 						onChange={(newVal) => {
 							const updatedSettings = getUpdatedByKeyLevel2({
@@ -260,7 +260,7 @@ const MainContent = () => {
 				</AtrcPanelRow>
 				<AtrcPanelRow className={classNames('at-m')}>
 					<AtrcText
-						label={__('Pattern kit plan subtitle', 'patterns-store')}
+						label={__('Subtitle', 'patterns-store')}
 						value={patternKitPlan.subtitle}
 						onChange={(newVal) => {
 							const updatedSettings = getUpdatedByKeyLevel2({
@@ -275,7 +275,7 @@ const MainContent = () => {
 				</AtrcPanelRow>
 				<AtrcPanelRow className={classNames('at-m')}>
 					<AtrcRepeater
-						label={__('Pattern kit descriptions', 'patterns-store')}
+						label={__('Descriptions', 'patterns-store')}
 						groups={() =>
 							map(patternKitPlan.desc, (item, itemIndex) => (
 								<AtrcRepeaterGroup
@@ -339,7 +339,7 @@ const MainContent = () => {
 				initialOpen={false}>
 				<AtrcPanelRow className={classNames('at-m')}>
 					<AtrcText
-						label={__('All access plan title', 'patterns-store')}
+						label={__('Title', 'patterns-store')}
 						value={allAccessPlan.title}
 						onChange={(newVal) => {
 							const updatedSettings = getUpdatedByKeyLevel2({
@@ -354,7 +354,7 @@ const MainContent = () => {
 				</AtrcPanelRow>
 				<AtrcPanelRow className={classNames('at-m')}>
 					<AtrcText
-						label={__('All access plan subtitle', 'patterns-store')}
+						label={__('Subtitle', 'patterns-store')}
 						value={allAccessPlan.subtitle}
 						onChange={(newVal) => {
 							const updatedSettings = getUpdatedByKeyLevel2({
@@ -369,7 +369,7 @@ const MainContent = () => {
 				</AtrcPanelRow>
 				<AtrcPanelRow className={classNames('at-m')}>
 					<AtrcRepeater
-						label={__('All access descriptions', 'patterns-store')}
+						label={__('Descriptions', 'patterns-store')}
 						groups={() =>
 							map(allAccessPlan.desc, (item, itemIndex) => (
 								<AtrcRepeaterGroup

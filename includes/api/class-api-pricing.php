@@ -126,92 +126,81 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 		public function prepare_item_for_response( $item, $request ) {
 			$data = array();
 
-			$data['title'] = sprintf(
-			/* translators: %s is a placeholder for the product name */
-				_x( '%s Plans & Pricing', 'taxonomy general name', 'patterns-store' ),
-				esc_html( $item->post_title )
-			);
-			$data['sub-title'] = __( 'Launch your website today. Choose a plan and get started.', 'patterns-store' );
+			$product_type = $item->post_parent ? 'pattern' : 'pattern-kit';
 
-			/* Pricing */
-			$pricing = array();
-
-			$pattern_kit = 0;
-
-			$idx = 0;
-
-			/* Main product */
-			$pricing[ $idx ]['product-type-tab'] = '*';
-			$pricing[ $idx ]['recurring-tab']    = '*';
-			$pricing[ $idx ]['title']            = esc_html( $item->post_title );
-			if ( $item->post_parent ) {
-				$pricing[ $idx ]['plan-title'] = __( 'Pattern Plan', 'patterns-store' );
-
-				$pattern_kit = $item->post_parent;
-
-			} else {
-				$pricing[ $idx ]['plan-title'] = __( 'Patterns Kit Plan', 'patterns-store' );
-			}
-			$pricing[ $idx ]['sub-title']         = __( '20% off', 'patterns-store' );
-			$pricing[ $idx ]['pricing-html']      = edd_get_purchase_link( array( 'download_id' => $item->ID ) );
-			$pricing[ $idx ]['pricing-main-desc'] = array(
-				__( '1 Year Support', 'patterns-store' ),
-				__( '1 Year Updates', 'patterns-store' ),
-			);
-			$pricing[ $idx ]['pricing-sub-desc']  = array(
-				__( '12+ Widgets', 'patterns-store' ),
-				__( 'Advanced Widgets Options', 'patterns-store' ),
+			/* Initial Product */
+			$data['initial'] = array(
+				'product-type' => $product_type,
 			);
 
-			/* Pattern Kit */
-			if ( $pattern_kit ) {
-				$pattern_kit_item = edd_get_download( $pattern_kit );
+			$available_plans = array();
 
-				if ( $pattern_kit_item ) {
-					$idx++;
-					$pricing[ $idx ]['product-type-tab']  = '*';
-					$pricing[ $idx ]['recurring-tab']     = '*';
-					$pricing[ $idx ]['title']             = esc_html( $pattern_kit_item->post_title );
-					$pricing[ $idx ]['plan-title']        = __( 'Patterns Kit Plan', 'patterns-store' );
-					$pricing[ $idx ]['sub-title']         = __( '20% off', 'patterns-store' );
-					$pricing[ $idx ]['pricing-html']      = edd_get_purchase_link( array( 'download_id' => $pattern_kit_item->ID ) );
-					$pricing[ $idx ]['pricing-main-desc'] = array(
-						__( '1 Year Support', 'patterns-store' ),
-						__( '1 Year Updates', 'patterns-store' ),
+			/* Pricing filters */
+			$pricing_filter = array();
+
+			$has_variable_price = $item->prices;
+			if ( ! $has_variable_price ) {
+
+				/* For main product type and  */
+				$idx = 0;
+
+				/* Main product */
+				$pricing_filter[ $idx ]['pricing-html'] = edd_get_purchase_link( array( 'download_id' => $item->ID ) );
+
+				$pricing_filter[ $idx ]['product-type'] = $product_type;
+
+				/* Pattern Kit */
+				if ( 'pattern' === $product_type ) {
+					$pattern_kit_item  = edd_get_download( $item->post_parent );
+					$available_plans[] = array(
+						'id'    => 'pattern',
+						'label' => __( 'Pattern', 'patterns-store' ),
 					);
-					$pricing[ $idx ]['pricing-sub-desc']  = array(
-						__( '12+ Widgets', 'patterns-store' ),
-						__( 'Advanced Widgets Options', 'patterns-store' ),
+
+					if ( $pattern_kit_item ) {
+						$available_plans[] = array(
+							'id'    => 'pattern-kit',
+							'label' => __( 'Pattern kit', 'patterns-store' ),
+						);
+
+						$idx++;
+						$pricing_filter[ $idx ]['pricing-html'] = edd_get_purchase_link( array( 'download_id' => $pattern_kit_item->ID ) );
+						$pricing_filter[ $idx ]['product-type'] = 'pattern-kit';
+
+					}
+				} else {
+					$available_plans[] = array(
+						'id'    => 'pattern-kit',
+						'label' => __( 'Pattern kit', 'patterns-store' ),
 					);
+
+				}
+
+				/* All  pattern plan*/
+				$all_access = absint( patterns_store_include()->get_settings()['products']['allAccess'] );
+
+				if ( $all_access ) {
+					$all_access_item = edd_get_download( $all_access );
+
+					if ( $all_access_item ) {
+						$available_plans[] = array(
+							'id'    => 'all-access',
+							'label' => __( 'All access', 'patterns-store' ),
+						);
+
+						$idx++;
+						$pricing_filter[ $idx ]['pricing-html'] = edd_get_purchase_link( array( 'download_id' => $all_access_item->ID ) );
+						$pricing_filter[ $idx ]['product-type'] = 'all-access';
+
+					}
 				}
 			}
 
-			/* All  pattern plan*/
-			$all_access = absint( patterns_store_include()->get_settings()['products']['allAccess'] );
-			if ( $all_access ) {
-				$all_access_item = edd_get_download( $all_access );
+			/* Plan */
+			$data['plan'] = $available_plans;
 
-				if ( $all_access_item ) {
-					$idx++;
-
-					$pricing[ $idx ]['product-type-tab']  = '*';
-					$pricing[ $idx ]['recurring-tab']     = '*';
-					$pricing[ $idx ]['title']             = esc_html( $all_access_item->post_title );
-					$pricing[ $idx ]['plan-title']        = __( 'All access plan', 'patterns-store' );
-					$pricing[ $idx ]['sub-title']         = __( '20% off', 'patterns-store' );
-					$pricing[ $idx ]['pricing-html']      = edd_get_purchase_link( array( 'download_id' => $all_access_item->ID ) );
-					$pricing[ $idx ]['pricing-main-desc'] = array(
-						__( '1 Year Support', 'patterns-store' ),
-						__( '1 Year Updates', 'patterns-store' ),
-					);
-					$pricing[ $idx ]['pricing-sub-desc']  = array(
-						__( '12+ Widgets', 'patterns-store' ),
-						__( 'Advanced Widgets Options', 'patterns-store' ),
-					);
-				}
-			}
-
-			$data['pricing'] = $pricing;
+			/* Pricing filter */
+			$data['filter'] = $pricing_filter;
 
 			// Wrap the data in a response object.
 			$response = rest_ensure_response( $data );
@@ -308,12 +297,12 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 						'items'       => array(
 							'type'       => 'object',
 							'properties' => array(
-								'product-type-tab'  => array(
+								'product-type'      => array(
 									'description' => __( 'Tab id of product type', 'patterns-store' ),
 									'type'        => 'string',
 									'context'     => array( 'view', 'edit' ),
 								),
-								'recurring-tab'     => array(
+								'recurring-type'    => array(
 									'description' => __( 'Tab id of recurring', 'patterns-store' ),
 									'type'        => 'string',
 									'context'     => array( 'view', 'edit' ),

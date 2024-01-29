@@ -31,6 +31,12 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 			),
 			'pricing'     => array(
 				'template'       => 0,
+				'title'          => __( 'Plans & pricing', 'patterns-store' ),
+				'subtitle'       => __( 'Launch your website today. Choose a plan and get started!', 'patterns-store' ),
+				'planView'       => array(
+					'recurring'  => 'individual',
+					'individual' => 'select',
+				),
 				'patternPlan'    => array(
 					'title'    => __( 'Pattern plan', 'patterns-store' ),
 					'subtitle' => __( 'Get started!', 'patterns-store' ),
@@ -64,27 +70,8 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 						__( 'Ideal for users who want flexibility and access to the entire library of design resources.', 'patterns-store' ),
 					),
 				),
-				'recurring'      => array(
-					'tabs'    => array( 'year', 'lifetime' ),
-					'details' => array(
-						array(
-							'type' => 'year',
-							'desc' => array(
-								__( 'Recurring billing on a yearly basis.', 'patterns-store' ),
-								__( 'Priority support for a year.', 'patterns-store' ),
-								__( 'Access to 1 year updates.', 'patterns-store' ),
-							),
-						),
-						array(
-							'type' => 'lifetime',
-							'desc' => array(
-								__( 'One-time payment for lifetime access.', 'patterns-store' ),
-								__( 'Priority support for a lifetime.', 'patterns-store' ),
-								__( 'Access to lifetime updates.', 'patterns-store' ),
-							),
-						),
-					),
-				),
+				'onLicense'      => true,
+				'licView'        => 'select',
 				'license'        => array(
 					array(
 						'limit' => 1,
@@ -111,6 +98,31 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 						),
 					),
 				),
+				'recView'        => 'button',
+				'recurring'      => array(
+					'tabs'    => array( 'year', 'lifetime' ),
+					'details' => array(
+						array(
+							'label' => __( 'Annual', 'patterns-store' ),
+							'id'    => 'year',
+							'desc'  => array(
+								__( 'Recurring billing on a yearly basis.', 'patterns-store' ),
+								__( 'Priority support for a year.', 'patterns-store' ),
+								__( 'Access to 1 year updates.', 'patterns-store' ),
+							),
+						),
+						array(
+							'label' => __( 'Lifetime', 'patterns-store' ),
+							'id'    => 'lifetime',
+							'desc'  => array(
+								__( 'One-time payment for lifetime access.', 'patterns-store' ),
+								__( 'Priority support for a lifetime.', 'patterns-store' ),
+								__( 'Access to lifetime updates.', 'patterns-store' ),
+							),
+						),
+					),
+				),
+
 			),
 
 			'maintenance' => array(

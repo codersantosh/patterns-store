@@ -24,12 +24,21 @@ import {
 	AtrcPanelRow,
 	AtrcText,
 	AtrcSelect,
+	AtrcRepeater,
+	AtrcRepeaterGroupAdd,
+	AtrcRepeaterGroup,
 } from 'atrc';
 
 /* Inbuilt */
 import { AtrcReduxContextData } from '../../../routes';
 
-import { getUpdatedByKeyLevel2, getUpdatedByKeyLevel4 } from '../utils';
+import {
+	getAddedByKeyLevel4,
+	getDeletedByKeyLevel5,
+	getUpdatedByKeyLevel2,
+	getUpdatedByKeyLevel4,
+	getUpdatedByKeyLevel5,
+} from '../utils';
 
 /*Local*/
 const Documentation = () => {
@@ -127,6 +136,30 @@ const Documentation = () => {
 	);
 };
 
+const getLabelByRedurrindId = (id) => {
+	if ('day' === id) {
+		return __('Daily', 'patterns-store');
+	}
+	if ('week' === id) {
+		return __('Weekly', 'patterns-store');
+	}
+	if ('month' === id) {
+		return __('Monthly', 'patterns-store');
+	}
+	if ('quarter' === id) {
+		return __('Quarterly', 'patterns-store');
+	}
+	if ('semi-year' === id) {
+		return __('Semi-Yearly', 'patterns-store');
+	}
+	if ('year' === id) {
+		return __('Yearly', 'patterns-store');
+	}
+	if ('lifetime' === id) {
+		return __('Lifetime', 'patterns-store');
+	}
+	return null;
+};
 const MainContent = () => {
 	const data = useContext(AtrcReduxContextData);
 
@@ -135,7 +168,6 @@ const MainContent = () => {
 	const { pricing = {} } = dbSettings;
 
 	const { license = [], recurring = {} } = pricing;
-	console.log(pricing);
 
 	return (
 		<>
@@ -173,6 +205,10 @@ const MainContent = () => {
 							value: 'year',
 							label: __('Yearly', 'patterns-store'),
 						},
+						{
+							value: 'lifetime',
+							label: __('Lifetime', 'patterns-store'),
+						},
 					]}
 					onChange={(newVal) => {
 						const updatedSettings = getUpdatedByKeyLevel2({
@@ -181,31 +217,119 @@ const MainContent = () => {
 							key2: 'tabs',
 							val2: newVal,
 						});
-						console.log(updatedSettings);
+						const newTabs = updatedSettings.recurring.tabs;
+						const details = [];
+						if (newTabs) {
+							newTabs.forEach((newTab) => {
+								details.push({
+									label: '',
+									id: newTab,
+									desc: [],
+								});
+							});
+						}
+						updatedSettings.recurring.details = details;
 						dbUpdateSetting('pricing', updatedSettings);
 					}}
 				/>
 			</AtrcPanelRow>
-			{recurring.tabs &&
-				map(recurring.tabs, (item, itemIndex) => (
-					<>
-						<AtrcText
-							label={__('Recurring label', 'patterns-store')}
-							value={item}
-							onChange={(newVal) => {
-								const updatedSettings = getUpdatedByKeyLevel4({
-									settings: pricing,
-									key1: 'license',
-									key2: groupIndex,
-									key3: 'desc',
-									key4: itemIndex,
-									val4: newVal,
-								});
-								dbUpdateSetting('pricing', updatedSettings);
-							}}
-						/>
-					</>
-				))}
+			{recurring.details &&
+				map(recurring.details, (group, groupIndex) => {
+					const panelTitle = getLabelByRedurrindId(group.id);
+
+					if (panelTitle) {
+						return (
+							<AtrcPanelBody
+								className={classNames(AtrcPrefix('m-0'))}
+								title={panelTitle}
+								initialOpen={false}>
+								<AtrcPanelRow className={classNames('at-m')}>
+									<AtrcText
+										label={__('Recurring label', 'patterns-store')}
+										value={group.label}
+										onChange={(newVal) => {
+											const updatedSettings = getUpdatedByKeyLevel4({
+												settings: pricing,
+												key1: 'recurring',
+												key2: 'details',
+												key3: groupIndex,
+												key4: 'label',
+												val4: newVal,
+											});
+											dbUpdateSetting('pricing', updatedSettings);
+										}}
+									/>
+								</AtrcPanelRow>
+								<AtrcPanelRow className={classNames('at-m')}>
+									<AtrcRepeater
+										label={__('Recurring descriptions', 'patterns-store')}
+										groups={() =>
+											map(group.desc, (item, itemIndex) => (
+												<AtrcRepeaterGroup
+													key={itemIndex}
+													groupIndex={itemIndex}
+													deleteGroup={(itmIndex) => {
+														const updatedSettings = getDeletedByKeyLevel5({
+															settings: pricing,
+															key1: 'recurring',
+															key2: 'details',
+															key3: groupIndex,
+															key4: 'desc',
+															key5: itemIndex,
+														});
+														dbUpdateSetting('pricing', updatedSettings);
+													}}
+													groupTitle={sprintf(
+														// translators: %s: placeholder for idx
+														__('Item %d', 'patterns-store'),
+														itemIndex + 1
+													)}
+													deleteTitle={__('Remove item', 'patterns-store')}>
+													<AtrcPanelRow className={classNames('at-m')}>
+														<AtrcText
+															label={__('Item description', 'patterns-store')}
+															value={item}
+															onChange={(newVal) => {
+																const updatedSettings = getUpdatedByKeyLevel5({
+																	settings: pricing,
+																	key1: 'recurring',
+																	key2: 'details',
+																	key3: groupIndex,
+																	key4: 'desc',
+																	key5: itemIndex,
+																	val5: newVal,
+																});
+																dbUpdateSetting('pricing', updatedSettings);
+															}}
+														/>
+													</AtrcPanelRow>
+												</AtrcRepeaterGroup>
+											))
+										}
+										addGroup={() => (
+											<AtrcRepeaterGroupAdd
+												addGroup={() => {
+													const addedSettings = getAddedByKeyLevel4({
+														settings: pricing,
+														key1: 'recurring',
+														key2: 'details',
+														key3: groupIndex,
+														key4: 'desc',
+														val4: '',
+													});
+													dbUpdateSetting('pricing', addedSettings);
+												}}
+												tooltipText={__('Add item', 'patterns-store')}
+												label={__('Add item', 'patterns-store')}
+											/>
+										)}
+									/>
+								</AtrcPanelRow>
+							</AtrcPanelBody>
+						);
+					}
+					return null;
+				})}
 		</>
 	);
 };

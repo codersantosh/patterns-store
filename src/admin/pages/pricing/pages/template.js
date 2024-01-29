@@ -23,13 +23,14 @@ import {
 	AtrcLi,
 	AtrcWord,
 	AtrcSelect,
+	AtrcText,
 } from 'atrc';
 
 import { BsX } from 'react-icons/bs';
 
 /* Inbuilt */
 import { AtrcReduxContextData } from '../../../routes';
-import { getUpdatedByKeyLevel1 } from '../utils';
+import { getUpdatedByKeyLevel1, getUpdatedByKeyLevel2 } from '../utils';
 
 /*Local*/
 const Documentation = () => {
@@ -204,7 +205,14 @@ const MainContent = () => {
 	const { dbSettings, dbUpdateSetting } = data;
 
 	const { pricing = {} } = dbSettings;
-	const { template = 0 } = pricing;
+	const {
+		template = 0,
+		title = '',
+		subtitle = '',
+		planView = {},
+		licView,
+		recView,
+	} = pricing;
 
 	return (
 		<>
@@ -235,6 +243,153 @@ const MainContent = () => {
 					}}
 				/>
 			</AtrcPanelRow>
+
+			<AtrcPanelRow className={classNames('at-m')}>
+				<AtrcText
+					label={__('Pricing main title', 'patterns-store')}
+					value={title}
+					onChange={(newVal) => {
+						const updatedSettings = getUpdatedByKeyLevel1({
+							settings: pricing,
+							key1: 'title',
+							val1: newVal,
+						});
+						dbUpdateSetting('pricing', updatedSettings);
+					}}
+				/>
+			</AtrcPanelRow>
+			<AtrcPanelRow className={classNames('at-m')}>
+				<AtrcText
+					label={__('Pricing main subtitle', 'patterns-store')}
+					value={subtitle}
+					onChange={(newVal) => {
+						const updatedSettings = getUpdatedByKeyLevel1({
+							settings: pricing,
+							key1: 'subtitle',
+							val1: newVal,
+						});
+						dbUpdateSetting('pricing', updatedSettings);
+					}}
+				/>
+			</AtrcPanelRow>
+			<AtrcPanelBody
+				className={classNames(AtrcPrefix('m-0'))}
+				title={__('Plan view', 'patterns-store')}
+				initialOpen={true}>
+				<AtrcPanelRow className={classNames('at-m')}>
+					<AtrcSelect
+						label={__('Recurring wise pricing', 'patterns-store')}
+						wrapProps={{
+							className: 'at-flx-grw-1',
+						}}
+						value={planView.recurring}
+						options={[
+							{
+								value: '',
+								label: __('Default', 'patterns-store'),
+							},
+							{
+								value: 'individual',
+								label: __('Individual recurring pricing', 'patterns-store'),
+							},
+						]}
+						onChange={(newVal) => {
+							const updatedSettings = getUpdatedByKeyLevel2({
+								settings: pricing,
+								key1: 'planView',
+								key2: 'recurring',
+								val2: newVal,
+							});
+							dbUpdateSetting('pricing', updatedSettings);
+						}}
+					/>
+				</AtrcPanelRow>
+				{'individual' === planView.recurring ? (
+					<AtrcPanelRow className={classNames('at-m')}>
+						<AtrcSelect
+							label={__('Plan view', 'patterns-store')}
+							wrapProps={{
+								className: 'at-flx-grw-1',
+							}}
+							value={planView.individual}
+							options={[
+								{
+									value: '',
+									label: __('Default', 'patterns-store'),
+								},
+								{
+									value: 'individual',
+									label: __('Individual recurring pricing', 'patterns-store'),
+								},
+							]}
+							onChange={(newVal) => {
+								const updatedSettings = getUpdatedByKeyLevel2({
+									settings: pricing,
+									key1: 'planView',
+									key2: 'individual',
+									val2: newVal,
+								});
+								dbUpdateSetting('pricing', updatedSettings);
+							}}
+						/>
+					</AtrcPanelRow>
+				) : null}
+			</AtrcPanelBody>
+
+			<AtrcPanelRow className={classNames('at-m')}>
+				<AtrcSelect
+					label={__('License view', 'patterns-store')}
+					wrapProps={{
+						className: 'at-flx-grw-1',
+					}}
+					value={licView}
+					options={[
+						{
+							value: 'select',
+							label: __('Select', 'patterns-store'),
+						},
+						{
+							value: 'button',
+							label: __('Button', 'patterns-store'),
+						},
+					]}
+					onChange={(newVal) => {
+						const updatedSettings = getUpdatedByKeyLevel1({
+							settings: pricing,
+							key1: 'licView',
+							val1: newVal,
+						});
+						dbUpdateSetting('pricing', updatedSettings);
+					}}
+				/>
+			</AtrcPanelRow>
+			<AtrcPanelRow className={classNames('at-m')}>
+				<AtrcSelect
+					label={__('Recurring view', 'patterns-store')}
+					wrapProps={{
+						className: 'at-flx-grw-1',
+					}}
+					value={recView}
+					options={[
+						{
+							value: 'select',
+							label: __('Select', 'patterns-store'),
+						},
+						{
+							value: 'button',
+							label: __('Button', 'patterns-store'),
+						},
+					]}
+					onChange={(newVal) => {
+						const updatedSettings = getUpdatedByKeyLevel1({
+							settings: pricing,
+							key1: 'recView',
+							val1: newVal,
+						});
+						dbUpdateSetting('pricing', updatedSettings);
+					}}
+				/>
+			</AtrcPanelRow>
 		</>
 	);
 };
@@ -257,7 +412,7 @@ const Settings = () => {
 			}}
 			renderHeader={
 				<AtrcHeaderTitleButton
-					title={__('Template settings', 'patterns-store')}
+					title={__('General settings', 'patterns-store')}
 					btnProps={{
 						className: classNames(
 							AtrcPrefix('btn-spin'),

@@ -5,44 +5,105 @@ import { useState, useEffect, useMemo } from '@wordpress/element';
 import classNames from 'classnames';
 
 /* Atrc */
-import { AtrcLi, AtrcModal, AtrcSpinner, AtrcWord, AtrcWrap } from 'atrc';
-import { AtrcUl } from 'atrc';
+import {
+	AtrcButton,
+	AtrcButtonGroup,
+	AtrcLi,
+	AtrcModal,
+	AtrcSelect,
+	AtrcSpinner,
+	AtrcUl,
+	AtrcWord,
+	AtrcWrap,
+} from 'atrc';
 
 /* Local */
-const PricingContent = ({ pricingData }) => {
-	const { title, 'sub-title': subTitle, pricing } = pricingData;
+const getCurrentPlanInfo = (type) => {
+	const { pricingData } = pwpPatternsData;
+	if ('pattern' === type) {
+		return pricingData.patternPlan;
+	}
+	if ('pattern-kit' === type) {
+		return pricingData.patternKitPlan;
+	}
+	if ('all-access' === type) {
+		return pricingData.allAccessPlan;
+	}
+	return null;
+};
+
+const ViewPlan = ({ availablePlans, setPlan }) => {
+	const { pricingData } = pwpPatternsData;
+	const { planView } = pricingData;
+	if ('individual' !== planView.recurring || !availablePlans) {
+		return null;
+	}
+	if ('button' !== planView.individual) {
+		return (
+			<AtrcButtonGroup>
+				{availablePlans.map((item) => {
+					<AtrcButton onClick={() => setPlan(item.id)}>
+						{item.label}
+					</AtrcButton>;
+				})}
+			</AtrcButtonGroup>
+		);
+	}
+	return (
+		<AtrcSelect>
+			{availablePlans.map((item) => {
+				<AtrcButton onClick={() => setPlan(item.id)}>{item.label}</AtrcButton>;
+			})}
+		</AtrcSelect>
+	);
+};
+const PricingContent = ({ checkoutData }) => {
+	const { initial, filter } = checkoutData;
+	const { pricingData } = pwpPatternsData;
+	console.log(checkoutData);
+	console.log(pricingData);
 
 	return (
 		<AtrcWrap>
-			<AtrcWord>{title}</AtrcWord>
-			<AtrcWord tag='h3'>{subTitle}</AtrcWord>
-			{console.log(pricing)}
+			<AtrcWord tag='h1'>{pricingData.title}</AtrcWord>
+			<AtrcWord tag='h2'>{pricingData.subtitle}</AtrcWord>
+			<ViewPlan
+				availablePlans={checkoutData.plan}
+				setPlan={() => {}}
+			/>
+			{/* <ViewLicense />
+			<ViewRecurring /> */}
 			<AtrcWrap className={classNames('at-row')}>
-				{pricing.map((item, iDx) => (
-					<AtrcWrap
-						className='at-col'
-						key={iDx}>
-						<AtrcWord tag='h4'>{item['sub-title']}</AtrcWord>
-						<AtrcWord tag='h3'>{item['title']}</AtrcWord>
-						<AtrcWord tag='p'>{item['plan-title']}</AtrcWord>
+				{checkoutData.filter.map((item, iDx) => {
+					const currentPlan = getCurrentPlanInfo(item['product-type']);
+					console.log(currentPlan);
+					return (
 						<AtrcWrap
-							className='popup'
-							dangerouslySetInnerHTML={{
-								__html: item['pricing-html'],
-							}}
-						/>
-						<AtrcUl>
-							{item['pricing-main-desc'].map((descItem, newIdx) => (
-								<AtrcLi>{descItem}</AtrcLi>
-							))}
-						</AtrcUl>
-						<AtrcUl>
-							{item['pricing-sub-desc'].map((descItem, newIdx) => (
-								<AtrcLi>{descItem}</AtrcLi>
-							))}
-						</AtrcUl>
-					</AtrcWrap>
-				))}
+							className='at-col'
+							key={iDx}>
+							{currentPlan && currentPlan.title ? (
+								<AtrcWord tag='h3'>{currentPlan.title}</AtrcWord>
+							) : null}
+							{currentPlan && currentPlan.subtitle ? (
+								<AtrcWord tag='h4'>{currentPlan.subtitle}</AtrcWord>
+							) : null}
+
+							<AtrcWrap
+								className='popup'
+								dangerouslySetInnerHTML={{
+									__html: item['pricing-html'],
+								}}
+							/>
+							{currentPlan && currentPlan.desc ? (
+								<AtrcUl>
+									{currentPlan.desc.map((item) => (
+										<AtrcLi>{item}</AtrcLi>
+									))}
+								</AtrcUl>
+							) : null}
+						</AtrcWrap>
+					);
+				})}
 			</AtrcWrap>
 		</AtrcWrap>
 	);
@@ -52,7 +113,9 @@ const PricingContent = ({ pricingData }) => {
 const GlobalPricingData = {};
 
 const ModalPricing = ({ id, setShowModal }) => {
-	const [pricingData, setPricingData] = useState(null);
+	const { pricingData } = pwpPatternsData;
+
+	const [checkoutData, setCheckoutData] = useState(null);
 	const [loading, setLoading] = useState(true);
 
 	const fetchPricing = async (productId) => {
@@ -62,10 +125,10 @@ const ModalPricing = ({ id, setShowModal }) => {
 			);
 			const responseJson = await response.json();
 			GlobalPricingData[id] = responseJson;
-			setPricingData(responseJson);
+			setCheckoutData(responseJson);
 		} catch (error) {
 			console.error('Error fetching pricing:', error);
-			setPricingData(
+			setCheckoutData(
 				__('Error fetching pricing. Please try again later.', 'patterns-store')
 			);
 		} finally {
@@ -75,7 +138,7 @@ const ModalPricing = ({ id, setShowModal }) => {
 
 	useEffect(() => {
 		if (GlobalPricingData[id]) {
-			setPricingData(GlobalPricingData[id]);
+			setCheckoutData(GlobalPricingData[id]);
 			setLoading(false);
 		} else {
 			fetchPricing(id);
@@ -83,13 +146,13 @@ const ModalPricing = ({ id, setShowModal }) => {
 	}, [id]);
 
 	const memoizedPricingContent = useMemo(
-		() => <PricingContent pricingData={pricingData} />,
-		[pricingData]
+		() => <PricingContent checkoutData={checkoutData} />,
+		[checkoutData]
 	);
 
 	return (
 		<AtrcModal
-			title={pricingData && pricingData.title}
+			title={checkoutData && pricingData.title}
 			shouldCloseOnClickOutside={false}
 			onRequestClose={() => setShowModal(false)}>
 			{loading ? <AtrcSpinner /> : memoizedPricingContent}

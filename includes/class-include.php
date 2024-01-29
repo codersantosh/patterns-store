@@ -154,6 +154,7 @@ class Patterns_Store_Include {
 			$schema_properties_keys = array_keys( $schema_properties );
 
 			$different_keys = array_diff( $my_options_keys, $schema_properties_keys );
+
 			if ( $different_keys ) {
 				foreach ( $different_keys as $key ) {
 					unset( $my_options[ $key ] );
@@ -544,13 +545,68 @@ class Patterns_Store_Include {
 	/**
 	 * Direct to every patterns
 	 *
-	 * @param array $labels Download args.
+	 * @param array $button_behavior Button args.
 	 */
 	public function update_to_direct( $button_behavior ) {
 		if ( $this->get_settings()['products']['disableDirect'] ) {
 			return $button_behavior;
 		}
 		return 'direct';
+	}
+
+	/**
+	 * Get the activation limit for a price ID.
+	 *
+	 * @since 3.5
+	 * @param $download_id
+	 * @param $price_id
+	 *
+	 * @return bool|int
+	 */
+	public function get_price_activation_limit( $download_id, $price_id ) {
+		$download = edd_get_download( $download_id );
+
+		if ( ! $download ) {
+			return 0;
+		}
+
+		$prices = $download->get_prices();
+
+		if ( isset( $prices[ $price_id ]['pwp_activation_limit'] ) && is_numeric( $prices[ $price_id ]['pwp_activation_limit'] ) ) {
+			return absint( $prices[ $price_id ]['pwp_activation_limit'] );
+		}
+
+		return false;
+	}
+
+	/**
+	 * Disable "Software Licensing Settings" section in Advanced Settings view for Variable Pricing.
+	 *
+	 * @since 3.7
+	 *
+	 * @param int   $download_id Download ID.
+	 * @param int   $price_id    Price ID.
+	 * @param array $args        Custom parameters.
+	 */
+	public function add_activation_limit( $download_id, $price_id, $args ) {
+		if ( ! $this->get_settings()['pricing']['onLicense'] ) {
+			return '';
+		}
+
+		$limit = $this->get_price_activation_limit( $download_id, $price_id );
+		?>
+		<div class="edd-custom-price-option-section edd-custom-price-option-section--software-licensing">
+			<span class="edd-custom-price-option-section-title"><?php esc_html_e( 'Activation limit settings', 'patterns-store' ); ?></span>
+			<div class="edd-custom-price-option-section-content edd-form-row">
+				<div class="edd-form-group edd-form-row__column">
+					<label for="edd_variable_prices[<?php echo esc_attr( $price_id ); ?>][pwp_activation_limit]" class="edd-form-group__label"><?php esc_html_e( 'Activation Limit', 'patterns-store' ); ?><span alt="f223" class="edd-help-tip dashicons dashicons-editor-help" title="<?php printf( '<strong>%s</strong>: %s', esc_html__( 'Activation Limit', 'patterns-store' ), esc_html__( 'For each variable pricing option, set the number of activations allowed.', 'patterns-store' ) ); ?>"></span></label>
+					<div class="edd-form-group__control">
+						<input class="edd-form-group__input small-text" type="number" min="0" step="1" name="edd_variable_prices[<?php echo esc_attr( $price_id ); ?>][pwp_activation_limit]" id="edd_variable_prices[<?php echo esc_attr( $price_id ); ?>][pwp_activation_limit]" value="<?php echo false !== $limit ? absint( $limit ) : ''; ?>">
+					</div>
+				</div>
+			</div>
+		</div>
+		<?php
 	}
 
 	/**

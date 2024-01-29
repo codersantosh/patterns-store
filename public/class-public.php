@@ -92,6 +92,8 @@ class Patterns_Store_Public {
 							'site_url'           => esc_url( home_url() ),
 							'currentPattternId'  => is_singular( patterns_store_include()->post_type ) ? intval( get_the_ID() ) : null,
 							'rest_url'           => get_rest_url(),
+							'pricingData'        => patterns_store_include()->get_settings()['pricing'],
+							'hasEddRecurring'    => function_exists( 'EDD_Recurring' ),
 						)
 					)
 				),
