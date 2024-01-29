@@ -52,7 +52,11 @@ export const getUpdatedByKeyLevel1 = ({ settings, key1, val1 }) => {
 
 export const getUpdatedByKeyLevel2 = ({ settings, key1, key2, val2 }) => {
 	const setting1Cloned = cloneDeep(settings);
-	const setting2Cloned = cloneDeep(setting1Cloned[key1]);
+
+	let setting2Cloned = {};
+	if (setting1Cloned[key1]) {
+		setting2Cloned = cloneDeep(setting1Cloned[key1]);
+	}
 
 	setting2Cloned[key2] = val2;
 	setting1Cloned[key1] = setting2Cloned;
@@ -128,10 +132,11 @@ export const getDeletedByKeyLevel4 = ({ settings, key1, key2, key3, key4 }) => {
 			const setting3Cloned = cloneDeep(setting2Cloned[key2]);
 			if (setting3Cloned && setting3Cloned[key3]) {
 				const setting4Cloned = cloneDeep(setting3Cloned[key3]);
+
 				if (setting4Cloned && setting4Cloned[key4]) {
 					setting4Cloned.splice(key4, 1);
 				}
-				setting3Cloned[key4] = setting4Cloned;
+				setting3Cloned[key3] = setting4Cloned;
 			}
 			setting2Cloned[key2] = setting3Cloned;
 		}

@@ -5,13 +5,14 @@ import { useContext } from '@wordpress/element';
 /* Library */
 import classNames from 'classnames';
 
-import { cloneDeep } from 'lodash';
+import { cloneDeep, map } from 'lodash';
+
+import { BsX } from 'react-icons/bs';
 
 /*Atrc*/
 import {
 	AtrcIcon,
 	AtrcWord,
-	AtrcSelect,
 	AtrcSpinner,
 	AtrcVideo,
 	AtrcWrap,
@@ -22,16 +23,13 @@ import {
 	AtrcPanelBody,
 	AtrcPanelRow,
 	AtrcText,
-	AtrcRepeater,
-	AtrcRepeaterGroup,
-	AtrcRepeaterGroupAdd,
+	AtrcSelect,
 } from 'atrc';
-
-import { BsX } from 'react-icons/bs';
 
 /* Inbuilt */
 import { AtrcReduxContextData } from '../../../routes';
-import { map } from 'lodash';
+
+import { getUpdatedByKeyLevel2, getUpdatedByKeyLevel4 } from '../utils';
 
 /*Local*/
 const Documentation = () => {
@@ -135,574 +133,79 @@ const MainContent = () => {
 	const { dbSettings, dbUpdateSetting } = data;
 
 	const { pricing = {} } = dbSettings;
+
+	const { license = [], recurring = {} } = pricing;
 	console.log(pricing);
-	const {
-		template = 0,
-		patternPlan = {},
-		patternKitPlan = {},
-		allAccessPlan = {},
-		recurring = {},
-		license = [],
-	} = pricing;
 
-	const updateSettingKey = (key, val) => {
-		const settingCloned = cloneDeep(pricing);
-		settingCloned[key] = val;
-		dbUpdateSetting('pricing', settingCloned);
-	};
-
-	/* Update Plan */
-	const updatePlan = ({ item, key, subKey, newVal }) => {
-		const planCloned = cloneDeep(item);
-		console.log(planCloned);
-		planCloned[subKey] = newVal;
-		updateSettingKey(key, planCloned);
-	};
-
-	/* Delete Plan Desc*/
-	const deletePlanDesc = ({ item, key, subKey }) => {
-		const planCloned = cloneDeep(item);
-
-		if (planCloned && planCloned.desc && planCloned.desc.length) {
-			const descCloned = [...item.desc];
-			descCloned.splice(subKey, 1);
-			planCloned.desc = descCloned;
-		}
-		updateSettingKey(key, planCloned);
-	};
-
-	/* Update Plan Desc*/
-	const updatePlanDesc = ({ item, key, subKey, newVal }) => {
-		const planCloned = cloneDeep(item);
-
-		let descCloned = [];
-
-		if (planCloned && planCloned.desc && planCloned.desc.length) {
-			descCloned = [...planCloned.desc];
-		}
-		descCloned[subKey] = newVal;
-		planCloned.desc = descCloned;
-
-		updateSettingKey(key, planCloned);
-	};
-
-	/* Add Plan Desc*/
-	const addPlanDesc = ({ item, key }) => {
-		const planCloned = cloneDeep(item);
-
-		let descCloned = [];
-
-		if (planCloned && planCloned.desc && planCloned.desc.length) {
-			descCloned = [...planCloned.desc];
-		}
-		descCloned.push('');
-		planCloned.desc = descCloned;
-
-		updateSettingKey(key, planCloned);
-	};
 	return (
 		<>
 			<AtrcPanelRow className={classNames('at-m')}>
 				<AtrcSelect
-					label={__('Pricing template', 'patterns-store')}
+					label={__('Recurring tabs', 'patterns-store')}
 					wrapProps={{
 						className: 'at-flx-grw-1',
 					}}
-					value={template}
+					value={recurring.tabs || []}
+					isMulti={true}
+					multiValType='array'
 					options={[
 						{
-							value: 0,
-							label: __('Default', 'patterns-store'),
+							value: 'day',
+							label: __('Daily', 'patterns-store'),
 						},
 						{
-							value: 1,
-							label: __('Template 1', 'patterns-store'),
+							value: 'week',
+							label: __('Weekly', 'patterns-store'),
+						},
+						{
+							value: 'month',
+							label: __('Monthly', 'patterns-store'),
+						},
+						{
+							value: 'quarter',
+							label: __('Quarterly', 'patterns-store'),
+						},
+						{
+							value: 'semi-year',
+							label: __('Semi-Yearly', 'patterns-store'),
+						},
+						{
+							value: 'year',
+							label: __('Yearly', 'patterns-store'),
 						},
 					]}
-					onChange={(newVal) => updateSettingKey('template', newVal)}
+					onChange={(newVal) => {
+						const updatedSettings = getUpdatedByKeyLevel2({
+							settings: pricing,
+							key1: 'recurring',
+							key2: 'tabs',
+							val2: newVal,
+						});
+						console.log(updatedSettings);
+						dbUpdateSetting('pricing', updatedSettings);
+					}}
 				/>
 			</AtrcPanelRow>
-			<AtrcPanelBody
-				className={classNames(AtrcPrefix('m-0'))}
-				title={__('Pattern plan', 'patterns-store')}
-				initialOpen={false}>
-				<AtrcPanelRow className={classNames('at-m')}>
-					<AtrcText
-						label={__('Pattern plan title', 'patterns-store')}
-						value={patternPlan.title}
-						onChange={(newVal) =>
-							updatePlan({
-								item: patternPlan,
-								key: 'patternPlan',
-								subKey: 'title',
-								newVal,
-							})
-						}
-					/>
-				</AtrcPanelRow>
-				<AtrcPanelRow className={classNames('at-m')}>
-					<AtrcText
-						label={__('Pattern plan subtitle', 'patterns-store')}
-						value={patternPlan.subtitle}
-						onChange={(newVal) =>
-							updatePlan({
-								item: patternPlan,
-								key: 'patternPlan',
-								subKey: 'subtitle',
-								newVal,
-							})
-						}
-					/>
-				</AtrcPanelRow>
-				<AtrcPanelRow className={classNames('at-m')}>
-					<AtrcRepeater
-						label={__('Pattern descriptions', 'patterns-store')}
-						groups={() =>
-							map(patternPlan.desc, (item, itemIndex) => (
-								<AtrcRepeaterGroup
-									key={itemIndex}
-									groupIndex={itemIndex}
-									deleteGroup={(itmIndex) =>
-										deletePlanDesc({
-											item: patternPlan,
-											key: 'patternPlan',
-											subKey: itemIndex,
-										})
-									}
-									groupTitle={sprintf(
-										// translators: %s: placeholder for idx
-										__('Item %d', 'patterns-store'),
-										itemIndex + 1
-									)}
-									deleteTitle={__('Remove item', 'patterns-store')}>
-									<AtrcPanelRow className={classNames('at-m')}>
-										<AtrcText
-											label={__('Item description', 'patterns-store')}
-											value={item}
-											onChange={(newVal) =>
-												updatePlanDesc({
-													item: patternPlan,
-													key: 'patternPlan',
-													subKey: itemIndex,
-													newVal,
-												})
-											}
-										/>
-									</AtrcPanelRow>
-								</AtrcRepeaterGroup>
-							))
-						}
-						addGroup={() => (
-							<AtrcRepeaterGroupAdd
-								addGroup={() =>
-									addPlanDesc({
-										item: patternPlan,
-										key: 'patternPlan',
-									})
-								}
-								tooltipText={__('Add item', 'patterns-store')}
-								label={__('Add item', 'patterns-store')}
-							/>
-						)}
-					/>
-				</AtrcPanelRow>
-			</AtrcPanelBody>
-			<AtrcPanelBody
-				className={classNames(AtrcPrefix('m-0'))}
-				title={__('Pattern kit plan', 'patterns-store')}
-				initialOpen={false}>
-				<AtrcPanelRow className={classNames('at-m')}>
-					<AtrcText
-						label={__('Pattern kit plan title', 'patterns-store')}
-						value={patternKitPlan.title}
-						onChange={(newVal) =>
-							updatePlan({
-								item: patternKitPlan,
-								key: 'patternKitPlan',
-								subKey: 'title',
-								newVal,
-							})
-						}
-					/>
-				</AtrcPanelRow>
-				<AtrcPanelRow className={classNames('at-m')}>
-					<AtrcText
-						label={__('Pattern kit plan subtitle', 'patterns-store')}
-						value={patternKitPlan.subtitle}
-						onChange={(newVal) =>
-							updatePlan({
-								item: patternKitPlan,
-								key: 'patternKitPlan',
-								subKey: 'subtitle',
-								newVal,
-							})
-						}
-					/>
-				</AtrcPanelRow>
-				<AtrcPanelRow className={classNames('at-m')}>
-					<AtrcRepeater
-						label={__('Pattern kit descriptions', 'patterns-store')}
-						groups={() =>
-							map(patternKitPlan.desc, (item, itemIndex) => (
-								<AtrcRepeaterGroup
-									key={itemIndex}
-									groupIndex={itemIndex}
-									deleteGroup={(itmIndex) =>
-										deletePlanDesc({
-											item: patternKitPlan,
-											key: 'patternKitPlan',
-											subKey: itemIndex,
-										})
-									}
-									groupTitle={sprintf(
-										// translators: %s: placeholder for idx
-										__('Item %d', 'patterns-store'),
-										itemIndex + 1
-									)}
-									deleteTitle={__('Remove item', 'patterns-store')}>
-									<AtrcPanelRow className={classNames('at-m')}>
-										<AtrcText
-											label={__('Item description', 'patterns-store')}
-											value={item}
-											onChange={(newVal) =>
-												updatePlanDesc({
-													item: patternKitPlan,
-													key: 'patternKitPlan',
-													subKey: itemIndex,
-													newVal,
-												})
-											}
-										/>
-									</AtrcPanelRow>
-								</AtrcRepeaterGroup>
-							))
-						}
-						addGroup={() => (
-							<AtrcRepeaterGroupAdd
-								addGroup={() =>
-									addPlanDesc({
-										item: patternKitPlan,
-										key: 'patternKitPlan',
-									})
-								}
-								tooltipText={__('Add item', 'patterns-store')}
-								label={__('Add item', 'patterns-store')}
-							/>
-						)}
-					/>
-				</AtrcPanelRow>
-			</AtrcPanelBody>
-			<AtrcPanelBody
-				className={classNames(AtrcPrefix('m-0'))}
-				title={__('All access plan', 'patterns-store')}
-				initialOpen={false}>
-				<AtrcPanelRow className={classNames('at-m')}>
-					<AtrcText
-						label={__('All access plan title', 'patterns-store')}
-						value={allAccessPlan.title}
-						onChange={(newVal) =>
-							updatePlan({
-								item: allAccessPlan,
-								key: 'allAccessPlan',
-								subKey: 'title',
-								newVal,
-							})
-						}
-					/>
-				</AtrcPanelRow>
-				<AtrcPanelRow className={classNames('at-m')}>
-					<AtrcText
-						label={__('All access plan subtitle', 'patterns-store')}
-						value={allAccessPlan.subtitle}
-						onChange={(newVal) =>
-							updatePlan({
-								item: allAccessPlan,
-								key: 'allAccessPlan',
-								subKey: 'subtitle',
-								newVal,
-							})
-						}
-					/>
-				</AtrcPanelRow>
-				<AtrcPanelRow className={classNames('at-m')}>
-					<AtrcRepeater
-						label={__('All access descriptions', 'patterns-store')}
-						groups={() =>
-							map(allAccessPlan.desc, (item, itemIndex) => (
-								<AtrcRepeaterGroup
-									key={itemIndex}
-									groupIndex={itemIndex}
-									deleteGroup={(itmIndex) =>
-										deletePlanDesc({
-											item: allAccessPlan,
-											key: 'allAccessPlan',
-											subKey: itemIndex,
-										})
-									}
-									groupTitle={sprintf(
-										// translators: %s: placeholder for idx
-										__('Item %d', 'patterns-store'),
-										itemIndex + 1
-									)}
-									deleteTitle={__('Remove item', 'patterns-store')}>
-									<AtrcPanelRow className={classNames('at-m')}>
-										<AtrcText
-											label={__('Item description', 'patterns-store')}
-											value={item}
-											onChange={(newVal) =>
-												updatePlanDesc({
-													item: allAccessPlan,
-													key: 'allAccessPlan',
-													subKey: itemIndex,
-													newVal,
-												})
-											}
-										/>
-									</AtrcPanelRow>
-								</AtrcRepeaterGroup>
-							))
-						}
-						addGroup={() => (
-							<AtrcRepeaterGroupAdd
-								addGroup={() =>
-									addPlanDesc({
-										item: allAccessPlan,
-										key: 'allAccessPlan',
-									})
-								}
-								tooltipText={__('Add item', 'patterns-store')}
-								label={__('Add item', 'patterns-store')}
-							/>
-						)}
-					/>
-				</AtrcPanelRow>
-			</AtrcPanelBody>
-			<AtrcPanelBody
-				className={classNames(AtrcPrefix('m-0'))}
-				title={__('Recurring', 'patterns-store')}
-				initialOpen={false}>
-				<AtrcPanelRow className={classNames('at-m')}>
-					<AtrcSelect
-						label={__('Active recurring tabs', 'patterns-store')}
-						wrapProps={{
-							className: 'at-flx-grw-1',
-						}}
-						value={recurring.tabs || []}
-						options={[
-							{
-								value: 'day',
-								label: __('Daily', 'patterns-store'),
-							},
-							{
-								value: 'week',
-								label: __('Weekly', 'patterns-store'),
-							},
-							{
-								value: 'quarter',
-								label: __('Quarterly', 'patterns-store'),
-							},
-							{
-								value: 'semi-year',
-								label: __('Semi-Yearly', 'patterns-store'),
-							},
-							{
-								value: 'year',
-								label: __('Yearly', 'patterns-store'),
-							},
-						]}
-						onChange={(newVal) =>
-							updatePlan({
-								item: recurring,
-								key: 'recurring',
-								subKey: 'tabs',
-								newVal,
-							})
-						}
-					/>
-				</AtrcPanelRow>
-
-				<AtrcPanelRow className={classNames('at-m')}>
-					<AtrcRepeater
-						label={__('Recurring details descriptions', 'patterns-store')}
-						groups={() =>
-							map(allAccessPlan.details, (item, itemIndex) => (
-								<AtrcRepeaterGroup
-									key={itemIndex}
-									groupIndex={itemIndex}
-									deleteGroup={(itmIndex) =>
-										deletePlanDesc({
-											item: allAccessPlan,
-											key: 'allAccessPlan',
-											subKey: itemIndex,
-										})
-									}
-									groupTitle={sprintf(
-										// translators: %s: placeholder for idx
-										__('Item %d', 'patterns-store'),
-										itemIndex + 1
-									)}
-									deleteTitle={__('Remove item', 'patterns-store')}>
-									<AtrcPanelRow className={classNames('at-m')}>
-										<AtrcSelect
-											label={__('Select recurring', 'patterns-store')}
-											wrapProps={{
-												className: 'at-flx-grw-1',
-											}}
-											value={recurring.tabs || []}
-											options={[
-												{
-													value: 'day',
-													label: __('Daily', 'patterns-store'),
-												},
-												{
-													value: 'week',
-													label: __('Weekly', 'patterns-store'),
-												},
-												{
-													value: 'quarter',
-													label: __('Quarterly', 'patterns-store'),
-												},
-												{
-													value: 'semi-year',
-													label: __('Semi-Yearly', 'patterns-store'),
-												},
-												{
-													value: 'year',
-													label: __('Yearly', 'patterns-store'),
-												},
-											]}
-											onChange={(newVal) =>
-												updatePlan({
-													item: recurring,
-													key: 'recurring',
-													subKey: 'tabs',
-													newVal,
-												})
-											}
-										/>
-									</AtrcPanelRow>
-									<AtrcPanelRow className={classNames('at-m')}>
-										<AtrcRepeater
-											label={__('Description', 'patterns-store')}
-											groups={() =>
-												map(allAccessPlan.desc, (item, itemIndex) => (
-													<AtrcRepeaterGroup
-														key={itemIndex}
-														groupIndex={itemIndex}
-														deleteGroup={(itmIndex) =>
-															deletePlanDesc({
-																item: allAccessPlan,
-																key: 'allAccessPlan',
-																subKey: itemIndex,
-															})
-														}
-														groupTitle={sprintf(
-															// translators: %s: placeholder for idx
-															__('Item %d', 'patterns-store'),
-															itemIndex + 1
-														)}
-														deleteTitle={__('Remove item', 'patterns-store')}>
-														<AtrcPanelRow className={classNames('at-m')}>
-															<AtrcText
-																label={__('Item description', 'patterns-store')}
-																value={item}
-																onChange={(newVal) =>
-																	updatePlanDesc({
-																		item: allAccessPlan,
-																		key: 'allAccessPlan',
-																		subKey: itemIndex,
-																		newVal,
-																	})
-																}
-															/>
-														</AtrcPanelRow>
-													</AtrcRepeaterGroup>
-												))
-											}
-											addGroup={() => (
-												<AtrcRepeaterGroupAdd
-													addGroup={() =>
-														addPlanDesc({
-															item: allAccessPlan,
-															key: 'allAccessPlan',
-														})
-													}
-													tooltipText={__('Add item', 'patterns-store')}
-													label={__('Add item', 'patterns-store')}
-												/>
-											)}
-										/>
-									</AtrcPanelRow>
-								</AtrcRepeaterGroup>
-							))
-						}
-						addGroup={() => (
-							<AtrcRepeaterGroupAdd
-								addGroup={() =>
-									addPlanDesc({
-										item: allAccessPlan,
-										key: 'allAccessPlan',
-									})
-								}
-								tooltipText={__('Add item', 'patterns-store')}
-								label={__('Add item', 'patterns-store')}
-							/>
-						)}
-					/>
-				</AtrcPanelRow>
-			</AtrcPanelBody>
-			<AtrcPanelRow className={classNames('at-m')}>
-				<AtrcRepeater
-					label={__('Licensing', 'patterns-store')}
-					groups={() =>
-						map(allAccessPlan.desc, (item, itemIndex) => (
-							<AtrcRepeaterGroup
-								key={itemIndex}
-								groupIndex={itemIndex}
-								deleteGroup={(itmIndex) =>
-									deletePlanDesc({
-										item: allAccessPlan,
-										key: 'allAccessPlan',
-										subKey: itemIndex,
-									})
-								}
-								groupTitle={sprintf(
-									// translators: %s: placeholder for idx
-									__('Item %d', 'patterns-store'),
-									itemIndex + 1
-								)}
-								deleteTitle={__('Remove item', 'patterns-store')}>
-								<AtrcPanelRow className={classNames('at-m')}>
-									<AtrcText
-										label={__('Item description', 'patterns-store')}
-										value={item}
-										onChange={(newVal) =>
-											updatePlanDesc({
-												item: allAccessPlan,
-												key: 'allAccessPlan',
-												subKey: itemIndex,
-												newVal,
-											})
-										}
-									/>
-								</AtrcPanelRow>
-							</AtrcRepeaterGroup>
-						))
-					}
-					addGroup={() => (
-						<AtrcRepeaterGroupAdd
-							addGroup={() =>
-								addPlanDesc({
-									item: allAccessPlan,
-									key: 'allAccessPlan',
-								})
-							}
-							tooltipText={__('Add item', 'patterns-store')}
-							label={__('Add item', 'patterns-store')}
+			{recurring.tabs &&
+				map(recurring.tabs, (item, itemIndex) => (
+					<>
+						<AtrcText
+							label={__('Recurring label', 'patterns-store')}
+							value={item}
+							onChange={(newVal) => {
+								const updatedSettings = getUpdatedByKeyLevel4({
+									settings: pricing,
+									key1: 'license',
+									key2: groupIndex,
+									key3: 'desc',
+									key4: itemIndex,
+									val4: newVal,
+								});
+								dbUpdateSetting('pricing', updatedSettings);
+							}}
 						/>
-					)}
-				/>
-			</AtrcPanelRow>
+					</>
+				))}
 		</>
 	);
 };

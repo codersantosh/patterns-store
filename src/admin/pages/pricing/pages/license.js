@@ -5,7 +5,9 @@ import { useContext } from '@wordpress/element';
 /* Library */
 import classNames from 'classnames';
 
-import { cloneDeep } from 'lodash';
+import { cloneDeep, map } from 'lodash';
+
+import { BsX } from 'react-icons/bs';
 
 /*Atrc*/
 import {
@@ -26,11 +28,9 @@ import {
 	AtrcRepeaterGroupAdd,
 } from 'atrc';
 
-import { BsX } from 'react-icons/bs';
-
 /* Inbuilt */
 import { AtrcReduxContextData } from '../../../routes';
-import { map } from 'lodash';
+
 import {
 	getAddedByKeyLevel1,
 	getAddedByKeyLevel3,
@@ -143,7 +143,6 @@ const MainContent = () => {
 
 	const { pricing = {} } = dbSettings;
 
-	console.log(pricing);
 	const { license = [] } = pricing;
 
 	return (
@@ -201,7 +200,6 @@ const MainContent = () => {
 													key3: 'desc',
 													key4: itemIndex,
 												});
-												console.log(updatedSettings);
 												dbUpdateSetting('pricing', updatedSettings);
 											}}
 											groupTitle={sprintf(

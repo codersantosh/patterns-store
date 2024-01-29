@@ -258,8 +258,9 @@ class Patterns_Store_Admin {
 									'items' => array(
 										'type'       => 'object',
 										'properties' => array(
-											'type' => array( 'type' => 'string' ),
-											'desc' => array(
+											'label' => array( 'type' => 'string' ),
+											'value' => array( 'type' => 'string' ),
+											'desc'  => array(
 												'type'  => 'array',
 												'items' => array( 'type' => 'string' ),
 											),
