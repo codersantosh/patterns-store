@@ -151,6 +151,21 @@ const MainContent = () => {
 				initialOpen={false}>
 				<AtrcPanelRow className={classNames('at-m')}>
 					<AtrcText
+						label={__('Filter label', 'patterns-store')}
+						value={patternPlan.filterLabel}
+						onChange={(newVal) => {
+							const updatedSettings = getUpdatedByKeyLevel2({
+								settings: pricing,
+								key1: 'patternPlan',
+								key2: 'filterLabel',
+								val2: newVal,
+							});
+							dbUpdateSetting('pricing', updatedSettings);
+						}}
+					/>
+				</AtrcPanelRow>
+				<AtrcPanelRow className={classNames('at-m')}>
+					<AtrcText
 						label={__('Title', 'patterns-store')}
 						value={patternPlan.title}
 						onChange={(newVal) => {
@@ -245,6 +260,21 @@ const MainContent = () => {
 				initialOpen={false}>
 				<AtrcPanelRow className={classNames('at-m')}>
 					<AtrcText
+						label={__('Filter label', 'patterns-store')}
+						value={patternKitPlan.filterLabel}
+						onChange={(newVal) => {
+							const updatedSettings = getUpdatedByKeyLevel2({
+								settings: pricing,
+								key1: 'patternKitPlan',
+								key2: 'filterLabel',
+								val2: newVal,
+							});
+							dbUpdateSetting('pricing', updatedSettings);
+						}}
+					/>
+				</AtrcPanelRow>
+				<AtrcPanelRow className={classNames('at-m')}>
+					<AtrcText
 						label={__('Title', 'patterns-store')}
 						value={patternKitPlan.title}
 						onChange={(newVal) => {
@@ -337,6 +367,21 @@ const MainContent = () => {
 				className={classNames(AtrcPrefix('m-0'))}
 				title={__('All access plan', 'patterns-store')}
 				initialOpen={false}>
+				<AtrcPanelRow className={classNames('at-m')}>
+					<AtrcText
+						label={__('Filter label', 'patterns-store')}
+						value={allAccessPlan.filterLabel}
+						onChange={(newVal) => {
+							const updatedSettings = getUpdatedByKeyLevel2({
+								settings: pricing,
+								key1: 'allAccessPlan',
+								key2: 'filterLabel',
+								val2: newVal,
+							});
+							dbUpdateSetting('pricing', updatedSettings);
+						}}
+					/>
+				</AtrcPanelRow>
 				<AtrcPanelRow className={classNames('at-m')}>
 					<AtrcText
 						label={__('Title', 'patterns-store')}

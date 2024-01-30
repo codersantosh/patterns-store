@@ -6,77 +6,88 @@ import classNames from 'classnames';
 
 /* Atrc */
 import {
-	AtrcButton,
-	AtrcButtonGroup,
 	AtrcLi,
 	AtrcModal,
-	AtrcSelect,
 	AtrcSpinner,
 	AtrcUl,
 	AtrcWord,
 	AtrcWrap,
 } from 'atrc';
 
-/* Local */
-const getCurrentPlanInfo = (type) => {
-	const { pricingData } = pwpPatternsData;
-	if ('pattern' === type) {
-		return pricingData.patternPlan;
-	}
-	if ('pattern-kit' === type) {
-		return pricingData.patternKitPlan;
-	}
-	if ('all-access' === type) {
-		return pricingData.allAccessPlan;
-	}
-	return null;
-};
+/* Inbuilt */
+import FilterProductTypes, { getCurrentPlanInfo } from './filter-product-types';
+import FilterLicense from './filter-license';
+import FilterRecurring from './filter-recurring';
 
-const ViewPlan = ({ availablePlans, setPlan }) => {
-	const { pricingData } = pwpPatternsData;
-	const { planView } = pricingData;
-	if ('individual' !== planView.recurring || !availablePlans) {
-		return null;
-	}
-	if ('button' !== planView.individual) {
-		return (
-			<AtrcButtonGroup>
-				{availablePlans.map((item) => {
-					<AtrcButton onClick={() => setPlan(item.id)}>
-						{item.label}
-					</AtrcButton>;
-				})}
-			</AtrcButtonGroup>
-		);
-	}
-	return (
-		<AtrcSelect>
-			{availablePlans.map((item) => {
-				<AtrcButton onClick={() => setPlan(item.id)}>{item.label}</AtrcButton>;
-			})}
-		</AtrcSelect>
-	);
-};
+/* Local */
 const PricingContent = ({ checkoutData }) => {
-	const { initial, filter } = checkoutData;
+	const {
+		initial,
+		filter,
+		filter_product_types,
+		filter_licenses,
+		filter_recurring,
+	} = checkoutData;
+
+	const [filterProductType, setFilterProductType] = useState(
+		initial['product-type']
+	);
+
+	const [filterLicense, setFilterLicense] = useState(
+		filter_licenses && filter_licenses.length ? filter_licenses[0] : 0
+	);
+
+	const [filterRecurring, setFilterRecurring] = useState(
+		filter_recurring && filter_recurring.length ? filter_recurring[0] : 0
+	);
+
 	const { pricingData } = pwpPatternsData;
-	console.log(checkoutData);
+
 	console.log(pricingData);
+	console.log(checkoutData);
 
 	return (
 		<AtrcWrap>
 			<AtrcWord tag='h1'>{pricingData.title}</AtrcWord>
 			<AtrcWord tag='h2'>{pricingData.subtitle}</AtrcWord>
-			<ViewPlan
-				availablePlans={checkoutData.plan}
-				setPlan={() => {}}
-			/>
+			{filter_product_types && filter_product_types.length ? (
+				<FilterProductTypes
+					availableValues={filter_product_types}
+					value={filterProductType}
+					setFilteValue={(newVal) => {
+						setFilterProductType(newVal);
+					}}
+				/>
+			) : null}
+			{filter_licenses && filter_licenses.length ? (
+				<FilterLicense
+					availableValues={filter_licenses}
+					value={filterLicense}
+					setFilteValue={(newVal) => {
+						setFilterLicense(newVal);
+					}}
+				/>
+			) : null}
+
+			{filter_recurring && filter_recurring.length ? (
+				<FilterRecurring
+					availableValues={filter_recurring}
+					value={filterRecurring}
+					setFilteValue={(newVal) => {
+						setFilterRecurring(newVal);
+					}}
+				/>
+			) : null}
+
+			{/* <ViewLicense
+				filterProductTypes={checkoutData.product_types}
+				setFilterProductType={() => {}}
+			/> */}
 			{/* <ViewLicense />
 			<ViewRecurring /> */}
 			<AtrcWrap className={classNames('at-row')}>
 				{checkoutData.filter.map((item, iDx) => {
 					const currentPlan = getCurrentPlanInfo(item['product-type']);
-					console.log(currentPlan);
 					return (
 						<AtrcWrap
 							className='at-col'

@@ -278,55 +278,55 @@ const MainContent = () => {
 				initialOpen={true}>
 				<AtrcPanelRow className={classNames('at-m')}>
 					<AtrcSelect
-						label={__('Recurring wise pricing', 'patterns-store')}
+						label={__('Pricing column view', 'patterns-store')}
 						wrapProps={{
 							className: 'at-flx-grw-1',
 						}}
-						value={planView.recurring}
+						value={planView.column}
 						options={[
 							{
 								value: '',
-								label: __('Default', 'patterns-store'),
+								label: __('Product type wise pricing', 'patterns-store'),
 							},
 							{
-								value: 'individual',
-								label: __('Individual recurring pricing', 'patterns-store'),
+								value: 'variation',
+								label: __('Individual variation pricing', 'patterns-store'),
 							},
 						]}
 						onChange={(newVal) => {
 							const updatedSettings = getUpdatedByKeyLevel2({
 								settings: pricing,
 								key1: 'planView',
-								key2: 'recurring',
+								key2: 'column',
 								val2: newVal,
 							});
 							dbUpdateSetting('pricing', updatedSettings);
 						}}
 					/>
 				</AtrcPanelRow>
-				{'individual' === planView.recurring ? (
+				{'variation' === planView.column ? (
 					<AtrcPanelRow className={classNames('at-m')}>
 						<AtrcSelect
 							label={__('Plan view', 'patterns-store')}
 							wrapProps={{
 								className: 'at-flx-grw-1',
 							}}
-							value={planView.individual}
+							value={planView.view}
 							options={[
 								{
-									value: '',
-									label: __('Default', 'patterns-store'),
+									value: 'select',
+									label: __('Select', 'patterns-store'),
 								},
 								{
-									value: 'individual',
-									label: __('Individual recurring pricing', 'patterns-store'),
+									value: 'button',
+									label: __('Button', 'patterns-store'),
 								},
 							]}
 							onChange={(newVal) => {
 								const updatedSettings = getUpdatedByKeyLevel2({
 									settings: pricing,
 									key1: 'planView',
-									key2: 'individual',
+									key2: 'view',
 									val2: newVal,
 								});
 								dbUpdateSetting('pricing', updatedSettings);

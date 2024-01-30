@@ -219,14 +219,14 @@ class Patterns_Store_Admin {
 						'planView'       => array(
 							'type'       => 'object',
 							'properties' => array(
-								'recurring'  => array(
+								'column' => array(
 									'type' => 'string',
 									'enum' => array(
 										'',
-										'individual',
+										'variation',
 									),
 								),
-								'individual' => array(
+								'view'   => array(
 									'type' => 'string',
 									'enum' => array(
 										'select',
@@ -238,9 +238,10 @@ class Patterns_Store_Admin {
 						'patternPlan'    => array(
 							'type'       => 'object',
 							'properties' => array(
-								'title'    => array( 'type' => 'string' ),
-								'subtitle' => array( 'type' => 'string' ),
-								'desc'     => array(
+								'filterLabel' => array( 'type' => 'string' ),
+								'title'       => array( 'type' => 'string' ),
+								'subtitle'    => array( 'type' => 'string' ),
+								'desc'        => array(
 									'type'  => 'array',
 									'items' => array( 'type' => 'string' ),
 								),
@@ -249,9 +250,10 @@ class Patterns_Store_Admin {
 						'patternKitPlan' => array(
 							'type'       => 'object',
 							'properties' => array(
-								'title'    => array( 'type' => 'string' ),
-								'subtitle' => array( 'type' => 'string' ),
-								'desc'     => array(
+								'filterLabel' => array( 'type' => 'string' ),
+								'title'       => array( 'type' => 'string' ),
+								'subtitle'    => array( 'type' => 'string' ),
+								'desc'        => array(
 									'type'  => 'array',
 									'items' => array( 'type' => 'string' ),
 								),
@@ -260,9 +262,10 @@ class Patterns_Store_Admin {
 						'allAccessPlan'  => array(
 							'type'       => 'object',
 							'properties' => array(
-								'title'    => array( 'type' => 'string' ),
-								'subtitle' => array( 'type' => 'string' ),
-								'desc'     => array(
+								'filterLabel' => array( 'type' => 'string' ),
+								'title'       => array( 'type' => 'string' ),
+								'subtitle'    => array( 'type' => 'string' ),
+								'desc'        => array(
 									'type'  => 'array',
 									'items' => array( 'type' => 'string' ),
 								),
@@ -287,9 +290,10 @@ class Patterns_Store_Admin {
 									'items' => array(
 										'type'       => 'object',
 										'properties' => array(
-											'label' => array( 'type' => 'string' ),
-											'id'    => array( 'type' => 'string' ),
-											'desc'  => array(
+											'filterLabel' => array( 'type' => 'string' ),
+											'label'       => array( 'type' => 'string' ),
+											'id'          => array( 'type' => 'string' ),
+											'desc'        => array(
 												'type'  => 'array',
 												'items' => array( 'type' => 'string' ),
 											),
@@ -311,8 +315,9 @@ class Patterns_Store_Admin {
 							'items' => array(
 								'type'       => 'object',
 								'properties' => array(
-									'limit' => array( 'type' => 'integer' ),
-									'desc'  => array(
+									'filterLabel' => array( 'type' => 'string' ),
+									'limit'       => array( 'type' => 'integer' ),
+									'desc'        => array(
 										'type'  => 'array',
 										'items' => array( 'type' => 'string' ),
 									),

@@ -34,13 +34,14 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 				'title'          => __( 'Plans & pricing', 'patterns-store' ),
 				'subtitle'       => __( 'Launch your website today. Choose a plan and get started!', 'patterns-store' ),
 				'planView'       => array(
-					'recurring'  => 'individual',
-					'individual' => 'select',
+					'column' => 'variation',
+					'view'   => 'select',
 				),
 				'patternPlan'    => array(
-					'title'    => __( 'Pattern plan', 'patterns-store' ),
-					'subtitle' => __( 'Get started!', 'patterns-store' ),
-					'desc'     => array(
+					'title'       => __( 'Pattern plan', 'patterns-store' ),
+					'subtitle'    => __( 'Get started!', 'patterns-store' ),
+					'filterLabel' => __( 'Pattern', 'patterns-store' ),
+					'desc'        => array(
 						__( 'Individual design sections or layouts.', 'patterns-store' ),
 						__( 'Standalone design components.', 'patterns-store' ),
 						__( 'Provides specific styling and structure.', 'patterns-store' ),
@@ -49,9 +50,10 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 					),
 				),
 				'patternKitPlan' => array(
-					'title'    => __( 'Pattern kit plan', 'patterns-store' ),
-					'subtitle' => __( 'Save up to 40%', 'patterns-store' ),
-					'desc'     => array(
+					'title'       => __( 'Pattern kit plan', 'patterns-store' ),
+					'subtitle'    => __( 'Save up to 40%', 'patterns-store' ),
+					'filterLabel' => __( 'Pattern kit', 'patterns-store' ),
+					'desc'        => array(
 						__( 'Collection of related patterns bundled together.', 'patterns-store' ),
 						__( 'Offers a cohesive set of design elements for a specific purpose or theme.', 'patterns-store' ),
 						__( 'Simplifies the design process by providing a unified look and feel.', 'patterns-store' ),
@@ -60,9 +62,10 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 					),
 				),
 				'allAccessPlan'  => array(
-					'title'    => __( 'All access plan', 'patterns-store' ),
-					'subtitle' => __( 'Save up to 90%', 'patterns-store' ),
-					'desc'     => array(
+					'title'       => __( 'All access plan', 'patterns-store' ),
+					'subtitle'    => __( 'Save up to 90%', 'patterns-store' ),
+					'filterLabel' => __( 'All access', 'patterns-store' ),
+					'desc'        => array(
 						__( 'Get access to all available patterns and kits.', 'patterns-store' ),
 						__( 'Unlocks a wide variety of design options.', 'patterns-store' ),
 						__( 'Cost-effective for those who need a diverse range of design elements.', 'patterns-store' ),
@@ -74,27 +77,31 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 				'licView'        => 'select',
 				'license'        => array(
 					array(
-						'limit' => 1,
-						'desc'  => array(
+						'filterLabel' => __( '1 site license', 'patterns-store' ),
+						'limit'       => 1,
+						'desc'        => array(
 							__( '1 site license', 'patterns-store' ),
 						),
 					),
 					array(
-						'limit' => 5,
-						'desc'  => array(
+						'filterLabel' => __( '5 sites license', 'patterns-store' ),
+						'limit'       => 5,
+						'desc'        => array(
 							__( '5 sites license', 'patterns-store' ),
 						),
 					),
 					array(
-						'limit' => 25,
-						'desc'  => array(
+						'filterLabel' => __( '25 sites license', 'patterns-store' ),
+						'limit'       => 25,
+						'desc'        => array(
 							__( '25 sites license', 'patterns-store' ),
 						),
 					),
 					array(
-						'limit' => 0,
-						'desc'  => array(
-							__( 'Unlimited sites license', 'patterns-store' ),
+						'filterLabel' => __( 'Unlimited site license', 'patterns-store' ),
+						'limit'       => 0,
+						'desc'        => array(
+							__( 'Unlimited site license', 'patterns-store' ),
 						),
 					),
 				),
@@ -103,18 +110,20 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 					'tabs'    => array( 'year', 'lifetime' ),
 					'details' => array(
 						array(
-							'label' => __( 'Annual', 'patterns-store' ),
-							'id'    => 'year',
-							'desc'  => array(
+							'filterLabel' => __( 'Annually', 'patterns-store' ),
+							'label'       => __( 'Annual', 'patterns-store' ),
+							'id'          => 'year',
+							'desc'        => array(
 								__( 'Recurring billing on a yearly basis.', 'patterns-store' ),
 								__( 'Priority support for a year.', 'patterns-store' ),
 								__( 'Access to 1 year updates.', 'patterns-store' ),
 							),
 						),
 						array(
-							'label' => __( 'Lifetime', 'patterns-store' ),
-							'id'    => 'lifetime',
-							'desc'  => array(
+							'filterLabel' => __( 'Lifetime', 'patterns-store' ),
+							'label'       => __( 'Lifetime', 'patterns-store' ),
+							'id'          => 'lifetime',
+							'desc'        => array(
 								__( 'One-time payment for lifetime access.', 'patterns-store' ),
 								__( 'Priority support for a lifetime.', 'patterns-store' ),
 								__( 'Access to lifetime updates.', 'patterns-store' ),

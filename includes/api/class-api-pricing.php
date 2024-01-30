@@ -114,6 +114,32 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 		}
 
 		/**
+		 * Get Purchase Link from edd_get_purchase_link
+		 *
+		 * @since 1.0.0
+		 * @access public
+		 *
+		 * @param int $download_id download_id.
+		 * @param int $price_id price id.
+		 * @return string $purchase_form from EDD
+		 */
+		public function get_purchase_link( $download_id, $price_id = 0 ) {
+
+			$args = array(
+				'download_id' => $download_id,
+				'price'       => false,
+				'price_id'    => isset( $args['price_id'] ) ? $args['price_id'] : false,
+				'direct'      => true,
+			);
+			if ( $price_id ) {
+				$args['price_id'] = $price_id;
+			}
+
+			return edd_get_purchase_link( $args );
+		}
+
+
+		/**
 		 * Prepares a single item output for response.
 		 *
 		 * @since 1.0.0
@@ -124,6 +150,14 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 		 * @return WP_REST_Response
 		 */
 		public function prepare_item_for_response( $item, $request ) {
+			$setting_data = patterns_store_include()->get_settings();
+			$product_data = $setting_data['products'];
+			$pricing_data = $setting_data['pricing'];
+			$all_access   = absint( $product_data['allAccess'] );
+			$column_view  = $pricing_data['planView']['column'];
+
+			$idx = 0;
+
 			$data = array();
 
 			$product_type = $item->post_parent ? 'pattern' : 'pattern-kit';
@@ -133,71 +167,161 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 				'product-type' => $product_type,
 			);
 
-			$available_plans = array();
+			/* For filtering */
+			$filter_product_type = array();
+			$filter_licenses     = array();
+			$filter_recurring    = array();
 
 			/* Pricing filters */
 			$pricing_filter = array();
 
-			$has_variable_price = $item->prices;
-			if ( ! $has_variable_price ) {
+			$variable_price = $item->prices;
 
-				/* For main product type and  */
-				$idx = 0;
+			if ( 'variation' === $column_view && $variable_price ) {
 
 				/* Main product */
-				$pricing_filter[ $idx ]['pricing-html'] = edd_get_purchase_link( array( 'download_id' => $item->ID ) );
+				foreach ( $variable_price as $key => $variable ) {
+					$pricing_filter[ $idx ]['pricing-html'] = $this->get_purchase_link( $item->ID, $key );
 
-				$pricing_filter[ $idx ]['product-type'] = $product_type;
+					$pricing_filter[ $idx ]['product-type'] = $product_type;
 
-				/* Pattern Kit */
-				if ( 'pattern' === $product_type ) {
-					$pattern_kit_item  = edd_get_download( $item->post_parent );
-					$available_plans[] = array(
-						'id'    => 'pattern',
-						'label' => __( 'Pattern', 'patterns-store' ),
-					);
-
-					if ( $pattern_kit_item ) {
-						$available_plans[] = array(
-							'id'    => 'pattern-kit',
-							'label' => __( 'Pattern kit', 'patterns-store' ),
-						);
-
-						$idx++;
-						$pricing_filter[ $idx ]['pricing-html'] = edd_get_purchase_link( array( 'download_id' => $pattern_kit_item->ID ) );
-						$pricing_filter[ $idx ]['product-type'] = 'pattern-kit';
-
+					if ( isset( $variable['pwp_activation_limit'] ) ) {
+						$filter_licenses[] = absint( $variable['pwp_activation_limit'] );
 					}
-				} else {
-					$available_plans[] = array(
-						'id'    => 'pattern-kit',
-						'label' => __( 'Pattern kit', 'patterns-store' ),
-					);
 
+					if ( isset( $variable['period'] ) ) {
+						$filter_recurring[] = esc_attr( $variable['period'] );
+					}
+
+					$idx++;
 				}
 
-				/* All  pattern plan*/
-				$all_access = absint( patterns_store_include()->get_settings()['products']['allAccess'] );
+					/* Pattern Kit */
+				if ( 'pattern' === $product_type ) {
+					$pattern_kit_item = edd_get_download( $item->post_parent );
+
+					$filter_product_type[] = 'pattern';
+
+					if ( $pattern_kit_item ) {
+						$filter_product_type[] = 'pattern-kit';
+
+						$pattern_kit_variable_price = $pattern_kit_item->prices;
+						if ( ! $pattern_kit_variable_price ) {
+							$pricing_filter[ $idx ]['pricing-html'] = $this->get_purchase_link( $pattern_kit_item->ID );
+							$pricing_filter[ $idx ]['product-type'] = 'pattern-kit';
+							$idx++;
+
+						} else {
+							foreach ( $pattern_kit_variable_price as $key => $variable ) {
+								$pricing_filter[ $idx ]['pricing-html'] = $this->get_purchase_link( $pattern_kit_item->ID, $key );
+
+								$pricing_filter[ $idx ]['product-type'] = 'pattern-kit';
+
+								if ( isset( $variable['pwp_activation_limit'] ) ) {
+									$filter_licenses[] = absint( $variable['pwp_activation_limit'] );
+								}
+
+								if ( isset( $variable['period'] ) ) {
+									$filter_recurring[] = esc_attr( $variable['period'] );
+								}
+
+								$idx++;
+							}
+						}
+					}
+				} else {
+					$filter_product_type[] = 'pattern-kit';
+				}
+
+					/* All  pattern plan*/
 
 				if ( $all_access ) {
 					$all_access_item = edd_get_download( $all_access );
 
 					if ( $all_access_item ) {
-						$available_plans[] = array(
-							'id'    => 'all-access',
-							'label' => __( 'All access', 'patterns-store' ),
-						);
+						$filter_product_type[] = 'all-access';
+
+						if ( $all_access_item ) {
+							$filter_product_type[] = 'pattern-kit';
+
+							$pattern_kit_variable_price = $all_access_item->prices;
+							if ( ! $pattern_kit_variable_price ) {
+								$pricing_filter[ $idx ]['pricing-html'] = $this->get_purchase_link( $all_access_item->ID );
+								$pricing_filter[ $idx ]['product-type'] = 'pattern-kit';
+								$idx++;
+
+							} else {
+								foreach ( $pattern_kit_variable_price as $key => $variable ) {
+									$pricing_filter[ $idx ]['pricing-html'] = $this->get_purchase_link( $all_access_item->ID, $key );
+
+									$pricing_filter[ $idx ]['product-type'] = 'pattern-kit';
+
+									if ( isset( $variable['pwp_activation_limit'] ) ) {
+										$filter_licenses[] = absint( $variable['pwp_activation_limit'] );
+									}
+
+									if ( isset( $variable['period'] ) ) {
+										$filter_recurring[] = esc_attr( $variable['period'] );
+									}
+
+									$idx++;
+								}
+							}
+						}
+					}
+				}
+			} else {
+
+				/* Main product */
+				$pricing_filter[ $idx ]['pricing-html'] = $this->get_purchase_link( $item->ID );
+
+				$pricing_filter[ $idx ]['product-type'] = $product_type;
+
+				/* Pattern Kit */
+				if ( 'pattern' === $product_type ) {
+					$pattern_kit_item      = edd_get_download( $item->post_parent );
+					$filter_product_type[] = 'pattern';
+
+					if ( $pattern_kit_item ) {
+						$filter_product_type[] = 'pattern-kit';
 
 						$idx++;
-						$pricing_filter[ $idx ]['pricing-html'] = edd_get_purchase_link( array( 'download_id' => $all_access_item->ID ) );
+						$pricing_filter[ $idx ]['pricing-html'] = $this->get_purchase_link( $pattern_kit_item->ID );
+						$pricing_filter[ $idx ]['product-type'] = 'pattern-kit';
+
+					}
+				} else {
+					$filter_product_type[] = 'pattern-kit';
+
+				}
+
+				/* All  pattern plan*/
+
+				if ( $all_access ) {
+					$all_access_item = edd_get_download( $all_access );
+
+					if ( $all_access_item ) {
+						$filter_product_type[] = 'all-access';
+
+						$idx++;
+						$pricing_filter[ $idx ]['pricing-html'] = $this->get_purchase_link( $all_access_item->ID );
 						$pricing_filter[ $idx ]['product-type'] = 'all-access';
 
 					}
 				}
 			}
 
-			/* Plan */
-			$data['plan'] = $available_plans;
+			/* Filter data */
+
+			if ( $filter_recurring ) {
+				$filter_recurring = array_unique( $filter_recurring );
+				if ( ! in_array( 'lifetime', $filter_recurring ) ) {
+					$filter_recurring[] = 'lifetime';
+				}
+			}
+			$data['filter_product_types'] = array_unique( $filter_product_type );
+			$data['filter_licenses']      = array_unique( $filter_licenses );
+			$data['filter_recurring']     = $filter_recurring;
 
 			/* Pricing filter */
 			$data['filter'] = $pricing_filter;

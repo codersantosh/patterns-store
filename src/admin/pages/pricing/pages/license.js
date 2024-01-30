@@ -192,6 +192,22 @@ const MainContent = () => {
 									deleteTitle={__('Remove license group', 'patterns-store')}>
 									<AtrcPanelRow className={classNames('at-m')}>
 										<AtrcText
+											label={__('Filter label', 'patterns-store')}
+											value={group.filterLabel}
+											onChange={(newVal) => {
+												const updatedSettings = getUpdatedByKeyLevel3({
+													settings: pricing,
+													key1: 'license',
+													key2: groupIndex,
+													key3: 'filterLabel',
+													val3: newVal,
+												});
+												dbUpdateSetting('pricing', updatedSettings);
+											}}
+										/>
+									</AtrcPanelRow>
+									<AtrcPanelRow className={classNames('at-m')}>
+										<AtrcText
 											label={__('Activation limit', 'patterns-store')}
 											value={group.limit}
 											type='number'

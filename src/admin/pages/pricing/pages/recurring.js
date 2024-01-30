@@ -245,6 +245,23 @@ const MainContent = () => {
 								initialOpen={false}>
 								<AtrcPanelRow className={classNames('at-m')}>
 									<AtrcText
+										label={__('Filter label', 'patterns-store')}
+										value={group.filterLabel}
+										onChange={(newVal) => {
+											const updatedSettings = getUpdatedByKeyLevel4({
+												settings: pricing,
+												key1: 'recurring',
+												key2: 'details',
+												key3: groupIndex,
+												key4: 'filterLabel',
+												val4: newVal,
+											});
+											dbUpdateSetting('pricing', updatedSettings);
+										}}
+									/>
+								</AtrcPanelRow>
+								<AtrcPanelRow className={classNames('at-m')}>
+									<AtrcText
 										label={__('Recurring label', 'patterns-store')}
 										value={group.label}
 										onChange={(newVal) => {
