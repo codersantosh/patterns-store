@@ -1,0 +1,67 @@
+/* WordPress */
+import { useMemo } from '@wordpress/element';
+
+/* Atrc */
+import { AtrcButton, AtrcButtonGroup, AtrcSelect } from 'atrc';
+
+/* Local */
+export const getCurrentLicenseInfo = (limit) => {
+	const { pricingData } = pwpPatternsData;
+	const { license } = pricingData;
+
+	// Find the license object with the specified limit
+	const foundLicense = license.find((item) => item.limit === limit);
+
+	// If a license with the given limit is found, return it; otherwise, return null
+	return foundLicense || null;
+};
+
+const FilterLicense = ({ availableValues, setFilteValue, value }) => {
+	const { pricingData } = pwpPatternsData;
+
+	/**
+	 * Memoized options for a dropdown based on available values and their current plans.
+	 * @returns {Array} An array of options with value and label properties.
+	 */
+	const options = useMemo(() => {
+		const newOptions = [];
+		availableValues.forEach((item) => {
+			const currentLimit = getCurrentLicenseInfo(item);
+			const label =
+				currentLimit && currentLimit.filterLabel
+					? currentLimit.filterLabel
+					: item;
+
+			newOptions.push({ value: item, label });
+		});
+		return newOptions;
+	}, [availableValues]);
+
+	if (!options) {
+		return null;
+	}
+
+	const { licView } = pricingData;
+
+	if ('button' === licView) {
+		return (
+			<AtrcButtonGroup>
+				{options.map((item) => (
+					<AtrcButton onClick={() => setFilteValue(item.value)}>
+						{item.label}
+					</AtrcButton>
+				))}
+			</AtrcButtonGroup>
+		);
+	}
+	return (
+		<AtrcSelect
+			options={options}
+			onChange={(newVal) => {
+				setFilteValue(newVal);
+			}}
+		/>
+	);
+};
+
+export default FilterLicense;

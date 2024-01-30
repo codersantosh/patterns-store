@@ -314,6 +314,10 @@ const MainContent = () => {
 							value={planView.view}
 							options={[
 								{
+									value: '',
+									label: __('Hide', 'patterns-store'),
+								},
+								{
 									value: 'select',
 									label: __('Select', 'patterns-store'),
 								},
@@ -345,6 +349,10 @@ const MainContent = () => {
 					value={licView}
 					options={[
 						{
+							value: '',
+							label: __('Hide', 'patterns-store'),
+						},
+						{
 							value: 'select',
 							label: __('Select', 'patterns-store'),
 						},
@@ -371,6 +379,10 @@ const MainContent = () => {
 					}}
 					value={recView}
 					options={[
+						{
+							value: '',
+							label: __('Hide', 'patterns-store'),
+						},
 						{
 							value: 'select',
 							label: __('Select', 'patterns-store'),

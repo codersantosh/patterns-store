@@ -229,6 +229,7 @@ class Patterns_Store_Admin {
 								'view'   => array(
 									'type' => 'string',
 									'enum' => array(
+										'',
 										'select',
 										'button',
 									),
@@ -274,6 +275,7 @@ class Patterns_Store_Admin {
 						'recView'        => array(
 							'type' => 'string',
 							'enum' => array(
+								'',
 								'select',
 								'button',
 							),
@@ -306,6 +308,7 @@ class Patterns_Store_Admin {
 						'licView'        => array(
 							'type' => 'string',
 							'enum' => array(
+								'',
 								'select',
 								'button',
 							),

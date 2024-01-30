@@ -35,7 +35,7 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 				'subtitle'       => __( 'Launch your website today. Choose a plan and get started!', 'patterns-store' ),
 				'planView'       => array(
 					'column' => 'variation',
-					'view'   => 'select',
+					'view'   => '',
 				),
 				'patternPlan'    => array(
 					'title'       => __( 'Pattern plan', 'patterns-store' ),

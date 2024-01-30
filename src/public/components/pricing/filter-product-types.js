@@ -1,0 +1,68 @@
+/* WordPress */
+import { useMemo } from '@wordpress/element';
+
+/* Atrc */
+import { AtrcButton, AtrcButtonGroup, AtrcSelect } from 'atrc';
+
+/* Local */
+
+export const getCurrentPlanInfo = (type) => {
+	const { pricingData } = pwpPatternsData;
+	if ('pattern' === type) {
+		return pricingData.patternPlan;
+	}
+	if ('pattern-kit' === type) {
+		return pricingData.patternKitPlan;
+	}
+	if ('all-access' === type) {
+		return pricingData.allAccessPlan;
+	}
+	return null;
+};
+
+const FilterProductTypes = ({ availableValues, setFilteValue, value }) => {
+	const { pricingData } = pwpPatternsData;
+
+	/**
+	 * Memoized options for a dropdown based on available values and their current plans.
+	 * @returns {Array} An array of options with value and label properties.
+	 */
+	const options = useMemo(() => {
+		const newOptions = [];
+		availableValues.forEach((item) => {
+			const currentPlan = getCurrentPlanInfo(item);
+			const label =
+				currentPlan && currentPlan.filterLabel ? currentPlan.filterLabel : item;
+
+			newOptions.push({ value: item, label });
+		});
+		return newOptions;
+	}, [availableValues]);
+
+	const { planView } = pricingData;
+	if ('variation' !== planView.column || !options) {
+		return null;
+	}
+
+	if ('button' === planView.view) {
+		return (
+			<AtrcButtonGroup>
+				{options.map((item) => (
+					<AtrcButton onClick={() => setFilteValue(item.value)}>
+						{item.label}
+					</AtrcButton>
+				))}
+			</AtrcButtonGroup>
+		);
+	}
+	return (
+		<AtrcSelect
+			options={options}
+			onChange={(newVal) => {
+				setFilteValue(newVal);
+			}}
+		/>
+	);
+};
+
+export default FilterProductTypes;

@@ -16,10 +16,51 @@ import {
 
 /* Inbuilt */
 import FilterProductTypes, { getCurrentPlanInfo } from './filter-product-types';
-import FilterLicense from './filter-license';
-import FilterRecurring from './filter-recurring';
+import FilterLicense, { getCurrentLicenseInfo } from './filter-license';
+import FilterRecurring, { getCurrentRecurringInfo } from './filter-recurring';
 
 /* Local */
+
+/* return boolean */
+const isShow = ({
+	item,
+	filterProductType,
+	filterLicense,
+	filterRecurring,
+}) => {
+	const { pricingData } = pwpPatternsData;
+
+	if (!item) {
+		return false;
+	}
+
+	if (
+		pricingData.planView.view &&
+		'product-type' in item &&
+		item['product-type'] !== filterProductType
+	) {
+		return false;
+	}
+
+	if (
+		pricingData.licView &&
+		'license' in item &&
+		parseInt(item['license']) !== parseInt(filterLicense)
+	) {
+		return false;
+	}
+
+	if (
+		pricingData.recView &&
+		'recurring' in item &&
+		item['recurring'] !== filterRecurring
+	) {
+		return false;
+	}
+
+	return true;
+};
+
 const PricingContent = ({ checkoutData }) => {
 	const {
 		initial,
@@ -43,14 +84,13 @@ const PricingContent = ({ checkoutData }) => {
 
 	const { pricingData } = pwpPatternsData;
 
-	console.log(pricingData);
-	console.log(checkoutData);
-
 	return (
 		<AtrcWrap>
 			<AtrcWord tag='h1'>{pricingData.title}</AtrcWord>
 			<AtrcWord tag='h2'>{pricingData.subtitle}</AtrcWord>
-			{filter_product_types && filter_product_types.length ? (
+			{filter_product_types &&
+			filter_product_types.length &&
+			pricingData.planView.view ? (
 				<FilterProductTypes
 					availableValues={filter_product_types}
 					value={filterProductType}
@@ -59,7 +99,7 @@ const PricingContent = ({ checkoutData }) => {
 					}}
 				/>
 			) : null}
-			{filter_licenses && filter_licenses.length ? (
+			{filter_licenses && filter_licenses.length && pricingData.licView ? (
 				<FilterLicense
 					availableValues={filter_licenses}
 					value={filterLicense}
@@ -69,7 +109,7 @@ const PricingContent = ({ checkoutData }) => {
 				/>
 			) : null}
 
-			{filter_recurring && filter_recurring.length ? (
+			{filter_recurring && filter_recurring.length && pricingData.recView ? (
 				<FilterRecurring
 					availableValues={filter_recurring}
 					value={filterRecurring}
@@ -79,41 +119,70 @@ const PricingContent = ({ checkoutData }) => {
 				/>
 			) : null}
 
-			{/* <ViewLicense
-				filterProductTypes={checkoutData.product_types}
-				setFilterProductType={() => {}}
-			/> */}
-			{/* <ViewLicense />
-			<ViewRecurring /> */}
 			<AtrcWrap className={classNames('at-row')}>
 				{checkoutData.filter.map((item, iDx) => {
-					const currentPlan = getCurrentPlanInfo(item['product-type']);
-					return (
-						<AtrcWrap
-							className='at-col'
-							key={iDx}>
-							{currentPlan && currentPlan.title ? (
-								<AtrcWord tag='h3'>{currentPlan.title}</AtrcWord>
-							) : null}
-							{currentPlan && currentPlan.subtitle ? (
-								<AtrcWord tag='h4'>{currentPlan.subtitle}</AtrcWord>
-							) : null}
+					if (
+						isShow({
+							item,
+							filterProductType,
+							filterLicense,
+							filterRecurring,
+						})
+					) {
+						const currentProductInfo = getCurrentPlanInfo(item['product-type']);
 
+						let currentLicenseInfo;
+						if ('license' in item) {
+							currentLicenseInfo = getCurrentLicenseInfo(item['license']);
+						}
+
+						let currentRecurringInfo;
+						if ('recurring' in item) {
+							currentRecurringInfo = getCurrentRecurringInfo(item['recurring']);
+						}
+
+						return (
 							<AtrcWrap
-								className='popup'
-								dangerouslySetInnerHTML={{
-									__html: item['pricing-html'],
-								}}
-							/>
-							{currentPlan && currentPlan.desc ? (
-								<AtrcUl>
-									{currentPlan.desc.map((item) => (
-										<AtrcLi>{item}</AtrcLi>
-									))}
-								</AtrcUl>
-							) : null}
-						</AtrcWrap>
-					);
+								className='at-col'
+								key={iDx}>
+								{currentProductInfo && currentProductInfo.title ? (
+									<AtrcWord tag='h3'>{currentProductInfo.title}</AtrcWord>
+								) : null}
+								{currentProductInfo && currentProductInfo.subtitle ? (
+									<AtrcWord tag='h4'>{currentProductInfo.subtitle}</AtrcWord>
+								) : null}
+
+								<AtrcWrap
+									className='popup'
+									dangerouslySetInnerHTML={{
+										__html: item['pricing-html'],
+									}}
+								/>
+								{currentLicenseInfo && currentLicenseInfo.desc ? (
+									<AtrcUl>
+										{currentLicenseInfo.desc.map((item) => (
+											<AtrcLi>{item}</AtrcLi>
+										))}
+									</AtrcUl>
+								) : null}
+								{currentRecurringInfo && currentRecurringInfo.desc ? (
+									<AtrcUl>
+										{currentRecurringInfo.desc.map((item) => (
+											<AtrcLi>{item}</AtrcLi>
+										))}
+									</AtrcUl>
+								) : null}
+								{currentProductInfo && currentProductInfo.desc ? (
+									<AtrcUl>
+										{currentProductInfo.desc.map((item) => (
+											<AtrcLi>{item}</AtrcLi>
+										))}
+									</AtrcUl>
+								) : null}
+							</AtrcWrap>
+						);
+					}
+					return null;
 				})}
 			</AtrcWrap>
 		</AtrcWrap>
