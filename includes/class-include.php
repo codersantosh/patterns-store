@@ -39,7 +39,6 @@ class Patterns_Store_Include {
 	 */
 	protected $plugin_name = PATTERNS_STORE_PLUGIN_NAME;
 
-
 	/**
 	 * Post type.
 	 *
@@ -162,16 +161,6 @@ class Patterns_Store_Include {
 				update_option( $option_name, $my_options );
 			}
 		}
-	}
-
-	/**
-	 * Assets loads on frontend public
-	 *
-	 * @since 1.0.0
-	 */
-	public function block_public_assets() {
-		/* Atomic CSS */
-		wp_enqueue_style( 'atomic' );
 	}
 
 	/**
@@ -490,16 +479,12 @@ class Patterns_Store_Include {
 							'height' => 200,
 						);
 					}
-
 					return $featured_images;
-
 				},
-
 				'schema'       => null,
 			)
 		);
 	}
-
 
 	/**
 	 * Add hierarchical true and update other args of EDD post type "download"
@@ -557,9 +542,9 @@ class Patterns_Store_Include {
 	/**
 	 * Get the activation limit for a price ID.
 	 *
-	 * @since 3.5
-	 * @param $download_id
-	 * @param $price_id
+	 * @since 1.0.0
+	 * @param int $download_id Download id.
+	 * @param int $price_id Price id.
 	 *
 	 * @return bool|int
 	 */
@@ -580,9 +565,9 @@ class Patterns_Store_Include {
 	}
 
 	/**
-	 * Disable "Software Licensing Settings" section in Advanced Settings view for Variable Pricing.
+	 * Add activation limit settings.
 	 *
-	 * @since 3.7
+	 * @since 1.0.0
 	 *
 	 * @param int   $download_id Download ID.
 	 * @param int   $price_id    Price ID.
@@ -599,7 +584,7 @@ class Patterns_Store_Include {
 			<span class="edd-custom-price-option-section-title"><?php esc_html_e( 'Activation limit settings', 'patterns-store' ); ?></span>
 			<div class="edd-custom-price-option-section-content edd-form-row">
 				<div class="edd-form-group edd-form-row__column">
-					<label for="edd_variable_prices[<?php echo esc_attr( $price_id ); ?>][pwp_activation_limit]" class="edd-form-group__label"><?php esc_html_e( 'Activation Limit', 'patterns-store' ); ?><span alt="f223" class="edd-help-tip dashicons dashicons-editor-help" title="<?php printf( '<strong>%s</strong>: %s', esc_html__( 'Activation Limit', 'patterns-store' ), esc_html__( 'For each variable pricing option, set the number of activations allowed.', 'patterns-store' ) ); ?>"></span></label>
+					<label for="edd_variable_prices[<?php echo esc_attr( $price_id ); ?>][pwp_activation_limit]" class="edd-form-group__label"><?php esc_html_e( 'Activation Limit', 'patterns-store' ); ?><span class="edd-help-tip dashicons dashicons-editor-help" title="<?php printf( '<strong>%s</strong>: %s', esc_html__( 'Activation Limit', 'patterns-store' ), esc_html__( 'For each variable pricing option, set the number of activations allowed.', 'patterns-store' ) ); ?>"></span></label>
 					<div class="edd-form-group__control">
 						<input class="edd-form-group__input small-text" type="number" min="0" step="1" name="edd_variable_prices[<?php echo esc_attr( $price_id ); ?>][pwp_activation_limit]" id="edd_variable_prices[<?php echo esc_attr( $price_id ); ?>][pwp_activation_limit]" value="<?php echo false !== $limit ? absint( $limit ) : ''; ?>">
 					</div>
@@ -609,25 +594,7 @@ class Patterns_Store_Include {
 		<?php
 	}
 
-	/**
-	 * Given a post ID, parse out the block types and update the `pwp_contains_block_types` meta field.
-	 *
-	 * @param int $pattern_id Pattern ID.
-	 */
-	public function update_contains_block_types_meta( $pattern_id ) {
-		$pattern    = get_post( $pattern_id );
-		$blocks     = parse_blocks( $pattern->post_content );
-		$all_blocks = _flatten_blocks( $blocks );
-
-		// Get the list of block names and convert it to a single string.
-		$block_names = wp_list_pluck( $all_blocks, 'blockName' );
-		$block_names = array_filter( $block_names ); // Filter out null values (extra line breaks).
-		$block_names = array_unique( $block_names );
-		sort( $block_names );
-		$used_blocks = implode( ',', $block_names );
-
-		update_post_meta( $pattern_id, 'pwp_contains_block_types', $used_blocks );
-	}
+	
 
 	/**
 	 * Authentication callback for custom post meta
@@ -645,14 +612,7 @@ class Patterns_Store_Include {
 		return current_user_can( 'edit_post', $post_id );
 	}
 
-	/**
-	 * Enqueue scripts for the block editor.
-	 *
-	 * @throws Error If the build files don't exist.
-	 */
-	public function block_editor_assets() {
-
-	}
+	
 
 	/**
 	 * Restrict the set of blocks allowed in block patterns.
@@ -687,38 +647,16 @@ class Patterns_Store_Include {
 		return is_array( $allowed_block_types ) ? array_values( $allowed_block_types ) : $allowed_block_types;
 	}
 
-	/**
-	 * Disable the block directory in wp-admin for patterns.
-	 *
-	 * The block directory file isn't loaded on the frontend, so this is only needed for site admins who can open
-	 * the pattern in the "real" wp-admin editor.
-	 */
-	public function disable_block_directory() {
-		if ( is_admin() && get_post_type() === $this->post_type ) {
-			remove_action( 'enqueue_block_editor_assets', 'wp_enqueue_editor_block_directory_assets' );
-			remove_action( 'enqueue_block_editor_assets', 'gutenberg_enqueue_block_editor_assets_block_directory' );
-		}
-	}
 
 	/**
 	 * Filter the collection parameters:
-	 * - set a new default for per_page.
-	 * - add a new parameter, `author_name`, for a user's nicename slug.
-	 * - add a new parameter to filter between curated, community, and all patterns.
+	 * - add a new parameter, `product-type`, for a parent and child.
+	 * - add a new parameter, `type`, to filter free and pro..
 	 *
 	 * @param array $query_params JSON Schema-formatted collection parameters.
 	 * @return array Filtered parameters.
 	 */
 	public function filter_patterns_collection_params( $query_params ) {
-
-		$query_params['author_name'] = array(
-			'description'       => __( 'Limit result set to patterns by a single author.', 'patterns-store' ),
-			'type'              => 'string',
-			'validate_callback' => function( $value ) {
-				$user = get_user_by( 'slug', $value );
-				return (bool) $user;
-			},
-		);
 
 		$query_params['product-type'] = array(
 			'description' => __( 'Top-level parent post acts as a "Pattern Kit" and their children acts as "Patterns"', 'patterns-store' ),
@@ -843,7 +781,6 @@ class Patterns_Store_Include {
 			unset( $response->data['modified'] );
 			unset( $response->data['modified_gmt'] );
 			unset( $response->data['type'] );
-			unset( $response->data['author'] );
 
 			foreach ( $response->get_links() as $key => $val ) {
 				$response->remove_link( $key );
@@ -925,11 +862,8 @@ class Patterns_Store_Include {
 				}
 			}
 		}
-
 		return $response;
 	}
-
-
 }
 
 

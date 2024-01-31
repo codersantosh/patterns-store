@@ -60,6 +60,9 @@ class Patterns_Store_Public {
 	 * @since    1.0.0
 	 */
 	public function enqueue_public_resources() {
+		/* Atomic CSS */
+		wp_enqueue_style( 'atomic' );
+
 		$version = $this->version;
 
 		wp_enqueue_style( $this->plugin_name, PATTERNS_STORE_URL . 'build/public/public.css', array( 'wp-components' ), $version );

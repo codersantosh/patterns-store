@@ -127,17 +127,31 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 
 			$args = array(
 				'download_id' => $download_id,
-				'price'       => true,
-				'price_id'    => isset( $args['price_id'] ) ? $args['price_id'] : false,
-				'direct'      => true,
+				'price'       => false,
 			);
+			if ( ! $this->get_settings()['products']['disableDirect'] ) {
+				$args['direct'] = 'true';
+			}
 			if ( $price_id ) {
 				$args['price_id'] = $price_id;
 			}
 
-			return edd_get_purchase_link( $args );
+			return edd_get_purchase_link( apply_filters( 'patterns_store_get_purchase_link', $args ) );
 		}
 
+		/**
+		 * Get formatted price
+		 *
+		 * @since 1.0.0
+		 * @access public
+		 *
+		 * @param int $price price.
+		 * @return string Price with currency.
+		 */
+		public function get_formatted_price( $price ) {
+
+			return html_entity_decode( edd_currency_filter( '' ) ) . edd_format_amount( $price );
+		}
 
 		/**
 		 * Prepares a single item output for response.
@@ -172,7 +186,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 			$filter_licenses     = array();
 			$filter_recurring    = array();
 
-			/* Pricing filters */
+			/* Pricing filters columns */
 			$pricing_filter = array();
 
 			$variable_price = $item->prices;
@@ -184,6 +198,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 					$pricing_filter[ $idx ]['pricing-html'] = $this->get_purchase_link( $item->ID, $key );
 
 					$pricing_filter[ $idx ]['product-type'] = $product_type;
+					$pricing_filter[ $idx ]['price']        = $this->get_formatted_price( $variable['amount'] );
 
 					$activation_limit                  = isset( $variable['pwp_activation_limit'] ) ? $variable['pwp_activation_limit'] : 0;
 					$pricing_filter[ $idx ]['license'] = absint( $activation_limit );
@@ -209,6 +224,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 						if ( ! $pattern_kit_variable_price ) {
 							$pricing_filter[ $idx ]['pricing-html'] = $this->get_purchase_link( $pattern_kit_item->ID );
 							$pricing_filter[ $idx ]['product-type'] = 'pattern-kit';
+							$pricing_filter[ $idx ]['price']        = $this->get_formatted_price( $pattern_kit_item->price );
 
 							$idx++;
 
@@ -217,6 +233,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 								$pricing_filter[ $idx ]['pricing-html'] = $this->get_purchase_link( $pattern_kit_item->ID, $key );
 
 								$pricing_filter[ $idx ]['product-type'] = 'pattern-kit';
+								$pricing_filter[ $idx ]['price']        = $this->get_formatted_price( $variable['amount'] );
 
 								$activation_limit                  = isset( $variable['pwp_activation_limit'] ) ? $variable['pwp_activation_limit'] : 0;
 								$pricing_filter[ $idx ]['license'] = absint( $activation_limit );
@@ -234,8 +251,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 					$filter_product_type[] = 'pattern-kit';
 				}
 
-					/* All  pattern plan*/
-
+				/* All pattern plan*/
 				if ( $all_access ) {
 					$all_access_item = edd_get_download( $all_access );
 
@@ -246,6 +262,8 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 						if ( ! $pattern_kit_variable_price ) {
 							$pricing_filter[ $idx ]['pricing-html'] = $this->get_purchase_link( $all_access_item->ID );
 							$pricing_filter[ $idx ]['product-type'] = 'all-access';
+							$pricing_filter[ $idx ]['price']        = $this->get_formatted_price( $all_access_item->price );
+
 							$idx++;
 
 						} else {
@@ -253,6 +271,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 								$pricing_filter[ $idx ]['pricing-html'] = $this->get_purchase_link( $all_access_item->ID, $key );
 
 								$pricing_filter[ $idx ]['product-type'] = 'all-access';
+								$pricing_filter[ $idx ]['price']        = $this->get_formatted_price( $variable['amount'] );
 
 								$activation_limit                  = isset( $variable['pwp_activation_limit'] ) ? $variable['pwp_activation_limit'] : 0;
 								$pricing_filter[ $idx ]['license'] = absint( $activation_limit );
@@ -271,8 +290,8 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 
 				/* Main product */
 				$pricing_filter[ $idx ]['pricing-html'] = $this->get_purchase_link( $item->ID );
-
 				$pricing_filter[ $idx ]['product-type'] = $product_type;
+				$pricing_filter[ $idx ]['price']        = $this->get_formatted_price( $item->price );
 
 				/* Pattern Kit */
 				if ( 'pattern' === $product_type ) {
@@ -285,15 +304,14 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 						$idx++;
 						$pricing_filter[ $idx ]['pricing-html'] = $this->get_purchase_link( $pattern_kit_item->ID );
 						$pricing_filter[ $idx ]['product-type'] = 'pattern-kit';
+						$pricing_filter[ $idx ]['price']        = $this->get_formatted_price( $pattern_kit_item->price );
 
 					}
 				} else {
 					$filter_product_type[] = 'pattern-kit';
-
 				}
 
 				/* All  pattern plan*/
-
 				if ( $all_access ) {
 					$all_access_item = edd_get_download( $all_access );
 
@@ -303,13 +321,13 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 						$idx++;
 						$pricing_filter[ $idx ]['pricing-html'] = $this->get_purchase_link( $all_access_item->ID );
 						$pricing_filter[ $idx ]['product-type'] = 'all-access';
+						$pricing_filter[ $idx ]['price']        = $this->get_formatted_price( $all_access_item->price );
 
 					}
 				}
 			}
 
 			/* Filter data */
-
 			if ( $filter_recurring ) {
 				$filter_recurring = array_values( array_unique( $filter_recurring ) );
 
@@ -338,6 +356,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 			 */
 			return apply_filters( "rest_prepare_{$this->type}", $response, $item, $request );
 		}
+
 		/**
 		 * Retrieves the item's schema, conforming to JSON Schema.
 		 *
@@ -353,20 +372,8 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 				'type'       => 'object',
 				// Base properties for every Item.
 				'properties' => array(
-					'title'             => array(
-						'description' => __( 'Main title', 'patterns-store' ),
-						'type'        => array( 'string' ),
-						'context'     => array( 'view', 'edit' ),
-						'readonly'    => true,
-					),
-					'sub-title'         => array(
-						'description' => __( 'Sub title', 'patterns-store' ),
-						'type'        => array( 'string' ),
-						'context'     => array( 'view', 'edit' ),
-						'readonly'    => true,
-					),
-					'product-type-tabs' => array(
-						'description' => __( 'Includes mainly Pattern, Pattern Kits and All Access Tab', 'patterns-store' ),
+					'initial'              => array(
+						'description' => __( 'Initial product details which request for the pricing.', 'patterns-store' ),
 						'type'        => 'array',
 						'context'     => array( 'view', 'edit' ),
 						'readonly'    => true,
@@ -374,100 +381,78 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 							'type'       => 'object',
 							'properties' => array(
 								'properties' => array(
-									'id'    => array(
-										'description' => __( 'Tab id', 'patterns-store' ),
-										'type'        => 'string',
-										'context'     => array( 'view', 'edit' ),
-									),
-									'title' => array(
-										'description' => __( 'Tab title', 'patterns-store' ),
+									'product-type' => array(
+										'description' => __( 'Product type.', 'patterns-store' ),
 										'type'        => 'string',
 										'context'     => array( 'view', 'edit' ),
 									),
 								),
 							),
 						),
-
 					),
-					'recurring-tabs'    => array(
-						'description' => __( 'Includes recurring period supported by EDD eg Weekly, Yearly for non-recurring Lifetime.', 'patterns-store' ),
+					'filter'               => array(
+						'description' => __( 'Pricing column with the filter data and checkout html.', 'patterns-store' ),
 						'type'        => 'array',
 						'context'     => array( 'view', 'edit' ),
 						'readonly'    => true,
 						'items'       => array(
 							'type'       => 'object',
 							'properties' => array(
-								'id'    => array(
-									'description' => __( 'Tab id', 'patterns-store' ),
-									'type'        => 'string',
-									'context'     => array( 'view', 'edit' ),
-								),
-								'title' => array(
-									'description' => __( 'Tab title', 'patterns-store' ),
-									'type'        => 'string',
-									'context'     => array( 'view', 'edit' ),
-								),
-							),
-						),
-
-					),
-					'pricing'           => array(
-						'description' => __( 'Pricing plan for product type tabs and recurring tab.', 'patterns-store' ),
-						'type'        => 'array',
-						'context'     => array( 'view', 'edit' ),
-						'readonly'    => true,
-						'items'       => array(
-							'type'       => 'object',
-							'properties' => array(
-								'product-type'      => array(
-									'description' => __( 'Tab id of product type', 'patterns-store' ),
-									'type'        => 'string',
-									'context'     => array( 'view', 'edit' ),
-								),
-								'recurring-type'    => array(
-									'description' => __( 'Tab id of recurring', 'patterns-store' ),
-									'type'        => 'string',
-									'context'     => array( 'view', 'edit' ),
-								),
-								'title'             => array(
-									'description' => __( 'Tab title', 'patterns-store' ),
-									'type'        => 'string',
-									'context'     => array( 'view', 'edit' ),
-								),
-								'plan-title'        => array(
-									'description' => __( 'Plan title', 'patterns-store' ),
-									'type'        => 'string',
-									'context'     => array( 'view', 'edit' ),
-								),
-								'sub-title'         => array(
-									'description' => __( 'Sub title', 'patterns-store' ),
-									'type'        => 'string',
-									'context'     => array( 'view', 'edit' ),
-								),
-								'pricing-html'      => array(
+								'pricing-html' => array(
 									'description' => __( 'Pricing HTML.', 'patterns-store' ),
 									'type'        => 'string',
 									'context'     => array( 'view', 'edit' ),
 								),
-								'pricing-main-desc' => array(
-									'description' => __( 'Pricing main description.', 'patterns-store' ),
-									'type'        => 'array',
-									'items'       => array(
-										'type' => 'string',
-									),
+								'product-type' => array(
+									'description' => __( 'Product type.', 'patterns-store' ),
+									'type'        => 'string',
 									'context'     => array( 'view', 'edit' ),
 								),
-								'pricing-sub-desc'  => array(
-									'description' => __( 'Pricing sub description.', 'patterns-store' ),
-									'type'        => 'array',
-									'items'       => array(
-										'type' => 'string',
-									),
+								'price'        => array(
+									'description' => __( 'Product price.', 'patterns-store' ),
+									'type'        => 'string',
 									'context'     => array( 'view', 'edit' ),
 								),
+								'license'      => array(
+									'description' => __( 'Product activation limit.', 'patterns-store' ),
+									'type'        => 'string',
+									'context'     => array( 'view', 'edit' ),
+								),
+								'recurring'    => array(
+									'description' => __( 'Product recurring.', 'patterns-store' ),
+									'type'        => 'string',
+									'context'     => array( 'view', 'edit' ),
+								),
+
 							),
 						),
-
+					),
+					'filter_product_types' => array(
+						'description' => __( 'Available products for filtering.', 'patterns-store' ),
+						'type'        => 'array',
+						'context'     => array( 'view', 'edit' ),
+						'readonly'    => true,
+						'items'       => array(
+							'type' => 'string',
+						),
+					),
+					'filter_licenses'      => array(
+						'description' => __( 'Available license for filtering.', 'patterns-store' ),
+						'type'        => 'array',
+						'context'     => array( 'view', 'edit' ),
+						'readonly'    => true,
+						'items'       => array(
+							'type' => 'string',
+						),
+					),
+					'filter_recurring'     => array(
+						'description' => __( 'Available recurring period for filtering.', 'patterns-store' ),
+						'type'        => 'array',
+						'context'     => array( 'view', 'edit' ),
+						'readonly'    => true,
+						'items'       => array(
+							'type' => 'string',
+						),
 					),
 
 				),
@@ -478,7 +463,6 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 			 *
 			 * @param array $schema Item schema data.
 			 */
-
 			$schema = apply_filters( "rest_{$this->type}_item_schema", $schema );
 
 			$this->schema = $schema;

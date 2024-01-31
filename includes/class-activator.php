@@ -36,5 +36,4 @@ class Patterns_Store_Activator {
 	public static function activate() {
 		patterns_store_table_sites()->create_table();
 	}
-
 }

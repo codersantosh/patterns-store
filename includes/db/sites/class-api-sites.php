@@ -676,7 +676,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 			$schema        = $this->get_item_schema();
 
 			/*
-			the id.
+			The id.
 			For update
 			*/
 			if ( isset( $request['id'] ) && $request['id'] ) {

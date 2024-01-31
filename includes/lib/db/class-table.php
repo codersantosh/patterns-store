@@ -5,12 +5,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Atomic_WordPress_Custom_Table_And_Query
+ * Atomic_WP_Custom_Table_And_Query
  *
  * This class is for interacting with database tables
  *
- * @package Atomic WordPress Custom Table and Query
- * @subpackage Atomic_WordPress_Custom_Table
+ * @package Atomic WP Custom Table and Query
+ * @subpackage Atomic_WP_Custom_Table
  * @since 1.0.0
  */
 
@@ -26,8 +26,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * This class could be used as a base for creating custom database tables in a WordPress plugin or customization.
  *
- * @package    Atomic_WordPress_Custom_Table_And_Query
- * @subpackage Atomic_WordPress_Custom_Table
+ * @package    Atomic_WP_Custom_Table_And_Query
+ * @subpackage Atomic_WP_Custom_Table
  * @author     codersantosh <codersantosh@gmail.com>
  */
 abstract class AT_TABLE {

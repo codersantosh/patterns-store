@@ -22,7 +22,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @subpackage Patterns_Store/includes
  * @author     codersantosh <codersantosh@gmail.com>
  */
-
 if ( ! class_exists( 'Patterns_Store_Maintenance' ) ) :
 
 	/**

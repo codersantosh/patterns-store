@@ -151,7 +151,8 @@ const PricingContent = ({ checkoutData }) => {
 								{currentProductInfo && currentProductInfo.subtitle ? (
 									<AtrcWord tag='h4'>{currentProductInfo.subtitle}</AtrcWord>
 								) : null}
-
+								{item.price ? <AtrcWord tag='h4'>{item.price}</AtrcWord> : null}
+								{console.log(item)}
 								<AtrcWrap
 									className='popup'
 									dangerouslySetInnerHTML={{
@@ -160,22 +161,22 @@ const PricingContent = ({ checkoutData }) => {
 								/>
 								{currentLicenseInfo && currentLicenseInfo.desc ? (
 									<AtrcUl>
-										{currentLicenseInfo.desc.map((item) => (
-											<AtrcLi>{item}</AtrcLi>
+										{currentLicenseInfo.desc.map((itm) => (
+											<AtrcLi>{itm}</AtrcLi>
 										))}
 									</AtrcUl>
 								) : null}
 								{currentRecurringInfo && currentRecurringInfo.desc ? (
 									<AtrcUl>
-										{currentRecurringInfo.desc.map((item) => (
-											<AtrcLi>{item}</AtrcLi>
+										{currentRecurringInfo.desc.map((itm) => (
+											<AtrcLi>{itm}</AtrcLi>
 										))}
 									</AtrcUl>
 								) : null}
 								{currentProductInfo && currentProductInfo.desc ? (
 									<AtrcUl>
-										{currentProductInfo.desc.map((item) => (
-											<AtrcLi>{item}</AtrcLi>
+										{currentProductInfo.desc.map((itm) => (
+											<AtrcLi>{itm}</AtrcLi>
 										))}
 									</AtrcUl>
 								) : null}

@@ -84,3 +84,7 @@ Thank you for choosing WordPress Pattern Marketplace!
 6. **Add required plugin**
    - must add WordPress plugin same as a slug on WordPress dot org.
    - it is just for information in single pattern page for now.
+
+<!-- TODO -->
+
+- patterns_store_has_pattern_access

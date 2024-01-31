@@ -5,12 +5,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Atomic_WordPress_Custom_Table_Query
+ * Atomic_WP_Custom_Table_Query
  *
  * This class is for interacting with database query
  *
- * @package Atomic WordPress Custom Table and Query
- * @subpackage Atomic_WordPress_Custom_Table_Query
+ * @package Atomic WP Custom Table and Query
+ * @subpackage Atomic_WP_Custom_Table_Query
  * @since 1.0.0
  */
 
@@ -22,8 +22,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Extend this class and  define query_var_defaults, extra parse and where queries specific to the specific table query,
  * This class AT_QUERY does the real work
  *
- * @package    Atomic_WordPress_Custom_Table_And_Query
- * @subpackage Atomic_WordPress_Custom_Table_Query
+ * @package    Atomic_WP_Custom_Table_And_Query
+ * @subpackage Atomic_WP_Custom_Table_Query
  * @author     codersantosh <codersantosh@gmail.com>
  */
 abstract class AT_QUERY {

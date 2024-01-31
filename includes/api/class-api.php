@@ -98,7 +98,7 @@ if ( ! class_exists( 'Patterns_Store_Api' ) ) {
 
 			return array(
 				'id'   => 0,
-				'name' => __( 'Not Found!!!', 'atomic-builder-gutenberg-blocks-pro' ),
+				'name' => __( 'Not Found!!!', 'patterns-store' ),
 				'slug' => '',
 				'img'  => esc_url( get_avatar_url( 0, array( 'size' => 32 ) ) ),
 			);

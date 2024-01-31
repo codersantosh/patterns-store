@@ -3,9 +3,7 @@
  * Reusable functions.
  *
  * @package Patterns_Store
- *
  * @since 1.0.0
- *
  * @author     codersantosh <codersantosh@gmail.com>
  */
 
@@ -22,12 +20,12 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 	function patterns_store_default_options() {
 		$default_options = array(
 			'products'    => array(
-				'disableKits'   => false,
-				'disableRename' => false,
-				'allAccess'     => 0,
-				'excluded'      => array(),
+				'disableKits'   => false, /* disable pattern kits and sell only patterns */
+				'disableRename' => false, /* disable renaming downloads to pattern */
+				'allAccess'     => 0, /* All access product id, will be excluded from the rest api too */
+				'excluded'      => array(), /*  Exclude from rest api */
 				'eddSlug'       => defined( 'EDD_SLUG' ) ? EDD_SLUG : 'downloads',
-				'disableDirect' => false,
+				'disableDirect' => false, /* Disable direct checkput */
 			),
 			'pricing'     => array(
 				'template'       => 0,
@@ -131,9 +129,7 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 						),
 					),
 				),
-
 			),
-
 			'maintenance' => array(
 				'active'   => false,
 				'access'   => 'admin',
@@ -149,6 +145,7 @@ endif;
 if ( ! function_exists( 'patterns_store_get_options' ) ) :
 	/**
 	 * Get the Plugin Saved Options.
+	 * Recommended to use static variable for caching.
 	 *
 	 * @since 1.0.0
 	 *
@@ -178,7 +175,7 @@ endif;
 
 if ( ! function_exists( 'patterns_store_update_options' ) ) :
 	/**
-	 * Get the Plugin Saved Options.
+	 * Update the Plugin Options.
 	 *
 	 * @since 1.0.0
 	 *
@@ -203,8 +200,7 @@ endif;
 if ( ! function_exists( 'patterns_store_file_system' ) ) {
 	/**
 	 *
-	 *
-	 * Get user roles with post edit access.
+	 * WordPress file system wrapper
 	 *
 	 * @since 1.0.0
 	 *
@@ -261,28 +257,30 @@ if ( ! function_exists( 'patterns_store_enqueue_parse_changelog' ) ) {
 		}
 
 		return wp_kses_post( $changelog );
-
 	}
 }
 
-/**
- * Process post content, replacing broken encoding & removing refs.
- *
- * Some image URLs have &s, which are double-encoded and sanitized to become malformed,
- * for example, `https://img.rawpixel.com/s3fs-private/rawpixel_images/website_content/a010-markuss-0964.jpg?w=1200\u0026amp;h=1200\u0026amp;fit=clip\u0026amp;crop=default\u0026amp;dpr=1\u0026amp;q=75\u0026amp;vib=3\u0026amp;con=3\u0026amp;usm=15\u0026amp;cs=srgb\u0026amp;bg=F4F4F3\u0026amp;ixlib=js-2.2.1\u0026amp;s=7d494bd5db8acc2a34321c15ed18ace5`.
- *
- * @param string $content The raw post content.
- *
- * @return string
- */
-function patterns_store_decode_pattern_content( $content ) {
-	// Sometimes the initial `\` is missing, so look for both versions.
-	$content = str_replace( array( '\u0026amp;', 'u0026amp;' ), '&', $content );
-	// Remove `ref` from all content.
-	$content = preg_replace( '/"ref":\d+,?/', '', $content );
-	return $content;
-}
 
+if ( ! function_exists( 'patterns_store_decode_pattern_content' ) ) {
+
+	/**
+	 * Process post content, replacing broken encoding & removing refs.
+	 *
+	 * Some image URLs have &s, which are double-encoded and sanitized to become malformed,
+	 * for example, `https://img.rawpixel.com/s3fs-private/rawpixel_images/website_content/a010-markuss-0964.jpg?w=1200\u0026amp;h=1200\u0026amp;fit=clip\u0026amp;crop=default\u0026amp;dpr=1\u0026amp;q=75\u0026amp;vib=3\u0026amp;con=3\u0026amp;usm=15\u0026amp;cs=srgb\u0026amp;bg=F4F4F3\u0026amp;ixlib=js-2.2.1\u0026amp;s=7d494bd5db8acc2a34321c15ed18ace5`.
+	 *
+	 * @param string $content The raw post content.
+	 *
+	 * @return string
+	 */
+	function patterns_store_decode_pattern_content( $content ) {
+		// Sometimes the initial `\` is missing, so look for both versions.
+		$content = str_replace( array( '\u0026amp;', 'u0026amp;' ), '&', $content );
+		// Remove `ref` from all content.
+		$content = preg_replace( '/"ref":\d+,?/', '', $content );
+		return $content;
+	}
+}
 
 if ( ! function_exists( 'patterns_store_has_pattern_access' ) ) {
 	/**

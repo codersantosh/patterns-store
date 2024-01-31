@@ -368,4 +368,47 @@ class Patterns_Store_Admin {
 			)
 		);
 	}
+
+	/**
+	 * Given a post ID, parse out the block types and update the `pwp_contains_block_types` meta field.
+	 *
+	 * @param int $post_id Pattern ID.
+	 */
+	public function update_contains_block_types_meta( $post_id ) {
+		$pattern    = get_post( $post_id );
+		$blocks     = parse_blocks( $pattern->post_content );
+		$all_blocks = _flatten_blocks( $blocks );
+
+		// Get the list of block names and convert it to a single string.
+		$block_names = wp_list_pluck( $all_blocks, 'blockName' );
+		$block_names = array_filter( $block_names ); // Filter out null values (extra line breaks).
+		$block_names = array_unique( $block_names );
+		sort( $block_names );
+		$used_blocks = implode( ',', $block_names );
+
+		update_post_meta( $post_id, 'pwp_contains_block_types', $used_blocks );
+	}
+
+	/**
+	 * Enqueue scripts for the block editor.
+	 *
+	 * @throws Error If the build files don't exist.
+	 */
+	public function block_editor_assets() {
+		/* TODO */
+	}
+
+	
+	/**
+	 * Disable the block directory in wp-admin for patterns.
+	 *
+	 * The block directory file isn't loaded on the frontend, so this is only needed for site admins who can open
+	 * the pattern in the "real" wp-admin editor.
+	 */
+	public function disable_block_directory() {
+		if ( is_admin() && get_post_type() === $this->post_type ) {
+			remove_action( 'enqueue_block_editor_assets', 'wp_enqueue_editor_block_directory_assets' );
+			remove_action( 'enqueue_block_editor_assets', 'gutenberg_enqueue_block_editor_assets_block_directory' );
+		}
+	}
 }

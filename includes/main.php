@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @since      1.0.0
  *
  * @package    Patterns_Store
- * @subpackage Patterns_Store/includes
+ * @subpackage Patterns_Store/main
  */
 
 /**
@@ -27,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @since      1.0.0
  * @package    Patterns_Store
- * @subpackage Patterns_Store/includes
+ * @subpackage Patterns_Store/main
  * @author     codersantosh <codersantosh@gmail.com>
  */
 class Patterns_Store {
@@ -78,7 +78,6 @@ class Patterns_Store {
 		$this->define_include_hooks();
 		$this->define_admin_hooks();
 		$this->define_public_hooks();
-
 	}
 
 	/**
@@ -101,10 +100,7 @@ class Patterns_Store {
 		/* Library */
 		require_once PATTERNS_STORE_PATH . 'includes/lib/index.php';
 
-		/**
-		 * API
-		 * side of the site.
-		 */
+		/* API */
 		require_once PATTERNS_STORE_PATH . 'includes/api/index.php';
 
 		/* Sites */
@@ -201,17 +197,8 @@ class Patterns_Store {
 		$this->loader->add_filter( 'edd_get_download_button_behavior', $plugin_include, 'update_to_direct' );
 		$this->loader->add_action( 'edd_download_price_option_row', $plugin_include, 'add_activation_limit', 800, 3 );
 
-		/* Add meta 'pwp_contains_block_types' on post update for the post type only*/
-		$this->loader->add_action( 'save_post_' . $plugin_include->post_type, $plugin_include, 'update_contains_block_types_meta' );
-
-		/* Add block editor assets */
-		$this->loader->add_action( 'enqueue_block_editor_assets', $plugin_include, 'block_editor_assets' );
-
 		/* Removed blocks that are not allowed for creating patterns */
 		$this->loader->add_filter( 'allowed_block_types_all', $plugin_include, 'remove_disallowed_blocks', 10, 3 );
-
-		/* disable_block_directory for this post */
-		$this->loader->add_action( 'enqueue_block_editor_assets', $plugin_include, 'disable_block_directory', 0 );
 
 		/* Rest filter for this post type */
 		$this->loader->add_filter( 'rest_' . $plugin_include->post_type . '_collection_params', $plugin_include, 'filter_patterns_collection_params' );
@@ -220,9 +207,6 @@ class Patterns_Store {
 
 		/* Solution for this https://github.com/codersantosh/wp-react-plugin-boilerplate/issues/8 */
 		$this->loader->add_action( 'register_setting', $plugin_include, 'fix_schema', 10, 3 );
-
-		/* Add assets to public/may be we can add block and replace this TODO */
-		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_include, 'block_public_assets' );
 
 	}
 
@@ -243,6 +227,15 @@ class Patterns_Store {
 		/*Register Settings*/
 		$this->loader->add_action( 'rest_api_init', $plugin_admin, 'register_settings' );
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'register_settings' );
+
+		/* Add meta 'pwp_contains_block_types' on post update for the post type only*/
+		$this->loader->add_action( 'save_post_' . patterns_store_include()->post_type, $plugin_admin, 'update_contains_block_types_meta' );
+
+		/* Add block editor assets */
+		$this->loader->add_action( 'enqueue_block_editor_assets', $plugin_admin, 'block_editor_assets' );
+
+		/* disable_block_directory for this post */
+		$this->loader->add_action( 'enqueue_block_editor_assets', $plugin_admin, 'disable_block_directory', 0 );
 
 	}
 
