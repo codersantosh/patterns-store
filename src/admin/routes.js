@@ -60,6 +60,7 @@ const AdminRoutes = () => {
 					path='/pricing/*'
 					element={<InitPricing />}
 				/>
+
 				<AtrcRoute
 					exact
 					path='/sites/*'

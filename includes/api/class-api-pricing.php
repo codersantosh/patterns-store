@@ -129,7 +129,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 				'download_id' => $download_id,
 				'price'       => false,
 			);
-			if ( ! $this->get_settings()['products']['disableDirect'] ) {
+			if ( ! patterns_store_include()->get_settings()['products']['offDirect'] ) {
 				$args['direct'] = 'true';
 			}
 			if ( $price_id ) {

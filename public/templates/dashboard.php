@@ -1,53 +1,89 @@
 <?php
-do_action( 'patterns_store_before_dashboard' );
-$action       = ! empty( $_GET['action'] ) ? $_GET['action'] : 'dashboard';
-$home         = get_bloginfo( 'url' );
-$current_user = wp_get_current_user();
-$author_id    = $current_user->ID;
-$author_email = $current_user->user_email;
-?>
-<div class="tb-account">
-	<div class="tb-account__content">
-		<div class="tb-dashboard__container">
-				<div class="tb-dashboard__sidebar">
-					<div class="tb-account__profile">
-						<div class="tb-account__pic">
-							<?php
-							$avatar_args['class'] = 'img-circle';
-							$avatar_size          = 40;
-							echo get_avatar( $author_email, $avatar_size, '', '', $avatar_args );
-							?>
-						</div>
-						<div class="tb-account__info">
-							<h5><?php echo ucfirst( esc_html( $current_user->display_name ) ); ?></h5>
-							<p><?php echo esc_html( $author_email ); ?></p>
-						</div>
-					</div>
+/**
+ * Dashboard template
+ *
+ * @package    Patterns_Store
+ * @subpackage Patterns_Store/Dashboard
+ * @author codersantosh <codersantosh@gmail.com>
+ * @since      1.0.0
+ * @version    1.0.0
+ */
 
-					<div class="tb-account__nav">
-						<h6 class="tb-sub-heading"> <?php echo esc_html__( 'Navigations', 'patterns-store' ); ?></h6>
-						<ul class="tb-list">
+$dashboard_settings = patterns_store_include()->get_settings()['dashboard'];
+
+do_action( 'patterns_store_before_dashboard' );
+/* phpcs:ignore */
+$dashboard_action = ! empty( $_GET['action'] ) ? esc_attr($_GET['action']) : 'dashboard';
+$home             = get_bloginfo( 'url' );
+$pwp_current_user = wp_get_current_user();
+$author_id        = $pwp_current_user->ID;
+$author_email     = $pwp_current_user->user_email;
+?>
+<div class="pwp-account">
+	<div class="pwp-account__content">
+		<div class="pwp-dashboard__container">
+				<div class="pwp-dashboard__sidebar">
+					<?php
+					if ( $dashboard_settings['onAvatar'] ) {
+						?>
+						<div class="pwp-account__profile">
+							<div class="pwp-account__pic">
+								<?php
+								$avatar_args['class'] = 'img-circle';
+								$avatar_size          = 40;
+								echo get_avatar( $author_email, $avatar_size, '', '', $avatar_args );
+								?>
+							</div>
+							<div class="pwp-account__info">
+								<h5><?php echo esc_html( $pwp_current_user->display_name ); ?></h5>
+								<p><?php echo esc_html( $author_email ); ?></p>
+							</div>
+						</div>
+						<?php
+					}
+					?>
+					<div class="pwp-account__nav">
+						<?php
+						if ( $dashboard_settings['menuHeading'] ) {
+							?>
+							<h6 class="pwp-sub-heading"> <?php echo esc_html( $dashboard_settings['menuHeading'] ); ?></h6>
 							<?php
-							$menu_items = patterns_store_dashboard_build_menu();
-							foreach ( $menu_items as $item => $value ) {
-								if ( $action == $value['action'] ) {
+						}
+						if ( $dashboard_settings['pages'] ) {
+							?>
+							<ul class="pwp-list">
+							<?php
+							$menu_items = $dashboard_settings['pages'];
+							foreach ( $menu_items as $key => $item ) {
+								if ( ! $item['on'] ) {
+									continue;
+								}
+
+								if ( $dashboard_action == $item['slug'] ) {
 									$class = 'active';
 								} else {
 									$class = '';
 								}
 								?>
-								<li class="<?php echo $value['action'] . ' ' . $class; ?>">
-									<a href="<?php echo add_query_arg( 'action', $value['action'], get_permalink() ); ?>">
-										<?php echo $value['name']; ?>
+								<li class="<?php echo esc_attr( $item['slug'] . ' ' . $class ); ?>">
+									<a href="<?php echo esc_url( add_query_arg( 'action', $item['slug'], get_permalink() ) ); ?>">
+										<?php echo esc_html( $item['menu'] ); ?>
 									</a>
 								</li>
 								<?php
 							}
+							if ( $dashboard_settings['logout']['on'] ) {
+								?>
+								<li class="pwp-dashboard-logout">
+									<a href="<?php echo esc_url( wp_logout_url( home_url() ) ); ?>"><?php echo esc_html( $dashboard_settings['logout']['menu'] ); ?></a>
+								</li>
+								<?php
+							}
 							?>
-							<li class="tb-dashboard-logout">
-								<a href="<?php echo wp_logout_url( home_url() ); ?>"><?php echo esc_html__( 'Logout', 'patterns-store' ); ?></a>
-							</li>
 						</ul>
+							<?php
+						}
+						?>
 					</div>
 					<?php
 					$facebook  = get_the_author_meta( 'facebook', $author_id );
@@ -62,14 +98,16 @@ $author_email = $current_user->user_email;
 							'fab fa-linkedin-in' => ( $linkedin ) ? $linkedin : '',
 						);
 						?>
-					<div class="tb-social__network">
-						<h6 class="tb-sub-heading"> <?php echo esc_html__( 'Get In Touch With Us', 'patterns-store' ); ?></h6>
-						<ul class="tb-list tb-social__links">
+					<div class="pwp-social__network">
+						<h6 class="pwp-sub-heading"> <?php echo esc_html__( 'Get In Touch With Us', 'patterns-store' ); ?></h6>
+						<ul class="pwp-list pwp-social__links">
 							<?php
 							foreach ( $author_social_sites as $icon => $url ) :
 								if ( $url ) :
 									?>
-									<li><a href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener noreferrer nofollow"><i class="<?php echo $icon; ?>"></i></a></li>
+									<li>
+										<a href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener noreferrer nofollow"><i class="<?php echo $icon; ?>"></i></a>
+								</li>
 									<?php
 								endif;
 							endforeach;
@@ -78,29 +116,36 @@ $author_email = $current_user->user_email;
 					</div>
 					<?php endif; ?>
 				</div>
-				<div class="tb-dashboard__content">
+				<div class="pwp-dashboard__content">
 
-					<div class="tb-dashboard__top_header">
-							<div class="tb-dashboard__notification" style="display: none">
-								<div class="tb-dashboard__notification_item">
+					<div class="pwp-dashboard__top_header">
+							<div class="pwp-dashboard__notification" style="display: none">
+								<div class="pwp-dashboard__notification_item">
 									<a href="#">
 										<i class="far fa-bell"></i>
-										<span class="tb-dashboard__notify">1</span>
+										<span class="pwp-dashboard__notify">1</span>
 									</a>
 								</div>
 							</div>
-							<a href="<?php echo esc_url( site_url() ); ?>" class="tb-dashboard__logo">
-								<div class="tb-dashboard__logo_thumb">
-									<img src="<?php echo PATTERNS_STORE_URL . 'assets/templateberg-logo.png'; ?>" alt="Templateberg">
-								</div>
-								<span class="tb-dashboard__site_title"><?php echo esc_html__( 'Back To Home', 'patterns-store' ); ?></span>
+							<a href="<?php echo esc_url( site_url() ); ?>" class="pwp-dashboard__logo">
+								<?php
+								$logo_url = wp_get_attachment_url( get_theme_mod( 'custom_logo' ) );
+								if ( has_custom_logo() ) {
+									?>
+									<div class="pwp-dashboard__logo_thumb">
+										<?php the_custom_logo(); ?>
+									</div>
+									<?php
+								}
+								?>
+								<span class="pwp-dashboard__site_title"><?php echo esc_html__( 'Back To Home', 'patterns-store' ); ?></span>
 							</a>
 
 					</div>
 
-					<div class="tb-content__dashboard">
+					<div class="pwp-content__dashboard">
 						<div>
-							<span class="tb-dashboard__btn"><i class="fas fa-bars"></i></span>
+							<span class="pwp-dashboard__btn"><i class="fas fa-bars"></i></span>
 						</div>
 						<?php
 						 echo patterns_store_dashboard_build_page_content();
@@ -117,9 +162,9 @@ $author_email = $current_user->user_email;
 			function mobileMenu() {
 				if ($(window).width() < 767) {
 
-					$(document).on("click",".tb-dashboard__btn",function() {
-						$('.tb-dashboard__container').toggleClass('tb-show-sidebar');
-						$('body').toggleClass('tb-overflow');                    
+					$(document).on("click",".pwp-dashboard__btn",function() {
+						$('.pwp-dashboard__container').toggleClass('pwp-show-sidebar');
+						$('body').toggleClass('pwp-overflow');                    
 					});
 				}
 			}

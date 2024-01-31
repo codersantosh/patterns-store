@@ -11,6 +11,6 @@ if ( isset( $_GET['payment'] ) ) {
 	$args['payment'] = $_GET['payment'];
 	$title          .= ' from Payment ' . esc_html( $_GET['payment'] );
 }
-echo '<h2 class="tb-main__heading">' . $title . '</h2>';
+echo '<h2 class="pwp-main__heading">' . $title . '</h2>';
 
 patterns_store_author_sites( $query_args );

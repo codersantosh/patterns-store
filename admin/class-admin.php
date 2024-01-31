@@ -184,25 +184,25 @@ class Patterns_Store_Admin {
 				'products'    => array(
 					'type'       => 'object',
 					'properties' => array(
-						'disableKits'   => array(
+						'offKits'   => array(
 							'type' => 'boolean',
 						),
-						'disableRename' => array(
+						'offRename' => array(
 							'type' => 'boolean',
 						),
-						'allAccess'     => array(
+						'allAccess' => array(
 							'type' => 'integer',
 						),
-						'excluded'      => array(
+						'excluded'  => array(
 							'type'  => 'array',
 							'items' => array(
 								'type' => 'integer',
 							),
 						),
-						'eddSlug'       => array(
+						'eddSlug'   => array(
 							'type' => 'string',
 						),
-						'disableDirect' => array(
+						'offDirect' => array(
 							'type' => 'boolean',
 						),
 					),
@@ -330,11 +330,92 @@ class Patterns_Store_Admin {
 					),
 				),
 
+				/* Dashboard */
+				'dashboard'   => array(
+					'type'       => 'object',
+					'properties' => array(
+						'template'    => array(
+							'type' => 'integer',
+						),
+						'onAvatar'    => array(
+							'type' => 'boolean',
+						),
+						'menuHeading' => array(
+							'type' => 'string',
+						),
+						'pages'       => array(
+							'type'  => 'array',
+							'items' => array(
+								'type'       => 'object',
+								'properties' => array(
+									'on'     => array(
+										'type' => 'boolean',
+									),
+									'menu'   => array(
+										'type' => 'string',
+									),
+									'slug'   => array(
+										'type' => 'string',
+										'sanitize_callback' => 'sanitize_key',
+									),
+									'typeId' => array(
+										'type' => 'integer',
+									),
+								),
+							),
+						),
+						'logout'      => array(
+							'type'       => 'object',
+							'properties' => array(
+								'on'   => array(
+									'type' => 'boolean',
+								),
+								'menu' => array(
+									'type' => 'string',
+								),
+							),
+						),
+						'social'      => array(
+							'type'  => 'array',
+							'items' => array(
+								'type'       => 'object',
+								'properties' => array(
+									'on'     => array(
+										'type' => 'boolean',
+									),
+									'icon'   => array(
+										'type'       => 'object',
+										'properties' => array(
+											'id'  => array(
+												'type' => 'string',
+											),
+											'svg' => array(
+												'type' => 'string',
+											),
+										),
+									),
+									'link'   => array(
+										'type' => 'string',
+										'sanitize_callback' => 'esc_url_raw',
+									),
+									'target' => array(
+										'type' => 'string',
+										'enum' => array(
+											'',
+											'_blank',
+										),
+									),
+								),
+							),
+						),
+
+					),
+				),
 				/* Maintenance */
 				'maintenance' => array(
 					'type'       => 'object',
 					'properties' => array(
-						'active'   => array(
+						'on'       => array(
 							'type' => 'boolean',
 						),
 						'access'   => array(
@@ -343,7 +424,12 @@ class Patterns_Store_Admin {
 								'non',
 								'login',
 								'admin',
+								'roles',
 							),
+						),
+						'roles'    => array(
+							'type'  => 'array',
+							'items' => array( 'type' => 'string' ),
 						),
 						'template' => array(
 							'type' => 'integer',
@@ -398,7 +484,7 @@ class Patterns_Store_Admin {
 		/* TODO */
 	}
 
-	
+
 	/**
 	 * Disable the block directory in wp-admin for patterns.
 	 *
@@ -406,7 +492,7 @@ class Patterns_Store_Admin {
 	 * the pattern in the "real" wp-admin editor.
 	 */
 	public function disable_block_directory() {
-		if ( is_admin() && get_post_type() === $this->post_type ) {
+		if ( is_admin() && get_post_type() === patterns_store_include()->post_type ) {
 			remove_action( 'enqueue_block_editor_assets', 'wp_enqueue_editor_block_directory_assets' );
 			remove_action( 'enqueue_block_editor_assets', 'gutenberg_enqueue_block_editor_assets_block_directory' );
 		}

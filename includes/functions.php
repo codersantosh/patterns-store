@@ -20,12 +20,12 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 	function patterns_store_default_options() {
 		$default_options = array(
 			'products'    => array(
-				'disableKits'   => false, /* disable pattern kits and sell only patterns */
-				'disableRename' => false, /* disable renaming downloads to pattern */
-				'allAccess'     => 0, /* All access product id, will be excluded from the rest api too */
-				'excluded'      => array(), /*  Exclude from rest api */
-				'eddSlug'       => defined( 'EDD_SLUG' ) ? EDD_SLUG : 'downloads',
-				'disableDirect' => false, /* Disable direct checkput */
+				'offKits'   => false, /* disable pattern kits and sell only patterns */
+				'offRename' => false, /* disable renaming downloads to pattern */
+				'allAccess' => 0, /* All access product id, will be excluded from the rest api too */
+				'excluded'  => array(), /*  Exclude from rest api */
+				'eddSlug'   => defined( 'EDD_SLUG' ) ? EDD_SLUG : 'downloads',
+				'offDirect' => false, /* Disable direct checkput */
 			),
 			'pricing'     => array(
 				'template'       => 0,
@@ -130,8 +130,65 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 					),
 				),
 			),
+			'dashboard'   => array(
+				'template'    => 0,
+				'onAvatar'    => true,
+				'menuHeading' => esc_html__( 'Navigations', 'patterns-store' ),
+				'pages'       => array(
+					array(
+						'on'     => true,
+						'menu'   => __( 'Dashboard', 'patterns-store' ),
+						'slug'   => 'dashboard',
+						'typeId' => 0,
+
+					),
+					array(
+						'on'     => true,
+						'menu'   => __( 'Profile', 'patterns-store' ),
+						'slug'   => 'profile',
+						'typeId' => 0,
+					),
+					array(
+						'on'     => true,
+						'menu'   => __( 'Purchase history', 'patterns-store' ),
+						'slug'   => 'purchases',
+						'typeId' => 0,
+					),
+					array(
+						'on'     => true,
+						'menu'   => __( 'Purchased items', 'patterns-store' ),
+						'slug'   => 'purchased-items',
+						'typeId' => 0,
+					),
+					array(
+						'on'     => true,
+						'menu'   => __( 'Support', 'patterns-store' ),
+						'slug'   => 'support',
+						'typeId' => 0,
+					),
+				),
+				'logout'      => array(
+					'on'   => true,
+					'menu' => __( 'Logout', 'patterns-store' ),
+				),
+				'social'      => array(
+					array(
+						'on'     => true,
+						'icon'   => array(),
+						'link'   => '#',
+						'target' => '',
+					),
+					array(
+						'on'     => true,
+						'icon'   => array(),
+						'link'   => '#',
+						'target' => '',
+					),
+				),
+
+			),
 			'maintenance' => array(
-				'active'   => false,
+				'on'       => false,
 				'access'   => 'admin',
 				'template' => 0,
 			),

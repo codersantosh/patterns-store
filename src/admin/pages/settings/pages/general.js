@@ -205,8 +205,8 @@ const MainContent = () => {
 
 	const { products = {} } = dbSettings;
 	const {
-		disableRename = false,
-		disableKits = false,
+		offRename = false,
+		offKits = false,
 		allAccess = 0,
 		excluded = [],
 	} = products;
@@ -226,8 +226,8 @@ const MainContent = () => {
 						'Disabling this option will keep the default labels for "Pattern" and "Patterns" as "Download" and "Downloads" throughout your website.',
 						'patterns-store'
 					)}
-					checked={disableRename}
-					onChange={() => updateSettingKey('disableRename', !disableRename)}
+					checked={offRename}
+					onChange={() => updateSettingKey('offRename', !offRename)}
 				/>
 			</AtrcPanelRow>
 			<AtrcPanelRow className={classNames('at-m')}>
@@ -237,8 +237,8 @@ const MainContent = () => {
 						'Disabling this option will break the Parent-Child Relationship between Pattern Kits and Patterns. In this mode, every post will be considered as an individual Pattern, and Pattern Kits will not be available.',
 						'patterns-store'
 					)}
-					checked={disableKits}
-					onChange={() => updateSettingKey('disableKits', !disableKits)}
+					checked={offKits}
+					onChange={() => updateSettingKey('offKits', !offKits)}
 				/>
 			</AtrcPanelRow>
 

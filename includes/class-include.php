@@ -492,7 +492,7 @@ class Patterns_Store_Include {
 	 * @param array $download_args Download args.
 	 */
 	public function update_edd_download_post_type_args( $download_args ) {
-		if ( $this->get_settings()['products']['disableKits'] ) {
+		if ( $this->get_settings()['products']['offKits'] ) {
 			return $download_args;
 		}
 		$download_args['hierarchical'] = true;
@@ -505,7 +505,7 @@ class Patterns_Store_Include {
 	 * @param array $download_supports Download args.
 	 */
 	public function update_edd_download_supports( $download_supports ) {
-		if ( $this->get_settings()['products']['disableKits'] ) {
+		if ( $this->get_settings()['products']['offKits'] ) {
 			return $download_supports;
 		}
 
@@ -519,7 +519,7 @@ class Patterns_Store_Include {
 	 * @param array $labels Download args.
 	 */
 	public function update_edd_default_downloads_name( $labels ) {
-		if ( $this->get_settings()['products']['disableRename'] ) {
+		if ( $this->get_settings()['products']['offRename'] ) {
 			return $labels;
 		}
 		$labels['singular'] = __( 'Pattern', 'patterns-store' );
@@ -533,7 +533,7 @@ class Patterns_Store_Include {
 	 * @param array $button_behavior Button args.
 	 */
 	public function update_to_direct( $button_behavior ) {
-		if ( $this->get_settings()['products']['disableDirect'] ) {
+		if ( $this->get_settings()['products']['offDirect'] ) {
 			return $button_behavior;
 		}
 		return 'direct';
@@ -594,7 +594,7 @@ class Patterns_Store_Include {
 		<?php
 	}
 
-	
+
 
 	/**
 	 * Authentication callback for custom post meta
@@ -612,7 +612,7 @@ class Patterns_Store_Include {
 		return current_user_can( 'edit_post', $post_id );
 	}
 
-	
+
 
 	/**
 	 * Restrict the set of blocks allowed in block patterns.

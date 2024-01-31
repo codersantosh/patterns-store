@@ -77,7 +77,7 @@ if ( ! class_exists( 'Patterns_Store_Maintenance' ) ) :
 			if ( isset( $settings['maintenance'] ) ) {
 				$maintainance = $settings['maintenance'];
 
-				if ( $maintainance['active'] ) {
+				if ( $maintainance['on'] ) {
 
 					$access = $maintainance['access'];
 

@@ -132,7 +132,7 @@ const MainContent = () => {
 	const { dbSettings, dbUpdateSetting } = data;
 
 	const { maintenance = {} } = dbSettings;
-	const { active = false, access = 'admin', template = 0 } = maintenance;
+	const { on = false, access = 'admin', template = 0 } = maintenance;
 
 	const updateSettingKey = (key, val) => {
 		const settingCloned = cloneDeep(maintenance);
@@ -145,11 +145,11 @@ const MainContent = () => {
 			<AtrcPanelRow className={classNames('at-m')}>
 				<AtrcToggle
 					label={__('Enable coming soon (Maintenance) mode', 'patterns-store')}
-					checked={active}
-					onChange={() => updateSettingKey('active', !active)}
+					checked={on}
+					onChange={() => updateSettingKey('on', !on)}
 				/>
 			</AtrcPanelRow>
-			{maintenance.active ? (
+			{on ? (
 				<>
 					<AtrcPanelRow className={classNames('at-m')}>
 						<AtrcSelect

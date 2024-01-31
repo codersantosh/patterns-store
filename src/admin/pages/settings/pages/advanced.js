@@ -10,20 +10,20 @@ import { cloneDeep } from 'lodash';
 
 /*Atrc*/
 import {
-	AtrcSpinner,
-	AtrcWrap,
-	AtrcIcon,
-	AtrcHeaderTitleButton,
-	AtrcWireFrameContentSidebar,
-	AtrcWireFrameHeaderContentFooter,
-	AtrcPrefix,
-	AtrcPanelBody,
-	AtrcPanelRow,
-	AtrcUl,
-	AtrcLi,
-	AtrcWord,
-	AtrcText,
-	AtrcToggle,
+    AtrcSpinner,
+    AtrcWrap,
+    AtrcIcon,
+    AtrcHeaderTitleButton,
+    AtrcWireFrameContentSidebar,
+    AtrcWireFrameHeaderContentFooter,
+    AtrcPrefix,
+    AtrcPanelBody,
+    AtrcPanelRow,
+    AtrcUl,
+    AtrcLi,
+    AtrcWord,
+    AtrcText,
+    AtrcToggle,
 } from 'atrc';
 
 import { BsX } from 'react-icons/bs';
@@ -204,7 +204,7 @@ const MainContent = () => {
 	const { dbSettings, dbUpdateSetting } = data;
 
 	const { products = {} } = dbSettings;
-	const { eddSlug = '', disableDirect = false } = products;
+	const { eddSlug = '', offDirect = false } = products;
 
 	const updateSettingKey = (key, val) => {
 		const settingCloned = cloneDeep(products);
@@ -235,8 +235,8 @@ const MainContent = () => {
 						'By default, all items\' cart buttons act as "Buy Now" or "direct". If you disable this option, they will function as normal Easy Digital Downloads (EDD) purchase buttons.',
 						'patterns-store'
 					)}
-					checked={disableDirect}
-					onChange={() => updateSettingKey('disableDirect', !disableDirect)}
+					checked={offDirect}
+					onChange={() => updateSettingKey('offDirect', !offDirect)}
 				/>
 			</AtrcPanelRow>
 		</>
