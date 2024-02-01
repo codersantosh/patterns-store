@@ -149,7 +149,7 @@ const MainContent = () => {
 
 	const { dashboard = {} } = dbSettings;
 	const {
-		onAvatar = false,
+		onLoginInfo = false,
 		menuHeading = '',
 		socialHeading = '',
 		pages = [],
@@ -170,13 +170,13 @@ const MainContent = () => {
 				initialOpen={true}>
 				<AtrcPanelRow className={classNames('at-m')}>
 					<AtrcToggle
-						label={__('Enable avatar', 'patterns-store')}
-						checked={onAvatar}
+						label={__('Show login user information', 'patterns-store')}
+						checked={onLoginInfo}
 						onChange={() => {
 							const updatedSettings = getUpdatedByKeyLevel1({
 								settings: dashboard,
-								key1: 'onAvatar',
-								val1: !onAvatar,
+								key1: 'onLoginInfo',
+								val1: !onLoginInfo,
 							});
 							dbUpdateSetting('dashboard', updatedSettings);
 						}}
@@ -250,22 +250,6 @@ const MainContent = () => {
 														key1: 'pages',
 														key2: itemIndex,
 														key3: 'menu',
-														val3: newVal,
-													});
-													dbUpdateSetting('dashboard', updatedSettings);
-												}}
-											/>
-										</AtrcPanelRow>
-										<AtrcPanelRow className={classNames('at-m')}>
-											<AtrcText
-												label={__('Page title', 'patterns-store')}
-												value={item.title}
-												onChange={(newVal) => {
-													const updatedSettings = getUpdatedByKeyLevel3({
-														settings: dashboard,
-														key1: 'pages',
-														key2: itemIndex,
-														key3: 'title',
 														val3: newVal,
 													});
 													dbUpdateSetting('dashboard', updatedSettings);
@@ -356,7 +340,7 @@ const MainContent = () => {
 				{logout.on ? (
 					<AtrcPanelRow className={classNames('at-m')}>
 						<AtrcText
-							label={__('Menu heading', 'patterns-store')}
+							label={__('Menu label', 'patterns-store')}
 							value={logout.menu}
 							onChange={(newVal) => {
 								const updatedSettings = getUpdatedByKeyLevel1({

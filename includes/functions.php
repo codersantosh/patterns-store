@@ -132,7 +132,7 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 			),
 			'dashboard'   => array(
 				'template'      => 0,
-				'onAvatar'      => true,
+				'onLoginInfo'      => true,
 				'menuHeading'   => esc_html__( 'Navigations', 'patterns-store' ),
 				'pages'         => array(
 					array(

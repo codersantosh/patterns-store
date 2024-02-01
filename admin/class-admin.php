@@ -337,7 +337,7 @@ class Patterns_Store_Admin {
 						'template'      => array(
 							'type' => 'integer',
 						),
-						'onAvatar'      => array(
+						'onLoginInfo'      => array(
 							'type' => 'boolean',
 						),
 						'menuHeading'   => array(

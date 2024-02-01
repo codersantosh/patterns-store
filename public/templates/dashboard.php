@@ -54,7 +54,7 @@ $author_email     = $pwp_current_user->user_email;
 		<div class="pwp-dashboard__container">
 			<div class="pwp-dashboard__sidebar">
 				<?php
-				if ( $dashboard_settings['onAvatar'] ) {
+				if ( $dashboard_settings['onLoginInfo'] ) {
 					?>
 					<div class="pwp-account__profile">
 						<div class="pwp-account__pic">
@@ -130,7 +130,7 @@ $author_email     = $pwp_current_user->user_email;
 						<ul class="pwp-list pwp-social__links">
 							<?php
 							foreach ( $social as $key => $item ) {
-								if ( ! $item['on'] ) {
+								if ( ! $item['on'] || ! isset( $item['icon']['svg'] ) || ! $item['icon']['svg'] ) {
 									continue;
 								}
 								?>
