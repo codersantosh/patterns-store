@@ -34,6 +34,7 @@ define( 'PATTERNS_STORE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'PATTERNS_STORE_URL', plugin_dir_url( __FILE__ ) );
 define( 'PATTERNS_STORE_VERSION', '1.0.0' );
 define( 'PATTERNS_STORE_PLUGIN_NAME', 'patterns-store' );
+define( 'PATTERNS_STORE_OPTION_NAME', 'patterns_store_options' );
 
 /**
  * The code that runs during plugin activation.

@@ -62,7 +62,7 @@ if ( ! class_exists( 'Patterns_Store_Api' ) ) {
 		 *
 		 * @since    1.0.0
 		 */
-		protected function __construct() {}
+		public function __construct() {}
 
 		/**
 		 * Initialize the class

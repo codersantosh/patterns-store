@@ -132,7 +132,7 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 			),
 			'dashboard'   => array(
 				'template'      => 0,
-				'onLoginInfo'      => true,
+				'onLoginInfo'   => true,
 				'menuHeading'   => esc_html__( 'Navigations', 'patterns-store' ),
 				'pages'         => array(
 					array(
@@ -214,7 +214,7 @@ if ( ! function_exists( 'patterns_store_get_options' ) ) :
 	 * @author     codersantosh <codersantosh@gmail.com>
 	 */
 	function patterns_store_get_options( $key = '' ) {
-		$options         = get_option( 'patterns_store_options' );
+		$options         = get_option( PATTERNS_STORE_OPTION_NAME );
 		$default_options = patterns_store_default_options();
 
 		if ( ! empty( $key ) ) {
@@ -251,7 +251,7 @@ if ( ! function_exists( 'patterns_store_update_options' ) ) :
 		} else {
 			$options = $key_or_data;
 		}
-		update_option( 'patterns_store_options', $options );
+		update_option( PATTERNS_STORE_OPTION_NAME, $options );
 	}
 endif;
 

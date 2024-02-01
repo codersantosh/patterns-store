@@ -133,37 +133,6 @@ class Patterns_Store_Include {
 	}
 
 	/**
-	 *
-	 * Solution for this https://github.com/codersantosh/wp-react-plugin-boilerplate/issues/8
-	 *
-	 * @since 1.0.0
-	 *
-	 * @param array  $option_group callback param.
-	 * @param string $option_name callback param.
-	 * @param array  $args callback param.
-	 * @return void
-	 */
-	public function fix_schema( $option_group, $option_name, $args ) {
-
-		if ( 'patterns_store_options' === $option_name ) {
-			$my_options      = get_option( $option_name, $args['default'] );
-			$my_options_keys = array_keys( $my_options );
-
-			$schema_properties      = $args['show_in_rest']['schema']['properties'];
-			$schema_properties_keys = array_keys( $schema_properties );
-
-			$different_keys = array_diff( $my_options_keys, $schema_properties_keys );
-
-			if ( $different_keys ) {
-				foreach ( $different_keys as $key ) {
-					unset( $my_options[ $key ] );
-				}
-				update_option( $option_name, $my_options );
-			}
-		}
-	}
-
-	/**
 	 * Registers , meta data, etc.
 	 * For similar data https://api.wordpress.org/patterns/1.0/
 	 *

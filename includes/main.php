@@ -205,9 +205,6 @@ class Patterns_Store {
 		$this->loader->add_filter( 'rest_' . $plugin_include->post_type . '_query', $plugin_include, 'filter_patterns_query_args', 10, 2 );
 		$this->loader->add_action( "rest_prepare_{$plugin_include->post_type}", $plugin_include, 'filter_response_fields', 10, 3 );
 
-		/* Solution for this https://github.com/codersantosh/wp-react-plugin-boilerplate/issues/8 */
-		$this->loader->add_action( 'register_setting', $plugin_include, 'fix_schema', 10, 3 );
-
 	}
 
 	/**

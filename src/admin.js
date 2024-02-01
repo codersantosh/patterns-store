@@ -10,9 +10,8 @@ AtrcApis.baseUrl({
 /* Settings */
 AtrcApis.register({
 	key: 'settings',
-	path: 'wp/v2/settings',
+	path: 'patterns-store/v1/settings',
 	type: 'settings',
-	optionName: 'patterns_store_options',
 });
 /* Settings Local for user preferance */
 AtrcStore.register({

@@ -337,7 +337,7 @@ class Patterns_Store_Admin {
 						'template'      => array(
 							'type' => 'integer',
 						),
-						'onLoginInfo'      => array(
+						'onLoginInfo'   => array(
 							'type' => 'boolean',
 						),
 						'menuHeading'   => array(
@@ -444,7 +444,7 @@ class Patterns_Store_Admin {
 
 		register_setting(
 			'patterns_store_settings_group',
-			'patterns_store_options',
+			PATTERNS_STORE_OPTION_NAME,
 			array(
 				'type'         => 'object',
 				'default'      => $defaults,
