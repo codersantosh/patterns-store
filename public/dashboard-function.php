@@ -1,54 +1,5 @@
 <?php
 /**
- * Customer dashboard menu items
- *
- * @return   `array
- * @since    1.0.0
- */
-function patterns_store_dashboard_build_menu() {
-	$menu = array();
-
-	$menu['dashboard'] = array(
-		'action' => 'dashboard',
-		'name'   => __( 'Dashboard', 'patterns-store' ),
-	);
-
-	$menu['websites'] = array(
-		'action' => 'websites',
-		'name'   => __( 'Websites', 'patterns-store' ),
-	);
-
-	$menu['profile'] = array(
-		'action' => 'profile',
-		'name'   => __( 'Profile', 'patterns-store' ),
-	);
-
-	$menu['purchases'] = array(
-		'action' => 'purchases',
-		'name'   => __( 'Purchase History', 'patterns-store' ),
-	);
-
-	$menu['purchased-items'] = array(
-		'action' => 'purchased-items',
-		'name'   => __( 'Purchased Items', 'patterns-store' ),
-	);
-
-	$menu['favourites'] = array(
-		'action' => 'favourite',
-		'name'   => __( 'Favourites', 'patterns-store' ),
-	);
-
-	$menu['support'] = array(
-		'action' => 'support',
-		'name'   => __( 'Support', 'patterns-store' ),
-	);
-
-	$menu = apply_filters( 'patterns_store_menu_links', $menu );
-
-	return $menu;
-}
-
-/**
  * Customer dashboard page content
  *
  * @since    1.0.0

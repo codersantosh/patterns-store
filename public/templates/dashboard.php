@@ -9,6 +9,35 @@
  * @version    1.0.0
  */
 
+/**
+ * Get the menu item based on the provided slug or return the first menu item if no match is found.
+ *
+ * @param string $current_slug The current slug to match against.
+ * @param array  $menu The menu array containing menu items.
+ *
+ * @return array The menu item corresponding to the provided slug or the first menu item if no match is found.
+ */
+function patterns_store_get_current_menu( $current_slug, $menu ) {
+	// Validate $current_slug.
+	if ( ! is_string( $current_slug ) || empty( $current_slug ) ) {
+		return false;
+	}
+
+	// Validate $menu.
+	if ( ! is_array( $menu ) || empty( $menu ) ) {
+		return false;
+	}
+
+	foreach ( $menu as $item ) {
+		if ( $item['slug'] === $current_slug ) {
+			return $item;
+		}
+	}
+
+	// If no match is found, return the first menu item.
+	return $menu[0];
+}
+
 $dashboard_settings = patterns_store_include()->get_settings()['dashboard'];
 
 do_action( 'patterns_store_before_dashboard' );
@@ -18,158 +47,147 @@ $home             = get_bloginfo( 'url' );
 $pwp_current_user = wp_get_current_user();
 $author_id        = $pwp_current_user->ID;
 $author_email     = $pwp_current_user->user_email;
+
 ?>
 <div class="pwp-account">
 	<div class="pwp-account__content">
 		<div class="pwp-dashboard__container">
-				<div class="pwp-dashboard__sidebar">
-					<?php
-					if ( $dashboard_settings['onAvatar'] ) {
-						?>
-						<div class="pwp-account__profile">
-							<div class="pwp-account__pic">
-								<?php
-								$avatar_args['class'] = 'img-circle';
-								$avatar_size          = 40;
-								echo get_avatar( $author_email, $avatar_size, '', '', $avatar_args );
-								?>
-							</div>
-							<div class="pwp-account__info">
-								<h5><?php echo esc_html( $pwp_current_user->display_name ); ?></h5>
-								<p><?php echo esc_html( $author_email ); ?></p>
-							</div>
+			<div class="pwp-dashboard__sidebar">
+				<?php
+				if ( $dashboard_settings['onAvatar'] ) {
+					?>
+					<div class="pwp-account__profile">
+						<div class="pwp-account__pic">
+							<?php
+							$avatar_args['class'] = 'img-circle';
+							$avatar_size          = 40;
+							echo get_avatar( $author_email, $avatar_size, '', '', $avatar_args );
+							?>
 						</div>
+						<div class="pwp-account__info">
+							<h5><?php echo esc_html( $pwp_current_user->display_name ); ?></h5>
+							<p><?php echo esc_html( $author_email ); ?></p>
+						</div>
+					</div>
+					<?php
+				}
+				?>
+				<div class="pwp-account__nav">
+					<?php
+					if ( $dashboard_settings['menuHeading'] ) {
+						?>
+						<h6 class="pwp-sub-heading"> <?php echo esc_html( $dashboard_settings['menuHeading'] ); ?></h6>
+						<?php
+					}
+					$menu_items = $dashboard_settings['pages'];
+					if ( $dashboard_settings['pages'] ) {
+						?>
+						<ul class="pwp-list">
+						<?php
+						foreach ( $menu_items as $key => $item ) {
+							if ( ! $item['on'] ) {
+								continue;
+							}
+
+							if ( $dashboard_action == $item['slug'] ) {
+								$class = 'active';
+							} else {
+								$class = '';
+							}
+							?>
+							<li class="<?php echo esc_attr( $item['slug'] . ' ' . $class ); ?>">
+								<a href="<?php echo esc_url( add_query_arg( 'action', $item['slug'], get_permalink() ) ); ?>">
+									<?php echo esc_html( $item['menu'] ); ?>
+								</a>
+							</li>
+							<?php
+						}
+						if ( $dashboard_settings['logout']['on'] ) {
+							?>
+							<li class="pwp-dashboard-logout">
+								<a href="<?php echo esc_url( wp_logout_url( home_url() ) ); ?>"><?php echo esc_html( $dashboard_settings['logout']['menu'] ); ?></a>
+							</li>
+							<?php
+						}
+						?>
+					</ul>
 						<?php
 					}
 					?>
-					<div class="pwp-account__nav">
+				</div>
+				<?php
+				$social = $dashboard_settings['social'];
+				if ( $social ) {
+					?>
+					<div class="pwp-social__network">
 						<?php
-						if ( $dashboard_settings['menuHeading'] ) {
+						if ( $dashboard_settings['socialHeading'] ) {
 							?>
-							<h6 class="pwp-sub-heading"> <?php echo esc_html( $dashboard_settings['menuHeading'] ); ?></h6>
+							<h6 class="pwp-sub-heading"> <?php echo esc_html( $dashboard_settings['socialHeading'] ); ?></h6>
 							<?php
 						}
-						if ( $dashboard_settings['pages'] ) {
-							?>
-							<ul class="pwp-list">
+						?>
+						<ul class="pwp-list pwp-social__links">
 							<?php
-							$menu_items = $dashboard_settings['pages'];
-							foreach ( $menu_items as $key => $item ) {
+							foreach ( $social as $key => $item ) {
 								if ( ! $item['on'] ) {
 									continue;
 								}
-
-								if ( $dashboard_action == $item['slug'] ) {
-									$class = 'active';
-								} else {
-									$class = '';
-								}
 								?>
-								<li class="<?php echo esc_attr( $item['slug'] . ' ' . $class ); ?>">
-									<a href="<?php echo esc_url( add_query_arg( 'action', $item['slug'], get_permalink() ) ); ?>">
-										<?php echo esc_html( $item['menu'] ); ?>
+								<li>
+									<a href="<?php echo esc_url( $item['link'] ); ?>" target="<?php echo esc_attr( $item['target'] ? $item['target'] : '_self' ); ?>">
+										<?php echo $item['icon']['svg']; ?>
 									</a>
-								</li>
-								<?php
-							}
-							if ( $dashboard_settings['logout']['on'] ) {
-								?>
-								<li class="pwp-dashboard-logout">
-									<a href="<?php echo esc_url( wp_logout_url( home_url() ) ); ?>"><?php echo esc_html( $dashboard_settings['logout']['menu'] ); ?></a>
 								</li>
 								<?php
 							}
 							?>
 						</ul>
-							<?php
-						}
-						?>
 					</div>
 					<?php
-					$facebook  = get_the_author_meta( 'facebook', $author_id );
-					$twitter   = get_the_author_meta( 'twitter', $author_id );
-					$linkedin  = get_the_author_meta( 'linkedin', $author_id );
-					$instagram = get_the_author_meta( 'instagram', $author_id );
-					if ( $facebook || $twitter || $linkedin || $instagram ) :
-						$author_social_sites = array(
-							'fab fa-facebook-f'  => ( $facebook ) ? $facebook : '',
-							'fab fa-twitter'     => ( $twitter ) ? $twitter : '',
-							'fab fa-instagram'   => ( $instagram ) ? $instagram : '',
-							'fab fa-linkedin-in' => ( $linkedin ) ? $linkedin : '',
-						);
-						?>
-					<div class="pwp-social__network">
-						<h6 class="pwp-sub-heading"> <?php echo esc_html__( 'Get In Touch With Us', 'patterns-store' ); ?></h6>
-						<ul class="pwp-list pwp-social__links">
-							<?php
-							foreach ( $author_social_sites as $icon => $url ) :
-								if ( $url ) :
-									?>
-									<li>
-										<a href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener noreferrer nofollow"><i class="<?php echo $icon; ?>"></i></a>
-								</li>
-									<?php
-								endif;
-							endforeach;
-							?>
-						</ul>
-					</div>
-					<?php endif; ?>
-				</div>
-				<div class="pwp-dashboard__content">
+				}
+				?>
+			</div>
+			<div class="pwp-dashboard__content">
+				<div class="pwp-content__dashboard">
+					<?php
+					$current_menu = patterns_store_get_current_menu( $dashboard_action, $menu_items );
+					if ( $current_menu && $current_menu['typeId'] ) {
+						$page_id = $current_menu['typeId'];
 
-					<div class="pwp-dashboard__top_header">
-							<div class="pwp-dashboard__notification" style="display: none">
-								<div class="pwp-dashboard__notification_item">
-									<a href="#">
-										<i class="far fa-bell"></i>
-										<span class="pwp-dashboard__notify">1</span>
-									</a>
-								</div>
-							</div>
-							<a href="<?php echo esc_url( site_url() ); ?>" class="pwp-dashboard__logo">
-								<?php
-								$logo_url = wp_get_attachment_url( get_theme_mod( 'custom_logo' ) );
-								if ( has_custom_logo() ) {
-									?>
-									<div class="pwp-dashboard__logo_thumb">
-										<?php the_custom_logo(); ?>
-									</div>
-									<?php
-								}
+						// Perform WP Query.
+						$page_query = new WP_Query( array( 'page_id' => absint( $page_id ) ) );
+
+						// Check if there are results.
+						if ( $page_query->have_posts() ) {
+							// Loop through the results.
+							while ( $page_query->have_posts() ) {
+								$page_query->the_post();
 								?>
-								<span class="pwp-dashboard__site_title"><?php echo esc_html__( 'Back To Home', 'patterns-store' ); ?></span>
-							</a>
+								<div class="pwp-account__content">
+									<div class="at-row">
+										<?php the_title( '<div class="at-md-12"><h3 class="pwp-main__heading">', '</h3></div>' ); ?>
+										<div class="at-md-12">
+											<?php
+											the_content();
+											?>
+										</div>
+									</div>
+								</div>
+								<?php
 
-					</div>
-
-					<div class="pwp-content__dashboard">
-						<div>
-							<span class="pwp-dashboard__btn"><i class="fas fa-bars"></i></span>
-						</div>
-						<?php
-						 echo patterns_store_dashboard_build_page_content();
-						?>
-					</div>
+							}
+						} else {
+							esc_html_e( 'Page not found.', 'patterns-store' );
+						}
+						wp_reset_postdata();
+					} else {
+						esc_html_e( 'Page not selected.', 'patterns-store' );
+					}
+					?>
 				</div>
+			</div>
 		</div>
 	</div>
 	<div class="clear"></div>
 </div>
-<script>
-	(function ($) {
-		
-			function mobileMenu() {
-				if ($(window).width() < 767) {
-
-					$(document).on("click",".pwp-dashboard__btn",function() {
-						$('.pwp-dashboard__container').toggleClass('pwp-show-sidebar');
-						$('body').toggleClass('pwp-overflow');                    
-					});
-				}
-			}
-			$(document).ready(function() {
-				mobileMenu()
-			});
-	})(jQuery);
-</script>

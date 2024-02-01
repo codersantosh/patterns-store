@@ -26,10 +26,13 @@ import {
 	AtrcText,
 	AtrcRepeaterGroupAdd,
 	AtrcControlSelectPost,
-	AtrcControlIconPicker,
-	AtrcButton,
 	AtrcSelect,
 } from 'atrc';
+
+import {
+	AtrcControlIconPicker,
+	AtrcIconPickerDefaultIcons,
+} from 'atrc/packages';
 
 import { BsX } from 'react-icons/bs';
 
@@ -148,6 +151,7 @@ const MainContent = () => {
 	const {
 		onAvatar = false,
 		menuHeading = '',
+		socialHeading = '',
 		pages = [],
 		logout = {},
 		social = [],
@@ -370,148 +374,159 @@ const MainContent = () => {
 			<AtrcPanelBody
 				title={__('Social icons', 'patterns-store')}
 				initialOpen={true}>
-				<AtrcRepeater
-					label={__('Social icons', 'patterns-store')}
-					groups={() =>
-						map(social, (item, itemIndex) => (
-							<AtrcRepeaterGroup
-								key={itemIndex}
-								groupIndex={itemIndex}
-								deleteGroup={(itmIndex) => {
-									const updatedSettings = getDeletedByKeyLevel2({
+				<AtrcPanelRow className={classNames('at-m')}>
+					<AtrcText
+						label={__('Menu heading', 'patterns-store')}
+						value={socialHeading}
+						onChange={(newVal) => {
+							const updatedSettings = getUpdatedByKeyLevel1({
+								settings: dashboard,
+								key1: 'socialHeading',
+								val1: newVal,
+							});
+							dbUpdateSetting('dashboard', updatedSettings);
+						}}
+					/>
+				</AtrcPanelRow>
+				<AtrcPanelRow className={classNames('at-m')}>
+					<AtrcRepeater
+						label={__('Social icons', 'patterns-store')}
+						groups={() =>
+							map(social, (item, itemIndex) => (
+								<AtrcRepeaterGroup
+									key={itemIndex}
+									groupIndex={itemIndex}
+									deleteGroup={(itmIndex) => {
+										const updatedSettings = getDeletedByKeyLevel2({
+											settings: dashboard,
+											key1: 'social',
+											key2: itemIndex,
+										});
+										dbUpdateSetting('dashboard', updatedSettings);
+									}}
+									groupTitle={sprintf(
+										// translators: %s: placeholder for idx
+										__('Item %d', 'patterns-store'),
+										itemIndex + 1
+									)}
+									deleteTitle={__('Remove item', 'patterns-store')}>
+									<AtrcPanelRow className={classNames('at-m')}>
+										<AtrcToggle
+											label={__('Enable menu', 'patterns-store')}
+											checked={item.on}
+											onChange={() => {
+												const updatedSettings = getUpdatedByKeyLevel3({
+													settings: dashboard,
+													key1: 'social',
+													key2: itemIndex,
+													key3: 'on',
+													val3: !item.on,
+												});
+												dbUpdateSetting('dashboard', updatedSettings);
+											}}
+										/>
+									</AtrcPanelRow>
+									{item.on ? (
+										<>
+											<AtrcPanelRow className={classNames('at-m')}>
+												<AtrcControlIconPicker
+													label={__('Select icon', 'patterns-store')}
+													options={AtrcIconPickerDefaultIcons()}
+													value={item.icon}
+													modalProps={{
+														title: __('Icons', 'patterns-store'),
+													}}
+													onChange={(newVal) => {
+														const updatedSettings = getUpdatedByKeyLevel3({
+															settings: dashboard,
+															key1: 'social',
+															key2: itemIndex,
+															key3: 'icon',
+															val3: newVal,
+														});
+														dbUpdateSetting('dashboard', updatedSettings);
+													}}
+													closeOnIconSelect={true}
+												/>
+											</AtrcPanelRow>
+											<AtrcPanelRow className={classNames('at-m')}>
+												<AtrcText
+													label={__('Link full url', 'patterns-store')}
+													value={item.link}
+													type='url'
+													onChange={(newVal) => {
+														const updatedSettings = getUpdatedByKeyLevel3({
+															settings: dashboard,
+															key1: 'social',
+															key2: itemIndex,
+															key3: 'link',
+															val3: newVal,
+														});
+														dbUpdateSetting('dashboard', updatedSettings);
+													}}
+												/>
+											</AtrcPanelRow>
+											<AtrcPanelRow className={classNames('at-m')}>
+												<AtrcSelect
+													label={__('Link target', 'patterns-store')}
+													wrapProps={{
+														className: 'at-flx-grw-1',
+													}}
+													value={item.target}
+													options={[
+														{
+															value: '',
+															label: __('Default', 'patterns-store'),
+														},
+														{
+															value: '_blank',
+															label: __(
+																'Open link in a new tab ',
+																'patterns-store'
+															),
+														},
+													]}
+													onChange={(newVal) => {
+														const updatedSettings = getUpdatedByKeyLevel3({
+															settings: dashboard,
+															key1: 'social',
+															key2: itemIndex,
+															key3: 'target',
+															val3: newVal,
+														});
+														dbUpdateSetting('dashboard', updatedSettings);
+													}}
+												/>
+											</AtrcPanelRow>
+										</>
+									) : null}
+								</AtrcRepeaterGroup>
+							))
+						}
+						addGroup={() => (
+							<AtrcRepeaterGroupAdd
+								addGroup={() => {
+									const addedSettings = getAddedByKeyLevel1({
 										settings: dashboard,
 										key1: 'social',
-										key2: itemIndex,
-									});
-									dbUpdateSetting('dashboard', updatedSettings);
-								}}
-								groupTitle={sprintf(
-									// translators: %s: placeholder for idx
-									__('Item %d', 'patterns-store'),
-									itemIndex + 1
-								)}
-								deleteTitle={__('Remove item', 'patterns-store')}>
-								<AtrcPanelRow className={classNames('at-m')}>
-									<AtrcToggle
-										label={__('Enable menu', 'patterns-store')}
-										checked={item.on}
-										onChange={() => {
-											const updatedSettings = getUpdatedByKeyLevel3({
-												settings: dashboard,
-												key1: 'social',
-												key2: itemIndex,
-												key3: 'on',
-												val3: !item.on,
-											});
-											dbUpdateSetting('dashboard', updatedSettings);
-										}}
-									/>
-								</AtrcPanelRow>
-								{item.on ? (
-									<>
-										<AtrcPanelRow className={classNames('at-m')}>
-											<AtrcControlIconPicker
-												lib={{
-													allowed: ['wp', 'fa'],
-													selected: [],
-												}}
-												label={__('Select icon', 'patterns-store')}
-												value={[]}
-												modalProps={{
-													title: __('Icons', 'patterns-store'),
-												}}
-												onChange={(newVal) => {
-													console.log(newVal);
-												}}
-												closeOnIconSelect={true}>
-												{({ isOpen, onToggle }) => (
-													<>
-														<AtrcButton
-															aria-expanded={isOpen}
-															onClick={onToggle}>
-															Hello
-														</AtrcButton>
-													</>
-												)}
-											</AtrcControlIconPicker>
-										</AtrcPanelRow>
-										<AtrcPanelRow className={classNames('at-m')}>
-											<AtrcText
-												label={__('Link full url', 'patterns-store')}
-												value={item.link}
-												type='url'
-												onChange={(newVal) => {
-													const updatedSettings = getUpdatedByKeyLevel3({
-														settings: dashboard,
-														key1: 'social',
-														key2: itemIndex,
-														key3: 'link',
-														val3: newVal,
-													});
-													dbUpdateSetting('dashboard', updatedSettings);
-												}}
-											/>
-										</AtrcPanelRow>
-										<AtrcPanelRow className={classNames('at-m')}>
-											<AtrcSelect
-												label={__('Link target', 'patterns-store')}
-												wrapProps={{
-													className: 'at-flx-grw-1',
-												}}
-												value={item.target}
-												options={[
-													{
-														value: '',
-														label: __('Default', 'patterns-store'),
-													},
-													{
-														value: '_blank',
-														label: __(
-															'Open link in a new tab ',
-															'patterns-store'
-														),
-													},
-												]}
-												onChange={(newVal) => {
-													const updatedSettings = getUpdatedByKeyLevel3({
-														settings: dashboard,
-														key1: 'social',
-														key2: itemIndex,
-														key3: 'target',
-														val3: newVal,
-													});
-													dbUpdateSetting('dashboard', updatedSettings);
-												}}
-											/>
-										</AtrcPanelRow>
-									</>
-								) : null}
-							</AtrcRepeaterGroup>
-						))
-					}
-					addGroup={() => (
-						<AtrcRepeaterGroupAdd
-							addGroup={() => {
-								const addedSettings = getAddedByKeyLevel1({
-									settings: dashboard,
-									key1: 'social',
-									val1: {
-										on: true,
-										icon: {
-											id: '',
-											svg: '',
+										val1: {
+											on: true,
+											icon: {
+												id: '',
+												svg: '',
+											},
+											link: '#',
+											target: '',
 										},
-										link: '#',
-										target: '',
-									},
-								});
-								dbUpdateSetting('dashboard', addedSettings);
-							}}
-							tooltipText={__('Add item', 'patterns-store')}
-							label={__('Add item', 'patterns-store')}
-						/>
-					)}
-				/>
+									});
+									dbUpdateSetting('dashboard', addedSettings);
+								}}
+								tooltipText={__('Add item', 'patterns-store')}
+								label={__('Add item', 'patterns-store')}
+							/>
+						)}
+					/>
+				</AtrcPanelRow>
 			</AtrcPanelBody>
 		</>
 	);

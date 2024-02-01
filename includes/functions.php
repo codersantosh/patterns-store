@@ -131,10 +131,10 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 				),
 			),
 			'dashboard'   => array(
-				'template'    => 0,
-				'onAvatar'    => true,
-				'menuHeading' => esc_html__( 'Navigations', 'patterns-store' ),
-				'pages'       => array(
+				'template'      => 0,
+				'onAvatar'      => true,
+				'menuHeading'   => esc_html__( 'Navigations', 'patterns-store' ),
+				'pages'         => array(
 					array(
 						'on'     => true,
 						'menu'   => __( 'Dashboard', 'patterns-store' ),
@@ -167,11 +167,12 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 						'typeId' => 0,
 					),
 				),
-				'logout'      => array(
+				'socialHeading' => esc_html__( 'Get in touch with us', 'patterns-store' ),
+				'logout'        => array(
 					'on'   => true,
 					'menu' => __( 'Logout', 'patterns-store' ),
 				),
-				'social'      => array(
+				'social'        => array(
 					array(
 						'on'     => true,
 						'icon'   => array(),

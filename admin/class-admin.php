@@ -334,16 +334,16 @@ class Patterns_Store_Admin {
 				'dashboard'   => array(
 					'type'       => 'object',
 					'properties' => array(
-						'template'    => array(
+						'template'      => array(
 							'type' => 'integer',
 						),
-						'onAvatar'    => array(
+						'onAvatar'      => array(
 							'type' => 'boolean',
 						),
-						'menuHeading' => array(
+						'menuHeading'   => array(
 							'type' => 'string',
 						),
-						'pages'       => array(
+						'pages'         => array(
 							'type'  => 'array',
 							'items' => array(
 								'type'       => 'object',
@@ -364,7 +364,7 @@ class Patterns_Store_Admin {
 								),
 							),
 						),
-						'logout'      => array(
+						'logout'        => array(
 							'type'       => 'object',
 							'properties' => array(
 								'on'   => array(
@@ -375,7 +375,10 @@ class Patterns_Store_Admin {
 								),
 							),
 						),
-						'social'      => array(
+						'socialHeading' => array(
+							'type' => 'string',
+						),
+						'social'        => array(
 							'type'  => 'array',
 							'items' => array(
 								'type'       => 'object',
