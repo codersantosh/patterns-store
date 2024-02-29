@@ -3,7 +3,7 @@ import { sprintf } from '@wordpress/i18n';
 import { getQueryString, getPathAndQueryString } from '@wordpress/url';
 
 /* Atrc */
-import { AtrcPublicPagination } from 'atrc';
+import { AtrcPaginationType1 } from 'atrc';
 
 /* Inbuilt */
 export default function Pagination({
@@ -39,7 +39,7 @@ export default function Pagination({
 	};
 
 	return (
-		<AtrcPublicPagination
+		<AtrcPaginationType1
 			totalPages={totalPages}
 			currentPage={parseInt(currentPage) || 1}
 			doPagination={(event, page) => {

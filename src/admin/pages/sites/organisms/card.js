@@ -9,14 +9,14 @@ import classNames from 'classnames';
 import {
 	AtrcButton,
 	AtrcButtonGroup,
-	AtrcCheckbox,
+	AtrcControlCheckbox,
 	AtrcIcon,
 	AtrcLink,
 	AtrcTd,
 	AtrcTr,
-	AtrcWord,
+	AtrcText,
 	AtrcTooltip,
-	AtrcTemplateImgAndWord,
+	AtrcImgAndTextTemplate1,
 	AtrcPrefix,
 } from 'atrc';
 
@@ -44,7 +44,7 @@ const SiteCard = ({
 			className={classNames(isEven ? 'at-bg-cl' : '', 'at-bdr')}
 			isEven={isEven}>
 			<AtrcTd className={'at-p'}>
-				<AtrcCheckbox
+				<AtrcControlCheckbox
 					checked={isChecked}
 					onChange={() => toggleSelect(item)}
 				/>
@@ -54,16 +54,16 @@ const SiteCard = ({
 					variant='site'
 					type='router-link'
 					to={`edit/${item.id}`}>
-					<AtrcWord tag='span'>
+					<AtrcText tag='span'>
 						{item.title || __('…', 'patterns-store')}
-					</AtrcWord>
+					</AtrcText>
 				</AtrcLink>
 			</AtrcTd>
 			<AtrcTd className={'at-p'}>
-				<AtrcWord tag='span'>{item.url || __('…', 'patterns-store')}</AtrcWord>
+				<AtrcText tag='span'>{item.url || __('…', 'patterns-store')}</AtrcText>
 			</AtrcTd>
 			<AtrcTd className={'at-p'}>
-				<AtrcTemplateImgAndWord
+				<AtrcImgAndTextTemplate1
 					imgProps={{
 						src: item['author-details'].img,
 					}}
@@ -73,9 +73,9 @@ const SiteCard = ({
 				/>
 			</AtrcTd>
 			<AtrcTd className={'at-p'}>
-				<AtrcWord tag='span'>
+				<AtrcText tag='span'>
 					{item.version || __('…', 'patterns-store')}
-				</AtrcWord>
+				</AtrcText>
 			</AtrcTd>
 			<AtrcTd className={'at-p'}>
 				<AtrcTooltip text={item['created-details'].date}>

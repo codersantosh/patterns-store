@@ -10,17 +10,17 @@ import { cloneDeep } from 'lodash';
 /*Atrc*/
 import {
 	AtrcIcon,
-	AtrcWord,
+	AtrcText,
 	AtrcSpinner,
 	AtrcVideo,
 	AtrcWrap,
-	AtrcHeaderTitleButton,
+	AtrcTitleTemplate2,
 	AtrcWireFrameContentSidebar,
 	AtrcWireFrameHeaderContentFooter,
 	AtrcPrefix,
 	AtrcPanelBody,
 	AtrcPanelRow,
-	AtrcText,
+	AtrcControlText,
 	AtrcRepeater,
 	AtrcRepeaterGroup,
 	AtrcRepeaterGroupAdd,
@@ -50,7 +50,7 @@ const Documentation = () => {
 				className: classNames(AtrcPrefix('header-docs'), 'at-m'),
 			}}
 			renderHeader={
-				<AtrcHeaderTitleButton
+				<AtrcTitleTemplate2
 					variant='docs'
 					title={__('Documentation', 'patterns-store')}
 					btnProps={{
@@ -85,14 +85,14 @@ const Documentation = () => {
 							'patterns-store'
 						)}
 						initialOpen={true}>
-						<AtrcWord
+						<AtrcText
 							tag='p'
 							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
 							{__(
 								'"Coming Soon (Maintenance) mode" is a feature that allows you to create a temporary maintenance page for your website while you work on updates or changes. This page is displayed to visitors when they try to access your website, letting them know that your website is temporarily unavailable.',
 								'patterns-store'
 							)}
-						</AtrcWord>
+						</AtrcText>
 					</AtrcPanelBody>
 					<AtrcPanelBody
 						title={__(
@@ -100,14 +100,14 @@ const Documentation = () => {
 							'patterns-store'
 						)}
 						initialOpen={false}>
-						<AtrcWord
+						<AtrcText
 							tag='p'
 							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
 							{__(
 								"By default, only logged-in users with administrative privileges can access the site during maintenance mode. This is to ensure that visitors to your website don't see an unfinished or broken version of your site. However, you can customize this behaviour and allow all logged-in users.",
 								'patterns-store'
 							)}
-						</AtrcWord>
+						</AtrcText>
 					</AtrcPanelBody>
 					<AtrcPanelBody
 						title={__(
@@ -115,14 +115,14 @@ const Documentation = () => {
 							'patterns-store'
 						)}
 						initialOpen={false}>
-						<AtrcWord
+						<AtrcText
 							tag='p'
 							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
 							{__(
 								'During maintenance mode, the content displayed on your website is determined by the maintenance page that you have selected. You can choose to display a simple message informing visitors that your website is currently undergoing maintenance, or you can add more detailed information about the updates or changes that you are making. You can also add your logo, branding, and other design elements to the maintenance page to make it more visually appealing.',
 								'patterns-store'
 							)}
-						</AtrcWord>
+						</AtrcText>
 					</AtrcPanelBody>
 				</>
 			}
@@ -150,7 +150,7 @@ const MainContent = () => {
 				title={__('Pattern plan', 'patterns-store')}
 				initialOpen={false}>
 				<AtrcPanelRow className={classNames('at-m')}>
-					<AtrcText
+					<AtrcControlText
 						label={__('Filter label', 'patterns-store')}
 						value={patternPlan.filterLabel}
 						onChange={(newVal) => {
@@ -165,7 +165,7 @@ const MainContent = () => {
 					/>
 				</AtrcPanelRow>
 				<AtrcPanelRow className={classNames('at-m')}>
-					<AtrcText
+					<AtrcControlText
 						label={__('Title', 'patterns-store')}
 						value={patternPlan.title}
 						onChange={(newVal) => {
@@ -180,7 +180,7 @@ const MainContent = () => {
 					/>
 				</AtrcPanelRow>
 				<AtrcPanelRow className={classNames('at-m')}>
-					<AtrcText
+					<AtrcControlText
 						label={__('Subtitle', 'patterns-store')}
 						value={patternPlan.subtitle}
 						onChange={(newVal) => {
@@ -218,7 +218,7 @@ const MainContent = () => {
 									)}
 									deleteTitle={__('Remove item', 'patterns-store')}>
 									<AtrcPanelRow className={classNames('at-m')}>
-										<AtrcText
+										<AtrcControlText
 											label={__('Item description', 'patterns-store')}
 											value={item}
 											onChange={(newVal) => {
@@ -259,7 +259,7 @@ const MainContent = () => {
 				title={__('Pattern kit plan', 'patterns-store')}
 				initialOpen={false}>
 				<AtrcPanelRow className={classNames('at-m')}>
-					<AtrcText
+					<AtrcControlText
 						label={__('Filter label', 'patterns-store')}
 						value={patternKitPlan.filterLabel}
 						onChange={(newVal) => {
@@ -274,7 +274,7 @@ const MainContent = () => {
 					/>
 				</AtrcPanelRow>
 				<AtrcPanelRow className={classNames('at-m')}>
-					<AtrcText
+					<AtrcControlText
 						label={__('Title', 'patterns-store')}
 						value={patternKitPlan.title}
 						onChange={(newVal) => {
@@ -289,7 +289,7 @@ const MainContent = () => {
 					/>
 				</AtrcPanelRow>
 				<AtrcPanelRow className={classNames('at-m')}>
-					<AtrcText
+					<AtrcControlText
 						label={__('Subtitle', 'patterns-store')}
 						value={patternKitPlan.subtitle}
 						onChange={(newVal) => {
@@ -327,7 +327,7 @@ const MainContent = () => {
 									)}
 									deleteTitle={__('Remove item', 'patterns-store')}>
 									<AtrcPanelRow className={classNames('at-m')}>
-										<AtrcText
+										<AtrcControlText
 											label={__('Item description', 'patterns-store')}
 											value={item}
 											onChange={(newVal) => {
@@ -368,7 +368,7 @@ const MainContent = () => {
 				title={__('All access plan', 'patterns-store')}
 				initialOpen={false}>
 				<AtrcPanelRow className={classNames('at-m')}>
-					<AtrcText
+					<AtrcControlText
 						label={__('Filter label', 'patterns-store')}
 						value={allAccessPlan.filterLabel}
 						onChange={(newVal) => {
@@ -383,7 +383,7 @@ const MainContent = () => {
 					/>
 				</AtrcPanelRow>
 				<AtrcPanelRow className={classNames('at-m')}>
-					<AtrcText
+					<AtrcControlText
 						label={__('Title', 'patterns-store')}
 						value={allAccessPlan.title}
 						onChange={(newVal) => {
@@ -398,7 +398,7 @@ const MainContent = () => {
 					/>
 				</AtrcPanelRow>
 				<AtrcPanelRow className={classNames('at-m')}>
-					<AtrcText
+					<AtrcControlText
 						label={__('Subtitle', 'patterns-store')}
 						value={allAccessPlan.subtitle}
 						onChange={(newVal) => {
@@ -436,7 +436,7 @@ const MainContent = () => {
 									)}
 									deleteTitle={__('Remove item', 'patterns-store')}>
 									<AtrcPanelRow className={classNames('at-m')}>
-										<AtrcText
+										<AtrcControlText
 											label={__('Item description', 'patterns-store')}
 											value={item}
 											onChange={(newVal) => {
@@ -493,7 +493,7 @@ const Settings = () => {
 				className: classNames(AtrcPrefix('bg-white'), 'at-bg-cl'),
 			}}
 			renderHeader={
-				<AtrcHeaderTitleButton
+				<AtrcTitleTemplate2
 					title={__('General settings', 'patterns-store')}
 					btnProps={{
 						className: classNames(

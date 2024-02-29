@@ -11,7 +11,7 @@ import {
 } from 'atrc';
 
 /*Inbuilt*/
-import { General, Maintenance, Advanced, Dashboard } from './pages';
+import { General, Advanced } from './pages';
 
 /*Local*/
 const IconRouters = () => {
@@ -27,16 +27,6 @@ const IconRouters = () => {
 				exact
 				path='advanced/*'
 				element={<Advanced />}
-			/>
-			<AtrcRoute
-				exact
-				path='dashboard/*'
-				element={<Dashboard />}
-			/>
-			<AtrcRoute
-				exact
-				path='maintenance/*'
-				element={<Maintenance />}
 			/>
 			<AtrcRoute
 				path='/'
@@ -70,14 +60,6 @@ const InitIcons = () => {
 						{
 							to: 'advanced',
 							children: __('Advanced', 'patterns-store'),
-						},
-						{
-							to: 'dashboard',
-							children: __('Dashboard', 'patterns-store'),
-						},
-						{
-							to: 'maintenance',
-							children: __('Maintenance', 'patterns-store'),
 						},
 					]}
 				/>

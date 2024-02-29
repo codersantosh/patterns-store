@@ -2,7 +2,7 @@
 import { __ } from '@wordpress/i18n';
 
 /* Atrc */
-import { AtrcLi, AtrcToggle, AtrcUl, AtrcWord, AtrcWrap } from 'atrc';
+import { AtrcLi, AtrcControlToggle, AtrcList, AtrcText, AtrcWrap } from 'atrc';
 
 /* Internal */
 const SelectCategories = (props) => {
@@ -52,18 +52,18 @@ const SelectCategories = (props) => {
 
 	return (
 		<AtrcWrap tag='nav'>
-			<AtrcWord tag='h2'>{label}</AtrcWord>
-			<AtrcUl className='pwp-cat'>
+			<AtrcText tag='h2'>{label}</AtrcText>
+			<AtrcList className='pwp-cat'>
 				{options.map((i) => (
 					<AtrcLi key={i.value}>
-						<AtrcToggle
+						<AtrcControlToggle
 							label={i.label}
 							checked={value && value.includes(i.value)}
 							onChange={(newValue) => handleCategoryToggle(i.value, newValue)}
 						/>
 					</AtrcLi>
 				))}
-			</AtrcUl>
+			</AtrcList>
 		</AtrcWrap>
 	);
 };

@@ -6,7 +6,7 @@ import { __ } from '@wordpress/i18n';
 import classNames from 'classnames';
 
 /* Atrc */
-import { AtrcImg, AtrcLink, AtrcWord, AtrcWrap } from 'atrc';
+import { AtrcImg, AtrcLink, AtrcText, AtrcWrap } from 'atrc';
 
 /* Inbuilt */
 import PatternCopyOrMessage from '../pattern-copy-or-message';
@@ -29,7 +29,7 @@ function PatternThumbnail(props) {
 	return (
 		<AtrcWrap className='pwp-frame'>
 			{showPrice && (
-				<AtrcWord
+				<AtrcText
 					className={classNames(
 						'pwp-pricing',
 						pattern && pattern.price ? 'pwp-pro' : 'pwp-free'
@@ -38,7 +38,7 @@ function PatternThumbnail(props) {
 					{pattern && pattern.price
 						? pattern.price
 						: __('Free', 'patterns-store')}
-				</AtrcWord>
+				</AtrcText>
 			)}
 
 			{showThumbnail && (
@@ -47,11 +47,11 @@ function PatternThumbnail(props) {
 					rel='bookmark'
 					style={style}
 					target={target}>
-					<AtrcWord
+					<AtrcText
 						tag='span'
 						className='screen-reader-text'>
 						{decodeEntities(pattern.title.rendered)}
-					</AtrcWord>
+					</AtrcText>
 					<AtrcImg
 						src={pattern.featured_images.full.url}
 						alt={decodeEntities(pattern.title.rendered)}

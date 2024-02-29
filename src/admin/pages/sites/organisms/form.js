@@ -12,12 +12,12 @@ import { BsX } from 'react-icons/bs';
 /*Atrc*/
 import {
 	AtrcWrap,
-	AtrcWord,
 	AtrcText,
+	AtrcControlText,
 	AtrcSpinner,
 	AtrcIcon,
 	AtrcVideo,
-	AtrcHeaderTitleButton,
+	AtrcTitleTemplate2,
 	AtrcWireFrameContentSidebar,
 	AtrcWireFrameHeaderContentFooter,
 	AtrcPanelBody,
@@ -40,7 +40,7 @@ const Documentation = () => {
 				className: classNames(AtrcPrefix('header-docs'), 'at-m'),
 			}}
 			renderHeader={
-				<AtrcHeaderTitleButton
+				<AtrcTitleTemplate2
 					variant='docs'
 					title={__('Documentation', 'patterns-store')}
 					btnProps={{
@@ -76,14 +76,14 @@ const Documentation = () => {
 							'patterns-store'
 						)}
 						initialOpen={true}>
-						<AtrcWord
+						<AtrcText
 							tag='p'
 							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
 							{__(
 								"When adding custom sites to a website, several factors should be considered. First, it's important to only select the necessary sites to convey meaning or enhance the visual appeal of your website, as loading too many sites can slow down your website's performance. Second, you should consider the format of the sites, the site should be SVG files, and ensure that they are optimized for web use.",
 								'patterns-store'
 							)}
-						</AtrcWord>
+						</AtrcText>
 					</AtrcPanelBody>
 				</>
 			}
@@ -107,7 +107,6 @@ const Form = (props) => {
 		return {};
 	}, [item]);
 
-
 	/* local storage */
 	const data = useContext(AtrcReduxContextData);
 	const { lsSettings } = data;
@@ -120,7 +119,7 @@ const Form = (props) => {
 					className: classNames(AtrcPrefix('bg-white'), 'at-bg-cl'),
 				}}
 				renderHeader={
-					<AtrcHeaderTitleButton
+					<AtrcTitleTemplate2
 						title={
 							formInput.id
 								? __('Edit custom site', 'patterns-store')
@@ -163,7 +162,7 @@ const Form = (props) => {
 									renderContent={
 										<>
 											<AtrcPanelRow className={classNames('at-m')}>
-												<AtrcText
+												<AtrcControlText
 													label={__('Site name', 'patterns-store')}
 													wrapProps={{
 														className: 'at-flx-grw-1',
@@ -173,7 +172,7 @@ const Form = (props) => {
 												/>
 											</AtrcPanelRow>
 											<AtrcPanelRow className={classNames('at-m')}>
-												<AtrcText
+												<AtrcControlText
 													label={__('Site URL', 'patterns-store')}
 													wrapProps={{
 														className: 'at-flx-grw-1',

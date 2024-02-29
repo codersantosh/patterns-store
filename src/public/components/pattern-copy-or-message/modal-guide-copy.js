@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { createInterpolateElement } from '@wordpress/element';
 
 /* Atrc */
-import { AtrcImg, AtrcLi, AtrcUl, AtrcWord, AtrcModal } from 'atrc';
+import { AtrcImg, AtrcLi, AtrcList, AtrcText, AtrcModal } from 'atrc';
 
 /* Local */
 const CopyPasteImage = () => (
@@ -23,34 +23,34 @@ const ModalGuideCopy = ({ setGuideType }) => {
 			)}>
 			<>
 				<CopyPasteImage />
-				<AtrcWord tag='h3'>
+				<AtrcText tag='h3'>
 					{__('How to use patterns on your WordPress site.', 'patterns-store')}
-				</AtrcWord>
-				<AtrcWord tag='p'>
+				</AtrcText>
+				<AtrcText tag='p'>
 					{__(
 						'Patterns are really just text. And, just like you can copy and paste text, you can copy and paste patterns. It’s really easy!',
 						'patterns-store'
 					)}
-				</AtrcWord>
-				<AtrcUl type='ol'>
+				</AtrcText>
+				<AtrcList type='ol'>
 					<AtrcLi>
-						<AtrcWord tag='p'>
+						<AtrcText tag='p'>
 							{__(
 								'Open any post or page in the WordPress block editor.',
 								'patterns-store'
 							)}
-						</AtrcWord>
+						</AtrcText>
 					</AtrcLi>
 					<AtrcLi>
-						<AtrcWord tag='p'>
+						<AtrcText tag='p'>
 							{__(
 								'Place your cursor where you want to add the pattern.',
 								'patterns-store'
 							)}
-						</AtrcWord>
+						</AtrcText>
 					</AtrcLi>
 					<AtrcLi>
-						<AtrcWord tag='p'>
+						<AtrcText tag='p'>
 							{createInterpolateElement(
 								__(
 									'Paste the contents of your clipboard by holding down <kbd>ctrl</kbd> control (Windows) or <kbd>⌘</kbd> command (Mac) and pressing the <kbd>v</kbd> key, or right-clicking and choose “Paste” from the menu.',
@@ -60,9 +60,9 @@ const ModalGuideCopy = ({ setGuideType }) => {
 									kbd: <kbd className='pwp-guide-shortcut' />,
 								}
 							)}
-						</AtrcWord>
+						</AtrcText>
 					</AtrcLi>
-				</AtrcUl>
+				</AtrcList>
 			</>
 		</AtrcModal>
 	);

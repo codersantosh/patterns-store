@@ -7,7 +7,7 @@ import classNames from 'classnames';
 import { cloneDeep } from 'lodash';
 
 /* Atrc */
-import { AtrcButton, AtrcImg, AtrcModal, AtrcWord, AtrcWrap } from 'atrc';
+import { AtrcButton, AtrcImg, AtrcModal, AtrcText, AtrcWrap } from 'atrc';
 
 /* Internal */
 import Canvas from './canvas';
@@ -160,9 +160,9 @@ const PatternSinglePreview = ({
 					</AtrcWrap>
 					{mainProduct ? (
 						<AtrcWrap className='pwp-preview__content'>
-							<AtrcWord tag='h4'>
+							<AtrcText tag='h4'>
 								{decodeEntities(mainProduct.title.rendered)}
-							</AtrcWord>
+							</AtrcText>
 							<AtrcImg
 								src={mainProduct.featured_images.full.url}
 								alt={decodeEntities(mainProduct.title.rendered)}
@@ -203,14 +203,14 @@ const PatternSinglePreview = ({
 						<AtrcButton
 							className='pwp-preview__collapse-btn'
 							onClick={() => setHideControl(!hideControl)}>
-							<AtrcWord
+							<AtrcText
 								tag='span'
-								className='pwp-preview__collapse-arrow'></AtrcWord>
-							<AtrcWord
+								className='pwp-preview__collapse-arrow'></AtrcText>
+							<AtrcText
 								tag='span'
 								className='pwp-preview__collapse-label'>
 								Hide Controls
-							</AtrcWord>
+							</AtrcText>
 						</AtrcButton>
 						<AtrcWrap className='pwp-preview__devices-wrapper'>
 							<AtrcWrap className='pwp-preview__devices'>
@@ -219,33 +219,33 @@ const PatternSinglePreview = ({
 									aria-pressed='true'
 									data-device='desktop'
 									onClick={() => setDeviceControl('')}>
-									<AtrcWord
+									<AtrcText
 										tag='span'
 										className='screen-reader-text'>
 										Enter desktop preview mode
-									</AtrcWord>
+									</AtrcText>
 								</AtrcButton>
 								<AtrcButton
 									className='pwp-preview__tablet'
 									aria-pressed='false'
 									data-device='tablet'
 									onClick={() => setDeviceControl('t')}>
-									<AtrcWord
+									<AtrcText
 										tag='span'
 										className='screen-reader-text'>
 										Enter tablet preview mode
-									</AtrcWord>
+									</AtrcText>
 								</AtrcButton>
 								<AtrcButton
 									className='pwp-preview__mobile'
 									aria-pressed='false'
 									data-device='mobile'
 									onClick={() => setDeviceControl('m')}>
-									<AtrcWord
+									<AtrcText
 										tag='span'
 										className='screen-reader-text'>
 										Enter mobile preview mode
-									</AtrcWord>
+									</AtrcText>
 								</AtrcButton>
 							</AtrcWrap>
 						</AtrcWrap>

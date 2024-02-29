@@ -2,7 +2,7 @@
 import { useMemo } from '@wordpress/element';
 
 /* Atrc */
-import { AtrcButton, AtrcButtonGroup, AtrcSelect } from 'atrc';
+import { AtrcButton, AtrcButtonGroup, AtrcControlSelect } from 'atrc';
 
 /* Local */
 export const getCurrentRecurringInfo = (id) => {
@@ -51,7 +51,7 @@ const FilterRecurring = ({ availableValues, setFilteValue, value }) => {
 		);
 	}
 	return (
-		<AtrcSelect
+		<AtrcControlSelect
 			options={options}
 			onChange={(newVal) => {
 				setFilteValue(newVal);

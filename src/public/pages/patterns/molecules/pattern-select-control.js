@@ -2,7 +2,7 @@
 import { useViewportMatch } from '@wordpress/compose';
 
 /* Atrc */
-import { AtrcSelect } from 'atrc';
+import { AtrcControlSelect } from 'atrc';
 
 /* Internal */
 const PatternSelectControl = ({
@@ -20,7 +20,7 @@ const PatternSelectControl = ({
 	}
 
 	return (
-		<AtrcSelect
+		<AtrcControlSelect
 			label={label}
 			hideLabelFromVision={hideLabel}
 			value={value}

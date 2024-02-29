@@ -2,7 +2,7 @@
 import { __ } from '@wordpress/i18n';
 
 /* Atrc */
-import { AtrcWrap, AtrcWord, AtrcPrefix } from 'atrc';
+import { AtrcWrap, AtrcText, AtrcPrefix } from 'atrc';
 import classNames from 'classnames';
 
 /* Local */
@@ -18,18 +18,18 @@ function EmptyResult() {
 						'at-al-itm-ctr',
 						AtrcPrefix('404-cont')
 					)}>
-					<AtrcWord
+					<AtrcText
 						tag='h3'
 						className={classNames(AtrcPrefix('m-0'))}>
 						{__('No results found', 'patterns-store')}
-					</AtrcWord>
+					</AtrcText>
 
-					<AtrcWord tag='h2'>
+					<AtrcText tag='h2'>
 						{__(
 							"We can't seem to find the item you're looking for",
 							'patterns-store'
 						)}
-					</AtrcWord>
+					</AtrcText>
 				</AtrcWrap>
 			</AtrcWrap>
 		</AtrcWrap>

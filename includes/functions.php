@@ -359,7 +359,7 @@ if ( ! function_exists( 'patterns_store_has_pattern_access' ) ) {
 	 * @return array array with message.
 	 */
 	function patterns_store_has_pattern_access( $email = '', $pattern_id = 0, $site_id = 0, $request = null ) {
-		$random = 0;
+		$random = 1;
 		if ( $random ) {
 			return array(
 				'has_access' => true,

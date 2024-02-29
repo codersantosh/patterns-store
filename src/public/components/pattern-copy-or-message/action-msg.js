@@ -7,7 +7,7 @@ import {
 	AtrcWrapFloating,
 	AtrcNotice,
 	AtrcWrap,
-	AtrcWord,
+	AtrcText,
 	AtrcButton,
 } from 'atrc';
 
@@ -77,8 +77,8 @@ const ActionMsg = ({ type, setMessageType, setGuideType }) => {
 					setMessageType('');
 				}}>
 				<AtrcWrap>
-					<AtrcWord tag='strong'>{msgContent.title}</AtrcWord>
-					<AtrcWord>{msgContent.subTitle}</AtrcWord>
+					<AtrcText tag='strong'>{msgContent.title}</AtrcText>
+					<AtrcText>{msgContent.subTitle}</AtrcText>
 					<AtrcButton
 						isPrimary
 						onClick={() => setGuideType(type)}>

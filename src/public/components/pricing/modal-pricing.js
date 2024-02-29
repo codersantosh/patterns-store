@@ -9,8 +9,8 @@ import {
 	AtrcLi,
 	AtrcModal,
 	AtrcSpinner,
-	AtrcUl,
-	AtrcWord,
+	AtrcList,
+	AtrcText,
 	AtrcWrap,
 } from 'atrc';
 
@@ -86,8 +86,8 @@ const PricingContent = ({ checkoutData }) => {
 
 	return (
 		<AtrcWrap>
-			<AtrcWord tag='h1'>{pricingData.title}</AtrcWord>
-			<AtrcWord tag='h2'>{pricingData.subtitle}</AtrcWord>
+			<AtrcText tag='h1'>{pricingData.title}</AtrcText>
+			<AtrcText tag='h2'>{pricingData.subtitle}</AtrcText>
 			{filter_product_types &&
 			filter_product_types.length &&
 			pricingData.planView.view ? (
@@ -146,12 +146,12 @@ const PricingContent = ({ checkoutData }) => {
 								className='at-col'
 								key={iDx}>
 								{currentProductInfo && currentProductInfo.title ? (
-									<AtrcWord tag='h3'>{currentProductInfo.title}</AtrcWord>
+									<AtrcText tag='h3'>{currentProductInfo.title}</AtrcText>
 								) : null}
 								{currentProductInfo && currentProductInfo.subtitle ? (
-									<AtrcWord tag='h4'>{currentProductInfo.subtitle}</AtrcWord>
+									<AtrcText tag='h4'>{currentProductInfo.subtitle}</AtrcText>
 								) : null}
-								{item.price ? <AtrcWord tag='h4'>{item.price}</AtrcWord> : null}
+								{item.price ? <AtrcText tag='h4'>{item.price}</AtrcText> : null}
 								{console.log(item)}
 								<AtrcWrap
 									className='popup'
@@ -160,25 +160,25 @@ const PricingContent = ({ checkoutData }) => {
 									}}
 								/>
 								{currentLicenseInfo && currentLicenseInfo.desc ? (
-									<AtrcUl>
+									<AtrcList>
 										{currentLicenseInfo.desc.map((itm) => (
 											<AtrcLi>{itm}</AtrcLi>
 										))}
-									</AtrcUl>
+									</AtrcList>
 								) : null}
 								{currentRecurringInfo && currentRecurringInfo.desc ? (
-									<AtrcUl>
+									<AtrcList>
 										{currentRecurringInfo.desc.map((itm) => (
 											<AtrcLi>{itm}</AtrcLi>
 										))}
-									</AtrcUl>
+									</AtrcList>
 								) : null}
 								{currentProductInfo && currentProductInfo.desc ? (
-									<AtrcUl>
+									<AtrcList>
 										{currentProductInfo.desc.map((itm) => (
 											<AtrcLi>{itm}</AtrcLi>
 										))}
-									</AtrcUl>
+									</AtrcList>
 								) : null}
 							</AtrcWrap>
 						);

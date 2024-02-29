@@ -13,17 +13,17 @@ import {
 	AtrcSpinner,
 	AtrcWrap,
 	AtrcIcon,
-	AtrcHeaderTitleButton,
+	AtrcTitleTemplate2,
 	AtrcWireFrameContentSidebar,
 	AtrcWireFrameHeaderContentFooter,
 	AtrcPrefix,
 	AtrcPanelBody,
 	AtrcPanelRow,
 	AtrcControlSelectPost,
-	AtrcToggle,
-	AtrcUl,
+	AtrcControlToggle,
+	AtrcList,
 	AtrcLi,
-	AtrcWord,
+	AtrcText,
 } from 'atrc';
 
 import { BsX } from 'react-icons/bs';
@@ -43,7 +43,7 @@ const Documentation = () => {
 				className: classNames(AtrcPrefix('header-docs'), 'at-m'),
 			}}
 			renderHeader={
-				<AtrcHeaderTitleButton
+				<AtrcTitleTemplate2
 					variant='docs'
 					title={__('Documentation', 'patterns-store')}
 					btnProps={{
@@ -70,7 +70,7 @@ const Documentation = () => {
 						className={classNames(AtrcPrefix('m-0'))}
 						title={__('What are Patterns?', 'patterns-store')}
 						initialOpen={true}>
-						<AtrcUl>
+						<AtrcList>
 							<AtrcLi>
 								{__(
 									'A pattern, in the context of WordPress, is a pre-designed block that users can easily insert into their posts and pages.',
@@ -89,12 +89,12 @@ const Documentation = () => {
 									'patterns-store'
 								)}
 							</AtrcLi>
-						</AtrcUl>
+						</AtrcList>
 					</AtrcPanelBody>
 					<AtrcPanelBody
 						title={__('What are Pattern Kits?', 'patterns-store')}
 						initialOpen={false}>
-						<AtrcUl>
+						<AtrcList>
 							<AtrcLi>
 								{__(
 									'Pattern kits are collections of similar patterns bundled together.',
@@ -113,7 +113,7 @@ const Documentation = () => {
 									'patterns-store'
 								)}
 							</AtrcLi>
-						</AtrcUl>
+						</AtrcList>
 					</AtrcPanelBody>
 					<AtrcPanelBody
 						title={__(
@@ -121,70 +121,70 @@ const Documentation = () => {
 							'patterns-store'
 						)}
 						initialOpen={false}>
-						<AtrcWord tag='h4'>
+						<AtrcText tag='h4'>
 							{__('Establish Parent-Child Relationship', 'patterns-store')}
-						</AtrcWord>
-						<AtrcWord tag='p'>
+						</AtrcText>
+						<AtrcText tag='p'>
 							{__(
 								'In the context of your Patterns and Pattern Kits setup, creating a parent-child relationship is crucial for organizing your design elements effectively. Follow these steps to establish this hierarchy:',
 								'patterns-store'
 							)}
-						</AtrcWord>
+						</AtrcText>
 						<AtrcWrap tag='ol'>
 							<AtrcLi>
-								<AtrcWord tag='h4'>
+								<AtrcText tag='h4'>
 									{__('Creating a New Pattern Kit', 'patterns-store')}
-								</AtrcWord>
-								<AtrcWord tag='p'>
+								</AtrcText>
+								<AtrcText tag='p'>
 									{__(
 										'By default, any top-level parent post acts as a "Pattern Kit." When you create a new post without selecting a parent, it is considered a top-level parent and automatically functions as a "Pattern Kit."',
 										'patterns-store'
 									)}
-								</AtrcWord>
+								</AtrcText>
 							</AtrcLi>
 							<AtrcLi>
-								<AtrcWord tag='h4'>
+								<AtrcText tag='h4'>
 									{__('Adding Patterns to a Kit:', 'patterns-store')}
-								</AtrcWord>
-								<AtrcWord tag='p'>
+								</AtrcText>
+								<AtrcText tag='p'>
 									{__(
 										'Once your "Pattern Kit" is created (or any top-level parent post), you can now add individual "Patterns" to it. When creating or editing a "Pattern," locate the "Parent Pattern Kit" dropdown in the editor.',
 										'patterns-store'
 									)}
-								</AtrcWord>
+								</AtrcText>
 							</AtrcLi>
 							<AtrcLi>
-								<AtrcWord tag='h4'>
+								<AtrcText tag='h4'>
 									{__('Selecting Parent Pattern Kit:', 'patterns-store')}
-								</AtrcWord>
-								<AtrcWord tag='p'>
+								</AtrcText>
+								<AtrcText tag='p'>
 									{__(
 										'In the "Parent Pattern Kit" dropdown, choose the appropriate "Pattern Kit" to associate the current "Pattern" with. This establishes a parent-child relationship between the "Pattern Kit" and the individual "Pattern."',
 										'patterns-store'
 									)}
-								</AtrcWord>
+								</AtrcText>
 							</AtrcLi>
 							<AtrcLi>
-								<AtrcWord tag='h4'>
+								<AtrcText tag='h4'>
 									{__('Direct Children of Pattern Kits:', 'patterns-store')}
-								</AtrcWord>
-								<AtrcWord tag='p'>
+								</AtrcText>
+								<AtrcText tag='p'>
 									{__(
 										'All direct children of "Pattern Kits" are considered "Patterns" within the hierarchy. This default behavior allows you to easily distinguish between top-level "Pattern Kits" and their associated "Patterns."',
 										'patterns-store'
 									)}
-								</AtrcWord>
+								</AtrcText>
 							</AtrcLi>
 							<AtrcLi>
-								<AtrcWord tag='h4'>
+								<AtrcText tag='h4'>
 									{__('Visual Representation:', 'patterns-store')}
-								</AtrcWord>
-								<AtrcWord tag='p'>
+								</AtrcText>
+								<AtrcText tag='p'>
 									{__(
 										'In the WordPress admin interface, the hierarchical relationship will be visually represented, showing the nested structure of your "Pattern Kits" and their associated "Patterns."',
 										'patterns-store'
 									)}
-								</AtrcWord>
+								</AtrcText>
 							</AtrcLi>
 						</AtrcWrap>
 					</AtrcPanelBody>
@@ -220,7 +220,7 @@ const MainContent = () => {
 	return (
 		<>
 			<AtrcPanelRow className={classNames('at-m')}>
-				<AtrcToggle
+				<AtrcControlToggle
 					label={__('Disable "Download/s" Renaming', 'patterns-store')}
 					help={__(
 						'Disabling this option will keep the default labels for "Pattern" and "Patterns" as "Download" and "Downloads" throughout your website.',
@@ -231,7 +231,7 @@ const MainContent = () => {
 				/>
 			</AtrcPanelRow>
 			<AtrcPanelRow className={classNames('at-m')}>
-				<AtrcToggle
+				<AtrcControlToggle
 					label={__('Disable Pattern Kits', 'patterns-store')}
 					help={__(
 						'Disabling this option will break the Parent-Child Relationship between Pattern Kits and Patterns. In this mode, every post will be considered as an individual Pattern, and Pattern Kits will not be available.',
@@ -293,7 +293,7 @@ const Settings = () => {
 				className: classNames(AtrcPrefix('bg-white'), 'at-bg-cl'),
 			}}
 			renderHeader={
-				<AtrcHeaderTitleButton
+				<AtrcTitleTemplate2
 					title={__('General settings', 'patterns-store')}
 					btnProps={{
 						className: classNames(

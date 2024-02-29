@@ -4,7 +4,7 @@ import { __ } from '@wordpress/i18n';
 import { useEffect, useState } from '@wordpress/element';
 
 /* Atrc */
-import { AtrcWrap, AtrcHeader, AtrcWord, AtrcButton, AtrcLink } from 'atrc';
+import { AtrcWrap, AtrcHeader, AtrcText, AtrcButton, AtrcLink } from 'atrc';
 
 import { AtrcApis } from 'atrc/packages/data';
 
@@ -41,11 +41,11 @@ const Pattern = ({ onPreviewPatternChange }) => {
 	return (
 		<AtrcWrap className='at-ctnr'>
 			<AtrcHeader className='pwp-pattern-header'>
-				<AtrcWord
+				<AtrcText
 					tag='h1'
 					className='pwp-title'>
 					{decodeEntities(pattern.title.rendered)}
-				</AtrcWord>
+				</AtrcText>
 			</AtrcHeader>
 			<PatternThumbnail pattern={pattern} />
 			<AtrcButton

@@ -7,7 +7,7 @@ import { useContext } from '@wordpress/element';
 import classNames from 'classnames';
 
 /*Atrc*/
-import { AtrcButton, AtrcWrap, AtrcCardHeaderMain } from 'atrc';
+import { AtrcButton, AtrcWrap, AtrcHeaderTemplate1 } from 'atrc';
 
 /* Inbuilt */
 import { AtrcReduxContextData } from '../../routes';
@@ -45,7 +45,7 @@ const AdminHeader = () => {
 	};
 
 	return (
-		<AtrcCardHeaderMain
+		<AtrcHeaderTemplate1
 			isSticky
 			logo={{
 				src: whiteLabel.logo,

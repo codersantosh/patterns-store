@@ -7,7 +7,7 @@ import { useContext } from '@wordpress/element';
 import { cloneDeep } from 'lodash';
 
 /*Atrc*/
-import { AtrcLanding, AtrcPrefix } from 'atrc';
+import { AtrcLandingTemplate1, AtrcPrefix } from 'atrc';
 
 import {
 	BsFiles,
@@ -244,7 +244,7 @@ const Landing = () => {
 			whiteLabel.name = PatternsStoreLocalize.white_label.name;
 		}
 	}
-	return <AtrcLanding {...whiteLabel} />;
+	return <AtrcLandingTemplate1 {...whiteLabel} />;
 };
 
 export default Landing;

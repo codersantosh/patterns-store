@@ -4,7 +4,7 @@ import { decodeEntities } from '@wordpress/html-entities';
 
 /* Atrc */
 import {
-	AtrcWord,
+	AtrcText,
 	AtrcLink,
 	AtrcHr,
 	AtrcButton,
@@ -19,21 +19,21 @@ import Pricing from '../pricing';
 const SubTitle = ({ pattern }) => {
 	if ('pattern-kit' === pattern['product-type']) {
 		return (
-			<AtrcWord tag='span'>
+			<AtrcText tag='span'>
 				{sprintf(
 					__('%d patterns', 'patterns-store'),
 					(pattern.patterns && pattern.patterns.length) || 0
 				)}
-			</AtrcWord>
+			</AtrcText>
 		);
 	}
 	return (
-		<AtrcWord tag='span'>
+		<AtrcText tag='span'>
 			{sprintf(
 				__('in %s', 'patterns-store'),
 				pattern['pattern-kit'] && pattern['pattern-kit'].title.rendered
 			)}
-		</AtrcWord>
+		</AtrcText>
 	);
 };
 
@@ -64,13 +64,13 @@ function Pattern({
 			/>
 
 			{showTitle && (
-				<AtrcWord tag='h2'>
+				<AtrcText tag='h2'>
 					<AtrcLink
 						href={pattern.link}
 						target={target}>
 						{decodeEntities(pattern.title.rendered)}
 					</AtrcLink>
-				</AtrcWord>
+				</AtrcText>
 			)}
 			{showSubTitle && <SubTitle pattern={pattern} />}
 			{showAuthor && pattern.author_meta ? (

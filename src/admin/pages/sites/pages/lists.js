@@ -17,16 +17,16 @@ import {
 	AtrcTd,
 	AtrcTr,
 	AtrcWrap,
-	AtrcWord,
+	AtrcText,
 	AtrcModalConfirm,
 	AtrcPanelBody,
 	AtrcPagination,
 	AtrcFooter,
 	AtrcWireFrameContentSidebar,
 	AtrcWireFrameHeaderContentFooter,
-	AtrcWireFrameAdvancedMultiHeaders,
-	AtrcHeaderTitleButton,
-	AtrcTemplateListTable,
+	AtrcHeaderTemplate2,
+	AtrcTitleTemplate2,
+	AtrcListTableTemplate1,
 	AtrcPrefix,
 } from 'atrc';
 
@@ -48,7 +48,7 @@ const Documentation = () => {
 				className: classNames(AtrcPrefix('header-docs'), 'at-m'),
 			}}
 			renderHeader={
-				<AtrcHeaderTitleButton
+				<AtrcTitleTemplate2
 					variant='docs'
 					title={__('Documentation', 'patterns-store')}
 					btnProps={{
@@ -81,38 +81,38 @@ const Documentation = () => {
 						className={classNames(AtrcPrefix('m-0'))}
 						title={__('What are custom sites?', 'patterns-store')}
 						initialOpen={true}>
-						<AtrcWord
+						<AtrcText
 							tag='p'
 							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
 							{__(
 								"Custom sites are unique graphics or symbols that are not included in the default site libraries. They can be added to your website by uploading the site files to your server or by creating them using a design tool. Custom sites can be used to enhance your website's visual appeal and convey meaning or information in a more engaging way. However, it's important to optimize the site files for web use and consider their impact on the website's performance and load times.",
 								'patterns-store'
 							)}
-						</AtrcWord>
+						</AtrcText>
 					</AtrcPanelBody>
 					<AtrcPanelBody
 						title={__('Do all custom sites load on my site?', 'patterns-store')}
 						initialOpen={false}>
-						<AtrcWord
+						<AtrcText
 							tag='p'
 							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
 							{__(
 								"No, When working with custom sites, it's important to note that only the active sites are available to select on the block editor, and on the front end, only the selected sites load as SVG files. This means that not all active custom sites are loaded on the front end, only the ones that have been specifically selected. By being selective with your site choices, you can optimize your website's performance and ensure that your content is presented in the most effective and efficient way.",
 								'patterns-store'
 							)}
-						</AtrcWord>
+						</AtrcText>
 					</AtrcPanelBody>
 					<AtrcPanelBody
 						title={__('How site load on the front end?', 'patterns-store')}
 						initialOpen={false}>
-						<AtrcWord
+						<AtrcText
 							tag='p'
 							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
 							{__(
 								'Only the selected custom sites that are used on your website will be loaded on the frontend. This is because sites are typically added to a website as individual SVG file.',
 								'patterns-store'
 							)}
-						</AtrcWord>
+						</AtrcText>
 					</AtrcPanelBody>
 				</>
 			}
@@ -196,7 +196,7 @@ const Lists = (props) => {
 					renderContent={
 						<AtrcWireFrameHeaderContentFooter
 							renderHeader={
-								<AtrcWireFrameAdvancedMultiHeaders
+								<AtrcHeaderTemplate2
 									allowHeader={false}
 									topHeader={{
 										left: [],
@@ -280,7 +280,7 @@ const Lists = (props) => {
 								/>
 							}
 							renderContent={
-								<AtrcTemplateListTable
+								<AtrcListTableTemplate1
 									tHeadLabels={[
 										'__blank',
 										__('Name', 'patterns-store'),
