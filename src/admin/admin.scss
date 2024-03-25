@@ -1,21 +1,3 @@
 @import '../prefix-vars.scss';
 @import '../mixins';
 @import '../../node_modules/atrc/build/index.css';
-
-:root {
-	#{$varPrefix}-body-color: #555d66;
-	#{$varPrefix}-primary: #46b450;
-	#{$varPrefix}-primary--hover: #389547;
-
-	// #{$varPrefix}-secondary       : #F6F7F7;
-	// #{$varPrefix}-secondary--hover: #eee;
-
-	// #{$varPrefix}-tertiary       : #F5E5B4;
-	// #{$varPrefix}-tertiary--hover: #FFF6DC;
-
-	#{$varPrefix}-quaternary: #d3d9de;
-
-	#{$varPrefix}-quinary: #788c9d;
-	// #{$varPrefix}-senary   : #eee;
-	// #{$varPrefix}-septenary: #FFF6DC;
-}

@@ -77,13 +77,13 @@ class Patterns_Store_Include {
 	private static $settings = null;
 
 	/**
-	 * The version of this plugin.
+	 * Static property to store white label settings
 	 *
 	 * @since    1.0.0
 	 * @access   private
-	 * @var      string    $version    The current version of this plugin.
+	 * @var      array    settings All settings for this plugin.
 	 */
-	private $version = PATTERNS_STORE_VERSION;
+	private static $white_label = null;
 
 	/**
 	 * Gets an instance of this object.
@@ -101,7 +101,8 @@ class Patterns_Store_Include {
 		// Only run these methods if they haven't been ran previously.
 		if ( null === $instance ) {
 			/* Query only once */
-			self::$settings = patterns_store_get_options();
+			self::$settings    = patterns_store_get_options();
+			self::$white_label = patterns_store_get_white_label();
 
 			$instance = new self();
 		}
@@ -121,6 +122,16 @@ class Patterns_Store_Include {
 	}
 
 	/**
+	 * Get options related to white label.
+	 *
+	 * @access public
+	 * @return array|null
+	 */
+	public function get_white_label() {
+		return self::$white_label;
+	}
+
+	/**
 	 * Register scripts and styles
 	 *
 	 * @since    1.0.0
@@ -129,7 +140,7 @@ class Patterns_Store_Include {
 	 */
 	public function register_scripts_and_styles() {
 		/* Atomic css */
-		wp_register_style( 'atomic', PATTERNS_STORE_URL . 'assets/library/atomic-css/atomic.min.css', array(), $this->version );
+		wp_register_style( 'atomic', PATTERNS_STORE_URL . 'assets/library/atomic-css/atomic.min.css', array(), PATTERNS_STORE_VERSION );
 	}
 
 	/**

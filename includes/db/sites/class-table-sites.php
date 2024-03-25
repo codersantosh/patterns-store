@@ -21,42 +21,43 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @subpackage Patterns_Store_Table_Sites
  * @author     codersantosh <codersantosh@gmail.com>
  *
- * @see AT_TABLE
+ * @see ATOMIC_WP_CUSTOM_TABLE
  */
-class Patterns_Store_Table_Sites extends AT_TABLE {
+class Patterns_Store_Table_Sites extends ATOMIC_WP_CUSTOM_TABLE {
 
 	/**
 	 * Getting thing started.
 	 *
 	 * Need to define table name, table columns format, table column default, primary key, table version and cache group,
-	 * The parent class AT_TABLE does the real work
+	 * The parent class ATOMIC_WP_CUSTOM_TABLE does the real work
 	 *
 	 * @since 1.0.0
 	 * @access public
 	 *
-	 * @see AT_TABLE construct
+	 * @see ATOMIC_WP_CUSTOM_TABLE construct
 	 * @return void.
 	 */
 	public function __construct() {
 		parent::__construct();
 
-		$this->table_name = $this->wpdb->prefix . 'patterns_store_sites';
+		global $wpdb;
+		$this->table_name = $wpdb->prefix . 'patterns_store_sites';
 
 		$this->table_columns          = array(
-			'id'      => '%d',
-			'title'   => '%s',
-			'url'     => '%s',
-			'author'  => '%d',
-			'created' => '%s',
-			'version' => '%s',
+			'id'             => '%d',
+			'title'          => '%s',
+			'url'            => '%s',
+			'author'         => '%d',
+			'created'        => '%s',
+			'plugin_version' => '%s',
 		);
 		$this->table_columns_defaults = array(
-			'id'      => 0,
-			'title'   => '',
-			'url'     => '',
-			'author'  => 0,
-			'created' => gmdate( 'Y-m-d H:i:s' ),
-			'version' => 0,
+			'id'             => 0,
+			'title'          => '',
+			'url'            => '',
+			'author'         => 0,
+			'created'        => gmdate( 'Y-m-d H:i:s' ),
+			'plugin_version' => 0,
 		);
 
 		$this->primary_key = 'id';
@@ -129,7 +130,7 @@ class Patterns_Store_Table_Sites extends AT_TABLE {
 			foreach ( $this->table_columns as $column => $data_type ) {
 				switch ( $column ) {
 					case 'id':
-						$column_defs[] = "id smallint unsigned NOT NULL auto_increment COMMENT 'Site id'";
+						$column_defs[] = "id bigint(20)	unsigned NOT NULL auto_increment COMMENT 'Site id'";
 						break;
 
 					case 'title':
@@ -148,8 +149,8 @@ class Patterns_Store_Table_Sites extends AT_TABLE {
 						$column_defs[] = "created datetime NOT NULL default '0000-00-00 00:00:00' COMMENT 'Created date time'";
 						break;
 
-					case 'version':
-						$column_defs[] = "version varchar(255) NOT NULL DEFAULT 0 COMMENT 'Which version of plugin installed?'";
+					case 'plugin_version':
+						$column_defs[] = "plugin_version varchar(20) NOT NULL DEFAULT 0 COMMENT 'Which version of plugin installed?'";
 						break;
 
 				}
@@ -159,12 +160,10 @@ class Patterns_Store_Table_Sites extends AT_TABLE {
 		$column_defs[] = 'key title (title(10))';
 		$column_defs[] = 'key author (author)';
 		$column_defs[] = 'key created (created)';
-		$column_defs[] = 'key version (version)';
+		$column_defs[] = 'key plugin_version (plugin_version)';
 
 		parent::create_table( $column_defs );
-
 	}
-
 }
 
 if ( ! function_exists( 'patterns_store_table_sites' ) ) {

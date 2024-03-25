@@ -143,7 +143,6 @@ class Patterns_Store {
 		require_once PATTERNS_STORE_PATH . 'public/class-public.php';
 
 		$this->loader = new Patterns_Store_Loader();
-
 	}
 
 	/**
@@ -160,7 +159,6 @@ class Patterns_Store {
 		$plugin_i18n = new Patterns_Store_I18n();
 
 		$this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
-
 	}
 
 	/**
@@ -204,7 +202,6 @@ class Patterns_Store {
 		$this->loader->add_filter( 'rest_' . $plugin_include->post_type . '_collection_params', $plugin_include, 'filter_patterns_collection_params' );
 		$this->loader->add_filter( 'rest_' . $plugin_include->post_type . '_query', $plugin_include, 'filter_patterns_query_args', 10, 2 );
 		$this->loader->add_action( "rest_prepare_{$plugin_include->post_type}", $plugin_include, 'filter_response_fields', 10, 3 );
-
 	}
 
 	/**
@@ -216,7 +213,7 @@ class Patterns_Store {
 	 */
 	private function define_admin_hooks() {
 
-		$plugin_admin = new Patterns_Store_Admin( $this->get_plugin_name(), $this->get_version() );
+		$plugin_admin = patterns_store_admin();
 
 		$this->loader->add_action( 'admin_menu', $plugin_admin, 'add_admin_menu' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_resources' );
@@ -233,7 +230,6 @@ class Patterns_Store {
 
 		/* disable_block_directory for this post */
 		$this->loader->add_action( 'enqueue_block_editor_assets', $plugin_admin, 'disable_block_directory', 0 );
-
 	}
 
 	/**
@@ -251,7 +247,6 @@ class Patterns_Store {
 		$this->loader->add_filter( 'template_include', $plugin_public, 'single_pattern_preview' );
 
 		add_shortcode( 'patterns_store_admin_dashboard', array( $plugin_public, 'add_dashboard_shortcode' ) );
-
 	}
 
 	/**
@@ -293,5 +288,4 @@ class Patterns_Store {
 	public function get_version() {
 		return $this->version;
 	}
-
 }

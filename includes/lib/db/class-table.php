@@ -5,17 +5,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Atomic_WP_Custom_Table_And_Query
+ * ATOMIC_WP_CUSTOM_TABLE_And_Query
  *
  * This class is for interacting with database tables
  *
  * @package Atomic WP Custom Table and Query
- * @subpackage Atomic_WP_Custom_Table
+ * @subpackage ATOMIC_WP_CUSTOM_TABLE
  * @since 1.0.0
  */
 
 /**
- * AT_TABLE base class
+ * ATOMIC_WP_CUSTOM_TABLE base class
  *
  * This class provides a set of methods for creating table in a database,and also creating, reading, updating, and deleting rows in a database table in WordPress.
  * It defines the name of the table, the primary key column, the version of the table, wpdb for assigning global $wbdb and cache_group.
@@ -26,11 +26,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * This class could be used as a base for creating custom database tables in a WordPress plugin or customization.
  *
- * @package    Atomic_WP_Custom_Table_And_Query
- * @subpackage Atomic_WP_Custom_Table
+ * @package    ATOMIC_WP_CUSTOM_TABLE_And_Query
+ * @subpackage ATOMIC_WP_CUSTOM_TABLE
  * @author     codersantosh <codersantosh@gmail.com>
  */
-abstract class AT_TABLE {
+abstract class ATOMIC_WP_CUSTOM_TABLE {
 
 	/**
 	 * The name of our database table.
@@ -73,14 +73,6 @@ abstract class AT_TABLE {
 	public string $version;
 
 	/**
-	 * The wpdb object
-	 *
-	 * @since   1.0.0
-	 * @var    wpdb
-	 */
-	public wpdb $wpdb;
-
-	/**
 	 * The name of the cache group.
 	 *
 	 * @since  1.0.0
@@ -93,10 +85,84 @@ abstract class AT_TABLE {
 	 *
 	 * @since   1.0.0
 	 */
-	public function __construct() {
-		global $wpdb;
-		$this->wpdb = $wpdb;
+	public function __construct() {}
 
+	/**
+	 * Sets the last_changed cache key for topics.
+	 *
+	 * @since  1.0.0
+	 */
+	public function set_last_changed() {
+		if ( ! $this->cache_group ) {
+			return false;
+		}
+		wp_cache_set_last_changed( $this->cache_group );
+	}
+
+	/**
+	 * Retrieves the value of the last_changed cache key for topics.
+	 *
+	 * @since  1.0.0
+	 */
+	public function get_last_changed() {
+		if ( ! $this->cache_group ) {
+			return false;
+		}
+		return wp_cache_get_last_changed( $this->cache_group );
+	}
+
+	/**
+	 * Generate cache key.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param string $sql  SQL statement.
+	 *
+	 * @return string Cache key.
+	 */
+	protected function generate_cache_key( $sql = '' ) {
+		$last_changed = $this->get_last_changed();
+		if ( ! $last_changed ) {
+			return '';
+		}
+
+		$key = md5( $sql . $prefix . $suffix );
+		return "$this->table_name:$key:$last_changed";
+	}
+
+	/**
+	 * Get cache value.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param string $cache_key Cache key.
+	 *
+	 * @return string Cache value.
+	 */
+	protected function get_cache_value( $cache_key ) {
+		if ( ! $this->cache_group ) {
+			return false;
+		}
+
+		return wp_cache_get( $cache_key, $this->cache_group );
+	}
+
+	/**
+	 * Set cache value.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param string $cache_key Cache key.
+	 * @param mixed  $cache_value  cache value.
+	 *
+	 * @return string Cache key.
+	 */
+	protected function set_cache_value( $cache_key, $cache_value ) {
+		if ( ! $this->cache_group ) {
+			return false;
+		}
+
+		return wp_cache_set( $cache_key, $cache_value, $this->cache_group );
 	}
 
 	/**
@@ -109,22 +175,34 @@ abstract class AT_TABLE {
 	 */
 	public function get( $row_id ) {
 		try {
+
 			$row_id = absint( $row_id );
 			if ( ! $row_id ) {
 				throw new InvalidArgumentException( esc_html__( '$row_id must be a non-zero integer', 'at-prefix-at' ) );
 			}
+			global $wpdb;
 
-			$row = $this->wpdb->get_row( $this->wpdb->prepare( "SELECT * FROM $this->table_name WHERE $this->primary_key = %s LIMIT 1;", $row_id ) );
+			$sql         = $wpdb->prepare( 'SELECT * FROM %s WHERE %s = %d LIMIT 1;', $this->table_name, $this->primary_key, $row_id );
+			$cache_key   = $this->generate_cache_key( $sql );
+			$cache_value = $this->get_cache_value( $cache_key );
+
+			if ( false !== $cache_value ) {
+				$row = $cache_value;
+			} else {
+				$row = $wpdb->get_row( $sql );//phpcs:ignore
+				$this->set_cache_value( $cache_key, $row );
+			}
+
 			return $this->escaping_data( $row );
 		} catch ( InvalidArgumentException $e ) {
 			// Log the argument exception message.
-			error_log( $e->getMessage() );
+			error_log( $e->getMessage() );//phpcs:ignore
 
 			// Return a custom error message.
 			return new WP_Error( 'invalid_argument', $e->getMessage() );
 		} catch ( Exception $e ) {
 			// Log the exception message.
-			error_log( $e->getMessage() );
+			error_log( $e->getMessage() );//phpcs:ignore
 
 			// Return a custom error message.
 			return new WP_Error( 'db_error', $e->getMessage() );
@@ -142,6 +220,7 @@ abstract class AT_TABLE {
 	 */
 	public function get_by( $column, $row_id ) {
 		try {
+
 			$column = esc_sql( $column );
 			if ( ! $column || ! is_string( $column ) ) {
 				throw new InvalidArgumentException( esc_html__( '$column must be a non-empty string', 'at-prefix-at' ) );
@@ -149,7 +228,7 @@ abstract class AT_TABLE {
 
 			// Check if the column is in the list of valid columns.
 			$valid_columns = $this->table_columns;
-			if ( ! in_array( $column, $valid_columns ) ) {
+			if ( ! in_array( $column, $valid_columns, true ) ) {
 				throw new InvalidArgumentException( esc_html__( '$column must be a valid column', 'at-prefix-at' ) );
 			}
 
@@ -157,18 +236,29 @@ abstract class AT_TABLE {
 			if ( ! $row_id ) {
 				throw new InvalidArgumentException( esc_html__( '$row_id must be a non-zero integer', 'at-prefix-at' ) );
 			}
+			global $wpdb;
 
 			/*$column escaped with esc_sql above*/
-			$row = $this->wpdb->get_row( $this->wpdb->prepare( "SELECT * FROM $this->table_name WHERE $column = %s LIMIT 1;", $row_id ) );
+			$sql         = $wpdb->prepare( 'SELECT * FROM %s WHERE %s = %d LIMIT 1;', $this->table_name, $column, $row_id );
+			$cache_key   = $this->generate_cache_key( $sql );
+			$cache_value = $this->get_cache_value( $cache_key );
+
+			if ( false !== $cache_value ) {
+				$row = $cache_value;
+			} else {
+				$row = $wpdb->get_row( $sql );//phpcs:ignore
+				$this->set_cache_value( $cache_key, $row );
+			}
+
 			return $this->escaping_data( $row );
 		} catch ( InvalidArgumentException $e ) {
 
-			error_log( $e->getMessage() );
+			error_log( $e->getMessage() );//phpcs:ignore
 			return new WP_Error( 'invalid_argument', $e->getMessage() );
 
 		} catch ( Exception $e ) {
 
-			error_log( $e->getMessage() );
+			error_log( $e->getMessage() );//phpcs:ignore
 			return new WP_Error( 'db_error', $e->getMessage() );
 
 		}
@@ -185,6 +275,7 @@ abstract class AT_TABLE {
 	 */
 	public function get_column( $column, $row_id ) {
 		try {
+
 			$column = esc_sql( $column );
 			if ( ! $column || ! is_string( $column ) ) {
 				throw new InvalidArgumentException( esc_html__( '$column must be a non-empty string', 'at-prefix-at' ) );
@@ -192,7 +283,7 @@ abstract class AT_TABLE {
 
 			// Check if the column is in the list of valid columns.
 			$valid_columns = $this->table_columns;
-			if ( ! in_array( $column, $valid_columns ) ) {
+			if ( ! in_array( $column, $valid_columns, true ) ) {
 				throw new InvalidArgumentException( esc_html__( '$column must be a valid column', 'at-prefix-at' ) );
 			}
 
@@ -200,17 +291,28 @@ abstract class AT_TABLE {
 			if ( ! $row_id ) {
 				throw new InvalidArgumentException( esc_html__( '$row_id must be a non-zero integer', 'at-prefix-at' ) );
 			}
+			global $wpdb;
+			$sql         = $wpdb->prepare( 'SELECT %s FROM %s WHERE %s = %d LIMIT 1;', $column, $this->table_name, $this->primary_key, $row_id );
+			$cache_key   = $this->generate_cache_key( $sql );
+			$cache_value = $this->get_cache_value( $cache_key );
 
-			$value = $this->wpdb->get_var( $this->wpdb->prepare( "SELECT $column FROM $this->table_name WHERE $this->primary_key = %s LIMIT 1;", $row_id ) );
-			return absint( $value );
+			if ( false !== $cache_value ) {
+				$value = $cache_value;
+			} else {
+				$value = $wpdb->get_var( $sql );//phpcs:ignore
+				$this->set_cache_value( $cache_key, $row );
+			}
+
+			return $this->escaping_column( $value, $column );
+
 		} catch ( InvalidArgumentException $e ) {
 
-			error_log( $e->getMessage() );
+			error_log( $e->getMessage() );//phpcs:ignore
 			return new WP_Error( 'invalid_argument', $e->getMessage() );
 
 		} catch ( Exception $e ) {
 
-			error_log( $e->getMessage() );
+			error_log( $e->getMessage() );//phpcs:ignore
 			return new WP_Error( 'db_error', $e->getMessage() );
 
 		}
@@ -228,6 +330,7 @@ abstract class AT_TABLE {
 	 */
 	public function get_column_by( $column, $column_where, $column_value ) {
 		try {
+
 			$column = esc_sql( $column );
 			if ( ! $column || ! is_string( $column ) ) {
 				throw new InvalidArgumentException( esc_html__( '$column must be a non-empty string', 'at-prefix-at' ) );
@@ -249,16 +352,28 @@ abstract class AT_TABLE {
 
 			$column_value = esc_sql( $column_value );
 
-			$value = $this->wpdb->get_var( $this->wpdb->prepare( "SELECT $column FROM $this->table_name WHERE $column_where = %s LIMIT 1;", $column_value ) );
-			return absint( $value );
+			global $wpdb;
+			$sql         = $wpdb->prepare( 'SELECT %s FROM %s WHERE %s = %s LIMIT 1;', $column, $this->table_name, $column_where, $column_value );
+			$cache_key   = $this->generate_cache_key( $sql );
+			$cache_value = $this->get_cache_value( $cache_key );
+
+			if ( false !== $cache_value ) {
+				$value = $cache_value;
+			} else {
+				$value = $wpdb->get_var( $sql );//phpcs:ignore
+				$this->set_cache_value( $cache_key, $row );
+			}
+
+			return $this->escaping_column( $value, $column );
+
 		} catch ( InvalidArgumentException $e ) {
 
-			error_log( $e->getMessage() );
+			error_log( $e->getMessage() );//phpcs:ignore
 			return new WP_Error( 'invalid_argument', $e->getMessage() );
 
 		} catch ( Exception $e ) {
 
-			error_log( $e->getMessage() );
+			error_log( $e->getMessage() );//phpcs:ignore
 			return new WP_Error( 'db_error', $e->getMessage() );
 
 		}
@@ -301,6 +416,42 @@ abstract class AT_TABLE {
 			}
 		}
 		return $escaped_data;
+	}
+
+	/**
+	 * Escaping column
+	 *
+	 * @param mixed  $value column data either string or number.
+	 * @param string $column column name.
+	 * @return object after escaping.
+	 * @since 1.0.0
+	 */
+	public function escaping_column( $value, $column ) {
+
+		$data_type = isset( $this->table_columns[ $column ] ) ? $this->table_columns[ $column ] : null;
+		if ( null === $data_type ) {
+			return null;
+		}
+
+		$escaped_value = '';
+		switch ( $data_type ) {
+			case '%d':
+				$escaped_value = intval( $value );
+				break;
+			case '%f':
+				$escaped_value = floatval( $value );
+				break;
+			case '%s':
+				$escaped_value = wp_kses_post( $value );
+				break;
+			case '%b':
+			case '%n':
+			case '%%':
+			default:
+				/*not supported*/
+				break;
+		}
+		return $escaped_value;
 	}
 
 	/**
@@ -351,12 +502,12 @@ abstract class AT_TABLE {
 			return $sanitized_data;
 		} catch ( InvalidArgumentException $e ) {
 
-			error_log( $e->getMessage() );
+			error_log( $e->getMessage() );//phpcs:ignore
 			return new WP_Error( 'invalid_argument', $e->getMessage() );
 
 		} catch ( Exception $e ) {
 
-			error_log( $e->getMessage() );
+			error_log( $e->getMessage() );//phpcs:ignore
 			return new WP_Error( 'validation_error', $e->getMessage() );
 
 		}
@@ -383,11 +534,14 @@ abstract class AT_TABLE {
 	/**
 	 * Insert a new row
 	 *
-	 * @param   array||object   $data   paris of (column => value)
-	 * if @param  array assumed it is sanitized data,
-	 * else if @param object assumed it is not sanitized and
-	 * do sanitization according to the datatype of column
-	 * before inserting data to the database table
+	 * @param   array|object $data   pairs of (column => value).
+	 *                               if array assumed it is sanitized data,
+	 *                               else if object assumed it is not sanitized and
+	 *                               do sanitization according to the datatype of column
+	 *                               before inserting data to the database table.
+	 *
+	 * @throws InvalidArgumentException The function encounters a specific condition.
+	 * @throws Exception                The function encounters a specific condition.
 	 *
 	 * @return  int|WP_Error
 	 * @since   1.0.0
@@ -397,9 +551,10 @@ abstract class AT_TABLE {
 			if ( ! ( is_array( $data ) || is_object( $data ) ) ) {
 				throw new InvalidArgumentException( esc_html__( '$data must be an array or object', 'at-prefix-at' ) );
 			}
+
 			/*Expected array type data as sanitized data*/
 			if ( ! is_array( $data ) ) {
-				// Validate and sanitize the data
+				// Validate and sanitize the data.
 				$data = $this->validate_and_sanitize_data( $data );
 
 				if ( is_wp_error( $data ) ) {
@@ -407,22 +562,23 @@ abstract class AT_TABLE {
 				}
 			}
 
-			// Insert the data
+			global $wpdb;
+			// Insert the data.
 			$data   = $this->add_unset_key_default_data( $data );
-			$result = $this->wpdb->insert( $this->table_name, $data );
-			if ( ! $result ) {
-				throw new Exception( $this->wpdb->last_error );
+			$result = $wpdb->insert( $this->table_name, $data );//phpcs:ignore
+			if ( ! $result || $wpdb->last_error ) {
+				throw new Exception( $wpdb->last_error );
 			}
 			$this->set_last_changed();
-			return $this->wpdb->insert_id;
+			return absint( $wpdb->insert_id );
 		} catch ( InvalidArgumentException $e ) {
 
-			error_log( $e->getMessage() );
+			error_log( $e->getMessage() );//phpcs:ignore
 			return new WP_Error( 'invalid_argument', $e->getMessage() );
 
 		} catch ( Exception $e ) {
 
-			error_log( $e->getMessage() );
+			error_log( $e->getMessage() );//phpcs:ignore
 			return new WP_Error( 'db_error', $e->getMessage() );
 		}
 	}
@@ -430,21 +586,24 @@ abstract class AT_TABLE {
 	/**
 	 * Update a row
 	 *
-	 * @param int   $row_id   The ID of the row to update
-	 * @param array $data     An associative array of data to update (column => value)
-	 * @param string $where   Column to update where clause
+	 * @param int    $row_id   The ID of the row to update.
+	 * @param array  $data     An associative array of data to update (column => value).
+	 * @param string $where   Column to update where clause.
 	 *
 	 * if  $data array assumed it is sanitized data,
 	 * else if $data object assumed it is not sanitized and
 	 * do sanitization according to the datatype of column
-	 * before updating data to the database table
+	 * before updating data to the database table.
 	 *
-	 * @return int|WP_Error on success row id on failure WP_Error
+	 * @throws InvalidArgumentException The function encounters a specific condition.
+	 * @throws Exception                The function encounters a specific condition.
+	 *
+	 * @return int|WP_Error on success number of rows updated on failure WP_Error
 	 * @since 1.0.0
 	 */
 	public function update( $row_id, $data, $where = '' ) {
 		try {
-			// Validate $row_id
+			// Validate $row_id.
 			$row_id = absint( $row_id );
 			if ( ! $row_id ) {
 				throw new InvalidArgumentException( esc_html__( '$row_id must be a non-zero integer', 'at-prefix-at' ) );
@@ -453,9 +612,10 @@ abstract class AT_TABLE {
 			if ( ! ( is_array( $data ) || is_object( $data ) ) ) {
 				throw new InvalidArgumentException( esc_html__( '$data must be an array or object', 'at-prefix-at' ) );
 			}
+
 			/*Expected array type data as sanitized data*/
 			if ( ! is_array( $data ) ) {
-				// Validate and sanitize the data
+				// Validate and sanitize the data.
 				$data = $this->validate_and_sanitize_data( $data );
 
 				if ( is_wp_error( $data ) ) {
@@ -463,14 +623,12 @@ abstract class AT_TABLE {
 				}
 			}
 
-			// Set the WHERE clause
+			// Set the WHERE clause.
 			if ( empty( $where ) ) {
 				$where = $this->primary_key;
-			} else {
-				// Validate the WHERE clause
-				if ( ! in_array( $where, $this->table_columns ) ) {
-					throw new InvalidArgumentException( esc_html__( '$where must be a valid column', 'at-prefix-at' ) );
-				}
+			} elseif ( ! in_array( $where, $this->table_columns, true ) ) {
+				// Validate the WHERE clause.
+				throw new InvalidArgumentException( esc_html__( '$where must be a valid column', 'at-prefix-at' ) );
 			}
 
 			/*Typecast to array*/
@@ -479,22 +637,24 @@ abstract class AT_TABLE {
 				unset( $data[ $this->primary_key ] );
 			}
 
+			global $wpdb;
 			/*Update the data*/
-			$result = $this->wpdb->update( $this->table_name, $data, array( $where => $row_id ) );
-			if ( $result === false ) {
-				throw new Exception( $this->wpdb->last_error );
+			$result = $wpdb->update( $this->table_name, $data, array( $where => $row_id ) );//phpcs:ignore
+			if ( false === $result || $wpdb->last_error ) {
+				throw new Exception( $wpdb->last_error );
 			}
 
 			$this->set_last_changed();
-			return $row_id;
+			return absint( $result );
+
 		} catch ( InvalidArgumentException $e ) {
 
-			error_log( $e->getMessage() );
+			error_log( $e->getMessage() );//phpcs:ignore
 			return new WP_Error( 'invalid_argument', $e->getMessage() );
 
 		} catch ( Exception $e ) {
 
-			error_log( $e->getMessage() );
+			error_log( $e->getMessage() );//phpcs:ignore
 			return new WP_Error( 'db_error', $e->getMessage() );
 
 		}
@@ -503,8 +663,12 @@ abstract class AT_TABLE {
 	/**
 	 * Delete a row
 	 *
-	 * @param int $row_id The ID of the row to delete
-	 * @return int|WP_Error
+	 * @param int $row_id The ID of the row to delete.
+	 *
+	 * @throws InvalidArgumentException The function encounters a specific condition.
+	 * @throws Exception                The function encounters a specific condition.
+	 *
+	 * @return int|WP_Error on success number of rows deleted on failure WP_Error
 	 * @since 1.0.0
 	 */
 	public function delete( $row_id ) {
@@ -513,28 +677,35 @@ abstract class AT_TABLE {
 			if ( ! $row_id ) {
 				throw new InvalidArgumentException( esc_html__( '$row_id must be a non-zero integer', 'at-prefix-at' ) );
 			}
-			$result = $this->wpdb->delete( $this->table_name, array( $this->primary_key => $row_id ) );
-			if ( $result === false ) {
-				throw new Exception( $this->wpdb->last_error );
+			global $wpdb;
+
+			$result = $wpdb->delete( $this->table_name, array( $this->primary_key => $row_id ) );//phpcs:ignore
+			if ( false !== $result || $wpdb->last_error ) {
+				throw new Exception( $wpdb->last_error );
 			}
 
 			$this->set_last_changed();
-			return $result;
+			return absint( $result );
 		} catch ( InvalidArgumentException $e ) {
-			error_log( $e->getMessage() );
+			error_log( $e->getMessage() );//phpcs:ignore
 
 			return new WP_Error( 'invalid_argument', $e->getMessage() );
 		} catch ( Exception $e ) {
 
-			error_log( $e->getMessage() );
+			error_log( $e->getMessage() );//phpcs:ignore
 			return new WP_Error( 'db_error', $e->getMessage() );
 		}
 	}
 
+
 	/**
-	 * Checks if a data exists by column key
+	 * Checks if a data exists by column key.
 	 *
-	 * @since   1.0.0
+	 * @access public
+	 *
+	 * @param string $value Column value.
+	 * @param string $field Column name.
+	 * @return boolean true or false
 	 */
 	public function exists( $value = '', $field = 'id' ) {
 
@@ -543,22 +714,28 @@ abstract class AT_TABLE {
 		}
 
 		return (bool) $this->get_column_by( 'id', $field, $value );
-
 	}
 
 	/**
 	 * Check if the given table exists
 	 *
 	 * @since  1.0.0
-	 * @param  string $table The table name
+	 * @param  string $table The table name.
 	 * @return bool          If the table name exists
 	 */
 	public function table_exists( $table ) {
 
+		global $wpdb;
+
 		$table = sanitize_text_field( $table );
 
-		$value = $this->wpdb->get_var( $this->wpdb->prepare( "SHOW TABLES LIKE '%s'", $table ) ) === $table;
-		return absint( $value );
+		$sql = $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) );
+
+		$result = $wpdb->get_var( $sql );//phpcs:ignore
+
+		$table_exists = ! empty( $result );
+
+		return $table_exists;
 	}
 
 	/**
@@ -576,52 +753,94 @@ abstract class AT_TABLE {
 	 * Alter the table
 	 * ->alter_table('ADD','alter_test','date');
 	 *
-	 * @since   1.0.0
+	 * Description.
+	 *
+	 * @ignore or delete it
+	 * @since 1.0.0
+	 * @access public
+	 *
+	 * @see Reference to a function, method, or class that is heavily-relied on within
+	 * @link URL that provides more information. This should never be used to reference another function, hook, class, or method,
+	 * @param string $action ADD, DROP, ALTER, MODIFY.
+	 * @param string $column_name Column name.
+	 * @param string $data_type Data type.
+	 * @param string $suffix Suffix.
+	 * @param string $suffix_column Suffix column.
+	 *
+	 * @throws Exception                The function encounters a specific condition.
+	 *
+	 * @return boolean
 	 */
 	public function alter_table( $action, $column_name = '', $data_type = '', $suffix = '', $suffix_column = '' ) {
 		try {
-			$table = $this->table_name;
+			// Validate action.
+			if ( ! in_array( $action, array( 'ADD', 'DROP', 'ALTER', 'MODIFY' ), true ) ) {
+				throw new Exception( esc_html__( 'Invalid ALTER TABLE action', 'at-prefix-at' ) );
+			}
 
-			$table_columns = $this->wpdb->get_row( "SELECT * FROM $table", ARRAY_A );
-			$sql           = '';
+			$table = $this->table_name;
+			global $wpdb;
+
+			$query = $wpdb->prepare( 'SELECT * FROM %s', $wpdb->esc_like( $table ) );
+
+			$table_columns = $wpdb->get_row( $query, ARRAY_A );//phpcs:ignore
+
+			$sql = '';
 			switch ( $action ) {
 				case 'ADD':
 					if ( ! isset( $table_columns[ $column_name ] ) ) {
-						$sql = "ALTER TABLE $table $action $column_name $data_type $suffix $suffix_column;";
+						$sql = $wpdb->prepare( 'ALTER TABLE %s ADD %s %s %s %s', $table, $column_name, $data_type, $suffix, $suffix_column );
 					}
 					break;
 
-				case 'DROP ':
+				case 'DROP':
 				case 'ALTER':
 				case 'MODIFY':
 					if ( isset( $table_columns[ $column_name ] ) ) {
-						$sql = "ALTER TABLE $table $action $column_name $data_type $suffix $suffix_column;";
+						$sql = $wpdb->prepare( 'ALTER TABLE %s %s %s %s %s %s', $table, $action, $column_name, $data_type, $suffix, $suffix_column );
 					}
 					break;
+
 			}
 			if ( $sql ) {
-				$this->wpdb->query( $sql );
+                $result = $wpdb->query( $sql );//phpcs:ignore
+				if ( false !== $result || $wpdb->last_error ) {
+					throw new Exception( $wpdb->last_error );
+				}
+
 				return true;
 			} else {
-				throw new Exception( esc_html__( 'Invalid ALTER TABLE action', 'at-prefix-at' ) );
+				throw new Exception( esc_html__( 'Invalid column or operation for ALTER TABLE', 'at-prefix-at' ) );
 			}
 		} catch ( Exception $e ) {
-			error_log( $e->getMessage() );
+			error_log( $e->getMessage() );//phpcs:ignore
 
 			return new WP_Error( 'db_error', $e->getMessage() );
 		}
 	}
 
 	/**
-	 * Create a new table
-	 * @param  array $table The table name
+	 * Create a new table.
 	 *
-	 * @return  bool|WP_Error
-	 * @since   1.0.0
+	 * @since 1.0.0
+	 * @access public
+	 *
+	 * @param array $column_defs column defination of table.
+	 *
+	 * @throws Exception                The function encounters a specific condition.
+	 *
+	 * @return boolean
 	 */
 	public function create_table( $column_defs = array() ) {
 		try {
-			$charset_collate = $this->wpdb->get_charset_collate();
+			// Check if the table already exists.
+			if ( $this->table_exists( $this->table_name ) ) {
+				return true;
+			}
+
+			global $wpdb;
+
+			$charset_collate = $wpdb->get_charset_collate();
 			if ( empty( $column_defs ) ) {
 				foreach ( $this->table_columns as $column => $data_type ) {
 					if ( '%d' === $data_type ) {
@@ -634,7 +853,7 @@ abstract class AT_TABLE {
 				}
 				$column_defs[] = "PRIMARY KEY  ($this->primary_key)";
 			}
-			// Create the SQL statement
+			// Create the SQL statement.
 			$sql = "CREATE TABLE $this->table_name (" .
 				implode( ',', $column_defs ) .
 				") $charset_collate;";
@@ -642,39 +861,21 @@ abstract class AT_TABLE {
 			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 			dbDelta( $sql );
 
-			if ( $this->wpdb->last_error ) {
-				throw new Exception( $this->wpdb->last_error );
+			if ( $wpdb->last_error ) {
+				throw new Exception( $wpdb->last_error );
 			}
 
 			update_option( $this->table_name . '_db_version', $this->version );
 
 			return true;
 		} catch ( InvalidArgumentException $e ) {
-			error_log( $e->getMessage() );
+			error_log( $e->getMessage() );//phpcs:ignore
 
 			return new WP_Error( 'invalid_argument', $e->getMessage() );
 		} catch ( Exception $e ) {
 
-			error_log( $e->getMessage() );
+			error_log( $e->getMessage() );//phpcs:ignore
 			return new WP_Error( 'db_error', $e->getMessage() );
 		}
-	}
-
-	/**
-	 * Sets the last_changed cache key for topics.
-	 *
-	 * @since  1.0.0
-	 */
-	public function set_last_changed() {
-		wp_cache_set( 'last_changed', microtime(), $this->cache_group );
-	}
-
-	/**
-	 * Retrieves the value of the last_changed cache key for topics.
-	 *
-	 * @since  1.0.0
-	 */
-	public function get_last_changed() {
-		return wp_cache_get_last_changed( $this->cache_group );
 	}
 }

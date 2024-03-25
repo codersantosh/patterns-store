@@ -20,48 +20,37 @@
  */
 class Patterns_Store_Admin {
 
-	/**
-	 * The ID of this plugin.
-	 * Used on slug of plugin menu.
-	 * Used on Root Div ID for React too.
-	 *
-	 * @since    1.0.0
-	 * @access   private
-	 * @var      string    $plugin_name    The ID of this plugin.
-	 */
-	private $plugin_name;
-
 
 	/**
 	 * Menu info.
 	 *
 	 * @since    1.0.0
 	 * @access   private
-	 * @var      string    $plugin_name    The ID of this plugin.
+	 * @var      string    $menu_info    The ID of this plugin.
 	 */
 	private $menu_info;
 
 	/**
-	 * The version of this plugin.
+	 * Gets an instance of this object.
+	 * Prevents duplicate instances which avoid artefacts and improves performance.
 	 *
-	 * @since    1.0.0
-	 * @access   private
-	 * @var      string    $version    The current version of this plugin.
+	 * @static
+	 * @access public
+	 * @return object
+	 * @since 1.0.0
 	 */
-	private $version;
+	public static function get_instance() {
+		// Store the instance locally to avoid private static replication.
+		static $instance = null;
 
-	/**
-	 * Initialize the class and set its properties.
-	 *
-	 * @since    1.0.0
-	 * @param      string $plugin_name       The name of this plugin.
-	 * @param      string $version    The version of this plugin.
-	 */
-	public function __construct( $plugin_name, $version ) {
+		// Only run these methods if they haven't been ran previously.
+		if ( null === $instance ) {
 
-		$this->plugin_name = $plugin_name;
-		$this->version     = $version;
+			$instance = new self();
+		}
 
+		// Always return the instance.
+		return $instance;
 	}
 
 	/**
@@ -71,16 +60,8 @@ class Patterns_Store_Admin {
 	 */
 	public function add_admin_menu() {
 
-		$this->menu_info = apply_filters(
-			'patterns_store_menu_info',
-			array(
-				'page_title' => esc_html__( 'Patterns Store Page', 'patterns-store' ),
-				'menu_title' => esc_html__( 'Patterns Store', 'patterns-store' ),
-				'menu_slug'  => $this->plugin_name,
-				'icon_url'   => PATTERNS_STORE_URL . 'assets/img/logo-20-20.png',
-				'position'   => null,
-			)
-		);
+		$white_label     = patterns_store_include()->get_white_label();
+		$this->menu_info = $white_label['admin_menu_page'];
 
 		add_menu_page(
 			$this->menu_info['page_title'],
@@ -99,7 +80,7 @@ class Patterns_Store_Admin {
 	 * @since    1.0.0
 	 */
 	public function add_setting_root_div() {
-		echo '<div id="' . esc_attr( $this->plugin_name ) . '"></div>';
+		echo '<div id="' . esc_attr( PATTERNS_STORE_PLUGIN_NAME ) . '"></div>';
 	}
 
 	/**
@@ -112,7 +93,7 @@ class Patterns_Store_Admin {
 	public function enqueue_resources() {
 
 		$screen              = get_current_screen();
-		$admin_scripts_bases = array( 'toplevel_page_' . $this->plugin_name );
+		$admin_scripts_bases = array( 'toplevel_page_' . PATTERNS_STORE_PLUGIN_NAME );
 		if ( ! ( isset( $screen->base ) && in_array( $screen->base, $admin_scripts_bases, true ) ) ) {
 			return;
 		}
@@ -125,7 +106,7 @@ class Patterns_Store_Admin {
 
 		/*Fallback dependency array*/
 		$dependency = array();
-		$version    = $this->version;
+		$version    = PATTERNS_STORE_VERSION;
 
 		/*Set dependency and version*/
 		if ( file_exists( $deps_file ) ) {
@@ -134,46 +115,44 @@ class Patterns_Store_Admin {
 			$version    = $deps_file['version'];
 		}
 
-		wp_enqueue_script( $this->plugin_name, PATTERNS_STORE_URL . 'build/admin/admin.js', $dependency, $version, true );
+		wp_enqueue_script( PATTERNS_STORE_PLUGIN_NAME, PATTERNS_STORE_URL . 'build/admin/admin.js', $dependency, $version, true );
 
 		wp_enqueue_style( 'google-fonts-open-sans', PATTERNS_STORE_URL . 'assets/library/fonts/open-sans.css', '', $version );
-		wp_enqueue_style( $this->plugin_name, PATTERNS_STORE_URL . 'build/admin/admin.css', array( 'wp-components' ), $version );
+		wp_enqueue_style( PATTERNS_STORE_PLUGIN_NAME, PATTERNS_STORE_URL . 'build/admin/admin.css', array( 'wp-components' ), $version );
 
 		$localize = apply_filters(
 			'patterns_store_admin_localize',
 			array(
 				'version'            => $version,
-				'root_id'            => $this->plugin_name,
+				'root_id'            => PATTERNS_STORE_PLUGIN_NAME,
 				'nonce'              => wp_create_nonce( 'wp_rest' ),
 				'store'              => 'patterns-store',
 				'rest_url'           => get_rest_url(),
 				'base_url'           => menu_page_url( $this->menu_info['menu_slug'], false ),
 				'PATTERNS_STORE_URL' => PATTERNS_STORE_URL,
-				'changelog'          => patterns_store_enqueue_parse_changelog(),
 				'has_pro'            => function_exists( 'run_patterns_store_pro' ),
 				'postType'           => patterns_store_include()->post_type,
+				'white_label'        => patterns_store_include()->get_white_label(),
 			)
 		);
 
-		wp_set_script_translations( $this->plugin_name, $this->plugin_name );
-		wp_localize_script( $this->plugin_name, 'PatternsStoreLocalize', $localize );
+		wp_set_script_translations( PATTERNS_STORE_PLUGIN_NAME, PATTERNS_STORE_PLUGIN_NAME );
+		wp_localize_script( PATTERNS_STORE_PLUGIN_NAME, 'PatternsStoreLocalize', $localize );
 	}
 
 	/**
-	 * Register settings.
-	 * Common callback function of rest_api_init and admin_init
+	 * Get settings schema
 	 * Schema: http://json-schema.org/draft-04/schema#
 	 *
-	 * Add your own settings fields here
+	 * @access public
 	 *
 	 * @since 1.0.0
 	 *
-	 * @return void
+	 * @return array settings schema for this plugin.
 	 */
-	public function register_settings() {
-		$defaults = patterns_store_default_options();
+	public function get_settings_schema() {
 
-		$options_properties = apply_filters(
+		$setting_properties = apply_filters(
 			'patterns_store_options_properties',
 			array(
 
@@ -181,7 +160,7 @@ class Patterns_Store_Admin {
 				===Settings===
 				*/
 				/* Product */
-				'products'    => array(
+				'products' => array(
 					'type'       => 'object',
 					'properties' => array(
 						'offKits'   => array(
@@ -208,7 +187,7 @@ class Patterns_Store_Admin {
 					),
 				),
 				/* Pricing */
-				'pricing'     => array(
+				'pricing'  => array(
 					'type'       => 'object',
 					'properties' => array(
 						'template'       => array(
@@ -329,118 +308,28 @@ class Patterns_Store_Admin {
 						),
 					),
 				),
-
-				/* Dashboard */
-				'dashboard'   => array(
-					'type'       => 'object',
-					'properties' => array(
-						'template'      => array(
-							'type' => 'integer',
-						),
-						'onLoginInfo'   => array(
-							'type' => 'boolean',
-						),
-						'menuHeading'   => array(
-							'type' => 'string',
-						),
-						'pages'         => array(
-							'type'  => 'array',
-							'items' => array(
-								'type'       => 'object',
-								'properties' => array(
-									'on'     => array(
-										'type' => 'boolean',
-									),
-									'menu'   => array(
-										'type' => 'string',
-									),
-									'slug'   => array(
-										'type' => 'string',
-										'sanitize_callback' => 'sanitize_key',
-									),
-									'typeId' => array(
-										'type' => 'integer',
-									),
-								),
-							),
-						),
-						'logout'        => array(
-							'type'       => 'object',
-							'properties' => array(
-								'on'   => array(
-									'type' => 'boolean',
-								),
-								'menu' => array(
-									'type' => 'string',
-								),
-							),
-						),
-						'socialHeading' => array(
-							'type' => 'string',
-						),
-						'social'        => array(
-							'type'  => 'array',
-							'items' => array(
-								'type'       => 'object',
-								'properties' => array(
-									'on'     => array(
-										'type' => 'boolean',
-									),
-									'icon'   => array(
-										'type'       => 'object',
-										'properties' => array(
-											'id'  => array(
-												'type' => 'string',
-											),
-											'svg' => array(
-												'type' => 'string',
-											),
-										),
-									),
-									'link'   => array(
-										'type' => 'string',
-										'sanitize_callback' => 'esc_url_raw',
-									),
-									'target' => array(
-										'type' => 'string',
-										'enum' => array(
-											'',
-											'_blank',
-										),
-									),
-								),
-							),
-						),
-
-					),
-				),
-				/* Maintenance */
-				'maintenance' => array(
-					'type'       => 'object',
-					'properties' => array(
-						'on'       => array(
-							'type' => 'boolean',
-						),
-						'access'   => array(
-							'type' => 'string',
-							'enum' => array(
-								'non',
-								'login',
-								'admin',
-								'roles',
-							),
-						),
-						'roles'    => array(
-							'type'  => 'array',
-							'items' => array( 'type' => 'string' ),
-						),
-						'template' => array(
-							'type' => 'integer',
-						),
-					),
-				),
 			),
 		);
+
+		return array(
+			'type'       => 'object',
+			'properties' => $setting_properties,
+		);
+	}
+
+	/**
+	 * Register settings.
+	 * Common callback function of rest_api_init and admin_init
+	 * Schema: http://json-schema.org/draft-04/schema#
+	 *
+	 * Add your own settings fields here
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return void
+	 */
+	public function register_settings() {
+		$defaults = patterns_store_default_options();
 
 		register_setting(
 			'patterns_store_settings_group',
@@ -449,10 +338,7 @@ class Patterns_Store_Admin {
 				'type'         => 'object',
 				'default'      => $defaults,
 				'show_in_rest' => array(
-					'schema' => array(
-						'type'       => 'object',
-						'properties' => $options_properties,
-					),
+					'schema' => $this->get_settings_schema(),
 				),
 			)
 		);
@@ -499,5 +385,19 @@ class Patterns_Store_Admin {
 			remove_action( 'enqueue_block_editor_assets', 'wp_enqueue_editor_block_directory_assets' );
 			remove_action( 'enqueue_block_editor_assets', 'gutenberg_enqueue_block_editor_assets_block_directory' );
 		}
+	}
+}
+
+
+if ( ! function_exists( 'patterns_store_admin' ) ) {
+	/**
+	 * Return instance of  Patterns_Store_Admin class
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return Patterns_Store_Admin
+	 */
+	function patterns_store_admin() {
+		return Patterns_Store_Admin::get_instance();
 	}
 }

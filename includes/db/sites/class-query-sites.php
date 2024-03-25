@@ -18,13 +18,13 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Everything related to site query.
  *
  * Need to define query_var_defaults, extra parse and where queries specific to site table query,
- * The parent class AT_QUERY does the real work
+ * The parent class ATOMIC_WP_CUSTOM_QUERY does the real work
  *
  * @since 1.0.0
  *
- * @see AT_QUERY
+ * @see ATOMIC_WP_CUSTOM_QUERY
  */
-class Patterns_Store_Query_Sites extends AT_QUERY {
+class Patterns_Store_Query_Sites extends ATOMIC_WP_CUSTOM_QUERY {
 
 	/**
 	 * Getting thing started.
@@ -33,7 +33,7 @@ class Patterns_Store_Query_Sites extends AT_QUERY {
 	 * @access public
 	 * @param array  $query allowed query as @var query_var_defaults.
 	 * @param object $table_sites  object of table class.
-	 * @see AT_QUERY construct
+	 * @see ATOMIC_WP_CUSTOM_QUERY construct
 	 * @return void.
 	 */
 	public function __construct( $query = array(), $table_sites = null ) {
@@ -137,7 +137,6 @@ class Patterns_Store_Query_Sites extends AT_QUERY {
 		if ( ! empty( $this->query_vars['version'] ) ) {
 			$this->query_vars['version'] = array_map( 'sanitize_text_field', $this->query_vars['version'] );
 		}
-
 	}
 
 	/**

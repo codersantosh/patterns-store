@@ -18,6 +18,7 @@ import {
 	AtrcNotice,
 	AtrcWrapFloating,
 	AtrcUseDelayFunction,
+	AtrcMain,
 } from 'atrc';
 
 import { AtrcApplyWithSettings } from 'atrc/packages/data';
@@ -45,44 +46,44 @@ const AdminRoutes = () => {
 	return (
 		<>
 			<AdminHeader />
-			<AtrcRoutes>
-				<AtrcRoute
-					index
-					element={<Initlanding />}
-				/>
-				<AtrcRoute
-					exact
-					path='/settings/*'
-					element={<InitSettings />}
-				/>
-				<AtrcRoute
-					exact
-					path='/pricing/*'
-					element={<InitPricing />}
-				/>
+			<AtrcMain>
+				<AtrcRoutes>
+					<AtrcRoute
+						index
+						element={<Initlanding />}
+					/>
+					<AtrcRoute
+						exact
+						path='/settings/*'
+						element={<InitSettings />}
+					/>
+					<AtrcRoute
+						exact
+						path='/pricing/*'
+						element={<InitPricing />}
+					/>
 
-				<AtrcRoute
-					exact
-					path='/sites/*'
-					element={<InitSites />}
-				/>
-			</AtrcRoutes>
-			{/*Notice is common for settings*/}
-			{!isEmpty(dbNotices) ? (
-				<AtrcWrapFloating>
-					{map(dbNotices, (value, key) => (
-						<AtrcNotice
-							key={key}
-							autoDismiss={false}
-							onAutoRemove={() => {
-								dlaFn(key);
-							}}
-							onRemove={() => dbRemoveNotice(key)}>
-							{value.message}
-						</AtrcNotice>
-					))}
-				</AtrcWrapFloating>
-			) : null}
+					<AtrcRoute
+						exact
+						path='/sites/*'
+						element={<InitSites />}
+					/>
+				</AtrcRoutes>
+				{/*Notice is common for settings*/}
+				{!isEmpty(dbNotices) ? (
+					<AtrcWrapFloating>
+						{map(dbNotices, (value, key) => (
+							<AtrcNotice
+								key={key}
+								autoDismiss={5000}
+								onAutoRemove={() => dbRemoveNotice(key)}
+								onRemove={() => dbRemoveNotice(key)}>
+								{value.message}
+							</AtrcNotice>
+						))}
+					</AtrcWrapFloating>
+				) : null}
+			</AtrcMain>
 		</>
 	);
 };

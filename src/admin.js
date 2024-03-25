@@ -2,7 +2,7 @@
 import { AtrcApis, AtrcStore, AtrcRegisterStore } from 'atrc/packages/data';
 
 AtrcApis.baseUrl({
-	key: 'atrc-prefix-atrc-global',
+	key: 'atrc-global-api-base-url',
 	// eslint-disable-next-line no-undef
 	url: PatternsStoreLocalize.rest_url,
 });

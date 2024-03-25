@@ -288,7 +288,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 				return $prepared_site;
 			}
 
-			/*if @param object AT_TABLE assumed  the data is not sanitized*/
+			/*if @param object ATOMIC_WP_CUSTOM_TABLE assumed  the data is not sanitized*/
 			$site_id = patterns_store_table_sites()->insert( wp_slash( (array) $prepared_site ) );
 
 			if ( ! $site_id || is_wp_error( $site_id ) ) {
@@ -423,7 +423,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 				);
 			}
 
-			/*if @param object AT_TABLE assumed  the data is not sanitized*/
+			/*if @param object ATOMIC_WP_CUSTOM_TABLE assumed  the data is not sanitized*/
 			$site_id = patterns_store_table_sites()->update( $prepared_site->id, wp_slash( (array) $prepared_site ) );
 
 			if ( is_wp_error( $site_id ) ) {
@@ -727,7 +727,6 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 			 * @param WP_REST_Request $request       Request object.
 			 */
 			return apply_filters( "rest_pre_insert_{$this->type}", $prepared_site, $request );
-
 		}
 
 		/**

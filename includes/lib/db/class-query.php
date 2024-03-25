@@ -5,28 +5,28 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Atomic_WP_Custom_Table_Query
+ * ATOMIC_WP_CUSTOM_TABLE_Query
  *
  * This class is for interacting with database query
  *
  * @package Atomic WP Custom Table and Query
- * @subpackage Atomic_WP_Custom_Table_Query
+ * @subpackage ATOMIC_WP_CUSTOM_TABLE_Query
  * @since 1.0.0
  */
 
 /**
- * AT_QUERY base class
+ * ATOMIC_WP_CUSTOM_QUERY base class
  *
  * Everything related to the custom query
  *
  * Extend this class and  define query_var_defaults, extra parse and where queries specific to the specific table query,
- * This class AT_QUERY does the real work
+ * This class ATOMIC_WP_CUSTOM_QUERY does the real work
  *
- * @package    Atomic_WP_Custom_Table_And_Query
- * @subpackage Atomic_WP_Custom_Table_Query
+ * @package    ATOMIC_WP_CUSTOM_TABLE_And_Query
+ * @subpackage ATOMIC_WP_CUSTOM_TABLE_Query
  * @author     codersantosh <codersantosh@gmail.com>
  */
-abstract class AT_QUERY {
+abstract class ATOMIC_WP_CUSTOM_QUERY {
 
 	/**
 	 * Table name.
@@ -157,13 +157,13 @@ abstract class AT_QUERY {
 	 * @since  1.0
 	 * @var object
 	 */
-	public AT_TABLE $db_instance;
+	public ATOMIC_WP_CUSTOM_TABLE $db_instance;
 
 	/**
 	 * Get things started
 	 *
 	 * @param array  $query query args parameter.
-	 * @param Object $db_instance database instance of AT_TABLE.
+	 * @param Object $db_instance database instance of ATOMIC_WP_CUSTOM_TABLE.
 	 * @since   1.0.0
 	 */
 	public function __construct( $query = '', $db_instance = null ) {
@@ -184,7 +184,7 @@ abstract class AT_QUERY {
 	 *
 	 * @since  1.0
 	 *
-	 * @see AT_QUERY::__construct()
+	 * @see ATOMIC_WP_CUSTOM_QUERY::__construct()
 	 *
 	 * @param string|array $query Array or query string of parameters.
 	 * @return array|int List of data, or per_page of data when 'count' is passed as a query var.
@@ -240,7 +240,7 @@ abstract class AT_QUERY {
 	 * @return object
 	 */
 	public function the_item() {
-		$this->current_item++;
+		++$this->current_item;
 
 		$this->item = $this->db_instance->escaping_data( $this->items[ $this->current_item ] );
 		return apply_filters( 'at_the_item', $this->item );
@@ -283,7 +283,7 @@ abstract class AT_QUERY {
 	/**
 	 * Retrieves a list of data matching the query vars.
 	 *
-	 * Tries to use a cached value and otherwise uses `AT_QUERY::query_items()`.
+	 * Tries to use a cached value and otherwise uses `ATOMIC_WP_CUSTOM_QUERY::query_items()`.
 	 *
 	 * @access public
 	 * @since  1.0
@@ -384,8 +384,9 @@ abstract class AT_QUERY {
 
 		// Attempt to execute the query.
 		try {
+			global $wpdb;
 			// phpcs:ignore
-			$results = $this->db_instance->wpdb->get_results( $this->request );
+			$results = $wpdb->get_results( $this->request );
 		} catch ( Exception $e ) {
 			// If an error occurs, log it and return an empty array.
 			// phpcs:ignore
@@ -457,7 +458,7 @@ abstract class AT_QUERY {
 		 *
 		 * @param object|false     $item         User query result. False if no $item is found.
 		 * @param array            $args             Arguments used to query the $item.
-		 * @param AT_QUERY query.
+		 * @param ATOMIC_WP_CUSTOM_QUERY query.
 		 */
 		return apply_filters( "at_get_item_by_{$field}", $item, $args, $this );
 	}
@@ -490,7 +491,6 @@ abstract class AT_QUERY {
 		$args['offset'] = 0;
 
 		return $this->query( $args );
-
 	}
 
 	/**
@@ -508,12 +508,13 @@ abstract class AT_QUERY {
 			 * @since 1.0
 			 *
 			 * @param string             $found_data_query SQL query. Default 'SELECT FOUND_ROWS()'.
-			 * @param AT_QUERY $data_query        The `AT_QUERY` instance.
+			 * @param ATOMIC_WP_CUSTOM_QUERY $data_query        The `ATOMIC_WP_CUSTOM_QUERY` instance.
 			 */
 			$found_items_query = apply_filters( 'at_found_rows_query', 'SELECT FOUND_ROWS()', $this );
 
+			global $wpdb;
 			// phpcs:ignore
-			$this->found_items = (int) $this->db_instance->wpdb->get_var( $found_items_query );
+			$this->found_items = (int) $wpdb->get_var( $found_items_query );
 		}
 	}
 
@@ -632,7 +633,7 @@ abstract class AT_QUERY {
 						SELECT $as.topic
 						FROM $terms_relations_db_instance->table_name
 						WHERE term IN ($ids)
-					 )";
+					)";
 				}
 
 				$count++;
@@ -778,10 +779,12 @@ abstract class AT_QUERY {
 	 */
 	protected function get_search_sql( $string, $columns ) {
 
+		global $wpdb;
+
 		if ( false !== strpos( $string, '*' ) ) {
-			$like = '%' . implode( '%', array_map( array( $this->db_instance->wpdb, 'esc_like' ), explode( '*', $string ) ) ) . '%';
+			$like = '%' . implode( '%', array_map( array( $wpdb, 'esc_like' ), explode( '*', $string ) ) ) . '%';
 		} else {
-			$like = '%' . $this->db_instance->wpdb->esc_like( $string ) . '%';
+			$like = '%' . $wpdb->esc_like( $string ) . '%';
 		}
 
 		$searches     = array();
@@ -794,7 +797,6 @@ abstract class AT_QUERY {
 		}
 
 		return '(' . implode( ' OR ', $searches ) . ')';
-
 	}
 
 	/**

@@ -145,6 +145,7 @@ const Lists = (props) => {
 		setItem,
 	} = props;
 
+	console.log(items);
 	if (countAllItems === undefined) {
 		return '';
 	}

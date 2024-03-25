@@ -4,9 +4,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Core class used to manage a plugin's settings via the REST API.
+ * Class used to manage a plugin's settings via the REST API.
  *
- * @link       https://patternswp.com/
+ * @link       https://addonspress.com/
  * @since      1.0.0
  *
  * @package    Patterns_Store
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @subpackage Patterns_Store/Patterns_Store_Api_Settings
  * @author     codersantosh <codersantosh@gmail.com>
  *
- * @see WP_REST_Settings_Controller
+ * @see Patterns_Store_Api
  */
 
 if ( ! class_exists( 'Patterns_Store_Api_Settings' ) ) {
@@ -34,16 +34,13 @@ if ( ! class_exists( 'Patterns_Store_Api_Settings' ) ) {
 	class Patterns_Store_Api_Settings extends Patterns_Store_Api {
 
 		/**
-		 * Constructor
+		 * Initialize the class and set up actions.
 		 *
-		 * @since    1.0.0
-		 */
-		private function __construct() {}
-
-		/**
-		 * Initialize the class
+		 * @access public
+		 * @return void
 		 */
 		public function run() {
+			$this->type      = 'patterns_store_api_settings';
 			$this->rest_base = 'settings';
 
 			/*Custom Rest Routes*/
@@ -82,13 +79,12 @@ if ( ! class_exists( 'Patterns_Store_Api_Settings' ) ) {
 		/**
 		 * Checks if a given request has access to read and manage settings.
 		 *
-		 * @since 4.7.0
+		 * @since 1.0.0
 		 *
 		 * @param WP_REST_Request $request Full details about the request.
 		 * @return bool True if the request has read access for the item, otherwise false.
 		 */
 		public function get_item_permissions_check( $request ) {
-
 			return current_user_can( 'manage_options' );
 		}
 
@@ -96,7 +92,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Settings' ) ) {
 		/**
 		 * Retrieves the settings.
 		 *
-		 * @since 4.7.0
+		 * @since 1.0.0
 		 *
 		 * @param WP_REST_Request $request Full details about the request.
 		 * @return array|WP_Error Array on success, or WP_Error object on failure.
@@ -106,7 +102,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Settings' ) ) {
 
 			$saved_options = patterns_store_get_options();
 
-			$schema = $this->get_registered_options();
+			$schema = $this->get_registered_schema();
 
 			$response = $this->prepare_value( $saved_options, $schema );
 
@@ -116,7 +112,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Settings' ) ) {
 		/**
 		 * Prepares a value for output based off a schema array.
 		 *
-		 * @since 4.7.0
+		 * @since 1.0.0
 		 *
 		 * @param mixed $value  Value to prepare.
 		 * @param array $schema Schema to match.
@@ -124,20 +120,33 @@ if ( ! class_exists( 'Patterns_Store_Api_Settings' ) ) {
 		 */
 		protected function prepare_value( $value, $schema ) {
 
-			return rest_sanitize_value_from_schema( $value, $schema );
+			$sanitized_value = rest_sanitize_value_from_schema( $value, $schema );
+
+			/* further sanitized if there is sanitize_callback because rest_sanitize_value_from_schema doesnot support sanitize_callback */
+			if ( isset( $sanitized_value['exclude']['ips'] ) ) {
+				$sanitized_ips = array();
+				foreach ( $sanitized_value['exclude']['ips'] as $key => $val ) {
+					$sanitized_ip = patterns_store_sanitize_ip( $val );
+					if ( $sanitized_ip ) {
+						$sanitized_ips[] = $sanitized_ip;
+					}
+				}
+				$sanitized_value['exclude']['ips'] = $sanitized_ips;
+			}
+
+			return $sanitized_value;
 		}
 
-
 		/**
-		 * Updates settings for the settings object.
+		 * Updates settings.
 		 *
-		 * @since 4.7.0
+		 * @since 1.0.0
 		 *
 		 * @param WP_REST_Request $request Full details about the request.
 		 * @return array|WP_Error Array on success, or error object on failure.
 		 */
 		public function update_item( $request ) {
-			$schema = $this->get_registered_options();
+			$schema = $this->get_registered_schema();
 
 			$params = $request->get_params();
 
@@ -159,22 +168,21 @@ if ( ! class_exists( 'Patterns_Store_Api_Settings' ) ) {
 		/**
 		 * Retrieves all of the registered options for the Settings API.
 		 *
-		 * @since 4.7.0
+		 * @since 1.0.0
 		 *
 		 * @return array Array of registered options.
 		 */
-		protected function get_registered_options() {
+		protected function get_registered_schema() {
 			// Use a static variable to cache the schema.
 			static $cached_schema = null;
 
 			// If the schema is already cached, return it.
-			if ( $cached_schema !== null ) {
+			if ( null !== $cached_schema ) {
 				return $cached_schema;
 			}
 
 			// If not cached, fetch the value and cache it.
-			$all_options = get_registered_settings();
-			$schema      = $all_options[ $this->option_name ]['show_in_rest']['schema'];
+			$schema = patterns_store_admin()->get_settings_schema();
 
 			// Cache the schema in the static variable.
 			$cached_schema = $schema;
@@ -186,17 +194,16 @@ if ( ! class_exists( 'Patterns_Store_Api_Settings' ) ) {
 		/**
 		 * Retrieves the site setting schema, conforming to JSON Schema.
 		 *
-		 * @since 4.7.0
+		 * @since 1.0.0
 		 *
 		 * @return array Item schema data.
 		 */
 		public function get_item_schema() {
-
 			$schema = array(
 				'$schema'    => 'http://json-schema.org/draft-04/schema#',
 				'title'      => $this->type,
 				'type'       => 'object',
-				'properties' => $this->get_registered_options(),
+				'properties' => $this->get_registered_schema()['properties'],
 			);
 
 			/**

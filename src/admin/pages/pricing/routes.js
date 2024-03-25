@@ -1,5 +1,6 @@
 /* WordPress */
 import { __ } from '@wordpress/i18n';
+import { useContext } from '@wordpress/element';
 
 /*Atrc*/
 import {
@@ -8,47 +9,66 @@ import {
 	AtrcNavigate,
 	AtrcNav,
 	AtrcWireFrameSidebarContent,
+	AtrcFooterTemplate1,
+	AtrcButtonSaveTemplate1,
 } from 'atrc';
 
 /*Inbuilt*/
 import { Template, Plan, License, Recurring } from './pages';
+import { AtrcReduxContextData } from '../../routes';
 
 /*Local*/
 const ItemRouters = () => {
+	const data = useContext(AtrcReduxContextData);
+	const { dbIsLoading, dbCanSave, dbSettings, dbSaveSettings } = data;
 	return (
-		<AtrcRoutes>
-			<AtrcRoute
-				index
-				exact
-				path='template/*'
-				element={<Template />}
-			/>
-			<AtrcRoute
-				exact
-				path='plan/*'
-				element={<Plan />}
-			/>
-			<AtrcRoute
-				exact
-				path='license/*'
-				element={<License />}
-			/>
+		<>
+			<AtrcRoutes>
+				<AtrcRoute
+					index
+					exact
+					path='template/*'
+					element={<Template />}
+				/>
+				<AtrcRoute
+					exact
+					path='plan/*'
+					element={<Plan />}
+				/>
+				<AtrcRoute
+					exact
+					path='license/*'
+					element={<License />}
+				/>
 
-			<AtrcRoute
-				exact
-				path='recurring/*'
-				element={<Recurring />}
-			/>
-			<AtrcRoute
-				path='/'
-				element={
-					<AtrcNavigate
-						to='template'
-						replace
-					/>
-				}
-			/>
-		</AtrcRoutes>
+				<AtrcRoute
+					exact
+					path='recurring/*'
+					element={<Recurring />}
+				/>
+				<AtrcRoute
+					path='/'
+					element={
+						<AtrcNavigate
+							to='template'
+							replace
+						/>
+					}
+				/>
+			</AtrcRoutes>
+			<AtrcFooterTemplate1 useDynamicPosition={true}>
+				<AtrcButtonSaveTemplate1
+					isLoading={dbIsLoading}
+					canSave={dbCanSave}
+					text={{
+						saved: __('Saved', 'patterns-store'),
+						save: __('Save settings', 'patterns-store'),
+					}}
+					disabled={dbIsLoading || !dbCanSave}
+					onClick={() => dbSaveSettings(dbSettings)}
+				/>
+			</AtrcFooterTemplate1>
+		</>
 	);
 };
 
