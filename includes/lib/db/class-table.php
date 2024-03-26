@@ -167,6 +167,23 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 	}
 
 	/**
+	 * Delete cache value.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param string $cache_key Cache key.
+	 *
+	 * @return string Cache key.
+	 */
+	public function delete_cache_value( $cache_key ) {
+		if ( ! $this->cache_group ) {
+			return false;
+		}
+
+		return wp_cache_delete( $cache_key, $this->cache_group );
+	}
+
+	/**
 	 * Retrieve a row by the primary key
 	 *
 	 * @since   1.0.0
@@ -226,9 +243,9 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 			}
 
 			// Check if the column is in the list of valid columns.
-			$valid_columns = $this->table_columns;
+			$valid_columns = array_keys( $this->table_columns );
 			if ( ! in_array( $column, $valid_columns, true ) ) {
-				throw new InvalidArgumentException( esc_html__( '$column must be a valid column', 'atomic-wp-custom-table-and-query' ) );
+				throw new InvalidArgumentException( esc_html__( "$column must be a valid column a", 'atomic-wp-custom-table-and-query' ) );
 			}
 
 			$column_value = esc_sql( $column_value );
@@ -237,12 +254,14 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 			}
 			global $wpdb;
 
-			/*$column escaped with esc_sql above*/
-			$sql         = $wpdb->prepare( 'SELECT * FROM %s WHERE %s = %d LIMIT 1;', $this->table_name, $column, $column_value );
+            /* phpcs:ignore */
+			$sql = $wpdb->prepare( "SELECT * FROM {$this->table_name} WHERE {$column} = {$column_value} LIMIT 1;" );
+
 			$cache_key   = $this->generate_cache_key( $sql );
 			$cache_value = $this->get_cache_value( $cache_key );
 
 			if ( false === $cache_value ) {
+
 				$cache_value = $wpdb->get_row( $sql );//phpcs:ignore
 				$this->add_cache_value( $cache_key, $cache_value );
 			}
@@ -280,9 +299,9 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 			}
 
 			// Check if the column is in the list of valid columns.
-			$valid_columns = $this->table_columns;
+			$valid_columns = array_keys( $this->table_columns );
 			if ( ! in_array( $column, $valid_columns, true ) ) {
-				throw new InvalidArgumentException( esc_html__( '$column must be a valid column', 'atomic-wp-custom-table-and-query' ) );
+				throw new InvalidArgumentException( esc_html__( "$column must be a valid column", 'atomic-wp-custom-table-and-query' ) );
 			}
 
 			$row_id = absint( $row_id );
@@ -332,9 +351,9 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 				throw new InvalidArgumentException( esc_html__( '$column must be a non-empty string', 'atomic-wp-custom-table-and-query' ) );
 			}
 
-			$valid_columns = $this->table_columns;
+			$valid_columns = array( $this->table_columns );
 			if ( ! in_array( $column, $valid_columns ) ) {
-				throw new InvalidArgumentException( esc_html__( '$column must be a valid column', 'atomic-wp-custom-table-and-query' ) );
+				throw new InvalidArgumentException( esc_html__( "$column must be a valid column", 'atomic-wp-custom-table-and-query' ) );
 			}
 
 			$column_where = esc_sql( $column_where );

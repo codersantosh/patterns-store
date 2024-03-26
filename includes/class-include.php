@@ -720,8 +720,11 @@ class Patterns_Store_Include {
 			}
 
 			/* Get meta data from pattern_meta table and add it to response data*/
+
 			$pattern_meta = patterns_store_table_pattern_meta()->get_by( 'pattern_id', absint( $download->ID ) );
-			if ( ! is_wp_error( $pattern_meta ) && $pattern_meta ) {
+
+			if ( ! is_wp_error( $pattern_meta ) && $pattern_meta && isset( $pattern_meta->id ) ) {
+
 				$response->data['patterns_meta'] = array(
 					'viewport_width'       => esc_html( $pattern_meta->viewport_width ),
 					'block_types'          => esc_html( $pattern_meta->block_types ),
