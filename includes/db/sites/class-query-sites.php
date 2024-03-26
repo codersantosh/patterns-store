@@ -45,11 +45,11 @@ class Patterns_Store_Query_Sites extends ATOMIC_WP_CUSTOM_QUERY {
 			array(
 				'author'         => array(),
 				'author_exclude' => array(),
-				'created'        => array(
+				'created_at'     => array(
 					'from' => '',
 					'to'   => '',
 				),
-				'version'        => array(),
+				'plugin_version' => array(),
 			)
 		);
 
@@ -125,17 +125,26 @@ class Patterns_Store_Query_Sites extends ATOMIC_WP_CUSTOM_QUERY {
 			$this->query_vars['author_exclude'] = array_map( 'absint', $this->query_vars['author_exclude'] );
 		}
 
-		if ( ! empty( $this->query_vars['created'] ) ) {
-			if ( ! empty( $this->query_vars['created']['from'] ) ) {
-				$this->query_vars['created']['from'] = sanitize_text_field( $this->query_vars['created']['from'] );
+		if ( ! empty( $this->query_vars['created_at'] ) ) {
+			if ( ! empty( $this->query_vars['created_at']['from'] ) ) {
+				$this->query_vars['created_at']['from'] = sanitize_text_field( $this->query_vars['created_at']['from'] );
 			}
-			if ( ! empty( $this->query_vars['created']['to'] ) ) {
-				$this->query_vars['created']['to'] = sanitize_text_field( $this->query_vars['created']['to'] );
+			if ( ! empty( $this->query_vars['created_at']['to'] ) ) {
+				$this->query_vars['created_at']['to'] = sanitize_text_field( $this->query_vars['created_at']['to'] );
 			}
 		}
 
-		if ( ! empty( $this->query_vars['version'] ) ) {
-			$this->query_vars['version'] = array_map( 'sanitize_text_field', $this->query_vars['version'] );
+		if ( ! empty( $this->query_vars['updated_at'] ) ) {
+			if ( ! empty( $this->query_vars['updated_at']['from'] ) ) {
+				$this->query_vars['updated_at']['from'] = sanitize_text_field( $this->query_vars['created_at']['from'] );
+			}
+			if ( ! empty( $this->query_vars['updated_at']['to'] ) ) {
+				$this->query_vars['updated_at']['to'] = sanitize_text_field( $this->query_vars['created_at']['to'] );
+			}
+		}
+
+		if ( ! empty( $this->query_vars['plugin_version'] ) ) {
+			$this->query_vars['plugin_version'] = array_map( 'sanitize_text_field', $this->query_vars['plugin_version'] );
 		}
 	}
 
@@ -154,7 +163,7 @@ class Patterns_Store_Query_Sites extends ATOMIC_WP_CUSTOM_QUERY {
 			if ( ! empty( $this->query_vars['search_columns'] ) ) {
 				$search_columns = array_map( 'sanitize_key', (array) $this->query_vars['search_columns'] );
 			} else {
-				$search_columns = array( 'title' );
+				$search_columns = array( 'title', 'ip_address', 'url', 'notes' );
 			}
 			$where['search'] = $this->get_search_sql( $this->query_vars['search'], $search_columns );
 		}
@@ -169,22 +178,22 @@ class Patterns_Store_Query_Sites extends ATOMIC_WP_CUSTOM_QUERY {
 			$where['author'] = "author NOT IN ( $authors )";
 		}
 
-		if ( ! empty( $this->query_vars['created'] ) ) {
+		if ( ! empty( $this->query_vars['created_at'] ) ) {
 			$at_where = '';
-			if ( ! empty( $this->query_vars['created']['from'] ) ) {
-				$at_where = 'created >=' . "'" . $this->query_vars['created']['from'] . "'";
+			if ( ! empty( $this->query_vars['created_at']['from'] ) ) {
+				$at_where = 'created_at >=' . "'" . $this->query_vars['created_at']['from'] . "'";
 			}
-			if ( ! empty( $this->query_vars['created']['to'] ) ) {
-				$at_where .= 'AND created <=' . "'" . $this->query_vars['created']['to'] . "'";
+			if ( ! empty( $this->query_vars['created_at']['to'] ) ) {
+				$at_where .= 'AND created_at <=' . "'" . $this->query_vars['created_at']['to'] . "'";
 			}
 			if ( $at_where ) {
-				$where['created'] = "$at_where";
+				$where['created_at'] = "$at_where";
 			}
 		}
 
-		if ( ! empty( $this->query_vars['version'] ) ) {
-			$version          = implode( ',', wp_parse_list( $this->query_vars['version'] ) );
-			$where['version'] = "version IN ( $version )";
+		if ( ! empty( $this->query_vars['plugin_version'] ) ) {
+			$plugin_version          = implode( ',', wp_parse_list( $this->query_vars['plugin_version'] ) );
+			$where['plugin_version'] = "plugin_version IN ( $plugin_version )";
 		}
 
 		return $where;
@@ -200,7 +209,7 @@ if ( ! function_exists( 'patterns_store_query_sites' ) ) {
 	 *
 	 * @return Patterns_Store_Table_Sites
 	 */
-	function patterns_store_query_sites() {
+	function patterns_store_query_sites() {//phpcs:ignore
 		return Patterns_Store_Query_Sites::get_instance();
 	}
 }

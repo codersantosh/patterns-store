@@ -149,7 +149,6 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 		 * @return string Price with currency.
 		 */
 		public function get_formatted_price( $price ) {
-
 			return html_entity_decode( edd_currency_filter( '' ) ) . edd_format_amount( $price );
 		}
 
@@ -167,14 +166,23 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 			$setting_data = patterns_store_include()->get_settings();
 			$product_data = $setting_data['products'];
 			$pricing_data = $setting_data['pricing'];
-			$all_access   = absint( $product_data['allAccess'] );
-			$column_view  = $pricing_data['planView']['column'];
+
+			$all_access = absint( $product_data['allAccess'] );
+			$off_kits   = rest_sanitize_boolean( $product_data['offKits'] );
+
+			$column_view = $pricing_data['planView']['column'];
+			$on_license  = $pricing_data['onLicense'];
 
 			$idx = 0;
 
 			$data = array();
 
-			$product_type = $item->post_parent ? 'pattern' : 'pattern-kit';
+			/* When pattern kits is disabled, always pattern */
+			if ( $off_kits ) {
+				$product_type = 'pattern';
+			} else {
+				$product_type = $item->post_parent ? 'pattern' : 'pattern-kit';
+			}
 
 			/* Initial Product */
 			$data['initial'] = array(
@@ -191,6 +199,9 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 
 			$variable_price = $item->prices;
 
+			$filter_product_type[] = $product_type;
+
+			/* if product has variation */
 			if ( 'variation' === $column_view && $variable_price ) {
 
 				/* Main product */
@@ -200,22 +211,24 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 					$pricing_filter[ $idx ]['product-type'] = $product_type;
 					$pricing_filter[ $idx ]['price']        = $this->get_formatted_price( $variable['amount'] );
 
-					$activation_limit                  = isset( $variable['pwp_activation_limit'] ) ? $variable['pwp_activation_limit'] : 0;
-					$pricing_filter[ $idx ]['license'] = absint( $activation_limit );
-					$filter_licenses[]                 = absint( $activation_limit );
+					if ( $on_license ) {
+						$activation_limit                  = isset( $variable['patterns_store_item_activation_limit'] ) ? $variable['patterns_store_item_activation_limit'] : 0;
+						$pricing_filter[ $idx ]['license'] = absint( $activation_limit );
+						$filter_licenses[]                 = absint( $activation_limit );
+					}
 
-					$recurring_period                    = isset( $variable['period'] ) ? $variable['period'] : 'lifetime';
-					$pricing_filter[ $idx ]['recurring'] = esc_attr( $recurring_period );
-					$filter_recurring[]                  = esc_attr( $recurring_period );
+					if ( class_exists( 'EDD_Recurring' ) ) {
+						$recurring_period                    = isset( $variable['period'] ) ? $variable['period'] : 'lifetime';
+						$pricing_filter[ $idx ]['recurring'] = esc_attr( $recurring_period );
+						$filter_recurring[]                  = esc_attr( $recurring_period );
+					}
 
-					$idx++;
+					++$idx;
 				}
 
-				/* Pattern Kit */
-				if ( 'pattern' === $product_type ) {
+				/* Get pattern Kit from pattern*/
+				if ( 'pattern' === $product_type && ! $off_kits ) {
 					$pattern_kit_item = edd_get_download( $item->post_parent );
-
-					$filter_product_type[] = 'pattern';
 
 					if ( $pattern_kit_item ) {
 						$filter_product_type[] = 'pattern-kit';
@@ -226,7 +239,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 							$pricing_filter[ $idx ]['product-type'] = 'pattern-kit';
 							$pricing_filter[ $idx ]['price']        = $this->get_formatted_price( $pattern_kit_item->price );
 
-							$idx++;
+							++$idx;
 
 						} else {
 							foreach ( $pattern_kit_variable_price as $key => $variable ) {
@@ -235,20 +248,22 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 								$pricing_filter[ $idx ]['product-type'] = 'pattern-kit';
 								$pricing_filter[ $idx ]['price']        = $this->get_formatted_price( $variable['amount'] );
 
-								$activation_limit                  = isset( $variable['pwp_activation_limit'] ) ? $variable['pwp_activation_limit'] : 0;
-								$pricing_filter[ $idx ]['license'] = absint( $activation_limit );
-								$filter_licenses[]                 = absint( $activation_limit );
+								if ( $on_license ) {
+									$activation_limit                  = isset( $variable['patterns_store_item_activation_limit'] ) ? $variable['patterns_store_item_activation_limit'] : 0;
+									$pricing_filter[ $idx ]['license'] = absint( $activation_limit );
+									$filter_licenses[]                 = absint( $activation_limit );
+								}
 
-								$recurring_period                    = isset( $variable['period'] ) ? $variable['period'] : 'lifetime';
-								$pricing_filter[ $idx ]['recurring'] = esc_attr( $recurring_period );
-								$filter_recurring[]                  = esc_attr( $recurring_period );
+								if ( class_exists( 'EDD_Recurring' ) ) {
+									$recurring_period                    = isset( $variable['period'] ) ? $variable['period'] : 'lifetime';
+									$pricing_filter[ $idx ]['recurring'] = esc_attr( $recurring_period );
+									$filter_recurring[]                  = esc_attr( $recurring_period );
+								}
 
-								$idx++;
+								++$idx;
 							}
 						}
 					}
-				} else {
-					$filter_product_type[] = 'pattern-kit';
 				}
 
 				/* All pattern plan*/
@@ -264,7 +279,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 							$pricing_filter[ $idx ]['product-type'] = 'all-access';
 							$pricing_filter[ $idx ]['price']        = $this->get_formatted_price( $all_access_item->price );
 
-							$idx++;
+							++$idx;
 
 						} else {
 							foreach ( $pattern_kit_variable_price as $key => $variable ) {
@@ -273,20 +288,24 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 								$pricing_filter[ $idx ]['product-type'] = 'all-access';
 								$pricing_filter[ $idx ]['price']        = $this->get_formatted_price( $variable['amount'] );
 
-								$activation_limit                  = isset( $variable['pwp_activation_limit'] ) ? $variable['pwp_activation_limit'] : 0;
-								$pricing_filter[ $idx ]['license'] = absint( $activation_limit );
-								$filter_licenses[]                 = absint( $activation_limit );
+								if ( $on_license ) {
+									$activation_limit                  = isset( $variable['patterns_store_item_activation_limit'] ) ? $variable['patterns_store_item_activation_limit'] : 0;
+									$pricing_filter[ $idx ]['license'] = absint( $activation_limit );
+									$filter_licenses[]                 = absint( $activation_limit );
+								}
 
-								$recurring_period                    = isset( $variable['period'] ) ? $variable['period'] : 'lifetime';
-								$pricing_filter[ $idx ]['recurring'] = esc_attr( $recurring_period );
-								$filter_recurring[]                  = esc_attr( $recurring_period );
+								if ( class_exists( 'EDD_Recurring' ) ) {
+									$recurring_period                    = isset( $variable['period'] ) ? $variable['period'] : 'lifetime';
+									$pricing_filter[ $idx ]['recurring'] = esc_attr( $recurring_period );
+									$filter_recurring[]                  = esc_attr( $recurring_period );
+								}
 
-								$idx++;
+								++$idx;
 							}
 						}
 					}
 				}
-			} else {
+			} else { /* if product doesnot have variation */
 
 				/* Main product */
 				$pricing_filter[ $idx ]['pricing-html'] = $this->get_purchase_link( $item->ID );
@@ -295,20 +314,16 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 
 				/* Pattern Kit */
 				if ( 'pattern' === $product_type ) {
-					$pattern_kit_item      = edd_get_download( $item->post_parent );
-					$filter_product_type[] = 'pattern';
-
+					$pattern_kit_item = edd_get_download( $item->post_parent );
 					if ( $pattern_kit_item ) {
 						$filter_product_type[] = 'pattern-kit';
 
-						$idx++;
+						++$idx;
 						$pricing_filter[ $idx ]['pricing-html'] = $this->get_purchase_link( $pattern_kit_item->ID );
 						$pricing_filter[ $idx ]['product-type'] = 'pattern-kit';
 						$pricing_filter[ $idx ]['price']        = $this->get_formatted_price( $pattern_kit_item->price );
 
 					}
-				} else {
-					$filter_product_type[] = 'pattern-kit';
 				}
 
 				/* All  pattern plan*/
@@ -318,7 +333,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 					if ( $all_access_item ) {
 						$filter_product_type[] = 'all-access';
 
-						$idx++;
+						++$idx;
 						$pricing_filter[ $idx ]['pricing-html'] = $this->get_purchase_link( $all_access_item->ID );
 						$pricing_filter[ $idx ]['product-type'] = 'all-access';
 						$pricing_filter[ $idx ]['price']        = $this->get_formatted_price( $all_access_item->price );
@@ -331,7 +346,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 			if ( $filter_recurring ) {
 				$filter_recurring = array_values( array_unique( $filter_recurring ) );
 
-				if ( ! in_array( 'lifetime', $filter_recurring ) ) {
+				if ( ! in_array( 'lifetime', $filter_recurring, true ) ) {
 					$filter_recurring[] = 'lifetime';
 				}
 			}
@@ -500,7 +515,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
  *
  * @return Patterns_Store_Api_Pricing
  */
-function patterns_store_api_pricing() {
+function patterns_store_api_pricing() {//phpcs:ignore
 	return Patterns_Store_Api_Pricing::get_instance();
 }
 patterns_store_api_pricing()->run();

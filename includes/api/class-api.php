@@ -26,7 +26,7 @@ if ( ! class_exists( 'Patterns_Store_Api' ) ) {
 	 * @package Patterns_Store
 	 * @since 1.0.1
 	 */
-	class Patterns_Store_Api extends WP_Rest_Controller {
+	class Patterns_Store_Api extends WP_REST_Controller {
 
 		/**
 		 * Rest route namespace.
@@ -98,7 +98,7 @@ if ( ! class_exists( 'Patterns_Store_Api' ) ) {
 
 			return array(
 				'id'   => 0,
-				'name' => __( 'Not Found!!!', 'patterns-store' ),
+				'name' => __( 'Not Found!', 'patterns-store' ),
 				'slug' => '',
 				'img'  => esc_url( get_avatar_url( 0, array( 'size' => 32 ) ) ),
 			);

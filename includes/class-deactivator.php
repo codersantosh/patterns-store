@@ -34,5 +34,7 @@ class Patterns_Store_Deactivator {
 	 *
 	 * @since    1.0.0
 	 */
-	public static function deactivate() {}
+	public static function deactivate() {
+			delete_option( PATTERNS_STORE_OPTION_NAME );
+	}
 }

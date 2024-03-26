@@ -5,12 +5,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * ATOMIC_WP_CUSTOM_TABLE_Query
+ * ATOMIC_WP_CUSTOM_TABLE_AND_QUERY
  *
  * This class is for interacting with database query
  *
- * @package Atomic WP Custom Table and Query
- * @subpackage ATOMIC_WP_CUSTOM_TABLE_Query
+ * @package ATOMIC_WP_CUSTOM_TABLE_AND_QUERY
+ * @subpackage ATOMIC_WP_CUSTOM_QUERY
  * @since 1.0.0
  */
 
@@ -22,8 +22,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Extend this class and  define query_var_defaults, extra parse and where queries specific to the specific table query,
  * This class ATOMIC_WP_CUSTOM_QUERY does the real work
  *
- * @package    ATOMIC_WP_CUSTOM_TABLE_And_Query
- * @subpackage ATOMIC_WP_CUSTOM_TABLE_Query
+ * @package    ATOMIC_WP_CUSTOM_TABLE_AND_QUERY
+ * @subpackage ATOMIC_WP_CUSTOM_QUERY
  * @author     codersantosh <codersantosh@gmail.com>
  */
 abstract class ATOMIC_WP_CUSTOM_QUERY {
@@ -33,7 +33,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	 * store $this->db_instance->primary_key->table_name;
 	 * Because it does not work on string $this->db_instance->table_name;
 	 *
-	 * @since  1.0
+	 * @since  1.0.0
 	 * @var    string
 	 */
 	public string $table_name;
@@ -43,7 +43,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	 * store $this->db_instance->primary_key;
 	 * Because it does not work on string $this->db_instance->primary_key;
 	 *
-	 * @since  1.0
+	 * @since  1.0.0
 	 * @var    string
 	 */
 	public string $primary_key;
@@ -51,7 +51,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	/**
 	 * SQL for database query.
 	 *
-	 * @since  1.0
+	 * @since  1.0.0
 	 * @var    string
 	 */
 	public string $request;
@@ -59,7 +59,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	/**
 	 * Query vars.
 	 *
-	 * @since  1.0
+	 * @since  1.0.0
 	 * @var    array
 	 */
 	public array $query_vars;
@@ -69,7 +69,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	 * Assigned mostly use default values
 	 * Add or remove from the child class using array functions.
 	 *
-	 * @since  1.0
+	 * @since  1.0.0
 	 * @var    array
 	 */
 	public array $query_var_defaults = array(
@@ -88,7 +88,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	/**
 	 * List of data located by the query.
 	 *
-	 * @since  1.0
+	 * @since  1.0.0
 	 * @var    array
 	 */
 	public array $items;
@@ -96,16 +96,15 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	/**
 	 * The total number of items found matching the current query parameters
 	 *
-	 * @since  1.0
+	 * @since  1.0.0
 	 * @var    int
 	 */
 	public int $found_items = 0;
 
-
 	/**
 	 * The number of items being displayed.
 	 *
-	 * @since  1.0
+	 * @since  1.0.0
 	 * @var    int
 	 */
 	public int $item_count = 0;
@@ -113,7 +112,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	/**
 	 * The per_page of pages.
 	 *
-	 * @since  1.0
+	 * @since  1.0.0
 	 * @var    int
 	 */
 	public int $max_num_pages = 0;
@@ -121,7 +120,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	/**
 	 * Index of the current item in the loop.
 	 *
-	 * @since 1.5.0
+	 * @since 1.0.0
 	 * @var int
 	 */
 	public int $current_item = -1;
@@ -129,7 +128,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	/**
 	 * Current item.
 	 *
-	 * @since 1.5.0
+	 * @since 1.0.0
 	 * @var array
 	 */
 	public stdClass $item;
@@ -138,7 +137,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	 * SQL query clauses.
 	 *
 	 * @access public
-	 * @since  1.0
+	 * @since  1.0.0
 	 * @var    array
 	 */
 	public array $sql_clauses = array(
@@ -154,7 +153,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	 * Database instance for this query.
 	 *
 	 * @access public
-	 * @since  1.0
+	 * @since  1.0.0
 	 * @var object
 	 */
 	public ATOMIC_WP_CUSTOM_TABLE $db_instance;
@@ -168,7 +167,8 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	 */
 	public function __construct( $query = '', $db_instance = null ) {
 		if ( ! $db_instance ) {
-			return null;
+            error_log( esc_html__( 'Database instance is null', 'atomic-wp-custom-table-and-query' ) );//phpcs:ignore
+			return;
 		}
 		$this->db_instance = $db_instance;
 		$this->table_name  = $this->db_instance->table_name;
@@ -182,7 +182,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	/**
 	 * Sets up the query for retrieving data.
 	 *
-	 * @since  1.0
+	 * @since  1.0.0
 	 *
 	 * @see ATOMIC_WP_CUSTOM_QUERY::__construct()
 	 *
@@ -191,7 +191,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	 */
 	public function query( $query ) {
 		$this->query_vars = wp_parse_args( $query );
-		return apply_filters( 'at_query', $this->get_items(), $query );
+		return apply_filters( 'atomic_wp_custom_table_and_query_query', $this->get_items(), $query );
 	}
 
 	/**
@@ -209,9 +209,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	/**
 	 * Determines whether there are more items available in the loop.
 	 *
-	 * Calls the {@see 'loop_end'} action when the loop is complete.
-	 *
-	 * @since 1.5.0
+	 * @since 1.0.0
 	 *
 	 * @return bool True if items are available, false if end of the loop.
 	 */
@@ -243,14 +241,14 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 		++$this->current_item;
 
 		$this->item = $this->db_instance->escaping_data( $this->items[ $this->current_item ] );
-		return apply_filters( 'at_the_item', $this->item );
+		return apply_filters( 'atomic_wp_custom_table_and_query_the_item', $this->item );
 	}
 
 	/**
 	 * Parse query with sanitization and validation.
 	 *
 	 * @access public
-	 * @since  1.0
+	 * @since  1.0.0
 	 */
 	public function parse_query() {
 		$this->query_vars = wp_parse_args( $this->query_vars, $this->query_var_defaults );
@@ -286,20 +284,17 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	 * Tries to use a cached value and otherwise uses `ATOMIC_WP_CUSTOM_QUERY::query_items()`.
 	 *
 	 * @access public
-	 * @since  1.0
+	 * @since  1.0.0
 	 *
 	 * @return array|int List of data, or per_page of data when 'count' is passed as a query var.
 	 */
 	public function get_items() {
 		$this->parse_query();
 
-		// $args can include anything. Only use the args defined in the query_var_defaults to compute the key.
-		$key = md5( wp_json_encode( wp_array_slice_assoc( $this->query_vars, array_keys( $this->query_var_defaults ) ) ) );
+		$cache_key = $this->db_instance->generate_cache_key( wp_json_encode( $this->query_vars ) );
+		$cache_key = "query:$cache_key";
 
-		$last_changed = $this->db_instance->get_last_changed();
-
-		$cache_key   = "query:$key:$last_changed";
-		$cache_value = wp_cache_get( $cache_key, $this->db_instance->cache_group );
+		$cache_value = $this->db_instance->get_cache_value( $cache_key );
 
 		if ( false === $cache_value ) {
 			$items = $this->query_items();
@@ -312,7 +307,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 				'items'       => $items,
 				'found_items' => $this->found_items,
 			);
-			wp_cache_add( $cache_key, $cache_value, $this->db_instance->cache_group );
+			$this->db_instance->add_cache_value( $cache_key, $cache_value );
 		} else {
 			$items             = $cache_value['items'];
 			$this->found_items = $cache_value['found_items'];
@@ -342,7 +337,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	 * Runs a database query to retrieve data.
 	 *
 	 * @access public
-	 * @since  1.0
+	 * @since  1.0.0
 	 *
 	 * @return array|int List of data, or per_page of data when 'count' is passed as a query var.
 	 */
@@ -389,8 +384,14 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 			$results = $wpdb->get_results( $this->request );
 		} catch ( Exception $e ) {
 			// If an error occurs, log it and return an empty array.
+			$error_message = sprintf(
+				// translators: Error message when executing a query. %s will be replaced with the actual error message.
+				__( 'Error executing query: %s', 'atomic-wp-custom-table-and-query' ),
+				$e->getMessage()
+			);
 			// phpcs:ignore
-			error_log( 'Error executing query: ' . $e->getMessage() );
+			error_log( $error_message );
+
 			$results = null;
 		}
 
@@ -400,7 +401,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	/**
 	 * Retrieves a item from the database
 	 *
-	 * @since  1.0
+	 * @since  1.0.0
 	 * @access public
 	 * @param string $field id or other column name.
 	 * @param mixed  $value The Font id or other column value.
@@ -418,7 +419,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 		 *
 		 * Return a non-null value to bypass the default query and return early.
 		 */
-		$found = apply_filters( 'at_get_item_by', null, $field, $value, $this );
+		$found = apply_filters( 'atomic_wp_custom_table_and_query_get_item_by', null, $field, $value, $this );
 
 		if ( null !== $found ) {
 			return $found;
@@ -460,13 +461,13 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 		 * @param array            $args             Arguments used to query the $item.
 		 * @param ATOMIC_WP_CUSTOM_QUERY query.
 		 */
-		return apply_filters( "at_get_item_by_{$field}", $item, $args, $this );
+		return apply_filters( "atomic_wp_custom_table_and_query_get_item_by_{$field}", $item, $args, $this );
 	}
 
 	/**
-	 * Retrieve fonts from the database
+	 * Retrieve items from the database
 	 *
-	 * @since  1.0
+	 * @since  1.0.0
 	 * @access public
 	 * @param array $args query args parameter see @var query_var_defaults.
 	 *
@@ -497,7 +498,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	 * Populates the found_items property for the current query if the limit clause was used.
 	 *
 	 * @access public
-	 * @since  1.0
+	 * @since  1.0.0
 	 */
 	public function set_found_items() {
 
@@ -505,12 +506,12 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 			/**
 			 * Filters the query used to retrieve the count of found data.
 			 *
-			 * @since 1.0
+			 * @since 1.0.0
 			 *
 			 * @param string             $found_data_query SQL query. Default 'SELECT FOUND_ROWS()'.
 			 * @param ATOMIC_WP_CUSTOM_QUERY $data_query        The `ATOMIC_WP_CUSTOM_QUERY` instance.
 			 */
-			$found_items_query = apply_filters( 'at_found_rows_query', 'SELECT FOUND_ROWS()', $this );
+			$found_items_query = apply_filters( 'atomic_wp_custom_table_and_query_found_rows_query', 'SELECT FOUND_ROWS()', $this );
 
 			global $wpdb;
 			// phpcs:ignore
@@ -522,7 +523,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	 * Constructs the fields segment of the SQL request.
 	 *
 	 * @access public
-	 * @since  1.0
+	 * @since  1.0.0
 	 *
 	 * @return string SQL fields segment.
 	 */
@@ -538,7 +539,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	 * Constructs the where segment of the SQL request.
 	 *
 	 * @access public
-	 * @since  1.0
+	 * @since  1.0.0
 	 *
 	 * Examples:
 	if ( ! empty( $this->query_vars['created'] )) {
@@ -591,8 +592,10 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	 * It is responsible to create join clauses.
 	 * Which is needed for tax query
 	 *
+	 * TODO
+	 *
 	 * @access protected
-	 * @since  1.0
+	 * @since  1.0.0
 	 * @param array $where where query.
 	 * @return array SQL where segment.
 	 */
@@ -651,6 +654,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 
 	/**
 	 * Constructs the join segment of the SQL request.
+	 * TODO
 	 *
 	 * @access public
 	 * @since  1.0.0
@@ -683,7 +687,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	 * Constructs the orderby segment of the SQL request.
 	 *
 	 * @access public
-	 * @since  1.0
+	 * @since  1.0.0
 	 *
 	 * @return string SQL orderby segment.
 	 */
@@ -726,7 +730,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	 * Constructs the limits segment of the SQL request.
 	 *
 	 * @access public
-	 * @since  1.0
+	 * @since  1.0.0
 	 *
 	 * @return string SQL limits segment.
 	 */
@@ -746,7 +750,9 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	 * Constructs the groupby segment of the SQL request.
 	 *
 	 * @access public
-	 * @since  1.0
+	 * @since  1.0.0
+	 *
+	 * TODO
 	 *
 	 * @return string SQL groupby segment.
 	 */
@@ -757,7 +763,6 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 		/*
 		Example code
 		*/
-
 		/*
 		if ( ! empty( $this->query_vars['tax_query'] ) ) {
 			$groupby = "$this->table_name.id";
@@ -771,20 +776,20 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	 * Used internally to generate an SQL string for searching across multiple columns.
 	 *
 	 * @access protected
-	 * @since  1.0
+	 * @since  1.0.0
 	 *
-	 * @param string $string  Search string.
+	 * @param string $search_text  Search string.
 	 * @param array  $columns Columns to search.
 	 * @return string Search SQL.
 	 */
-	protected function get_search_sql( $string, $columns ) {
+	protected function get_search_sql( $search_text, $columns ) {
 
 		global $wpdb;
 
-		if ( false !== strpos( $string, '*' ) ) {
-			$like = '%' . implode( '%', array_map( array( $wpdb, 'esc_like' ), explode( '*', $string ) ) ) . '%';
+		if ( false !== strpos( $search_text, '*' ) ) {
+			$like = '%' . implode( '%', array_map( array( $wpdb, 'esc_like' ), explode( '*', $search_text ) ) ) . '%';
 		} else {
-			$like = '%' . $wpdb->esc_like( $string ) . '%';
+			$like = '%' . $wpdb->esc_like( $search_text ) . '%';
 		}
 
 		$searches     = array();
@@ -803,7 +808,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	 * Parses a single orderby string.
 	 *
 	 * @access public
-	 * @since  1.0
+	 * @since  1.0.0
 	 *
 	 * @param string $orderby Orderby string.
 	 * @return string Parsed orderby string to use in the SQL request, or an empty string.
@@ -833,7 +838,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	 * Parses a single order string.
 	 *
 	 * @access public
-	 * @since  1.0
+	 * @since  1.0.0
 	 *
 	 * @param string $order Order string.
 	 * @param string $orderby Order by string.
@@ -859,7 +864,7 @@ abstract class ATOMIC_WP_CUSTOM_QUERY {
 	 * Returns the basic allowed keys to use for the orderby clause.
 	 *
 	 * @access public
-	 * @since  1.0
+	 * @since  1.0.0
 	 *
 	 * @return array Allowed keys.
 	 */

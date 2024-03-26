@@ -190,7 +190,6 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 					$sites_query->the_item();
 					$data    = $this->prepare_item_for_response( $sites_query->item, $request );
 					$sites[] = $this->prepare_response_for_collection( $data );
-
 				}
 			}
 
@@ -227,7 +226,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 				)
 			);
 
-			$response->header( 'X-WP-All-Total', (int) $all_site_count );
+			$response->header( 'X-WP-Count-All', (int) $all_site_count );
 
 			$request_params = $request->get_query_params();
 			$base           = add_query_arg( urlencode_deep( $request_params ), rest_url( sprintf( '%s/%s', $this->namespace, $this->rest_base ) ) );
@@ -460,24 +459,33 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 		public function prepare_item_for_response( $item, $request ) {
 			$data = array();
 
-			$data['id']    = absint( $item->id );
-			$data['title'] = esc_html( $item->title );
-			$data['url']   = esc_url( $item->url );
-
-			$data['author'] = $item->author;
-
-			$data['created'] = esc_html( $item->created );
-
-			$data['version'] = esc_html( $item->version );
+			$data['id']             = absint( $item->id );
+			$data['title']          = esc_html( $item->title );
+			$data['url']            = esc_url( $item->url );
+			$data['notes']          = wp_kses_post( $item->notes );
+			$data['author']         = absint( $item->author );
+			$data['created_at']     = esc_html( $item->created_at );
+			$data['updated_at']     = esc_html( $item->updated_at );
+			$data['ip_address']     = patterns_store_sanitize_ip( $item->ip_address );
+			$data['status']         = esc_html( $item->status );
+			$data['plugin_version'] = esc_html( $item->plugin_version );
 
 			/* Extra data fro our app */
-			$data['author-details']  = $this->get_user_data( $item->author );
-			$data['created-details'] = array(
-				'date' => esc_html( $item->created ),
+			$data['author_details']  = $this->get_user_data( $item->author );
+			$data['created_details'] = array(
+				'date' => esc_html( $item->created_at ),
 				'ago'  => sprintf(
 				/* translators: time */
 					esc_html__( '%s ago', 'patterns-store' ),
-					human_time_diff( strtotime( $item->created ) )
+					human_time_diff( strtotime( $item->created_at ) )
+				),
+			);
+			$data['updated_details'] = array(
+				'date' => esc_html( $item->updated_at ),
+				'ago'  => sprintf(
+				/* translators: time */
+					esc_html__( '%s ago', 'patterns-store' ),
+					human_time_diff( strtotime( $item->updated_at ) )
 				),
 			);
 
@@ -513,38 +521,66 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 				'type'       => 'object',
 				// Base properties for every Site.
 				'properties' => array(
-					'id'      => array(
+					'id'             => array(
 						'description' => __( 'Unique identifier for the site.', 'patterns-store' ),
 						'type'        => 'integer',
 						'context'     => array( 'view', 'edit' ),
 						'readonly'    => true,
 					),
-					'title'   => array(
+					'title'          => array(
 						'description' => __( 'Site name.', 'patterns-store' ),
 						'type'        => 'string',
 						'context'     => array( 'view', 'edit' ),
 					),
-					'url'     => array(
-						'description' => __( 'Site url.', 'patterns-store' ),
+					'url'            => array(
+						'description' => __( 'Site URL.', 'patterns-store' ),
 						'type'        => 'string',
 						'context'     => array( 'view', 'edit' ),
 						'arg_options' => array(
 							'sanitize_callback' => 'esc_url_raw',
 						),
 					),
-					'author'  => array(
+					'notes'          => array(
+						'description' => __( 'Site notes.', 'patterns-store' ),
+						'type'        => 'string',
+						'context'     => array( 'view', 'edit' ),
+					),
+					'author'         => array(
 						'description' => __( 'The ID for the author/user of the site.', 'patterns-store' ),
 						'type'        => 'integer',
 						'context'     => array( 'view', 'edit' ),
 					),
-					'created' => array(
+					'created_at'     => array(
 						'description' => __( "The date the site was published, in the site's timezone.", 'patterns-store' ),
-						'type'        => array( 'string', 'null' ),
+						'type'        => 'string',
 						'format'      => 'date-time',
 						'context'     => array( 'view', 'edit' ),
+						'readonly'    => true,
 					),
-					'version' => array(
-						'description' => __( 'Which version of plugin is installed.', 'patterns-store' ),
+					'updated_at'     => array(
+						'description' => __( "The date the site was updated, in the site's timezone.", 'patterns-store' ),
+						'type'        => 'string',
+						'format'      => 'date-time',
+						'context'     => array( 'view', 'edit' ),
+						'readonly'    => true,
+					),
+					'ip_address'     => array(
+						'description' => __( 'The IP address of the site.', 'patterns-store' ),
+						'type'        => 'string',
+						'context'     => array( 'view', 'edit' ),
+						'arg_options' => array(
+							'sanitize_callback' => 'patterns_store_sanitize_ip',
+						),
+						'readonly'    => true,
+					),
+					'status'         => array(
+						'description' => __( 'Status of the site.', 'patterns-store' ),
+						'type'        => 'string',
+						'enum'        => array( 'active', 'inactive', 'paused' ),
+						'context'     => array( 'view', 'edit' ),
+					),
+					'plugin_version' => array(
+						'description' => __( 'Version of the plugin installed on the site.', 'patterns-store' ),
 						'type'        => 'string',
 						'context'     => array( 'view', 'edit' ),
 					),
@@ -556,13 +592,11 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 			 *
 			 * @param array $schema Item schema data.
 			 */
-
 			$schema = apply_filters( "rest_{$this->type}_item_schema", $schema );
 
-			$this->schema = $schema;
-
-			return $this->add_additional_fields_schema( $this->schema );
+			return $this->add_additional_fields_schema( $schema );
 		}
+
 
 		/**
 		 * Retrieves the query params for the sites' collection.
@@ -607,14 +641,15 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 			$query_params['orderby'] = array(
 				'description' => __( 'Sort collection by site attribute.', 'patterns-store' ),
 				'type'        => 'string',
-				'default'     => 'created',
+				'default'     => 'created_at',
 				'enum'        => array(
 					'include',
 					'id',
 					'title',
 					'author',
-					'created',
-					'version',
+					'created_at',
+					'updated_at',
+					'plugin_version',
 				),
 			);
 
@@ -634,8 +669,20 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 				),
 			);
 
-			$query_params['created'] = array(
-				'title'      => __( 'Date query created from and to given dates.', 'patterns-store' ),
+			$query_params['created_at'] = array(
+				'title'      => __( 'Date query created at from and to given dates.', 'patterns-store' ),
+				'type'       => 'object',
+				'properties' => array(
+					'from' => array(
+						'type' => 'string',
+					),
+					'to'   => array(
+						'type' => 'string',
+					),
+				),
+			);
+			$query_params['updated_at'] = array(
+				'title'      => __( 'Date query updated at from and to given dates.', 'patterns-store' ),
 				'type'       => 'object',
 				'properties' => array(
 					'from' => array(
@@ -647,8 +694,8 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 				),
 			);
 
-			$query_params['version'] = array(
-				'description' => __( 'Limit result set to which version is active.', 'patterns-store' ),
+			$query_params['plugin_version'] = array(
+				'description' => __( 'Limit result set to which plugin version is active.', 'patterns-store' ),
 				'type'        => 'string',
 			);
 
@@ -698,6 +745,11 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 				$prepared_site->url = $request['url'];
 			}
 
+			/*Site notes.*/
+			if ( ! empty( $schema['properties']['notes'] ) && isset( $request['notes'] ) ) {
+				$prepared_site->notes = $request['notes'];
+			}
+
 			/*Site author.*/
 			if ( ! empty( $schema['properties']['author'] ) && ! empty( $request['author'] ) ) {
 				$prepared_site->author = $request['author'];
@@ -705,16 +757,31 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 				$prepared_site->author = get_current_user_id();
 			}
 
-			/*Site created.*/
-			if ( ! empty( $schema['properties']['created'] ) && ! empty( $request['created'] ) ) {
-				if ( '0000-00-00 00:00:00' !== $request['created'] ) {
-					$prepared_site->created = $request['created'];
+			/*Site created_at.*/
+			if ( ! empty( $schema['properties']['created_at'] ) && ! empty( $request['created_at'] ) ) {
+				if ( '0000-00-00 00:00:00' !== $request['created_at'] ) {
+					$prepared_site->created_at = $request['created_at'];
 				}
+			} elseif ( ! $prepared_site->id ) {
+				$prepared_site->created_at = gmdate( 'Y-m-d H:i:s' );
 			}
 
-			/*Site version.*/
-			if ( isset( $schema['properties']['version'], $request['version'] ) ) {
-				$prepared_site->version = $request['version'];
+			/*Site updated_at.*/
+			$prepared_site->updated_at = gmdate( 'Y-m-d H:i:s' );
+
+			/*Site ip address.*/
+			if ( ! empty( $schema['properties']['ip_address'] ) && isset( $request['ip_address'] ) ) {
+				$prepared_site->ip_address = $request['ip_address'];
+			}
+
+			/*Site status.*/
+			if ( ! empty( $schema['properties']['status'] ) && isset( $request['status'] ) ) {
+				$prepared_site->status = $request['status'];
+			}
+
+			/*Site plugin version.*/
+			if ( isset( $schema['properties']['plugin_version'], $request['plugin_version'] ) ) {
+				$prepared_site->plugin_version = $request['plugin_version'];
 			}
 
 			/**
@@ -759,7 +826,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
  *
  * @return Patterns_Store_Api_Sites
  */
-function patterns_store_api_sites() {
+function patterns_store_api_sites() {//phpcs:ignore
 	return Patterns_Store_Api_Sites::get_instance();
 }
 patterns_store_api_sites()->run();

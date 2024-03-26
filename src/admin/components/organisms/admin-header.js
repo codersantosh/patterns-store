@@ -41,7 +41,7 @@ const AdminHeader = () => {
 	const whiteLabel = {
 		logo:
 			// eslint-disable-next-line no-undef
-			PatternsStoreLocalize.PATTERNS_STORE_URL + 'assets/img/logo-200-200.png',
+			PatternsStoreLocalize.PATTERNS_STORE_URL + 'assets/img/logo.png',
 	};
 
 	return (

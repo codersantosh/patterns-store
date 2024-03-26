@@ -5,11 +5,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * ATOMIC_WP_CUSTOM_TABLE_And_Query
+ * ATOMIC_WP_CUSTOM_TABLE_AND_QUERY
  *
  * This class is for interacting with database tables
  *
- * @package Atomic WP Custom Table and Query
+ * @package ATOMIC_WP_CUSTOM_TABLE_AND_QUERY
  * @subpackage ATOMIC_WP_CUSTOM_TABLE
  * @since 1.0.0
  */
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * ATOMIC_WP_CUSTOM_TABLE base class
  *
  * This class provides a set of methods for creating table in a database,and also creating, reading, updating, and deleting rows in a database table in WordPress.
- * It defines the name of the table, the primary key column, the version of the table, wpdb for assigning global $wbdb and cache_group.
+ * It defines the name of the table, the primary key column, the version of the table, cache_group and $global $wbdb.
  * It also provides methods for retrieving rows by the primary key or by a specific column/value, inserting new rows,
  * updating existing rows, and deleting rows.
  * The class uses the WordPress database object to interact with the database, and it includes error handling to catch exceptions
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * This class could be used as a base for creating custom database tables in a WordPress plugin or customization.
  *
- * @package    ATOMIC_WP_CUSTOM_TABLE_And_Query
+ * @package    ATOMIC_WP_CUSTOM_TABLE_AND_QUERY
  * @subpackage ATOMIC_WP_CUSTOM_TABLE
  * @author     codersantosh <codersantosh@gmail.com>
  */
@@ -35,7 +35,7 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 	/**
 	 * The name of our database table.
 	 *
-	 * @since  1.0
+	 * @since  1.0.0
 	 * @var    string
 	 */
 	public string $table_name;
@@ -43,8 +43,8 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 	/**
 	 * Table columns.
 	 *
-	 * @since  1.0
-	 * @var    string
+	 * @since  1.0.0
+	 * @var    array
 	 */
 	public array $table_columns;
 
@@ -82,6 +82,7 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 
 	/**
 	 * Get things started
+	 * placeholder only.
 	 *
 	 * @since   1.0.0
 	 */
@@ -116,18 +117,18 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 	 *
 	 * @since 1.0.0
 	 *
-	 * @param string $sql  SQL statement.
+	 * @param string $sql  SQL statement or query args.
 	 *
 	 * @return string Cache key.
 	 */
-	protected function generate_cache_key( $sql = '' ) {
+	public function generate_cache_key( $sql = '' ) {
 		$last_changed = $this->get_last_changed();
 		if ( ! $last_changed ) {
 			return '';
 		}
 
-		$key = md5( $sql . $prefix . $suffix );
-		return "$this->table_name:$key:$last_changed";
+		$key = md5( $sql );
+		return apply_filters( 'atomic_wp_custom_table_and_query_generate_cache_key', "$this->table_name:$key:$last_changed", $sql );
 	}
 
 	/**
@@ -137,9 +138,9 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 	 *
 	 * @param string $cache_key Cache key.
 	 *
-	 * @return string Cache value.
+	 * @return mixed Cache value.
 	 */
-	protected function get_cache_value( $cache_key ) {
+	public function get_cache_value( $cache_key ) {
 		if ( ! $this->cache_group ) {
 			return false;
 		}
@@ -157,12 +158,12 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 	 *
 	 * @return string Cache key.
 	 */
-	protected function set_cache_value( $cache_key, $cache_value ) {
+	public function add_cache_value( $cache_key, $cache_value ) {
 		if ( ! $this->cache_group ) {
 			return false;
 		}
 
-		return wp_cache_set( $cache_key, $cache_value, $this->cache_group );
+		return wp_cache_add( $cache_key, $cache_value, $this->cache_group );
 	}
 
 	/**
@@ -171,14 +172,14 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 	 * @since   1.0.0
 	 * @throws WP_Error||InvalidArgumentException If the function encounters a specific condition.
 	 * @param int $row_id id of table row.
-	 * @return  object
+	 * @return  object row values.
 	 */
 	public function get( $row_id ) {
 		try {
 
 			$row_id = absint( $row_id );
 			if ( ! $row_id ) {
-				throw new InvalidArgumentException( esc_html__( '$row_id must be a non-zero integer', 'at-prefix-at' ) );
+				throw new InvalidArgumentException( esc_html__( '$row_id must be a non-zero integer', 'atomic-wp-custom-table-and-query' ) );
 			}
 			global $wpdb;
 
@@ -186,14 +187,12 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 			$cache_key   = $this->generate_cache_key( $sql );
 			$cache_value = $this->get_cache_value( $cache_key );
 
-			if ( false !== $cache_value ) {
-				$row = $cache_value;
-			} else {
-				$row = $wpdb->get_row( $sql );//phpcs:ignore
-				$this->set_cache_value( $cache_key, $row );
+			if ( false === $cache_value ) {
+				$cache_value = $wpdb->get_row( $sql );//phpcs:ignore
+				$this->add_cache_value( $cache_key, $cache_value );
 			}
 
-			return $this->escaping_data( $row );
+			return $this->escaping_data( $cache_value );
 		} catch ( InvalidArgumentException $e ) {
 			// Log the argument exception message.
 			error_log( $e->getMessage() );//phpcs:ignore
@@ -215,42 +214,41 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 	 * @since   1.0.0
 	 * @throws WP_Error||InvalidArgumentException If the function encounters a specific condition.
 	 * @param string $column id of row column.
-	 * @param int    $row_id id of table row.
+	 * @param mixed  $column_value column value.
 	 * @return  object|null
 	 */
-	public function get_by( $column, $row_id ) {
+	public function get_by( $column, $column_value ) {
 		try {
 
 			$column = esc_sql( $column );
 			if ( ! $column || ! is_string( $column ) ) {
-				throw new InvalidArgumentException( esc_html__( '$column must be a non-empty string', 'at-prefix-at' ) );
+				throw new InvalidArgumentException( esc_html__( '$column must be a non-empty string', 'atomic-wp-custom-table-and-query' ) );
 			}
 
 			// Check if the column is in the list of valid columns.
 			$valid_columns = $this->table_columns;
 			if ( ! in_array( $column, $valid_columns, true ) ) {
-				throw new InvalidArgumentException( esc_html__( '$column must be a valid column', 'at-prefix-at' ) );
+				throw new InvalidArgumentException( esc_html__( '$column must be a valid column', 'atomic-wp-custom-table-and-query' ) );
 			}
 
-			$row_id = absint( $row_id );
-			if ( ! $row_id ) {
-				throw new InvalidArgumentException( esc_html__( '$row_id must be a non-zero integer', 'at-prefix-at' ) );
+			$column_value = esc_sql( $column_value );
+			if ( ! $column_value ) {
+				throw new InvalidArgumentException( esc_html__( '$column_value must be a non-empty value', 'atomic-wp-custom-table-and-query' ) );
 			}
 			global $wpdb;
 
 			/*$column escaped with esc_sql above*/
-			$sql         = $wpdb->prepare( 'SELECT * FROM %s WHERE %s = %d LIMIT 1;', $this->table_name, $column, $row_id );
+			$sql         = $wpdb->prepare( 'SELECT * FROM %s WHERE %s = %d LIMIT 1;', $this->table_name, $column, $column_value );
 			$cache_key   = $this->generate_cache_key( $sql );
 			$cache_value = $this->get_cache_value( $cache_key );
 
-			if ( false !== $cache_value ) {
-				$row = $cache_value;
-			} else {
-				$row = $wpdb->get_row( $sql );//phpcs:ignore
-				$this->set_cache_value( $cache_key, $row );
+			if ( false === $cache_value ) {
+				$cache_value = $wpdb->get_row( $sql );//phpcs:ignore
+				$this->add_cache_value( $cache_key, $cache_value );
 			}
 
-			return $this->escaping_data( $row );
+			return $this->escaping_data( $cache_value );
+
 		} catch ( InvalidArgumentException $e ) {
 
 			error_log( $e->getMessage() );//phpcs:ignore
@@ -278,32 +276,30 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 
 			$column = esc_sql( $column );
 			if ( ! $column || ! is_string( $column ) ) {
-				throw new InvalidArgumentException( esc_html__( '$column must be a non-empty string', 'at-prefix-at' ) );
+				throw new InvalidArgumentException( esc_html__( '$column must be a non-empty string', 'atomic-wp-custom-table-and-query' ) );
 			}
 
 			// Check if the column is in the list of valid columns.
 			$valid_columns = $this->table_columns;
 			if ( ! in_array( $column, $valid_columns, true ) ) {
-				throw new InvalidArgumentException( esc_html__( '$column must be a valid column', 'at-prefix-at' ) );
+				throw new InvalidArgumentException( esc_html__( '$column must be a valid column', 'atomic-wp-custom-table-and-query' ) );
 			}
 
 			$row_id = absint( $row_id );
 			if ( ! $row_id ) {
-				throw new InvalidArgumentException( esc_html__( '$row_id must be a non-zero integer', 'at-prefix-at' ) );
+				throw new InvalidArgumentException( esc_html__( '$row_id must be a non-zero integer', 'atomic-wp-custom-table-and-query' ) );
 			}
 			global $wpdb;
 			$sql         = $wpdb->prepare( 'SELECT %s FROM %s WHERE %s = %d LIMIT 1;', $column, $this->table_name, $this->primary_key, $row_id );
 			$cache_key   = $this->generate_cache_key( $sql );
 			$cache_value = $this->get_cache_value( $cache_key );
 
-			if ( false !== $cache_value ) {
-				$value = $cache_value;
-			} else {
-				$value = $wpdb->get_var( $sql );//phpcs:ignore
-				$this->set_cache_value( $cache_key, $row );
+			if ( false === $cache_value ) {
+				$cache_value = $wpdb->get_var( $sql );//phpcs:ignore
+				$this->add_cache_value( $cache_key, $cache_value );
 			}
 
-			return $this->escaping_column( $value, $column );
+			return $this->escaping_column( $cache_value, $column );
 
 		} catch ( InvalidArgumentException $e ) {
 
@@ -333,21 +329,21 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 
 			$column = esc_sql( $column );
 			if ( ! $column || ! is_string( $column ) ) {
-				throw new InvalidArgumentException( esc_html__( '$column must be a non-empty string', 'at-prefix-at' ) );
+				throw new InvalidArgumentException( esc_html__( '$column must be a non-empty string', 'atomic-wp-custom-table-and-query' ) );
 			}
 
 			$valid_columns = $this->table_columns;
 			if ( ! in_array( $column, $valid_columns ) ) {
-				throw new InvalidArgumentException( esc_html__( '$column must be a valid column', 'at-prefix-at' ) );
+				throw new InvalidArgumentException( esc_html__( '$column must be a valid column', 'atomic-wp-custom-table-and-query' ) );
 			}
 
 			$column_where = esc_sql( $column_where );
 			if ( ! $column_where || ! is_string( $column_where ) ) {
-				throw new InvalidArgumentException( esc_html__( '$row_id must be a non-zero integer', 'at-prefix-at' ) );
+				throw new InvalidArgumentException( esc_html__( '$row_id must be a non-zero integer', 'atomic-wp-custom-table-and-query' ) );
 			}
 
 			if ( ! in_array( $column_where, $valid_columns ) ) {
-				throw new InvalidArgumentException( esc_html__( '$column_where must be a valid column', 'at-prefix-at' ) );
+				throw new InvalidArgumentException( esc_html__( '$column_where must be a valid column', 'atomic-wp-custom-table-and-query' ) );
 			}
 
 			$column_value = esc_sql( $column_value );
@@ -357,14 +353,12 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 			$cache_key   = $this->generate_cache_key( $sql );
 			$cache_value = $this->get_cache_value( $cache_key );
 
-			if ( false !== $cache_value ) {
-				$value = $cache_value;
-			} else {
-				$value = $wpdb->get_var( $sql );//phpcs:ignore
-				$this->set_cache_value( $cache_key, $row );
+			if ( false === $cache_value ) {
+				$cache_value = $wpdb->get_var( $sql );//phpcs:ignore
+				$this->add_cache_value( $cache_key, $cache_value );
 			}
 
-			return $this->escaping_column( $value, $column );
+			return $this->escaping_column( $cache_value, $column );
 
 		} catch ( InvalidArgumentException $e ) {
 
@@ -423,7 +417,7 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 	 *
 	 * @param mixed  $value column data either string or number.
 	 * @param string $column column name.
-	 * @return object after escaping.
+	 * @return string|number after escaping.
 	 * @since 1.0.0
 	 */
 	public function escaping_column( $value, $column ) {
@@ -467,7 +461,7 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 		try {
 			// Make sure $data is an array.
 			if ( ! is_array( $data ) ) {
-				throw new InvalidArgumentException( esc_html__( '$data must be an array', 'at-prefix-at' ) );
+				throw new InvalidArgumentException( esc_html__( '$data must be an array', 'atomic-wp-custom-table-and-query' ) );
 			}
 
 			// Sanitize and validate each field in the array.
@@ -540,8 +534,8 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 	 *                               do sanitization according to the datatype of column
 	 *                               before inserting data to the database table.
 	 *
-	 * @throws InvalidArgumentException The function encounters a specific condition.
-	 * @throws Exception                The function encounters a specific condition.
+	 * @throws InvalidArgumentException .
+	 * @throws Exception When error occurs on databse.
 	 *
 	 * @return  int|WP_Error
 	 * @since   1.0.0
@@ -549,7 +543,7 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 	public function insert( $data ) {
 		try {
 			if ( ! ( is_array( $data ) || is_object( $data ) ) ) {
-				throw new InvalidArgumentException( esc_html__( '$data must be an array or object', 'at-prefix-at' ) );
+				throw new InvalidArgumentException( esc_html__( '$data must be an array or object', 'atomic-wp-custom-table-and-query' ) );
 			}
 
 			/*Expected array type data as sanitized data*/
@@ -595,8 +589,8 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 	 * do sanitization according to the datatype of column
 	 * before updating data to the database table.
 	 *
-	 * @throws InvalidArgumentException The function encounters a specific condition.
-	 * @throws Exception                The function encounters a specific condition.
+	 * @throws InvalidArgumentException .
+	 * @throws Exception When error occurs on databse.
 	 *
 	 * @return int|WP_Error on success number of rows updated on failure WP_Error
 	 * @since 1.0.0
@@ -606,11 +600,11 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 			// Validate $row_id.
 			$row_id = absint( $row_id );
 			if ( ! $row_id ) {
-				throw new InvalidArgumentException( esc_html__( '$row_id must be a non-zero integer', 'at-prefix-at' ) );
+				throw new InvalidArgumentException( esc_html__( '$row_id must be a non-zero integer', 'atomic-wp-custom-table-and-query' ) );
 			}
 
 			if ( ! ( is_array( $data ) || is_object( $data ) ) ) {
-				throw new InvalidArgumentException( esc_html__( '$data must be an array or object', 'at-prefix-at' ) );
+				throw new InvalidArgumentException( esc_html__( '$data must be an array or object', 'atomic-wp-custom-table-and-query' ) );
 			}
 
 			/*Expected array type data as sanitized data*/
@@ -628,7 +622,7 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 				$where = $this->primary_key;
 			} elseif ( ! in_array( $where, $this->table_columns, true ) ) {
 				// Validate the WHERE clause.
-				throw new InvalidArgumentException( esc_html__( '$where must be a valid column', 'at-prefix-at' ) );
+				throw new InvalidArgumentException( esc_html__( '$where must be a valid column', 'atomic-wp-custom-table-and-query' ) );
 			}
 
 			/*Typecast to array*/
@@ -665,8 +659,8 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 	 *
 	 * @param int $row_id The ID of the row to delete.
 	 *
-	 * @throws InvalidArgumentException The function encounters a specific condition.
-	 * @throws Exception                The function encounters a specific condition.
+	 * @throws InvalidArgumentException .
+	 * @throws Exception When error occurs on databse.
 	 *
 	 * @return int|WP_Error on success number of rows deleted on failure WP_Error
 	 * @since 1.0.0
@@ -675,7 +669,7 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 		try {
 			$row_id = absint( $row_id );
 			if ( ! $row_id ) {
-				throw new InvalidArgumentException( esc_html__( '$row_id must be a non-zero integer', 'at-prefix-at' ) );
+				throw new InvalidArgumentException( esc_html__( '$row_id must be a non-zero integer', 'atomic-wp-custom-table-and-query' ) );
 			}
 			global $wpdb;
 
@@ -748,7 +742,6 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 		return $this->table_exists( $this->table_name );
 	}
 
-
 	/**
 	 * Alter the table
 	 * ->alter_table('ADD','alter_test','date');
@@ -759,15 +752,13 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 	 * @since 1.0.0
 	 * @access public
 	 *
-	 * @see Reference to a function, method, or class that is heavily-relied on within
-	 * @link URL that provides more information. This should never be used to reference another function, hook, class, or method,
 	 * @param string $action ADD, DROP, ALTER, MODIFY.
 	 * @param string $column_name Column name.
 	 * @param string $data_type Data type.
 	 * @param string $suffix Suffix.
 	 * @param string $suffix_column Suffix column.
 	 *
-	 * @throws Exception                The function encounters a specific condition.
+	 * @throws Exception When error occurs on databse.
 	 *
 	 * @return boolean
 	 */
@@ -775,7 +766,7 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 		try {
 			// Validate action.
 			if ( ! in_array( $action, array( 'ADD', 'DROP', 'ALTER', 'MODIFY' ), true ) ) {
-				throw new Exception( esc_html__( 'Invalid ALTER TABLE action', 'at-prefix-at' ) );
+				throw new Exception( esc_html__( 'Invalid ALTER TABLE action', 'atomic-wp-custom-table-and-query' ) );
 			}
 
 			$table = $this->table_name;
@@ -810,7 +801,7 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 
 				return true;
 			} else {
-				throw new Exception( esc_html__( 'Invalid column or operation for ALTER TABLE', 'at-prefix-at' ) );
+				throw new Exception( esc_html__( 'Invalid column or operation for ALTER TABLE', 'atomic-wp-custom-table-and-query' ) );
 			}
 		} catch ( Exception $e ) {
 			error_log( $e->getMessage() );//phpcs:ignore
@@ -827,7 +818,7 @@ abstract class ATOMIC_WP_CUSTOM_TABLE {
 	 *
 	 * @param array $column_defs column defination of table.
 	 *
-	 * @throws Exception                The function encounters a specific condition.
+	 * @throws Exception When error occurs on databse.
 	 *
 	 * @return boolean
 	 */

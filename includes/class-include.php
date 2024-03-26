@@ -212,13 +212,13 @@ class Patterns_Store_Include {
 		);
 
 		// Taxonomy arguments.
-		$plugin_args = apply_filters(
+		$plugin_tax_args = apply_filters(
 			'patterns_store_plugin_tax_args',
 			array(
 				'hierarchical'          => false,
 				'labels'                => apply_filters( 'patterns_store_plugin_tax_labels', $plugin_tax_labels ),
 				'show_ui'               => true,
-				'query_var'             => 'download_plugin',
+				'query_var'             => 'patterns_store_pattern_plugin',
 				'show_in_rest'          => true,
 				'rest_base'             => 'required-plugins',
 				'rest_controller_class' => 'WP_REST_Terms_Controller',
@@ -232,83 +232,10 @@ class Patterns_Store_Include {
 		);
 
 		// Register the custom taxonomy.
-		register_taxonomy( 'download_plugin', array( 'download' ), $plugin_args );
+		register_taxonomy( 'patterns_store_pattern_plugin', array( 'download' ), $plugin_tax_args );
 
 		// Associate the taxonomy with the 'download' post type.
-		register_taxonomy_for_object_type( 'download_plugin', 'download' );
-
-		register_post_meta(
-			$this->post_type,
-			'pwp_viewport_width',
-			array(
-				'type'              => 'number',
-				'description'       => __( 'The width of the pattern in the block inserter.', 'patterns-store' ),
-				'single'            => true,
-				'default'           => 800,
-				'sanitize_callback' => 'absint',
-				'auth_callback'     => array( $this, 'can_edit_this_pattern' ),
-				'show_in_rest'      => array(
-					'schema' => array(
-						'minimum' => 200,
-						'maximum' => 2000,
-					),
-				),
-			)
-		);
-
-		register_post_meta(
-			$this->post_type,
-			'pwp_block_types',
-			array(
-				'type'              => 'string',
-				'description'       => __( 'A list of block types this pattern supports for transforms.', 'patterns-store' ),
-				'single'            => false,
-				'sanitize_callback' => function( $value, $key, $type ) {
-					return preg_replace( '/[^a-z0-9-\/]/', '', $value );
-				},
-				'auth_callback'     => array( $this, 'can_edit_this_pattern' ),
-				'show_in_rest'      => array(
-					'schema' => array(
-						'type' => 'string',
-					),
-				),
-			)
-		);
-
-		register_post_meta(
-			$this->post_type,
-			'pwp_wp_version',
-			array(
-				'type'              => 'string',
-				'description'       => __( 'The earliest WordPress version compatible with this pattern.', 'patterns-store' ),
-				'single'            => true,
-				'sanitize_callback' => 'sanitize_text_field',
-				'auth_callback'     => array( $this, 'can_edit_this_pattern' ),
-				'show_in_rest'      => array(
-					'schema' => array(
-						'type' => 'string',
-					),
-				),
-			)
-		);
-
-		register_post_meta(
-			$this->post_type,
-			'pwp_contains_block_types',
-			array(
-				'type'              => 'string',
-				'description'       => __( 'A list of block types used in this pattern', 'patterns-store' ),
-				'single'            => true,
-				'default'           => '',
-				'sanitize_callback' => 'sanitize_text_field',
-				'auth_callback'     => array( $this, 'can_edit_this_pattern' ),
-				'show_in_rest'      => array(
-					'schema' => array(
-						'type' => 'string',
-					),
-				),
-			)
-		);
+		register_taxonomy_for_object_type( 'patterns_store_pattern_plugin', 'download' );
 	}
 
 	/**
@@ -331,7 +258,7 @@ class Patterns_Store_Include {
 			$this->post_type,
 			'category_slugs',
 			array(
-				'get_callback' => function() {
+				'get_callback' => function () {
 					$slugs = wp_list_pluck( wp_get_object_terms( get_the_ID(), $this->post_type_category ), 'slug' );
 
 					return array_map( 'sanitize_title', $slugs );
@@ -351,7 +278,7 @@ class Patterns_Store_Include {
 			$this->post_type,
 			'keyword_slugs',
 			array(
-				'get_callback' => function() {
+				'get_callback' => function () {
 					$slugs = wp_list_pluck( wp_get_object_terms( get_the_ID(), $this->post_type_keyword ), 'slug' );
 
 					return array_map( 'sanitize_title', $slugs );
@@ -377,7 +304,7 @@ class Patterns_Store_Include {
 			$this->post_type,
 			'pattern_content',
 			array(
-				'get_callback' => function( $response_data ) {
+				'get_callback' => function ( $response_data ) {
 					$pattern = get_post( $response_data['id'] );
 					return patterns_store_decode_pattern_content( $pattern->post_content );
 				},
@@ -395,7 +322,7 @@ class Patterns_Store_Include {
 			$this->post_type,
 			'author_meta',
 			array(
-				'get_callback' => function( $post ) {
+				'get_callback' => function ( $post ) {
 					return array(
 						'name'   => esc_html( get_the_author_meta( 'display_name', $post['author'] ) ),
 						'url'    => esc_url( home_url( '/author/' . get_the_author_meta( 'user_nicename', $post['author'] ) ) ),
@@ -427,7 +354,7 @@ class Patterns_Store_Include {
 			$this->post_type,
 			'featured_images',
 			array(
-				'get_callback' => function( $post ) {
+				'get_callback' => function ( $post ) {
 					$featured_images = array();
 
 					$featured_image_id = get_post_thumbnail_id( $post['id'] );
@@ -454,7 +381,7 @@ class Patterns_Store_Include {
 						}
 					} else {
 						$featured_images['full'] = array(
-							'url'    => PATTERNS_STORE_URL . 'assets/img/logo-200-200.png',
+							'url'    => PATTERNS_STORE_URL . 'assets/img/logo.png',
 							'width'  => 200,
 							'height' => 200,
 						);
@@ -537,8 +464,8 @@ class Patterns_Store_Include {
 
 		$prices = $download->get_prices();
 
-		if ( isset( $prices[ $price_id ]['pwp_activation_limit'] ) && is_numeric( $prices[ $price_id ]['pwp_activation_limit'] ) ) {
-			return absint( $prices[ $price_id ]['pwp_activation_limit'] );
+		if ( isset( $prices[ $price_id ]['patterns_store_item_activation_limit'] ) && is_numeric( $prices[ $price_id ]['patterns_store_item_activation_limit'] ) ) {
+			return absint( $prices[ $price_id ]['patterns_store_item_activation_limit'] );
 		}
 
 		return false;
@@ -553,7 +480,7 @@ class Patterns_Store_Include {
 	 * @param int   $price_id    Price ID.
 	 * @param array $args        Custom parameters.
 	 */
-	public function add_activation_limit( $download_id, $price_id, $args ) {
+	public function add_activation_limit( $download_id, $price_id, $args ) {//phpcs:ignore
 		if ( ! $this->get_settings()['pricing']['onLicense'] ) {
 			return '';
 		}
@@ -561,20 +488,18 @@ class Patterns_Store_Include {
 		$limit = $this->get_price_activation_limit( $download_id, $price_id );
 		?>
 		<div class="edd-custom-price-option-section edd-custom-price-option-section--software-licensing">
-			<span class="edd-custom-price-option-section-title"><?php esc_html_e( 'Activation limit settings', 'patterns-store' ); ?></span>
+			<span class="edd-custom-price-option-section-title"><?php esc_html_e( 'Pattern activation limit settings', 'patterns-store' ); ?></span>
 			<div class="edd-custom-price-option-section-content edd-form-row">
 				<div class="edd-form-group edd-form-row__column">
-					<label for="edd_variable_prices[<?php echo esc_attr( $price_id ); ?>][pwp_activation_limit]" class="edd-form-group__label"><?php esc_html_e( 'Activation Limit', 'patterns-store' ); ?><span class="edd-help-tip dashicons dashicons-editor-help" title="<?php printf( '<strong>%s</strong>: %s', esc_html__( 'Activation Limit', 'patterns-store' ), esc_html__( 'For each variable pricing option, set the number of activations allowed.', 'patterns-store' ) ); ?>"></span></label>
+					<label for="edd_variable_prices[<?php echo esc_attr( $price_id ); ?>][patterns_store_item_activation_limit]" class="edd-form-group__label"><?php esc_html_e( 'Activation Limit', 'patterns-store' ); ?><span class="edd-help-tip dashicons dashicons-editor-help" title="<?php printf( '<strong>%s</strong>: %s', esc_html__( 'Activation Limit', 'patterns-store' ), esc_html__( 'For each variable pricing option, set the number of activations allowed.', 'patterns-store' ) ); ?>"></span></label>
 					<div class="edd-form-group__control">
-						<input class="edd-form-group__input small-text" type="number" min="0" step="1" name="edd_variable_prices[<?php echo esc_attr( $price_id ); ?>][pwp_activation_limit]" id="edd_variable_prices[<?php echo esc_attr( $price_id ); ?>][pwp_activation_limit]" value="<?php echo false !== $limit ? absint( $limit ) : ''; ?>">
+						<input class="edd-form-group__input small-text" type="number" min="0" step="1" name="edd_variable_prices[<?php echo esc_attr( $price_id ); ?>][patterns_store_item_activation_limit]" id="edd_variable_prices[<?php echo esc_attr( $price_id ); ?>][patterns_store_item_activation_limit]" value="<?php echo false !== $limit ? absint( $limit ) : ''; ?>">
 					</div>
 				</div>
 			</div>
 		</div>
 		<?php
 	}
-
-
 
 	/**
 	 * Authentication callback for custom post meta
@@ -588,11 +513,9 @@ class Patterns_Store_Include {
 	 *
 	 * @return bool             True if the user has the necessary permissions, false otherwise.
 	 */
-	public function can_edit_this_pattern( $allowed, $meta_key, $post_id, $user_id, $cap, $caps ) {
+	public function can_edit_this_pattern( $allowed, $meta_key, $post_id, $user_id, $cap, $caps ) {//phpcs:ignore
 		return current_user_can( 'edit_post', $post_id );
 	}
-
-
 
 	/**
 	 * Restrict the set of blocks allowed in block patterns.
@@ -663,70 +586,78 @@ class Patterns_Store_Include {
 	 * @return array Filtered args.
 	 */
 	public function filter_patterns_query_args( $args, $request ) {
+		$setting_data = patterns_store_include()->get_settings();
+		$product_data = $setting_data['products'];
+		$all_access   = absint( $product_data['allAccess'] );
+		$off_kits     = rest_sanitize_boolean( $product_data['offKits'] );
+		$excluded     = $product_data['excluded'];
+
+		/* Excluding posts */
+		$post_not_in = $args['post__not_in'];
+
+		/* Exclude all access product */
+		if ( $all_access ) {
+			$post_not_in[] = $all_access;
+		}
+
+		/* Exclude items */
+		if ( $excluded && is_array( $excluded ) ) {
+			$post_not_in = array_unique( array_merge( $post_not_in, array_map( 'absint', $excluded ) ) );
+		}
 
 		/* Filter patterns kits and patterns */
-		if ( $request->get_param( 'product-type' ) && in_array( $request->get_param( 'product-type' ), array( 'patterns', 'pattern-kits' ), true ) ) {
+		if ( ! $off_kits && $request->get_param( 'product-type' ) && in_array( $request->get_param( 'product-type' ), array( 'patterns', 'pattern-kits' ), true ) ) {
 			$product_type = $request->get_param( 'product-type' );
 			if ( 'pattern-kits' === $product_type ) {
 				$args['post_parent'] = 0;
 			} else {
 				$args['post_parent__not_in'] = array( 0 );
 			}
+		}
 
-			$post_not_in = $args['post__not_in'];
-
-			/* Exclude all access product */
-			$all_access = absint( $this->get_settings()['products']['allAccess'] );
-			if ( $all_access ) {
-				$post_not_in[] = $all_access;
+		/*
+		Free and Pro filter
+		edd_price meta has single price for all prices, edd_variable_prices has multiple prices.
+		*/
+		if ( $request->get_param( 'type' ) && in_array( $request->get_param( 'type' ), array( 'free', 'pro' ), true ) ) {
+			if ( 'free' === $request->get_param( 'type' ) ) {
+				$meta_query = array(
+					'relation' => 'OR',
+					array(
+						'key'     => 'edd_price',
+						'compare' => 'NOT EXISTS',
+					),
+					array(
+						'key'     => 'edd_price',
+						'value'   => 0,
+						'compare' => '=',
+						'type'    => 'NUMERIC',
+					),
+				);
+			} else {
+				$meta_query = array(
+					array(
+						'key'     => 'edd_price',
+						'value'   => 0,
+						'compare' => '>',
+						'type'    => 'NUMERIC',
+					),
+				);
 			}
 
-			/* Exclude items */
-			$excluded = $this->get_settings()['products']['excluded'];
-			if ( $excluded && is_array( $excluded ) ) {
-				$post_not_in = array_unique( array_merge( $post_not_in, $excluded ) );
-			}
-
-			$args['post__not_in'] = $post_not_in;
-
-			/* edd_price meta has single price for all prices, edd_variable_prices has multiple prices */
-			if ( $request->get_param( 'type' ) && in_array( $request->get_param( 'type' ), array( 'free', 'pro' ), true ) ) {
-				if ( 'free' === $request->get_param( 'type' ) ) {
-					$meta_query = array(
-						'relation' => 'OR',
-						array(
-							'key'     => 'edd_price',
-							'compare' => 'NOT EXISTS',
-						),
-						array(
-							'key'     => 'edd_price',
-							'value'   => 0,
-							'compare' => '=',
-							'type'    => 'NUMERIC',
-						),
-					);
-				} else {
-					$meta_query = array(
-						array(
-							'key'     => 'edd_price',
-							'value'   => 0,
-							'compare' => '>',
-							'type'    => 'NUMERIC',
-						),
-					);
-				}
-
-				if ( empty( $args['meta_query'] ) ) {
-					$args['meta_query'] = $meta_query;
-				} else {
-					$args['meta_query'] = array(
-						'relation' => 'AND',
-						$args['meta_query'],
-						$meta_query,
-					);
-				}
+			if ( empty( $args['meta_query'] ) ) {
+				$args['meta_query'] = $meta_query;
+			} else {
+				$args['meta_query'] = array(
+					'relation' => 'AND',
+					$args['meta_query'],
+					$meta_query,
+				);
 			}
 		}
+
+		/* Assigned post__not_in */
+		$args['post__not_in'] = $post_not_in;
 
 		return $args;
 	}
@@ -786,6 +717,19 @@ class Patterns_Store_Include {
 				$response->data['price'] = $price;
 			} else {
 				$response->data['price'] = $price;
+			}
+
+			/* Get meta data from pattern_meta table and add it to response data*/
+			$pattern_meta = patterns_store_table_pattern_meta()->get_by( 'pattern_id', absint( $download->ID ) );
+			if ( ! is_wp_error( $pattern_meta ) && $pattern_meta ) {
+				$response->data['patterns_meta'] = array(
+					'viewport_width'       => esc_html( $pattern_meta->viewport_width ),
+					'block_types'          => esc_html( $pattern_meta->block_types ),
+					'wp_locale'            => esc_html( $pattern_meta->wp_locale ),
+					'wp_version'           => esc_html( $pattern_meta->wp_version ),
+					'contains_block_types' => esc_html( $pattern_meta->contains_block_types ),
+					'footnotes'            => esc_html( $pattern_meta->footnotes ),
+				);
 			}
 
 			/* Add product type  'pattern', or 'pattern-kit', need to break infinite loop by calling WP_REST_Posts_Controller*/
@@ -855,7 +799,7 @@ if ( ! function_exists( 'patterns_store_include' ) ) {
 	 *
 	 * @return Patterns_Store_Table_Fonts
 	 */
-	function patterns_store_include() {
+	function patterns_store_include() {//phpcs:ignore
 		return Patterns_Store_Include::get_instance();
 	}
 }

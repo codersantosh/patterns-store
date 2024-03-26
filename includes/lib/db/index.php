@@ -2,7 +2,7 @@
 /**
  * Includes necessary files
  *
- * @package Atomic WP Custom Table and Query
+ * @package ATOMIC_WP_CUSTOM_TABLE_AND_QUERY
  * @since 1.0.0
  */
 

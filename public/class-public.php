@@ -125,29 +125,4 @@ class Patterns_Store_Public {
 
 		return $template;
 	}
-
-	/**
-	 * Build the dashboard shortcode
-	 *
-	 * @since 1.0.0
-	 */
-	public function add_dashboard_shortcode( $atts, $content = '' ) {
-
-		require_once PATTERNS_STORE_PATH . 'public/dashboard-function.php';
-
-		ob_start();
-		?>
-		<link rel="stylesheet" id="patterns-store-dashboard-shortcode-css" href="<?php echo esc_url( PATTERNS_STORE_URL . 'build/dashboard/dashboard.css' ); ?>" type="text/css" media="all">
-		<?php
-		if ( is_user_logged_in() ) {
-			// Customer dashboard menu.
-			require_once PATTERNS_STORE_PATH . 'public/templates/dashboard.php';
-		} else {
-			echo edd_login_form( get_permalink() );
-		}
-
-		$dashboard = ob_get_clean();
-
-		return $dashboard;
-	}
 }

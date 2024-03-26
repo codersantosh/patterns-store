@@ -47,17 +47,25 @@ class Patterns_Store_Table_Sites extends ATOMIC_WP_CUSTOM_TABLE {
 			'id'             => '%d',
 			'title'          => '%s',
 			'url'            => '%s',
+			'notes'          => '%s',
 			'author'         => '%d',
-			'created'        => '%s',
+			'created_at'     => '%s',
+			'updated_at'     => '%s',
+			'ip_address'     => '%s',
+			'status'         => '%s',
 			'plugin_version' => '%s',
 		);
 		$this->table_columns_defaults = array(
 			'id'             => 0,
 			'title'          => '',
 			'url'            => '',
+			'notes'          => '',
 			'author'         => 0,
-			'created'        => gmdate( 'Y-m-d H:i:s' ),
-			'plugin_version' => 0,
+			'created_at'     => gmdate( 'Y-m-d H:i:s' ),
+			'updated_at'     => gmdate( 'Y-m-d H:i:s' ),
+			'ip_address'     => '',
+			'status'         => 'active',
+			'plugin_version' => '1.0.0',
 		);
 
 		$this->primary_key = 'id';
@@ -141,12 +149,25 @@ class Patterns_Store_Table_Sites extends ATOMIC_WP_CUSTOM_TABLE {
 						$column_defs[] = "$column varchar(255) NOT NULL default '' COMMENT 'Site URL'";
 						break;
 
+					case 'notes':
+						$column_defs[] = "$column varchar(255) NOT NULL default '' COMMENT 'Site notes'";
+						break;
+
 					case 'author':
 						$column_defs[] = "author bigint(20) unsigned NOT NULL default '0' COMMENT 'Author/User id'";
 						break;
 
-					case 'created':
-						$column_defs[] = "created datetime NOT NULL default '0000-00-00 00:00:00' COMMENT 'Created date time'";
+					case 'created_at':
+					case 'updated_at':
+						$column_defs[] = "$column datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'Date and time when the site was $column'";
+						break;
+
+					case 'ip_address':
+						$column_defs[] = "$column varchar(255) NOT NULL default '' COMMENT 'Site ip address'";
+						break;
+
+					case 'status':
+						$column_defs[] = "status varchar(20) NOT NULL default 'active' COMMENT 'Site status'";
 						break;
 
 					case 'plugin_version':
@@ -159,8 +180,9 @@ class Patterns_Store_Table_Sites extends ATOMIC_WP_CUSTOM_TABLE {
 		$column_defs[] = 'PRIMARY KEY  (id)';
 		$column_defs[] = 'key title (title(10))';
 		$column_defs[] = 'key author (author)';
-		$column_defs[] = 'key created (created)';
+		$column_defs[] = 'KEY created_at (created_at)';
 		$column_defs[] = 'key plugin_version (plugin_version)';
+		$column_defs[] = 'KEY status (status)';
 
 		parent::create_table( $column_defs );
 	}
@@ -174,7 +196,7 @@ if ( ! function_exists( 'patterns_store_table_sites' ) ) {
 	 *
 	 * @return Patterns_Store_Table_Sites
 	 */
-	function patterns_store_table_sites() {
+	function patterns_store_table_sites() {//phpcs:ignore
 		return Patterns_Store_Table_Sites::get_instance();
 	}
 }

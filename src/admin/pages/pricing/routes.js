@@ -41,11 +41,14 @@ const ItemRouters = () => {
 					element={<License />}
 				/>
 
-				<AtrcRoute
-					exact
-					path='recurring/*'
-					element={<Recurring />}
-				/>
+				{PatternsStoreLocalize.has_edd_recurring && (
+					<AtrcRoute
+						exact
+						path='recurring/*'
+						element={<Recurring />}
+					/>
+				)}
+
 				<AtrcRoute
 					path='/'
 					element={
@@ -73,6 +76,27 @@ const ItemRouters = () => {
 };
 
 const InitPricing = () => {
+	const pricingNavs = [
+		{
+			to: 'template',
+			children: __('Template', 'patterns-store'),
+		},
+		{
+			to: 'plan',
+			children: __('Plan', 'patterns-store'),
+		},
+		{
+			to: 'license',
+			children: __('License', 'patterns-store'),
+		},
+	];
+	if (PatternsStoreLocalize.has_edd_recurring) {
+		pricingNavs.push({
+			to: 'recurring',
+			children: __('Recurring', 'patterns-store'),
+		});
+	}
+
 	return (
 		<AtrcWireFrameSidebarContent
 			wrapProps={{
@@ -83,24 +107,7 @@ const InitPricing = () => {
 			renderSidebar={
 				<AtrcNav
 					variant='vertical'
-					navs={[
-						{
-							to: 'template',
-							children: __('Template', 'patterns-store'),
-						},
-						{
-							to: 'plan',
-							children: __('Plan', 'patterns-store'),
-						},
-						{
-							to: 'license',
-							children: __('License', 'patterns-store'),
-						},
-						{
-							to: 'recurring',
-							children: __('Recurring', 'patterns-store'),
-						},
-					]}
+					navs={pricingNavs}
 				/>
 			}
 			renderContent={<ItemRouters />}

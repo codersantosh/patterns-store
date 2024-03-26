@@ -40,7 +40,7 @@ define( 'PATTERNS_STORE_OPTION_NAME', 'patterns_store_options' );
  * The code that runs during plugin activation.
  * This action is documented in includes/class--activator.php
  */
-function activate_patterns_store() {
+function patterns_store_activate() {
 
 	require_once PATTERNS_STORE_PATH . 'includes/class-activator.php';
 	Patterns_Store_Activator::activate();
@@ -50,13 +50,13 @@ function activate_patterns_store() {
  * The code that runs during plugin deactivation.
  * This action is documented in includes/class-deactivator.php
  */
-function deactivate_patterns_store() {
+function patterns_store_deactivate() {
 	require_once PATTERNS_STORE_PATH . 'includes/class-deactivator.php';
 	Patterns_Store_Deactivator::deactivate();
 }
 
-register_activation_hook( __FILE__, 'activate_patterns_store' );
-register_deactivation_hook( __FILE__, 'deactivate_patterns_store' );
+register_activation_hook( __FILE__, 'patterns_store_activate' );
+register_deactivation_hook( __FILE__, 'patterns_store_deactivate' );
 
 /**
  * The core plugin class that is used to define internationalization,
@@ -73,12 +73,11 @@ require PATTERNS_STORE_PATH . 'includes/main.php';
  *
  * @since    1.0.0
  */
-function run_patterns_store() {
+function patterns_store_run() {
 
 	$plugin = new Patterns_Store();
 	$plugin->run();
-
 }
 if ( function_exists( 'EDD' ) ) {
-	run_patterns_store();
+	patterns_store_run();
 }

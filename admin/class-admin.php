@@ -1,4 +1,8 @@
 <?php // phpcs:ignore Class file names should be based on the class name with "class-" prepended.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * The admin-specific functionality of the plugin.
  *
@@ -19,7 +23,6 @@
  * @author     codersantosh <codersantosh@gmail.com>
  */
 class Patterns_Store_Admin {
-
 
 	/**
 	 * Menu info.
@@ -130,7 +133,8 @@ class Patterns_Store_Admin {
 				'rest_url'           => get_rest_url(),
 				'base_url'           => menu_page_url( $this->menu_info['menu_slug'], false ),
 				'PATTERNS_STORE_URL' => PATTERNS_STORE_URL,
-				'has_pro'            => function_exists( 'run_patterns_store_pro' ),
+				'has_pro'            => function_exists( 'patterns_store_pro_run' ),
+				'has_edd_recurring'  => class_exists( 'EDD_Recurring' ),
 				'postType'           => patterns_store_include()->post_type,
 				'white_label'        => patterns_store_include()->get_white_label(),
 			)
@@ -163,10 +167,10 @@ class Patterns_Store_Admin {
 				'products' => array(
 					'type'       => 'object',
 					'properties' => array(
-						'offKits'   => array(
+						'offRename' => array(
 							'type' => 'boolean',
 						),
-						'offRename' => array(
+						'offKits'   => array(
 							'type' => 'boolean',
 						),
 						'allAccess' => array(
@@ -215,10 +219,67 @@ class Patterns_Store_Admin {
 								),
 							),
 						),
+						'planContent'    => array(
+							'type'       => 'object',
+							'properties' => array(
+								'title'           => array(
+									'type' => 'boolean',
+								),
+								'subTitle'        => array(
+									'type' => 'boolean',
+								),
+								'price'           => array(
+									'type' => 'boolean',
+								),
+								'purchaseButton'  => array(
+									'type' => 'boolean',
+								),
+								'planDesc'        => array(
+									'type' => 'boolean',
+								),
+								'activationInfo'  => array(
+									'type' => 'boolean',
+								),
+								'licenseDesc'     => array(
+									'type' => 'boolean',
+								),
+								'recurringInfo'   => array(
+									'type' => 'boolean',
+								),
+								'recurringDesc'   => array(
+									'type' => 'boolean',
+								),
+								'productTypeInfo' => array(
+									'type' => 'boolean',
+								),
+								'sort'            => array(
+									'type'  => 'array',
+									'items' => array(
+										'type' => 'string',
+										'enum' => array(
+											'price',
+											'title',
+											'subTitle',
+											'activationInfo',
+											'purchaseButton',
+											'planDesc',
+											'licenseDesc',
+											'recurringInfo',
+											'recurringDesc',
+											'productTypeInfo',
+										),
+									),
+								),
+								'sepEl'           => array(
+									'type' => 'string',
+								),
+							),
+						),
 						'patternPlan'    => array(
 							'type'       => 'object',
 							'properties' => array(
 								'filterLabel' => array( 'type' => 'string' ),
+								'filterDesc'  => array( 'type' => 'string' ),
 								'title'       => array( 'type' => 'string' ),
 								'subtitle'    => array( 'type' => 'string' ),
 								'desc'        => array(
@@ -231,6 +292,7 @@ class Patterns_Store_Admin {
 							'type'       => 'object',
 							'properties' => array(
 								'filterLabel' => array( 'type' => 'string' ),
+								'filterDesc'  => array( 'type' => 'string' ),
 								'title'       => array( 'type' => 'string' ),
 								'subtitle'    => array( 'type' => 'string' ),
 								'desc'        => array(
@@ -243,11 +305,36 @@ class Patterns_Store_Admin {
 							'type'       => 'object',
 							'properties' => array(
 								'filterLabel' => array( 'type' => 'string' ),
+								'filterDesc'  => array( 'type' => 'string' ),
 								'title'       => array( 'type' => 'string' ),
 								'subtitle'    => array( 'type' => 'string' ),
 								'desc'        => array(
 									'type'  => 'array',
 									'items' => array( 'type' => 'string' ),
+								),
+							),
+						),
+						'onLicense'      => array( 'type' => 'boolean' ),
+						'licView'        => array(
+							'type' => 'string',
+							'enum' => array(
+								'',
+								'select',
+								'button',
+							),
+						),
+						'license'        => array(
+							'type'  => 'array',
+							'items' => array(
+								'type'       => 'object',
+								'properties' => array(
+									'filterLabel' => array( 'type' => 'string' ),
+									'filterDesc'  => array( 'type' => 'string' ),
+									'limit'       => array( 'type' => 'integer' ),
+									'desc'        => array(
+										'type'  => 'array',
+										'items' => array( 'type' => 'string' ),
+									),
 								),
 							),
 						),
@@ -272,36 +359,13 @@ class Patterns_Store_Admin {
 										'type'       => 'object',
 										'properties' => array(
 											'filterLabel' => array( 'type' => 'string' ),
-											'label'       => array( 'type' => 'string' ),
+											'filterDesc'  => array( 'type' => 'string' ),
 											'id'          => array( 'type' => 'string' ),
 											'desc'        => array(
 												'type'  => 'array',
 												'items' => array( 'type' => 'string' ),
 											),
 										),
-									),
-								),
-							),
-						),
-						'onLicense'      => array( 'type' => 'boolean' ),
-						'licView'        => array(
-							'type' => 'string',
-							'enum' => array(
-								'',
-								'select',
-								'button',
-							),
-						),
-						'license'        => array(
-							'type'  => 'array',
-							'items' => array(
-								'type'       => 'object',
-								'properties' => array(
-									'filterLabel' => array( 'type' => 'string' ),
-									'limit'       => array( 'type' => 'integer' ),
-									'desc'        => array(
-										'type'  => 'array',
-										'items' => array( 'type' => 'string' ),
 									),
 								),
 							),
@@ -361,7 +425,25 @@ class Patterns_Store_Admin {
 		sort( $block_names );
 		$used_blocks = implode( ',', $block_names );
 
-		update_post_meta( $post_id, 'pwp_contains_block_types', $used_blocks );
+		$pattern_meta = patterns_store_table_pattern_meta()->get_by( 'pattern_id', absint( $post_id ) );
+		if ( ! is_wp_error( $pattern_meta ) ) {
+			$data = array(
+				'contains_block_types' => $used_blocks,
+			);
+			if ( $pattern_meta ) {
+				$meta_id = patterns_store_table_pattern_meta()->update(
+					$post_id,
+					$data
+				);
+			} else {
+				$meta_id = patterns_store_table_pattern_meta()->insert( wp_slash( (array) $prepared_site ) );
+			}
+			if ( ! $meta_id || is_wp_error( $meta_id ) ) {
+				error_log( esc_html__( 'Error occurred on update_contains_block_types_meta: ', 'patterns-store' ) . print_r( $meta_id, true ) );//phpcs:ignore
+			}
+		} else {
+            error_log( esc_html__( 'Error occurred on update_contains_block_types_meta: ', 'patterns-store' ) . print_r( $pattern_meta, true ) );//phpcs:ignore
+		}
 	}
 
 	/**
@@ -372,7 +454,6 @@ class Patterns_Store_Admin {
 	public function block_editor_assets() {
 		/* TODO */
 	}
-
 
 	/**
 	 * Disable the block directory in wp-admin for patterns.
@@ -397,7 +478,7 @@ if ( ! function_exists( 'patterns_store_admin' ) ) {
 	 *
 	 * @return Patterns_Store_Admin
 	 */
-	function patterns_store_admin() {
+	function patterns_store_admin() {//phpcs:ignore
 		return Patterns_Store_Admin::get_instance();
 	}
 }

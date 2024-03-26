@@ -249,7 +249,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Settings' ) ) {
  *
  * @return Patterns_Store_Api_Settings
  */
-function patterns_store_api_settings() {
+function patterns_store_api_settings() { //phpcs:ignore
 	return Patterns_Store_Api_Settings::get_instance();
 }
 patterns_store_api_settings()->run();

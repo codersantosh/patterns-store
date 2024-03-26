@@ -32,6 +32,86 @@ import { BsX } from 'react-icons/bs';
 import { AtrcReduxContextData } from '../../../routes';
 
 /*Local*/
+
+const MainContent = () => {
+	const data = useContext(AtrcReduxContextData);
+
+	const { dbSettings, dbUpdateSetting } = data;
+
+	const { products = {} } = dbSettings;
+	const {
+		offRename = false,
+		offKits = false,
+		allAccess = 0,
+		excluded = [],
+	} = products;
+
+	const updateSettingKey = (key, val) => {
+		const settingCloned = cloneDeep(products);
+		settingCloned[key] = val;
+		dbUpdateSetting('products', settingCloned);
+	};
+
+	return (
+		<>
+			<AtrcPanelRow className={classNames('at-m')}>
+				<AtrcControlToggle
+					label={__('Disable "Download/s" Renaming', 'patterns-store')}
+					help={__(
+						'Disabling this option will keep the default labels for "Pattern" and "Patterns" as "Download" and "Downloads" throughout your website.',
+						'patterns-store'
+					)}
+					checked={offRename}
+					onChange={() => updateSettingKey('offRename', !offRename)}
+				/>
+			</AtrcPanelRow>
+			<AtrcPanelRow className={classNames('at-m')}>
+				<AtrcControlToggle
+					label={__('Disable Pattern Kits', 'patterns-store')}
+					help={__(
+						'Disabling this option will break the Parent-Child Relationship between Pattern Kits and Patterns. In this mode, every post will be considered as an individual Pattern, and Pattern Kits will not be available.',
+						'patterns-store'
+					)}
+					checked={offKits}
+					onChange={() => updateSettingKey('offKits', !offKits)}
+				/>
+			</AtrcPanelRow>
+
+			<AtrcPanelRow className={classNames('at-m')}>
+				<AtrcControlSelectPost
+					label={__('Select "all access" product', 'patterns-store')}
+					help={__(
+						'Any product selected as an "All Access" product is considered special. When a user purchases this product, they gain access to all patterns and pattern kits. Additionally, these special products will not be visible in the lists of patterns and pattern kits.',
+						'patterns-store'
+					)}
+					wrapProps={{
+						className: 'at-flx-grw-1',
+					}}
+					value={allAccess}
+					onChange={(newVal) => updateSettingKey('allAccess', newVal)}
+					postType={PatternsStoreLocalize.postType}
+				/>
+			</AtrcPanelRow>
+			<AtrcPanelRow className={classNames('at-m')}>
+				<AtrcControlSelectPost
+					label={__(
+						'Exclude items from patterns and patters kits',
+						'patterns-store'
+					)}
+					wrapProps={{
+						className: 'at-flx-grw-1',
+					}}
+					value={excluded}
+					onChange={(newVal) => updateSettingKey('excluded', newVal)}
+					postType={PatternsStoreLocalize.postType}
+					isMulti={true}
+					multiValType='array'
+				/>
+			</AtrcPanelRow>
+		</>
+	);
+};
+
 const Documentation = () => {
 	const data = useContext(AtrcReduxContextData);
 
@@ -198,84 +278,6 @@ const Documentation = () => {
 	);
 };
 
-const MainContent = () => {
-	const data = useContext(AtrcReduxContextData);
-
-	const { dbSettings, dbUpdateSetting } = data;
-
-	const { products = {} } = dbSettings;
-	const {
-		offRename = false,
-		offKits = false,
-		allAccess = 0,
-		excluded = [],
-	} = products;
-
-	const updateSettingKey = (key, val) => {
-		const settingCloned = cloneDeep(products);
-		settingCloned[key] = val;
-		dbUpdateSetting('products', settingCloned);
-	};
-
-	return (
-		<>
-			<AtrcPanelRow className={classNames('at-m')}>
-				<AtrcControlToggle
-					label={__('Disable "Download/s" Renaming', 'patterns-store')}
-					help={__(
-						'Disabling this option will keep the default labels for "Pattern" and "Patterns" as "Download" and "Downloads" throughout your website.',
-						'patterns-store'
-					)}
-					checked={offRename}
-					onChange={() => updateSettingKey('offRename', !offRename)}
-				/>
-			</AtrcPanelRow>
-			<AtrcPanelRow className={classNames('at-m')}>
-				<AtrcControlToggle
-					label={__('Disable Pattern Kits', 'patterns-store')}
-					help={__(
-						'Disabling this option will break the Parent-Child Relationship between Pattern Kits and Patterns. In this mode, every post will be considered as an individual Pattern, and Pattern Kits will not be available.',
-						'patterns-store'
-					)}
-					checked={offKits}
-					onChange={() => updateSettingKey('offKits', !offKits)}
-				/>
-			</AtrcPanelRow>
-
-			<AtrcPanelRow className={classNames('at-m')}>
-				<AtrcControlSelectPost
-					label={__('Select "all access" product', 'patterns-store')}
-					help={__(
-						'Any product selected as an "All Access" product is considered special. When a user purchases this product, they gain access to all patterns and pattern kits. Additionally, these special products will not be visible in the lists of patterns and pattern kits.',
-						'patterns-store'
-					)}
-					wrapProps={{
-						className: 'at-flx-grw-1',
-					}}
-					value={allAccess}
-					onChange={(newVal) => updateSettingKey('allAccess', newVal)}
-					postType={PatternsStoreLocalize.postType}
-				/>
-			</AtrcPanelRow>
-			<AtrcPanelRow className={classNames('at-m')}>
-				<AtrcControlSelectPost
-					label={__(
-						'Exclude items from patterns and patters kits',
-						'patterns-store'
-					)}
-					wrapProps={{
-						className: 'at-flx-grw-1',
-					}}
-					value={excluded}
-					onChange={(newVal) => updateSettingKey('excluded', newVal)}
-					postType={PatternsStoreLocalize.postType}
-					isMulti={true}
-					multiValType='array'
-				/>
-			</AtrcPanelRow>
-		</>
-	);
-};
 const Settings = () => {
 	const data = useContext(AtrcReduxContextData);
 	const { dbIsLoading, dbCanSave, dbSettings, dbSaveSettings, lsSettings } =

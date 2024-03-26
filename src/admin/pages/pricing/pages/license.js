@@ -151,7 +151,7 @@ const MainContent = () => {
 		<>
 			<AtrcPanelRow className={classNames('at-m')}>
 				<AtrcControlToggle
-					label={__('Enable activation limit', 'patterns-store')}
+					label={__('Enable item activation limit', 'patterns-store')}
 					help={__(
 						'Activate a limit on the number of activations for variable pricing and enable license options as well.',
 						'patterns-store'
@@ -200,6 +200,22 @@ const MainContent = () => {
 													key1: 'license',
 													key2: groupIndex,
 													key3: 'filterLabel',
+													val3: newVal,
+												});
+												dbUpdateSetting('pricing', updatedSettings);
+											}}
+										/>
+									</AtrcPanelRow>
+									<AtrcPanelRow className={classNames('at-m')}>
+										<AtrcControlText
+											label={__('Filter description', 'patterns-store')}
+											value={group.filterDesc}
+											onChange={(newVal) => {
+												const updatedSettings = getUpdatedByKeyLevel3({
+													settings: pricing,
+													key1: 'license',
+													key2: groupIndex,
+													key3: 'filterDesc',
 													val3: newVal,
 												});
 												dbUpdateSetting('pricing', updatedSettings);

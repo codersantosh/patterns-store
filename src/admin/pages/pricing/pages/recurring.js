@@ -41,100 +41,6 @@ import {
 } from '../utils';
 
 /*Local*/
-const Documentation = () => {
-	const data = useContext(AtrcReduxContextData);
-
-	const { lsSettings, lsSaveSettings } = data;
-
-	return (
-		<AtrcWireFrameHeaderContentFooter
-			headerRowProps={{
-				className: classNames(AtrcPrefix('header-docs'), 'at-m'),
-			}}
-			renderHeader={
-				<AtrcTitleTemplate2
-					variant='docs'
-					title={__('Documentation', 'patterns-store')}
-					btnProps={{
-						onClick: () => {
-							const localStorageClone = cloneDeep(lsSettings);
-							localStorageClone.mnDocs1 = !localStorageClone.mnDocs1;
-							lsSaveSettings(localStorageClone);
-						},
-
-						children: (
-							<>
-								<AtrcIcon
-									type='bootstrap'
-									icon={BsX}
-								/>
-							</>
-						),
-					}}
-				/>
-			}
-			renderContent={
-				<>
-					<AtrcVideo
-						url='https://www.youtube.com/watch?v=bGMi7L78hVk'
-						width='100%'
-						className={classNames('at-m')}
-					/>
-					<AtrcPanelBody
-						className={classNames(AtrcPrefix('m-0'))}
-						title={__(
-							'What is the "Coming Soon (Maintenance) mode"?',
-							'patterns-store'
-						)}
-						initialOpen={true}>
-						<AtrcText
-							tag='p'
-							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
-							{__(
-								'"Coming Soon (Maintenance) mode" is a feature that allows you to create a temporary maintenance page for your website while you work on updates or changes. This page is displayed to visitors when they try to access your website, letting them know that your website is temporarily unavailable.',
-								'patterns-store'
-							)}
-						</AtrcText>
-					</AtrcPanelBody>
-					<AtrcPanelBody
-						title={__(
-							'Who can access the site during maintenance mode?',
-							'patterns-store'
-						)}
-						initialOpen={false}>
-						<AtrcText
-							tag='p'
-							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
-							{__(
-								"By default, only logged-in users with administrative privileges can access the site during maintenance mode. This is to ensure that visitors to your website don't see an unfinished or broken version of your site. However, you can customize this behaviour and allow all logged-in users.",
-								'patterns-store'
-							)}
-						</AtrcText>
-					</AtrcPanelBody>
-					<AtrcPanelBody
-						title={__(
-							'What content is displayed during maintenance mode?',
-							'patterns-store'
-						)}
-						initialOpen={false}>
-						<AtrcText
-							tag='p'
-							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
-							{__(
-								'During maintenance mode, the content displayed on your website is determined by the maintenance page that you have selected. You can choose to display a simple message informing visitors that your website is currently undergoing maintenance, or you can add more detailed information about the updates or changes that you are making. You can also add your logo, branding, and other design elements to the maintenance page to make it more visually appealing.',
-								'patterns-store'
-							)}
-						</AtrcText>
-					</AtrcPanelBody>
-				</>
-			}
-			allowHeaderRow={false}
-			allowHeaderCol={false}
-			allowContentRow={false}
-			allowContentCol={false}
-		/>
-	);
-};
 
 const getLabelByRedurrindId = (id) => {
 	if ('day' === id) {
@@ -239,115 +145,214 @@ const MainContent = () => {
 
 					if (panelTitle) {
 						return (
-							<AtrcPanelBody
-								className={classNames(AtrcPrefix('m-0'))}
-								title={panelTitle}
-								initialOpen={false}>
-								<AtrcPanelRow className={classNames('at-m')}>
-									<AtrcControlText
-										label={__('Filter label', 'patterns-store')}
-										value={group.filterLabel}
-										onChange={(newVal) => {
-											const updatedSettings = getUpdatedByKeyLevel4({
-												settings: pricing,
-												key1: 'recurring',
-												key2: 'details',
-												key3: groupIndex,
-												key4: 'filterLabel',
-												val4: newVal,
-											});
-											dbUpdateSetting('pricing', updatedSettings);
-										}}
-									/>
-								</AtrcPanelRow>
-								<AtrcPanelRow className={classNames('at-m')}>
-									<AtrcControlText
-										label={__('Recurring label', 'patterns-store')}
-										value={group.label}
-										onChange={(newVal) => {
-											const updatedSettings = getUpdatedByKeyLevel4({
-												settings: pricing,
-												key1: 'recurring',
-												key2: 'details',
-												key3: groupIndex,
-												key4: 'label',
-												val4: newVal,
-											});
-											dbUpdateSetting('pricing', updatedSettings);
-										}}
-									/>
-								</AtrcPanelRow>
-								<AtrcPanelRow className={classNames('at-m')}>
-									<AtrcRepeater
-										label={__('Recurring descriptions', 'patterns-store')}
-										groups={() =>
-											map(group.desc, (item, itemIndex) => (
-												<AtrcRepeaterGroup
-													key={itemIndex}
-													groupIndex={itemIndex}
-													deleteGroup={(itmIndex) => {
-														const updatedSettings = getDeletedByKeyLevel5({
+							<AtrcPanelRow className={classNames('at-m')}>
+								<AtrcPanelBody
+									className={classNames(AtrcPrefix('m-0'))}
+									title={panelTitle}
+									initialOpen={false}>
+									<AtrcPanelRow className={classNames('at-m')}>
+										<AtrcControlText
+											label={__('Filter label', 'patterns-store')}
+											value={group.filterLabel}
+											onChange={(newVal) => {
+												const updatedSettings = getUpdatedByKeyLevel4({
+													settings: pricing,
+													key1: 'recurring',
+													key2: 'details',
+													key3: groupIndex,
+													key4: 'filterLabel',
+													val4: newVal,
+												});
+												dbUpdateSetting('pricing', updatedSettings);
+											}}
+										/>
+									</AtrcPanelRow>
+									<AtrcPanelRow className={classNames('at-m')}>
+										<AtrcControlText
+											label={__('Filter description', 'patterns-store')}
+											value={group.filterDesc}
+											onChange={(newVal) => {
+												const updatedSettings = getUpdatedByKeyLevel4({
+													settings: pricing,
+													key1: 'recurring',
+													key2: 'details',
+													key3: groupIndex,
+													key4: 'filterDesc',
+													val4: newVal,
+												});
+												dbUpdateSetting('pricing', updatedSettings);
+											}}
+										/>
+									</AtrcPanelRow>
+									<AtrcPanelRow className={classNames('at-m')}>
+										<AtrcRepeater
+											label={__('Recurring descriptions', 'patterns-store')}
+											groups={() =>
+												map(group.desc, (item, itemIndex) => (
+													<AtrcRepeaterGroup
+														key={itemIndex}
+														groupIndex={itemIndex}
+														deleteGroup={(itmIndex) => {
+															const updatedSettings = getDeletedByKeyLevel5({
+																settings: pricing,
+																key1: 'recurring',
+																key2: 'details',
+																key3: groupIndex,
+																key4: 'desc',
+																key5: itemIndex,
+															});
+															dbUpdateSetting('pricing', updatedSettings);
+														}}
+														groupTitle={sprintf(
+															// translators: %s: placeholder for idx
+															__('Item %d', 'patterns-store'),
+															itemIndex + 1
+														)}
+														deleteTitle={__('Remove item', 'patterns-store')}>
+														<AtrcPanelRow className={classNames('at-m')}>
+															<AtrcControlText
+																label={__('Item description', 'patterns-store')}
+																value={item}
+																onChange={(newVal) => {
+																	const updatedSettings = getUpdatedByKeyLevel5(
+																		{
+																			settings: pricing,
+																			key1: 'recurring',
+																			key2: 'details',
+																			key3: groupIndex,
+																			key4: 'desc',
+																			key5: itemIndex,
+																			val5: newVal,
+																		}
+																	);
+																	dbUpdateSetting('pricing', updatedSettings);
+																}}
+															/>
+														</AtrcPanelRow>
+													</AtrcRepeaterGroup>
+												))
+											}
+											addGroup={() => (
+												<AtrcRepeaterGroupAdd
+													addGroup={() => {
+														const addedSettings = getAddedByKeyLevel4({
 															settings: pricing,
 															key1: 'recurring',
 															key2: 'details',
 															key3: groupIndex,
 															key4: 'desc',
-															key5: itemIndex,
+															val4: '',
 														});
-														dbUpdateSetting('pricing', updatedSettings);
+														dbUpdateSetting('pricing', addedSettings);
 													}}
-													groupTitle={sprintf(
-														// translators: %s: placeholder for idx
-														__('Item %d', 'patterns-store'),
-														itemIndex + 1
-													)}
-													deleteTitle={__('Remove item', 'patterns-store')}>
-													<AtrcPanelRow className={classNames('at-m')}>
-														<AtrcControlText
-															label={__('Item description', 'patterns-store')}
-															value={item}
-															onChange={(newVal) => {
-																const updatedSettings = getUpdatedByKeyLevel5({
-																	settings: pricing,
-																	key1: 'recurring',
-																	key2: 'details',
-																	key3: groupIndex,
-																	key4: 'desc',
-																	key5: itemIndex,
-																	val5: newVal,
-																});
-																dbUpdateSetting('pricing', updatedSettings);
-															}}
-														/>
-													</AtrcPanelRow>
-												</AtrcRepeaterGroup>
-											))
-										}
-										addGroup={() => (
-											<AtrcRepeaterGroupAdd
-												addGroup={() => {
-													const addedSettings = getAddedByKeyLevel4({
-														settings: pricing,
-														key1: 'recurring',
-														key2: 'details',
-														key3: groupIndex,
-														key4: 'desc',
-														val4: '',
-													});
-													dbUpdateSetting('pricing', addedSettings);
-												}}
-												tooltipText={__('Add item', 'patterns-store')}
-												label={__('Add item', 'patterns-store')}
-											/>
-										)}
-									/>
-								</AtrcPanelRow>
-							</AtrcPanelBody>
+													tooltipText={__('Add item', 'patterns-store')}
+													label={__('Add item', 'patterns-store')}
+												/>
+											)}
+										/>
+									</AtrcPanelRow>
+								</AtrcPanelBody>
+							</AtrcPanelRow>
 						);
 					}
 					return null;
 				})}
 		</>
+	);
+};
+
+const Documentation = () => {
+	const data = useContext(AtrcReduxContextData);
+
+	const { lsSettings, lsSaveSettings } = data;
+
+	return (
+		<AtrcWireFrameHeaderContentFooter
+			headerRowProps={{
+				className: classNames(AtrcPrefix('header-docs'), 'at-m'),
+			}}
+			renderHeader={
+				<AtrcTitleTemplate2
+					variant='docs'
+					title={__('Documentation', 'patterns-store')}
+					btnProps={{
+						onClick: () => {
+							const localStorageClone = cloneDeep(lsSettings);
+							localStorageClone.mnDocs1 = !localStorageClone.mnDocs1;
+							lsSaveSettings(localStorageClone);
+						},
+
+						children: (
+							<>
+								<AtrcIcon
+									type='bootstrap'
+									icon={BsX}
+								/>
+							</>
+						),
+					}}
+				/>
+			}
+			renderContent={
+				<>
+					<AtrcVideo
+						url='https://www.youtube.com/watch?v=bGMi7L78hVk'
+						width='100%'
+						className={classNames('at-m')}
+					/>
+					<AtrcPanelBody
+						className={classNames(AtrcPrefix('m-0'))}
+						title={__(
+							'What is the "Coming Soon (Maintenance) mode"?',
+							'patterns-store'
+						)}
+						initialOpen={true}>
+						<AtrcText
+							tag='p'
+							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
+							{__(
+								'"Coming Soon (Maintenance) mode" is a feature that allows you to create a temporary maintenance page for your website while you work on updates or changes. This page is displayed to visitors when they try to access your website, letting them know that your website is temporarily unavailable.',
+								'patterns-store'
+							)}
+						</AtrcText>
+					</AtrcPanelBody>
+					<AtrcPanelBody
+						title={__(
+							'Who can access the site during maintenance mode?',
+							'patterns-store'
+						)}
+						initialOpen={false}>
+						<AtrcText
+							tag='p'
+							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
+							{__(
+								"By default, only logged-in users with administrative privileges can access the site during maintenance mode. This is to ensure that visitors to your website don't see an unfinished or broken version of your site. However, you can customize this behaviour and allow all logged-in users.",
+								'patterns-store'
+							)}
+						</AtrcText>
+					</AtrcPanelBody>
+					<AtrcPanelBody
+						title={__(
+							'What content is displayed during maintenance mode?',
+							'patterns-store'
+						)}
+						initialOpen={false}>
+						<AtrcText
+							tag='p'
+							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
+							{__(
+								'During maintenance mode, the content displayed on your website is determined by the maintenance page that you have selected. You can choose to display a simple message informing visitors that your website is currently undergoing maintenance, or you can add more detailed information about the updates or changes that you are making. You can also add your logo, branding, and other design elements to the maintenance page to make it more visually appealing.',
+								'patterns-store'
+							)}
+						</AtrcText>
+					</AtrcPanelBody>
+				</>
+			}
+			allowHeaderRow={false}
+			allowHeaderCol={false}
+			allowContentRow={false}
+			allowContentCol={false}
+		/>
 	);
 };
 

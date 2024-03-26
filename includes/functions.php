@@ -19,7 +19,7 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 	 */
 	function patterns_store_default_options() {
 		$default_options = array(
-			'products'    => array(
+			'products' => array(
 				'offKits'   => false, /* disable pattern kits and sell only patterns */
 				'offRename' => false, /* disable renaming downloads to pattern */
 				'allAccess' => 0, /* All access product id, will be excluded from the rest api too */
@@ -27,7 +27,7 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 				'eddSlug'   => defined( 'EDD_SLUG' ) ? EDD_SLUG : 'downloads',
 				'offDirect' => false, /* Disable direct checkput */
 			),
-			'pricing'     => array(
+			'pricing'  => array(
 				'template'       => 0,
 				'title'          => __( 'Plans & pricing', 'patterns-store' ),
 				'subtitle'       => __( 'Launch your website today. Choose a plan and get started!', 'patterns-store' ),
@@ -35,10 +35,36 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 					'column' => 'variation',
 					'view'   => '',
 				),
+				'planContent'    => array(
+					'title'           => true,
+					'subTitle'        => true,
+					'price'           => true,
+					'purchaseButton'  => true,
+					'planDesc'        => true,
+					'activationInfo'  => true,
+					'licenseDesc'     => true,
+					'recurringInfo'   => false,
+					'recurringDesc'   => false,
+					'productTypeInfo' => false,
+					'sort'            => array(
+						'price',
+						'title',
+						'subTitle',
+						'activationInfo',
+						'purchaseButton',
+						'planDesc',
+						'licenseDesc',
+						'recurringInfo',
+						'recurringDesc',
+						'productTypeInfo',
+					),
+					'sepEl'           => 'planDesc',
+				),
 				'patternPlan'    => array(
+					'filterLabel' => __( 'Pattern', 'patterns-store' ),
+					'filterDesc'  => '',
 					'title'       => __( 'Pattern plan', 'patterns-store' ),
 					'subtitle'    => __( 'Get started!', 'patterns-store' ),
-					'filterLabel' => __( 'Pattern', 'patterns-store' ),
 					'desc'        => array(
 						__( 'Individual design sections or layouts.', 'patterns-store' ),
 						__( 'Standalone design components.', 'patterns-store' ),
@@ -48,9 +74,10 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 					),
 				),
 				'patternKitPlan' => array(
+					'filterLabel' => __( 'Pattern kit', 'patterns-store' ),
+					'filterDesc'  => '',
 					'title'       => __( 'Pattern kit plan', 'patterns-store' ),
 					'subtitle'    => __( 'Save up to 40%', 'patterns-store' ),
-					'filterLabel' => __( 'Pattern kit', 'patterns-store' ),
 					'desc'        => array(
 						__( 'Collection of related patterns bundled together.', 'patterns-store' ),
 						__( 'Offers a cohesive set of design elements for a specific purpose or theme.', 'patterns-store' ),
@@ -60,9 +87,10 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 					),
 				),
 				'allAccessPlan'  => array(
+					'filterLabel' => __( 'All access', 'patterns-store' ),
+					'filterDesc'  => '',
 					'title'       => __( 'All access plan', 'patterns-store' ),
 					'subtitle'    => __( 'Save up to 90%', 'patterns-store' ),
-					'filterLabel' => __( 'All access', 'patterns-store' ),
 					'desc'        => array(
 						__( 'Get access to all available patterns and kits.', 'patterns-store' ),
 						__( 'Unlocks a wide variety of design options.', 'patterns-store' ),
@@ -76,6 +104,7 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 				'license'        => array(
 					array(
 						'filterLabel' => __( '1 site license', 'patterns-store' ),
+						'filterDesc'  => '',
 						'limit'       => 1,
 						'desc'        => array(
 							__( '1 site license', 'patterns-store' ),
@@ -83,6 +112,7 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 					),
 					array(
 						'filterLabel' => __( '5 sites license', 'patterns-store' ),
+						'filterDesc'  => '',
 						'limit'       => 5,
 						'desc'        => array(
 							__( '5 sites license', 'patterns-store' ),
@@ -90,6 +120,7 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 					),
 					array(
 						'filterLabel' => __( '25 sites license', 'patterns-store' ),
+						'filterDesc'  => '',
 						'limit'       => 25,
 						'desc'        => array(
 							__( '25 sites license', 'patterns-store' ),
@@ -97,6 +128,7 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 					),
 					array(
 						'filterLabel' => __( 'Unlimited site license', 'patterns-store' ),
+						'filterDesc'  => '',
 						'limit'       => 0,
 						'desc'        => array(
 							__( 'Unlimited site license', 'patterns-store' ),
@@ -109,7 +141,7 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 					'details' => array(
 						array(
 							'filterLabel' => __( 'Annually', 'patterns-store' ),
-							'label'       => __( 'Annual', 'patterns-store' ),
+							'filterDesc'  => '',
 							'id'          => 'year',
 							'desc'        => array(
 								__( 'Recurring billing on a yearly basis.', 'patterns-store' ),
@@ -119,7 +151,7 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 						),
 						array(
 							'filterLabel' => __( 'Lifetime', 'patterns-store' ),
-							'label'       => __( 'Lifetime', 'patterns-store' ),
+							'filterDesc'  => '',
 							'id'          => 'lifetime',
 							'desc'        => array(
 								__( 'One-time payment for lifetime access.', 'patterns-store' ),
@@ -129,69 +161,6 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 						),
 					),
 				),
-			),
-			'dashboard'   => array(
-				'template'      => 0,
-				'onLoginInfo'   => true,
-				'menuHeading'   => esc_html__( 'Navigations', 'patterns-store' ),
-				'pages'         => array(
-					array(
-						'on'     => true,
-						'menu'   => __( 'Dashboard', 'patterns-store' ),
-						'slug'   => 'dashboard',
-						'typeId' => 0,
-
-					),
-					array(
-						'on'     => true,
-						'menu'   => __( 'Profile', 'patterns-store' ),
-						'slug'   => 'profile',
-						'typeId' => 0,
-					),
-					array(
-						'on'     => true,
-						'menu'   => __( 'Purchase history', 'patterns-store' ),
-						'slug'   => 'purchases',
-						'typeId' => 0,
-					),
-					array(
-						'on'     => true,
-						'menu'   => __( 'Purchased items', 'patterns-store' ),
-						'slug'   => 'purchased-items',
-						'typeId' => 0,
-					),
-					array(
-						'on'     => true,
-						'menu'   => __( 'Support', 'patterns-store' ),
-						'slug'   => 'support',
-						'typeId' => 0,
-					),
-				),
-				'socialHeading' => esc_html__( 'Get in touch with us', 'patterns-store' ),
-				'logout'        => array(
-					'on'   => true,
-					'menu' => __( 'Logout', 'patterns-store' ),
-				),
-				'social'        => array(
-					array(
-						'on'     => true,
-						'icon'   => array(),
-						'link'   => '#',
-						'target' => '',
-					),
-					array(
-						'on'     => true,
-						'icon'   => array(),
-						'link'   => '#',
-						'target' => '',
-					),
-				),
-
-			),
-			'maintenance' => array(
-				'on'       => false,
-				'access'   => 'admin',
-				'template' => 0,
 			),
 		);
 
@@ -611,5 +580,26 @@ if ( ! function_exists( 'patterns_store_has_pattern_access' ) ) {
 			'msg'        => __( 'You don\'t have access', 'patterns-store' ),
 			'code'       => 10,
 		);
+	}
+}
+
+if ( ! function_exists( 'patterns_store_sanitize_ip' ) ) {
+	/**
+	 * Sanitize IP address.
+	 *
+	 * @since    1.0.0
+	 *
+	 * @param string $ip IP address.
+	 *
+	 * @return string Sanitized IP address or empty string if invalid.
+	 */
+	function patterns_store_sanitize_ip( $ip ) {
+		$sanitized_ip = filter_var( $ip, FILTER_VALIDATE_IP );
+
+		if ( false !== $sanitized_ip ) {
+			return $sanitized_ip;
+		} else {
+			return '';
+		}
 	}
 }
