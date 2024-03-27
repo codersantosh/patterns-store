@@ -39,6 +39,7 @@ const SiteCard = ({
 		}
 	}, [selectedIds]);
 
+	console.log(item);
 	return (
 		<AtrcTr
 			className={classNames(isEven ? 'at-bg-cl' : '', 'at-bdr')}
@@ -65,21 +66,21 @@ const SiteCard = ({
 			<AtrcTd className={'at-p'}>
 				<AtrcImgAndTextTemplate1
 					imgProps={{
-						src: item['author-details'].img,
+						src: item['author_details'].img,
 					}}
 					wordProps={{
-						children: item['author-details'].name,
+						children: item['author_details'].name,
 					}}
 				/>
 			</AtrcTd>
 			<AtrcTd className={'at-p'}>
 				<AtrcText tag='span'>
-					{item.version || __('…', 'patterns-store')}
+					{item.plugin_version || __('…', 'patterns-store')}
 				</AtrcText>
 			</AtrcTd>
 			<AtrcTd className={'at-p'}>
-				<AtrcTooltip text={item['created-details'].date}>
-					{item['created-details'].ago}
+				<AtrcTooltip text={item['created_details'].date}>
+					{item['created_details'].ago}
 				</AtrcTooltip>
 			</AtrcTd>
 			<AtrcTd className={'at-p'}>

@@ -51,7 +51,6 @@ class Patterns_Store_Public {
 
 		$this->plugin_name = $plugin_name;
 		$this->version     = $version;
-
 	}
 
 	/**
@@ -103,7 +102,6 @@ class Patterns_Store_Public {
 			),
 			'before'
 		);
-
 	}
 
 	/**

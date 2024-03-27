@@ -11,7 +11,6 @@ import { cloneDeep } from 'lodash';
 import {
 	AtrcIcon,
 	AtrcText,
-	AtrcSpinner,
 	AtrcVideo,
 	AtrcWrap,
 	AtrcTitleTemplate2,
@@ -24,6 +23,7 @@ import {
 	AtrcRepeater,
 	AtrcRepeaterGroup,
 	AtrcRepeaterGroupAdd,
+	AtrcTitleTemplate1,
 } from 'atrc';
 
 import { BsX } from 'react-icons/bs';
@@ -551,28 +551,7 @@ const Settings = () => {
 				className: classNames(AtrcPrefix('bg-white'), 'at-bg-cl'),
 			}}
 			renderHeader={
-				<AtrcTitleTemplate2
-					title={__('General settings', 'patterns-store')}
-					btnProps={{
-						className: classNames(
-							AtrcPrefix('btn-spin'),
-							'at-flx',
-							'at-al-itm-ctr',
-							'at-gap'
-						),
-						onClick: () => dbSaveSettings(dbSettings),
-						isPrimary: true,
-						disabled: dbIsLoading || !dbCanSave,
-						children: (
-							<>
-								{dbCanSave
-									? __('Save settings', 'patterns-store')
-									: __('Saved', 'patterns-store')}
-								{dbIsLoading ? <AtrcSpinner variant='inline' /> : ''}
-							</>
-						),
-					}}
-				/>
+				<AtrcTitleTemplate1 title={__('Plan settings', 'patterns-store')} />
 			}
 			renderContent={
 				<AtrcWrap

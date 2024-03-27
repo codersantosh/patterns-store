@@ -429,17 +429,18 @@ class Patterns_Store_Admin {
 		if ( ! is_wp_error( $pattern_meta ) ) {
 			$data = array(
 				'contains_block_types' => $used_blocks,
+				'pattern_id'           => absint( $post_id ),
 			);
-			if ( $pattern_meta ) {
+			if ( ! empty( (array) $pattern_meta ) ) {
 				$meta_id = patterns_store_table_pattern_meta()->update(
-					$post_id,
+					$pattern_meta->id,
 					$data
 				);
 			} else {
-				$meta_id = patterns_store_table_pattern_meta()->insert( wp_slash( (array) $prepared_site ) );
+				$meta_id = patterns_store_table_pattern_meta()->insert( wp_slash( (array) $data ) );
 			}
-			if ( ! $meta_id || is_wp_error( $meta_id ) ) {
-				error_log( esc_html__( 'Error occurred on update_contains_block_types_meta: ', 'patterns-store' ) . print_r( $meta_id, true ) );//phpcs:ignore
+			if ( is_wp_error( $meta_id ) ) {
+				error_log( esc_html__( 'Error occurred on update_contains_block_types_meta: ', 'patterns-store' ) .print_r( $meta_id, true ) );//phpcs:ignore
 			}
 		} else {
             error_log( esc_html__( 'Error occurred on update_contains_block_types_meta: ', 'patterns-store' ) . print_r( $pattern_meta, true ) );//phpcs:ignore
@@ -452,7 +453,46 @@ class Patterns_Store_Admin {
 	 * @throws Error If the build files don't exist.
 	 */
 	public function block_editor_assets() {
-		/* TODO */
+		if ( get_post_type() === patterns_store_include()->post_type ) {
+			/*Scripts dependency files*/
+			$deps_file = PATTERNS_STORE_PATH . 'build/editor/editor.asset.php';
+
+			/*Fallback dependency array*/
+			$dependency = array();
+			$version    = PATTERNS_STORE_VERSION;
+
+			/*Set dependency and version*/
+			if ( file_exists( $deps_file ) ) {
+				$deps_file  = require $deps_file;
+				$dependency = $deps_file['dependencies'];
+				$version    = $deps_file['version'];
+			}
+
+			wp_enqueue_script( PATTERNS_STORE_PLUGIN_NAME, PATTERNS_STORE_URL . 'build/editor/editor.js', $dependency, $version, true );
+
+			wp_enqueue_style( PATTERNS_STORE_PLUGIN_NAME, PATTERNS_STORE_URL . 'build/editor/editor.css', array(), $version );
+
+			$localize = apply_filters(
+				'patterns_store_admin_localize',
+				array(
+					'version'            => $version,
+					'root_id'            => PATTERNS_STORE_PLUGIN_NAME,
+					'nonce'              => wp_create_nonce( 'wp_rest' ),
+					'store'              => 'patterns-store',
+					'rest_url'           => get_rest_url(),
+					'base_url'           => menu_page_url( $this->menu_info['menu_slug'], false ),
+					'PATTERNS_STORE_URL' => PATTERNS_STORE_URL,
+					'has_pro'            => function_exists( 'patterns_store_pro_run' ),
+					'has_edd_recurring'  => class_exists( 'EDD_Recurring' ),
+					'postType'           => patterns_store_include()->post_type,
+					'white_label'        => patterns_store_include()->get_white_label(),
+				)
+			);
+
+			wp_set_script_translations( PATTERNS_STORE_PLUGIN_NAME, PATTERNS_STORE_PLUGIN_NAME );
+			wp_localize_script( PATTERNS_STORE_PLUGIN_NAME, 'PatternsStoreLocalize', $localize );
+
+		}
 	}
 
 	/**

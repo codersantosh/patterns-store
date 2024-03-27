@@ -12,3 +12,4 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once trailingslashit( __DIR__ ) . 'class-table-pattern-meta.php';
+require_once trailingslashit( __DIR__ ) . 'class-api-pattern-meta.php';

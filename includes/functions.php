@@ -603,3 +603,30 @@ if ( ! function_exists( 'patterns_store_sanitize_ip' ) ) {
 		}
 	}
 }
+
+
+if ( ! function_exists( 'patterns_store_api_get_ip_address' ) ) {
+	/**
+	 * Sanitize IP address.
+	 *
+	 * @since    1.0.0
+	 *
+	 * @param WP_REST_Request $request Full details about the request.
+	 *
+	 * @return string Sanitized IP address or empty string if invalid.
+	 */
+	function patterns_store_api_get_ip_address( $request ) {
+
+		$ip_address = $request->get_header( 'X-Forwarded-For' );
+
+		if ( empty( $ip_address ) ) {
+			$ip_address = $request->get_header( 'X-Real-IP' );
+		}
+
+		if ( empty( $ip_address ) ) {
+			$ip_address = $request->get_header( 'REMOTE_ADDR' );
+		}
+
+		return patterns_store_sanitize_ip( $ip_address );
+	}
+}

@@ -7,12 +7,12 @@
 	"scripts": {
 		"build:admin": "wp-scripts build src/admin.js --output-path=build/admin",
 		"build:public": "wp-scripts build src/public.js --webpack-copy-php --output-path=build/public",
-		"build:dashboard": "wp-scripts build src/dashboard.js --webpack-copy-php --output-path=build/dashboard",
+		"build:editor": "wp-scripts build src/editor.js --webpack-copy-php --output-path=build/editor",
 		"build": "npm-run-all build:admin build:public",
 		"start:admin": "wp-scripts start src/admin.js --output-path=build/admin",
 		"start:public": "wp-scripts start src/public.js --webpack-copy-php --output-path=build/public",
-		"start:dashboard": "wp-scripts start src/dashboard.js --webpack-copy-php --output-path=build/dashboard",
-		"start": "npm-run-all --parallel start:admin start:public start:dashboard",
+		"start:editor": "wp-scripts start src/editor.js --webpack-copy-php --output-path=build/editor",
+		"start": "npm-run-all --parallel start:admin start:public start:editor",
 		"test:unit": "echo \"No JS tests.\""
 	},
 	"dependencies": {
@@ -27,7 +27,7 @@
 		"@wordpress/element": "5.6.0",
 		"@wordpress/i18n": "4.29.0",
 		"@wordpress/notices": "3.29.0",
-		"@wordpress/plugins": "5.6.0",
+		"@wordpress/plugins": "^5.6.0",
 		"atrc": "^1.0.28",
 		"react": "^18.2.0",
 		"react-icons": "^5.0.1",

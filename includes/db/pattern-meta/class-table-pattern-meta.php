@@ -1,5 +1,4 @@
-<?php
-// phpcs:ignore Class file names should be based on the class name with "class-" prepended.
+<?php // phpcs:ignore Class file names should be based on the class name with "class-" prepended.
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }

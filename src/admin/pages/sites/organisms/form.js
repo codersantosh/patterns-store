@@ -14,7 +14,6 @@ import {
 	AtrcWrap,
 	AtrcText,
 	AtrcControlText,
-	AtrcSpinner,
 	AtrcIcon,
 	AtrcVideo,
 	AtrcTitleTemplate2,
@@ -24,6 +23,10 @@ import {
 	AtrcPrefix,
 	AtrcPanelRow,
 	AtrcControlSelectUser,
+	AtrcControlTextarea,
+	AtrcFooterTemplate1,
+	AtrcButtonSaveTemplate1,
+	AtrcTitleTemplate1,
 } from 'atrc';
 
 /*Inbuilt*/
@@ -113,106 +116,119 @@ const Form = (props) => {
 
 	const { siteEditDocs1 } = lsSettings;
 	return (
-		<AtrcWrap className={classNames('at-ctnr-fld')}>
-			<AtrcWireFrameHeaderContentFooter
-				wrapProps={{
-					className: classNames(AtrcPrefix('bg-white'), 'at-bg-cl'),
-				}}
-				renderHeader={
-					<AtrcTitleTemplate2
-						title={
-							formInput.id
-								? __('Edit custom site', 'patterns-store')
-								: __('Add custom site', 'patterns-store')
-						}
-						btnProps={{
-							className: classNames(
-								AtrcPrefix('btn-spin'),
-								'at-flx',
-								'at-al-itm-ctr',
-								'at-gap'
-							),
-							onClick: () => {
-								if (formInput.id) {
-									updateItem(formInput);
-								} else {
-									insertItem(formInput);
+		<AtrcWireFrameHeaderContentFooter
+			wrapProps={{
+				className: classNames(AtrcPrefix('bg-white'), 'at-bg-cl'),
+			}}
+			renderHeader={
+				<AtrcTitleTemplate1
+					title={
+						formInput.id
+							? __('Edit custom site', 'patterns-store')
+							: __('Add custom site', 'patterns-store')
+					}
+				/>
+			}
+			renderContent={
+				<AtrcWrap
+					tag='section'
+					className={classNames('at-p', AtrcPrefix('form'))}>
+					<AtrcWireFrameContentSidebar
+						renderContent={
+							<AtrcWireFrameHeaderContentFooter
+								renderContent={
+									<>
+										<AtrcPanelRow className={classNames('at-m')}>
+											<AtrcControlText
+												label={__('Site title', 'patterns-store')}
+												wrapProps={{
+													className: 'at-flx-grw-1',
+												}}
+												value={formInput.title}
+												onChange={(newVal) => updateItemData('title', newVal)}
+											/>
+										</AtrcPanelRow>
+										<AtrcPanelRow className={classNames('at-m')}>
+											<AtrcControlText
+												label={__('Site URL', 'patterns-store')}
+												wrapProps={{
+													className: 'at-flx-grw-1',
+												}}
+												value={formInput.url}
+												onChange={(newVal) => updateItemData('url', newVal)}
+											/>
+										</AtrcPanelRow>
+										<AtrcPanelRow className={classNames('at-m')}>
+											<AtrcControlTextarea
+												label={__('Site notes', 'patterns-store')}
+												wrapProps={{
+													className: 'at-flx-grw-1',
+												}}
+												value={formInput.notes}
+												onChange={(newVal) => updateItemData('notes', newVal)}
+											/>
+										</AtrcPanelRow>
+										<AtrcPanelRow className={classNames('at-m')}>
+											<AtrcControlSelectUser
+												label={__('Site author', 'patterns-store')}
+												wrapProps={{
+													className: 'at-flx-grw-1',
+												}}
+												value={formInput.author}
+												onChange={(newVal) => updateItemData('author', newVal)}
+											/>
+										</AtrcPanelRow>
+										<AtrcPanelRow className={classNames('at-m')}>
+											<AtrcControlText
+												label={__('Plugin version', 'patterns-store')}
+												wrapProps={{
+													className: 'at-flx-grw-1',
+												}}
+												value={formInput.plugin_version}
+												onChange={(newVal) =>
+													updateItemData('plugin_version', newVal)
+												}
+											/>
+										</AtrcPanelRow>
+									</>
 								}
-							},
-							isPrimary: true,
-							disabled: isLoading || !canSave,
-							children: (
-								<>
-									{canSave
-										? __('Save site', 'patterns-store')
-										: __('Saved', 'patterns-store')}
-									{isLoading ? <AtrcSpinner variant='inline' /> : ''}
-								</>
-							),
+							/>
+						}
+						renderSidebar={!siteEditDocs1 ? <Documentation /> : null}
+						contentProps={{
+							contentCol: siteEditDocs1 ? 'at-col-12' : 'at-col-9',
+						}}
+						sidebarProps={{
+							sidebarCol: 'at-col-3',
 						}}
 					/>
-				}
-				renderContent={
-					<AtrcWrap
-						tag='section'
-						className={classNames('at-p', AtrcPrefix('form'))}>
-						<AtrcWireFrameContentSidebar
-							renderContent={
-								<AtrcWireFrameHeaderContentFooter
-									renderContent={
-										<>
-											<AtrcPanelRow className={classNames('at-m')}>
-												<AtrcControlText
-													label={__('Site name', 'patterns-store')}
-													wrapProps={{
-														className: 'at-flx-grw-1',
-													}}
-													value={formInput.title}
-													onChange={(newVal) => updateItemData('title', newVal)}
-												/>
-											</AtrcPanelRow>
-											<AtrcPanelRow className={classNames('at-m')}>
-												<AtrcControlText
-													label={__('Site URL', 'patterns-store')}
-													wrapProps={{
-														className: 'at-flx-grw-1',
-													}}
-													value={formInput.url}
-													onChange={(newVal) => updateItemData('url', newVal)}
-												/>
-											</AtrcPanelRow>
-											<AtrcPanelRow className={classNames('at-m')}>
-												<AtrcControlSelectUser
-													label={__('Site author user', 'patterns-store')}
-													wrapProps={{
-														className: 'at-flx-grw-1',
-													}}
-													value={formInput.author}
-													onChange={(newVal) =>
-														updateItemData('author', newVal)
-													}
-												/>
-											</AtrcPanelRow>
-										</>
-									}
-								/>
+				</AtrcWrap>
+			}
+			renderFooter={
+				<AtrcFooterTemplate1 useDynamicPosition={true}>
+					<AtrcButtonSaveTemplate1
+						isLoading={isLoading}
+						canSave={canSave}
+						text={{
+							saved: __('Saved', 'patterns-store'),
+							save: __('Save site', 'patterns-store'),
+						}}
+						disabled={isLoading || !canSave}
+						onClick={() => {
+							if (formInput.id) {
+								updateItem(formInput);
+							} else {
+								insertItem(formInput);
 							}
-							renderSidebar={!siteEditDocs1 ? <Documentation /> : null}
-							contentProps={{
-								contentCol: siteEditDocs1 ? 'at-col-12' : 'at-col-9',
-							}}
-							sidebarProps={{
-								sidebarCol: 'at-col-3',
-							}}
-						/>
-					</AtrcWrap>
-				}
-				allowHeaderRow={false}
-				allowHeaderCol={false}
-				allowContentRow={false}
-				allowContentCol={false}
-			/>
-		</AtrcWrap>
+						}}
+					/>
+				</AtrcFooterTemplate1>
+			}
+			allowHeaderRow={false}
+			allowHeaderCol={false}
+			allowContentRow={false}
+			allowContentCol={false}
+		/>
 	);
 };
 export default Form;
