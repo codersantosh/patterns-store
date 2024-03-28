@@ -25,7 +25,7 @@ import {
 	AtrcHeaderTemplate2,
 	AtrcListTableTemplate1,
 	AtrcPrefix,
-} from 'atrc';
+} from 'atrc/packages';
 
 /*Inbuilt*/
 import { Card } from '../organisms';
