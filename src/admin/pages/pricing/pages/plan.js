@@ -4,16 +4,12 @@ import { useContext } from '@wordpress/element';
 
 /* Library */
 import classNames from 'classnames';
-
 import { cloneDeep } from 'lodash';
 
 /*Atrc*/
 import {
-	AtrcIcon,
 	AtrcText,
 	AtrcVideo,
-	AtrcWrap,
-	AtrcTitleTemplate2,
 	AtrcWireFrameContentSidebar,
 	AtrcWireFrameHeaderContentFooter,
 	AtrcPrefix,
@@ -26,10 +22,10 @@ import {
 	AtrcTitleTemplate1,
 } from 'atrc';
 
-import { BsX } from 'react-icons/bs';
-
 /* Inbuilt */
 import { AtrcReduxContextData } from '../../../routes';
+import { DocsTitle } from '../../../components/molecules';
+
 import { map } from 'lodash';
 import {
 	getAddedByKeyLevel2,
@@ -450,24 +446,11 @@ const Documentation = () => {
 				className: classNames(AtrcPrefix('header-docs'), 'at-m'),
 			}}
 			renderHeader={
-				<AtrcTitleTemplate2
-					variant='docs'
-					title={__('Documentation', 'patterns-store')}
-					btnProps={{
-						onClick: () => {
-							const localStorageClone = cloneDeep(lsSettings);
-							localStorageClone.mnDocs1 = !localStorageClone.mnDocs1;
-							lsSaveSettings(localStorageClone);
-						},
-
-						children: (
-							<>
-								<AtrcIcon
-									type='bootstrap'
-									icon={BsX}
-								/>
-							</>
-						),
+				<DocsTitle
+					onClick={() => {
+						const localStorageClone = cloneDeep(lsSettings);
+						localStorageClone.bmLlDocs1 = !localStorageClone.bmLlDocs1;
+						lsSaveSettings(localStorageClone);
 					}}
 				/>
 			}
@@ -554,29 +537,21 @@ const Settings = () => {
 				<AtrcTitleTemplate1 title={__('Plan settings', 'patterns-store')} />
 			}
 			renderContent={
-				<AtrcWrap
-					tag='section'
-					className={classNames('at-p', AtrcPrefix('form'))}>
-					<AtrcWireFrameContentSidebar
-						wrapProps={{
-							tag: 'section',
-						}}
-						renderContent={
-							<>
-								<AtrcWireFrameHeaderContentFooter
-									renderContent={<MainContent />}
-								/>
-							</>
-						}
-						renderSidebar={!mnDocs1 ? <Documentation /> : null}
-						contentProps={{
-							contentCol: mnDocs1 ? 'at-col-12' : 'at-col-9',
-						}}
-						sidebarProps={{
-							sidebarCol: 'at-col-3',
-						}}
-					/>
-				</AtrcWrap>
+				<AtrcWireFrameContentSidebar
+					wrapProps={{
+						allowContainer: true,
+						type: 'fluid',
+						tag: 'section',
+					}}
+					renderContent={<MainContent />}
+					renderSidebar={!mnDocs1 ? <Documentation /> : null}
+					contentProps={{
+						contentCol: mnDocs1 ? 'at-col-12' : 'at-col-7',
+					}}
+					sidebarProps={{
+						sidebarCol: 'at-col-5',
+					}}
+				/>
 			}
 			allowHeaderRow={false}
 			allowHeaderCol={false}

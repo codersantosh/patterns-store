@@ -7,14 +7,10 @@ import classNames from 'classnames';
 
 import { cloneDeep, map } from 'lodash';
 
-import { BsX } from 'react-icons/bs';
-
 /*Atrc*/
 import {
-	AtrcIcon,
 	AtrcText,
 	AtrcVideo,
-	AtrcTitleTemplate2,
 	AtrcWireFrameContentSidebar,
 	AtrcWireFrameHeaderContentFooter,
 	AtrcPrefix,
@@ -30,6 +26,7 @@ import {
 
 /* Inbuilt */
 import { AtrcReduxContextData } from '../../../routes';
+import { DocsTitle } from '../../../components/molecules';
 
 import {
 	getAddedByKeyLevel1,
@@ -246,24 +243,11 @@ const Documentation = () => {
 				className: classNames(AtrcPrefix('bg-white'), 'at-bg-cl'),
 			}}
 			renderHeader={
-				<AtrcTitleTemplate2
-					variant='docs'
-					title={__('Documentation', 'patterns-store')}
-					btnProps={{
-						onClick: () => {
-							const localStorageClone = cloneDeep(lsSettings);
-							localStorageClone.mnDocs1 = !localStorageClone.mnDocs1;
-							lsSaveSettings(localStorageClone);
-						},
-
-						children: (
-							<>
-								<AtrcIcon
-									type='bootstrap'
-									icon={BsX}
-								/>
-							</>
-						),
+				<DocsTitle
+					onClick={() => {
+						const localStorageClone = cloneDeep(lsSettings);
+						localStorageClone.bmLlDocs1 = !localStorageClone.bmLlDocs1;
+						lsSaveSettings(localStorageClone);
 					}}
 				/>
 			}
@@ -359,10 +343,10 @@ const Settings = () => {
 					renderContent={<MainContent />}
 					renderSidebar={!mnDocs1 ? <Documentation /> : null}
 					contentProps={{
-						contentCol: mnDocs1 ? 'at-col-12' : 'at-col-9',
+						contentCol: mnDocs1 ? 'at-col-12' : 'at-col-7',
 					}}
 					sidebarProps={{
-						sidebarCol: 'at-col-3',
+						sidebarCol: 'at-col-5',
 					}}
 				/>
 			}

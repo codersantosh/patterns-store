@@ -8,15 +8,13 @@ import { cloneDeep } from 'lodash';
 
 /* Library */
 import classNames from 'classnames';
-import { BsX, BsTrash } from 'react-icons/bs';
+import { BsTrash } from 'react-icons/bs';
 
 /*Atrc*/
 import {
-	AtrcIcon,
 	AtrcVideo,
 	AtrcTd,
 	AtrcTr,
-	AtrcWrap,
 	AtrcText,
 	AtrcModalConfirm,
 	AtrcPanelBody,
@@ -25,7 +23,6 @@ import {
 	AtrcWireFrameContentSidebar,
 	AtrcWireFrameHeaderContentFooter,
 	AtrcHeaderTemplate2,
-	AtrcTitleTemplate2,
 	AtrcListTableTemplate1,
 	AtrcPrefix,
 } from 'atrc';
@@ -33,6 +30,7 @@ import {
 /*Inbuilt*/
 import { Card } from '../organisms';
 import { AtrcReduxContextData } from '../../../routes';
+import { DocsTitle } from '../../../components/molecules';
 
 function isOdd(num) {
 	return num % 2;
@@ -48,25 +46,11 @@ const Documentation = () => {
 				className: classNames(AtrcPrefix('header-docs'), 'at-m'),
 			}}
 			renderHeader={
-				<AtrcTitleTemplate2
-					variant='docs'
-					title={__('Documentation', 'patterns-store')}
-					btnProps={{
-						onClick: () => {
-							const localStorageClone = cloneDeep(lsSettings);
-							localStorageClone.siteListDocs1 =
-								!localStorageClone.siteListDocs1;
-							lsSaveSettings(localStorageClone);
-						},
-
-						children: (
-							<>
-								<AtrcIcon
-									type='bootstrap'
-									icon={BsX}
-								/>
-							</>
-						),
+				<DocsTitle
+					onClick={() => {
+						const localStorageClone = cloneDeep(lsSettings);
+						localStorageClone.bmLlDocs1 = !localStorageClone.bmLlDocs1;
+						lsSaveSettings(localStorageClone);
 					}}
 				/>
 			}
@@ -189,175 +173,176 @@ const Lists = (props) => {
 					})
 				}
 			/>
-			<AtrcWrap className={classNames('at-ctnr-fld')}>
-				<AtrcWireFrameContentSidebar
-					wrapProps={{
-						className: classNames(AtrcPrefix('bg-white'), 'at-bg-cl'),
-					}}
-					renderContent={
-						<AtrcWireFrameHeaderContentFooter
-							renderHeader={
-								<AtrcHeaderTemplate2
-									allowHeader={false}
-									topHeader={{
-										left: [],
-										right: ['custom'],
-									}}
-									midHeader={{
-										left: ['title', 'addNew'],
-										right: ['search'],
-									}}
-									bottomHeader={{
-										left: ['bulkCheck'],
-										right: ['pagination'],
-									}}
-									title={{
-										children: __('Sites', 'patterns-store'),
-									}}
-									addNew={{
-										to: 'create',
-										children: __('Add new', 'patterns-store'),
-										onClick: () => setItem({}),
-									}}
-									search={{
-										doSearch: (userInput) =>
-											setQueryArgs({ page: 1, search: userInput }),
-										value: queryArgs.search || '',
-									}}
-									bulkCheck={{
-										checkProps: {
-											checked:
-												0 !== items.length &&
-												items.length === selectedItems.length,
-											onChange: () => toggleSelectAll(),
-										},
-										actions: [
-											{
-												buttonProps: {
-													onClick: () => bulkActions('delete'),
-												},
-												tooltipProps: {
-													text: __('Delete permanently', 'patterns-store'),
-												},
-												iconProps: {
-													type: 'bootstrap',
-													icon: BsTrash,
-												},
-											},
-										],
-										toggleItems: ['order', 'refresh'],
-										checkedIds: selectedIds,
-									}}
-									order={{
-										selectProps: {
-											value: queryArgs.orderby,
-											options: [
-												{ label: 'Date', value: 'created' },
-												{ label: 'Family', value: 'title' },
-											],
-											onChange: (orderby) => setQueryArgs({ orderby }),
-										},
-										buttonProps: {
-											onClick: () => {
-												setQueryArgs({
-													order: 'asc' === queryArgs.order ? 'desc' : 'asc',
-												});
-											},
-										},
-										order: queryArgs.order,
-									}}
-									refresh={{
-										buttonProps: {
-											onClick: () => setQueryArgs({}),
-										},
-										isPending: isLoading,
-									}}
-									pagination={{
-										totalItems: countQueryItems,
-										doPagination: (newPage) => setQueryArgs({ page: newPage }),
-										currentPage: queryArgs.page,
-										totalPages,
-									}}
-								/>
-							}
-							renderContent={
-								<AtrcListTableTemplate1
-									tHeadLabels={[
-										'__blank',
-										__('Name', 'patterns-store'),
-										__('Url', 'patterns-store'),
-										__('Author', 'patterns-store'),
-										__('Version', 'patterns-store'),
-										__('Date', 'patterns-store'),
-										__('Actions', 'patterns-store'),
-									]}
-									renderTbody={
-										items.length ? (
-											items.map(function (itm, index) {
-												return (
-													<Card
-														item={itm}
-														key={index}
-														setConfirmDelete={setConfirmDelete}
-														toggleSelect={toggleSelect}
-														isEven={!isOdd(index + 1)}
-														selectedIds={selectedIds}
-													/>
-												);
-											})
-										) : (
-											<AtrcTr
-												className={classNames('at-bdr')}
-												isEven>
-												<AtrcTd
-													className={classNames('at-p')}
-													colSpan='9'>
-													{__('No sites found.', 'patterns-store')}
-												</AtrcTd>
-											</AtrcTr>
-										)
-									}
-								/>
-							}
-							renderFooter={
-								<AtrcFooter
-									className={classNames(
-										AtrcPrefix('footer-tbl'),
-										'at-p',
-										'at-flx',
-										'at-jfy-cont-end'
-									)}>
-									{/* pagination */}
 
-									<AtrcPagination
-										totalItems={countQueryItems}
-										doPagination={(newPage) => setQueryArgs({ page: newPage })}
-										currentPage={queryArgs.page}
-										totalPages={totalPages}
-										isFooter={true}
-									/>
-								</AtrcFooter>
-							}
-							allowHeaderRow={false}
-							allowHeaderCol={false}
-							allowContentRow={false}
-							allowContentCol={false}
-							allowFooterRow={false}
-							allowFooterCol={false}
-						/>
-					}
-					renderSidebar={!siteListDocs1 ? <Documentation /> : null}
-					rowProps={{
-						className: classNames(AtrcPrefix('m-0'), 'at-m'),
-					}}
-					contentProps={{
-						contentCol: siteListDocs1 ? 'at-col-12' : 'at-col-9',
-					}}
-					sidebarProps={{
-						sidebarCol: 'at-col-3',
-					}}
-				/>
-			</AtrcWrap>
+			<AtrcWireFrameContentSidebar
+				wrapProps={{
+					allowContainer: true,
+					type: 'fluid',
+					className: classNames(AtrcPrefix('bg-white'), 'at-bg-cl'),
+				}}
+				renderContent={
+					<AtrcWireFrameHeaderContentFooter
+						renderHeader={
+							<AtrcHeaderTemplate2
+								allowHeader={false}
+								topHeader={{
+									left: [],
+									right: ['custom'],
+								}}
+								midHeader={{
+									left: ['title', 'addNew'],
+									right: ['search'],
+								}}
+								bottomHeader={{
+									left: ['bulkCheck'],
+									right: ['pagination'],
+								}}
+								title={{
+									children: __('Sites', 'patterns-store'),
+								}}
+								addNew={{
+									to: 'create',
+									children: __('Add new', 'patterns-store'),
+									onClick: () => setItem({}),
+								}}
+								search={{
+									doSearch: (userInput) =>
+										setQueryArgs({ page: 1, search: userInput }),
+									value: queryArgs.search || '',
+								}}
+								bulkCheck={{
+									checkProps: {
+										checked:
+											0 !== items.length &&
+											items.length === selectedItems.length,
+										onChange: () => toggleSelectAll(),
+									},
+									actions: [
+										{
+											buttonProps: {
+												onClick: () => bulkActions('delete'),
+											},
+											tooltipProps: {
+												text: __('Delete permanently', 'patterns-store'),
+											},
+											iconProps: {
+												type: 'bootstrap',
+												icon: BsTrash,
+											},
+										},
+									],
+									toggleItems: ['order', 'refresh'],
+									checkedIds: selectedIds,
+								}}
+								order={{
+									selectProps: {
+										value: queryArgs.orderby,
+										options: [
+											{ label: 'Date', value: 'created' },
+											{ label: 'Family', value: 'title' },
+										],
+										onChange: (orderby) => setQueryArgs({ orderby }),
+									},
+									buttonProps: {
+										onClick: () => {
+											setQueryArgs({
+												order: 'asc' === queryArgs.order ? 'desc' : 'asc',
+											});
+										},
+									},
+									order: queryArgs.order,
+								}}
+								refresh={{
+									buttonProps: {
+										onClick: () => setQueryArgs({}),
+									},
+									isPending: isLoading,
+								}}
+								pagination={{
+									totalItems: countQueryItems,
+									doPagination: (newPage) => setQueryArgs({ page: newPage }),
+									currentPage: queryArgs.page,
+									totalPages,
+								}}
+							/>
+						}
+						renderContent={
+							<AtrcListTableTemplate1
+								tHeadLabels={[
+									'__blank',
+									__('Name', 'patterns-store'),
+									__('Url', 'patterns-store'),
+									__('Author', 'patterns-store'),
+									__('Version', 'patterns-store'),
+									__('Date', 'patterns-store'),
+									__('Actions', 'patterns-store'),
+								]}
+								renderTbody={
+									items.length ? (
+										items.map(function (itm, index) {
+											return (
+												<Card
+													item={itm}
+													key={index}
+													setConfirmDelete={setConfirmDelete}
+													toggleSelect={toggleSelect}
+													isEven={!isOdd(index + 1)}
+													selectedIds={selectedIds}
+												/>
+											);
+										})
+									) : (
+										<AtrcTr
+											className={classNames('at-bdr')}
+											isEven>
+											<AtrcTd
+												className={classNames('at-p')}
+												colSpan='9'>
+												{__('No sites found.', 'patterns-store')}
+											</AtrcTd>
+										</AtrcTr>
+									)
+								}
+							/>
+						}
+						renderFooter={
+							<AtrcFooter
+								className={classNames(
+									AtrcPrefix('footer-tbl'),
+									'at-p',
+									'at-flx',
+									'at-jfy-cont-end'
+								)}>
+								{/* pagination */}
+
+								<AtrcPagination
+									totalItems={countQueryItems}
+									doPagination={(newPage) => setQueryArgs({ page: newPage })}
+									currentPage={queryArgs.page}
+									totalPages={totalPages}
+									isFooter={true}
+								/>
+							</AtrcFooter>
+						}
+						allowHeaderRow={false}
+						allowHeaderCol={false}
+						allowContentRow={false}
+						allowContentCol={false}
+						allowFooterRow={false}
+						allowFooterCol={false}
+					/>
+				}
+				renderSidebar={!siteListDocs1 ? <Documentation /> : null}
+				rowProps={{
+					className: classNames(AtrcPrefix('m-0'), 'at-m'),
+				}}
+				contentProps={{
+					contentCol: siteListDocs1 ? 'at-col-12' : 'at-col-9',
+				}}
+				sidebarProps={{
+					sidebarCol: 'at-col-3',
+				}}
+			/>
 		</>
 	);
 };

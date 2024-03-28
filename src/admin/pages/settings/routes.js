@@ -61,12 +61,12 @@ const IconRouters = () => {
 	);
 };
 
-const InitIcons = () => {
+const Settings = () => {
 	return (
 		<AtrcWireFrameSidebarContent
 			wrapProps={{
-				tag: 'div',
-				className: 'at-ctnr-fld',
+				allowContainer: true,
+				type: 'fluid',
 			}}
 			rowProps={{}}
 			renderSidebar={
@@ -96,4 +96,4 @@ const InitIcons = () => {
 	);
 };
 
-export default InitIcons;
+export default Settings;

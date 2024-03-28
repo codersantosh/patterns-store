@@ -7,16 +7,11 @@ import classNames from 'classnames';
 
 import { cloneDeep } from 'lodash';
 
-import { BsX } from 'react-icons/bs';
-
 /*Atrc*/
 import {
-	AtrcWrap,
 	AtrcText,
 	AtrcControlText,
-	AtrcIcon,
 	AtrcVideo,
-	AtrcTitleTemplate2,
 	AtrcWireFrameContentSidebar,
 	AtrcWireFrameHeaderContentFooter,
 	AtrcPanelBody,
@@ -31,6 +26,7 @@ import {
 
 /*Inbuilt*/
 import { AtrcReduxContextData } from '../../../routes';
+import { DocsTitle } from '../../../components/molecules';
 
 /*Local*/
 const Documentation = () => {
@@ -43,25 +39,11 @@ const Documentation = () => {
 				className: classNames(AtrcPrefix('header-docs'), 'at-m'),
 			}}
 			renderHeader={
-				<AtrcTitleTemplate2
-					variant='docs'
-					title={__('Documentation', 'patterns-store')}
-					btnProps={{
-						onClick: () => {
-							const localStorageClone = cloneDeep(lsSettings);
-							localStorageClone.siteEditDocs1 =
-								!localStorageClone.siteEditDocs1;
-							lsSaveSettings(localStorageClone);
-						},
-
-						children: (
-							<>
-								<AtrcIcon
-									type='bootstrap'
-									icon={BsX}
-								/>
-							</>
-						),
+				<DocsTitle
+					onClick={() => {
+						const localStorageClone = cloneDeep(lsSettings);
+						localStorageClone.bmLlDocs1 = !localStorageClone.bmLlDocs1;
+						lsSaveSettings(localStorageClone);
 					}}
 				/>
 			}
@@ -118,6 +100,8 @@ const Form = (props) => {
 	return (
 		<AtrcWireFrameHeaderContentFooter
 			wrapProps={{
+				allowContainer: true,
+				type: 'fluid',
 				className: classNames(AtrcPrefix('bg-white'), 'at-bg-cl'),
 			}}
 			renderHeader={
@@ -130,79 +114,74 @@ const Form = (props) => {
 				/>
 			}
 			renderContent={
-				<AtrcWrap
-					tag='section'
-					className={classNames('at-p', AtrcPrefix('form'))}>
-					<AtrcWireFrameContentSidebar
-						renderContent={
-							<AtrcWireFrameHeaderContentFooter
-								renderContent={
-									<>
-										<AtrcPanelRow className={classNames('at-m')}>
-											<AtrcControlText
-												label={__('Site title', 'patterns-store')}
-												wrapProps={{
-													className: 'at-flx-grw-1',
-												}}
-												value={formInput.title}
-												onChange={(newVal) => updateItemData('title', newVal)}
-											/>
-										</AtrcPanelRow>
-										<AtrcPanelRow className={classNames('at-m')}>
-											<AtrcControlText
-												label={__('Site URL', 'patterns-store')}
-												wrapProps={{
-													className: 'at-flx-grw-1',
-												}}
-												value={formInput.url}
-												onChange={(newVal) => updateItemData('url', newVal)}
-											/>
-										</AtrcPanelRow>
-										<AtrcPanelRow className={classNames('at-m')}>
-											<AtrcControlTextarea
-												label={__('Site notes', 'patterns-store')}
-												wrapProps={{
-													className: 'at-flx-grw-1',
-												}}
-												value={formInput.notes}
-												onChange={(newVal) => updateItemData('notes', newVal)}
-											/>
-										</AtrcPanelRow>
-										<AtrcPanelRow className={classNames('at-m')}>
-											<AtrcControlSelectUser
-												label={__('Site author', 'patterns-store')}
-												wrapProps={{
-													className: 'at-flx-grw-1',
-												}}
-												value={formInput.author}
-												onChange={(newVal) => updateItemData('author', newVal)}
-											/>
-										</AtrcPanelRow>
-										<AtrcPanelRow className={classNames('at-m')}>
-											<AtrcControlText
-												label={__('Plugin version', 'patterns-store')}
-												wrapProps={{
-													className: 'at-flx-grw-1',
-												}}
-												value={formInput.plugin_version}
-												onChange={(newVal) =>
-													updateItemData('plugin_version', newVal)
-												}
-											/>
-										</AtrcPanelRow>
-									</>
-								}
-							/>
-						}
-						renderSidebar={!siteEditDocs1 ? <Documentation /> : null}
-						contentProps={{
-							contentCol: siteEditDocs1 ? 'at-col-12' : 'at-col-9',
-						}}
-						sidebarProps={{
-							sidebarCol: 'at-col-3',
-						}}
-					/>
-				</AtrcWrap>
+				<AtrcWireFrameContentSidebar
+					wrapProps={{
+						tag: 'section',
+					}}
+					renderContent={
+						<>
+							<AtrcPanelRow className={classNames('at-m')}>
+								<AtrcControlText
+									label={__('Site title', 'patterns-store')}
+									wrapProps={{
+										className: 'at-flx-grw-1',
+									}}
+									value={formInput.title}
+									onChange={(newVal) => updateItemData('title', newVal)}
+								/>
+							</AtrcPanelRow>
+							<AtrcPanelRow className={classNames('at-m')}>
+								<AtrcControlText
+									label={__('Site URL', 'patterns-store')}
+									wrapProps={{
+										className: 'at-flx-grw-1',
+									}}
+									value={formInput.url}
+									onChange={(newVal) => updateItemData('url', newVal)}
+								/>
+							</AtrcPanelRow>
+							<AtrcPanelRow className={classNames('at-m')}>
+								<AtrcControlTextarea
+									label={__('Site notes', 'patterns-store')}
+									wrapProps={{
+										className: 'at-flx-grw-1',
+									}}
+									value={formInput.notes}
+									onChange={(newVal) => updateItemData('notes', newVal)}
+								/>
+							</AtrcPanelRow>
+							<AtrcPanelRow className={classNames('at-m')}>
+								<AtrcControlSelectUser
+									label={__('Site author', 'patterns-store')}
+									wrapProps={{
+										className: 'at-flx-grw-1',
+									}}
+									value={formInput.author}
+									onChange={(newVal) => updateItemData('author', newVal)}
+								/>
+							</AtrcPanelRow>
+							<AtrcPanelRow className={classNames('at-m')}>
+								<AtrcControlText
+									label={__('Plugin version', 'patterns-store')}
+									wrapProps={{
+										className: 'at-flx-grw-1',
+									}}
+									value={formInput.plugin_version}
+									onChange={(newVal) =>
+										updateItemData('plugin_version', newVal)
+									}
+								/>
+							</AtrcPanelRow>
+						</>
+					}
+					renderSidebar={!siteEditDocs1 ? <Documentation /> : null}
+					contentProps={{
+						contentCol: siteEditDocs1 ? 'at-col-12' : 'at-col-9',
+					}}
+					sidebarProps={{
+						sidebarCol: 'at-col-3',
+					}}
+				/>
 			}
 			renderFooter={
 				<AtrcFooterTemplate1 useDynamicPosition={true}>
