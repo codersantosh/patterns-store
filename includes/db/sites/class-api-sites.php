@@ -577,7 +577,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Sites' ) ) {
 					'status'         => array(
 						'description' => __( 'Status of the site.', 'patterns-store' ),
 						'type'        => 'string',
-						'enum'        => array( 'active', 'inactive', 'paused' ),
+						'enum'        => array( 'active', 'inactive', 'denied', 'flag' ),
 						'context'     => array( 'view', 'edit' ),
 					),
 					'plugin_version' => array(

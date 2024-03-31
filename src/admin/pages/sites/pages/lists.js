@@ -18,8 +18,6 @@ import {
 	AtrcText,
 	AtrcModalConfirm,
 	AtrcPanelBody,
-	AtrcPagination,
-	AtrcFooter,
 	AtrcWireFrameContentSidebar,
 	AtrcWireFrameHeaderContentFooter,
 	AtrcListFilterTemplate1,
@@ -116,10 +114,12 @@ const Lists = (props) => {
 		items,
 		countAllItems,
 		countQueryItems,
+		totalItems,
 		totalPages,
 		selectedItems,
 		confirmDelete,
 		setQueryArgs,
+		refresh,
 		toggleSelectAll,
 		toggleSelect,
 		setConfirmDelete,
@@ -129,7 +129,6 @@ const Lists = (props) => {
 		setItem,
 	} = props;
 
-	console.log(props);
 	if (countAllItems === undefined) {
 		return '';
 	}
@@ -201,6 +200,7 @@ const Lists = (props) => {
 								bottom={{
 									left: ['bulkCheck'],
 									right: ['pagination'],
+									hr: false,
 								}}
 								title={{
 									children: __('Sites', 'patterns-store'),
@@ -243,7 +243,7 @@ const Lists = (props) => {
 									selectProps: {
 										value: queryArgs.orderby,
 										options: [
-											{ label: 'Date', value: 'created' },
+											{ label: 'Date', value: 'created_at' },
 											{ label: 'Family', value: 'title' },
 										],
 										onChange: (orderby) => setQueryArgs({ orderby }),
@@ -259,15 +259,15 @@ const Lists = (props) => {
 								}}
 								refresh={{
 									buttonProps: {
-										onClick: () => setQueryArgs({}),
+										onClick: () => refresh({ page: 1 }),
 									},
 									isPending: isLoading,
 								}}
 								pagination={{
-									totalItems: countQueryItems,
+									currentPage: parseInt(queryArgs.page) || 1,
+									totalPages: parseInt(totalPages),
 									doPagination: (newPage) => setQueryArgs({ page: newPage }),
-									currentPage: queryArgs.page,
-									totalPages,
+									totalItems: parseInt(countQueryItems),
 								}}
 							/>
 						}
@@ -294,6 +294,7 @@ const Lists = (props) => {
 													toggleSelect={toggleSelect}
 													isOdd={isOdd(index + 1)}
 													selectedIds={selectedIds}
+													updateItem={updateItem}
 												/>
 											);
 										})
@@ -312,23 +313,20 @@ const Lists = (props) => {
 							/>
 						}
 						renderFooter={
-							<AtrcFooter
-								className={classNames(
-									AtrcPrefix('footer-tbl'),
-									'at-p',
-									'at-flx',
-									'at-jfy-cont-end'
-								)}>
-								{/* pagination */}
-
-								<AtrcPagination
-									totalItems={countQueryItems}
-									doPagination={(newPage) => setQueryArgs({ page: newPage })}
-									currentPage={queryArgs.page}
-									totalPages={totalPages}
-									isFooter={true}
-								/>
-							</AtrcFooter>
+							<AtrcListFilterTemplate1
+								elements={['pagination']}
+								bottom={{
+									right: ['pagination'],
+									hr: false,
+								}}
+								pagination={{
+									currentPage: parseInt(queryArgs.page) || 1,
+									totalPages: parseInt(totalPages),
+									doPagination: (newPage) => setQueryArgs({ page: newPage }),
+									totalItems: parseInt(countQueryItems),
+									isFooter: true,
+								}}
+							/>
 						}
 						allowHeaderRow={false}
 						allowHeaderCol={false}

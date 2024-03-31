@@ -200,3 +200,109 @@ if ( ! function_exists( 'patterns_store_table_sites' ) ) {
 		return Patterns_Store_Table_Sites::get_instance();
 	}
 }
+
+
+function add_sample_data() {
+	$sample_data = array(
+		array(
+			'title'          => 'Post 1',
+			'url'            => 'https://example.com/post-1',
+			'notes'          => 'This is the first post.',
+			'author'         => 1,
+			'status'         => 'active',
+			'plugin_version' => '1.0',
+		),
+		array(
+			'title'          => 'Post 2',
+			'url'            => 'https://example.com/post-2',
+			'notes'          => 'This is the second post.',
+			'author'         => 2,
+			'status'         => 'inactive',
+			'plugin_version' => '2.0',
+		),
+		array(
+			'title'          => 'Post 3',
+			'url'            => 'https://example.com/post-3',
+			'notes'          => 'This is the third post.',
+			'author'         => 3,
+			'status'         => 'active',
+			'plugin_version' => '1.5',
+		),
+		array(
+			'title'          => 'Post 4',
+			'url'            => 'https://example.com/post-4',
+			'notes'          => 'This is the fourth post.',
+			'author'         => 4,
+			'status'         => 'active',
+			'plugin_version' => '1.2',
+		),
+		array(
+			'title'          => 'Post 5',
+			'url'            => 'https://example.com/post-5',
+			'notes'          => 'This is the fifth post.',
+			'author'         => 5,
+			'status'         => 'inactive',
+			'plugin_version' => '3.0',
+		),
+		array(
+			'title'          => 'Post 6',
+			'url'            => 'https://example.com/post-6',
+			'notes'          => 'This is the sixth post.',
+			'author'         => 6,
+			'status'         => 'active',
+			'plugin_version' => '2.1',
+		),
+		array(
+			'title'          => 'Post 7',
+			'url'            => 'https://example.com/post-7',
+			'notes'          => 'This is the seventh post.',
+			'author'         => 7,
+			'status'         => 'active',
+			'plugin_version' => '1.7',
+		),
+		array(
+			'title'          => 'Post 8',
+			'url'            => 'https://example.com/post-8',
+			'notes'          => 'This is the eighth post.',
+			'author'         => 8,
+			'status'         => 'inactive',
+			'plugin_version' => '2.2',
+		),
+		array(
+			'title'          => 'Post 9',
+			'url'            => 'https://example.com/post-9',
+			'notes'          => 'This is the ninth post.',
+			'author'         => 9,
+			'status'         => 'active',
+			'plugin_version' => '1.9',
+		),
+		array(
+			'title'          => 'Post 10',
+			'url'            => 'https://example.com/post-10',
+			'notes'          => 'This is the tenth post.',
+			'author'         => 10,
+			'status'         => 'inactive',
+			'plugin_version' => '3.2',
+		),
+		array(
+			'title'          => 'Post 11',
+			'url'            => 'https://example.com/post-11',
+			'notes'          => 'This is the eleventh post.',
+			'author'         => 11,
+			'status'         => 'active',
+			'plugin_version' => '2.5',
+		),
+		array(
+			'title'          => 'Post 12',
+			'url'            => 'https://example.com/post-12',
+			'notes'          => 'This is the twelfth post.',
+			'author'         => 12,
+			'status'         => 'active',
+			'plugin_version' => '1.3',
+		),
+	);
+	foreach ( $sample_data as $data ) {
+		echo ( patterns_store_table_sites()->insert( $data ) );
+	}
+}
+// add_action( 'init', 'add_sample_data' );

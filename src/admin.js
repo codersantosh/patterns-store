@@ -23,42 +23,34 @@ AtrcStore.register({
 AtrcApis.register({
 	key: 'sites',
 	path: 'patterns-store/v1/sites',
-	filterData: ({ data, api }) => {
-		if ('updateItem' === api.type || 'insertItem' === api.type) {
-			const siteData = {
-				version: '',
-				title: '',
-				url: '',
-				author: 0,
-				created: null,
-			};
-			if (data.version) {
-				siteData.version = data.version;
-			}
-			if (data.author) {
-				if (data.author.id) {
-					siteData.author = data.author.id;
-				} else {
-					siteData.author = data.author;
-				}
-			}
-			if (data.created) {
-				if (data.created.date) {
-					siteData.created = data.created.date;
-				} else {
-					siteData.created = data.created;
-				}
-			}
-			if (data.url) {
-				siteData.url = data.url;
-			}
-			if (data.title) {
-				siteData.title = data.title;
-			}
-			return siteData;
-		}
-		return data;
-	},
+	// filterData: ({ data, api }) => {
+	// 	if ('updateItem' === api.type || 'insertItem' === api.type) {
+	// 		const siteData = {
+	// 			version: '',
+	// 			title: '',
+	// 			url: '',
+	// 			author: 0,
+	// 			created_at: null,
+	// 		};
+	// 		if (data.version) {
+	// 			siteData.version = data.version;
+	// 		}
+	// 		if (data.author) {
+	// 			siteData.author = data.author;
+	// 		}
+	// 		if (data.created_at) {
+	// 			siteData.created_at = data.created_at;
+	// 		}
+	// 		if (data.url) {
+	// 			siteData.url = data.url;
+	// 		}
+	// 		if (data.title) {
+	// 			siteData.title = data.title;
+	// 		}
+	// 		return siteData;
+	// 	}
+	// 	return data;
+	// },
 });
 
 // eslint-disable-next-line no-undef

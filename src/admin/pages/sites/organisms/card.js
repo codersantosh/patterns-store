@@ -23,6 +23,7 @@ import {
 } from 'atrc/packages';
 
 import { BsPencilFill, BsTrash, BsThreeDots } from 'react-icons/bs';
+import { cloneDeep } from 'lodash';
 
 /*Local*/
 const SiteCard = ({
@@ -31,6 +32,7 @@ const SiteCard = ({
 	toggleSelect,
 	isOdd,
 	selectedIds,
+	updateItem,
 }) => {
 	const [isChecked, setChecked] = useState(false);
 
@@ -145,9 +147,9 @@ const SiteCard = ({
 											info: __('Activate the site.', 'atrc-prefix-atrc'),
 										},
 										{
-											value: 'deactive',
-											label: __('Deactive', 'atrc-prefix-atrc'),
-											info: __('Deactive the site.', 'atrc-prefix-atrc'),
+											value: 'inactive',
+											label: __('Inactive', 'atrc-prefix-atrc'),
+											info: __('Mark as inactive.', 'atrc-prefix-atrc'),
 										},
 										{
 											value: 'denied',
@@ -160,12 +162,16 @@ const SiteCard = ({
 										{
 											value: 'flag',
 											label: __('Flag', 'atrc-prefix-atrc'),
-											info: __('Mark as flagged', 'atrc-prefix-atrc'),
+											info: __('Mark as flagged.', 'atrc-prefix-atrc'),
 										},
 									]}
 									icon={arrowDown}
 									value=''
-									onSelect={(newStatus) => {}}></AtrcMenuItemsChoice>
+									onSelect={(newValue) => {
+										const itemCloned = cloneDeep(item);
+										itemCloned.status = newValue;
+										updateItem(itemCloned);
+									}}></AtrcMenuItemsChoice>
 							</AtrcMenuGroup>
 						)}
 					/>
