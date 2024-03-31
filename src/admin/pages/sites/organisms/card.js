@@ -1,9 +1,9 @@
 /* WordPress */
 import { __ } from '@wordpress/i18n';
 import { useEffect, useState } from '@wordpress/element';
+import { arrowDown } from '@wordpress/icons';
 
 /* Library */
-import classNames from 'classnames';
 
 /*Atrc*/
 import {
@@ -17,20 +17,23 @@ import {
 	AtrcText,
 	AtrcTooltip,
 	AtrcImgAndTextTemplate1,
-	AtrcPrefix,
-} from 'atrc';
+	AtrcDropdown,
+	AtrcMenuGroup,
+	AtrcMenuItemsChoice,
+} from 'atrc/packages';
 
-import { BsPencilFill, BsTrash } from 'react-icons/bs';
+import { BsPencilFill, BsTrash, BsThreeDots } from 'react-icons/bs';
 
 /*Local*/
 const SiteCard = ({
 	item,
 	setConfirmDelete,
 	toggleSelect,
-	isEven,
+	isOdd,
 	selectedIds,
 }) => {
 	const [isChecked, setChecked] = useState(false);
+
 	useEffect(() => {
 		if (selectedIds.includes(item.id)) {
 			setChecked(true);
@@ -39,11 +42,8 @@ const SiteCard = ({
 		}
 	}, [selectedIds]);
 
-	console.log(item);
 	return (
-		<AtrcTr
-			className={classNames(isEven ? 'at-bg-cl' : '', 'at-bdr')}
-			isEven={isEven}>
+		<AtrcTr isOdd={isOdd}>
 			<AtrcTd className={'at-p'}>
 				<AtrcControlCheckbox
 					checked={isChecked}
@@ -79,46 +79,96 @@ const SiteCard = ({
 				</AtrcText>
 			</AtrcTd>
 			<AtrcTd className={'at-p'}>
+				<AtrcText tag='span'>
+					{item.status || __('…', 'patterns-store')}
+				</AtrcText>
+			</AtrcTd>
+			<AtrcTd className={'at-p'}>
 				<AtrcTooltip text={item['created_details'].date}>
 					{item['created_details'].ago}
 				</AtrcTooltip>
 			</AtrcTd>
 			<AtrcTd className={'at-p'}>
-				<AtrcButtonGroup className={classNames(AtrcPrefix('m-0'))}>
-					<AtrcTooltip text={__('Delete', 'patterns-store')}>
-						<AtrcButton
-							variant='site'
-							className={classNames(
-								'at-flx',
-								'at-al-itm-ctr',
-								'at-jfy-cont-ctr',
-								'at-bdr-rad',
-								'at-w',
-								'at-h'
-							)}
-							onClick={() => {
-								setConfirmDelete({
-									ids: [item.id],
-									open: true,
-								});
-							}}>
+				<AtrcButtonGroup>
+					<AtrcButton
+						hasIcon={true}
+						variant='light'
+						onClick={() => {
+							setConfirmDelete({
+								ids: [item.id],
+								open: true,
+							});
+						}}>
+						<AtrcTooltip text={__('Delete', 'patterns-store')}>
 							<AtrcIcon
 								type='bootstrap'
 								icon={BsTrash}
 							/>
-						</AtrcButton>
-					</AtrcTooltip>
-					<AtrcTooltip text={__('Edit', 'patterns-store')}>
-						<AtrcLink
-							variant='site'
-							type='router-link'
-							to={`edit/${item.id}`}>
-							<AtrcIcon
-								type='bootstrap'
-								icon={BsPencilFill}
-							/>
-						</AtrcLink>
-					</AtrcTooltip>
+						</AtrcTooltip>
+					</AtrcButton>
+					<AtrcButton
+						hasIcon={true}
+						variant='light'>
+						<AtrcTooltip text={__('Edit', 'patterns-store')}>
+							<AtrcLink
+								variant='site'
+								type='router-link'
+								to={`edit/${item.id}`}>
+								<AtrcIcon
+									type='bootstrap'
+									icon={BsPencilFill}
+								/>
+							</AtrcLink>
+						</AtrcTooltip>
+					</AtrcButton>
+
+					<AtrcDropdown
+						popoverProps={{ placement: 'bottom left' }}
+						renderToggle={({ isOpen, onToggle }) => (
+							<AtrcButton
+								onClick={onToggle}
+								hasIcon={true}
+								variant='light'>
+								<AtrcIcon
+									type='bootstrap'
+									icon={BsThreeDots}
+								/>
+							</AtrcButton>
+						)}
+						renderContent={({ onToggle }) => (
+							<AtrcMenuGroup label={__('Change Status', 'atrc-prefix-atrc')}>
+								<AtrcMenuItemsChoice
+									choices={[
+										{
+											value: 'active',
+											label: __('Active', 'atrc-prefix-atrc'),
+											info: __('Activate the site.', 'atrc-prefix-atrc'),
+										},
+										{
+											value: 'deactive',
+											label: __('Deactive', 'atrc-prefix-atrc'),
+											info: __('Deactive the site.', 'atrc-prefix-atrc'),
+										},
+										{
+											value: 'denied',
+											label: __('Access denied', 'atrc-prefix-atrc'),
+											info: __(
+												'Access denied to the site.',
+												'atrc-prefix-atrc'
+											),
+										},
+										{
+											value: 'flag',
+											label: __('Flag', 'atrc-prefix-atrc'),
+											info: __('Mark as flagged', 'atrc-prefix-atrc'),
+										},
+									]}
+									icon={arrowDown}
+									value=''
+									onSelect={(newStatus) => {}}></AtrcMenuItemsChoice>
+							</AtrcMenuGroup>
+						)}
+					/>
 				</AtrcButtonGroup>
 			</AtrcTd>
 		</AtrcTr>

@@ -19,7 +19,7 @@ import {
 	AtrcWrapFloating,
 	AtrcUseDelayFunction,
 	AtrcMain,
-} from 'atrc';
+} from 'atrc/packages';
 
 import { AtrcApplyWithSettings } from 'atrc/packages/data';
 

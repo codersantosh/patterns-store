@@ -22,8 +22,8 @@ import {
 	AtrcFooter,
 	AtrcWireFrameContentSidebar,
 	AtrcWireFrameHeaderContentFooter,
-	AtrcHeaderTemplate2,
-	AtrcListTableTemplate1,
+	AtrcListFilterTemplate1,
+	AtrcTable,
 	AtrcPrefix,
 } from 'atrc/packages';
 
@@ -129,7 +129,7 @@ const Lists = (props) => {
 		setItem,
 	} = props;
 
-	console.log(items);
+	console.log(props);
 	if (countAllItems === undefined) {
 		return '';
 	}
@@ -183,17 +183,22 @@ const Lists = (props) => {
 				renderContent={
 					<AtrcWireFrameHeaderContentFooter
 						renderHeader={
-							<AtrcHeaderTemplate2
-								allowHeader={false}
-								topHeader={{
-									left: [],
-									right: ['custom'],
-								}}
-								midHeader={{
+							<AtrcListFilterTemplate1
+								elements={[
+									'title',
+									'addNew',
+									'search',
+									'bulkCheck',
+									'sort',
+									'refresh',
+									'listGrid',
+									'pagination',
+								]}
+								mid={{
 									left: ['title', 'addNew'],
 									right: ['search'],
 								}}
-								bottomHeader={{
+								bottom={{
 									left: ['bulkCheck'],
 									right: ['pagination'],
 								}}
@@ -267,13 +272,14 @@ const Lists = (props) => {
 							/>
 						}
 						renderContent={
-							<AtrcListTableTemplate1
+							<AtrcTable
 								tHeadLabels={[
 									'__blank',
-									__('Name', 'patterns-store'),
+									__('Title', 'patterns-store'),
 									__('Url', 'patterns-store'),
 									__('Author', 'patterns-store'),
 									__('Version', 'patterns-store'),
+									__('Status', 'patterns-store'),
 									__('Date', 'patterns-store'),
 									__('Actions', 'patterns-store'),
 								]}
@@ -286,7 +292,7 @@ const Lists = (props) => {
 													key={index}
 													setConfirmDelete={setConfirmDelete}
 													toggleSelect={toggleSelect}
-													isEven={!isOdd(index + 1)}
+													isOdd={isOdd(index + 1)}
 													selectedIds={selectedIds}
 												/>
 											);
@@ -297,7 +303,7 @@ const Lists = (props) => {
 											isEven>
 											<AtrcTd
 												className={classNames('at-p')}
-												colSpan='9'>
+												colSpan='8'>
 												{__('No sites found.', 'patterns-store')}
 											</AtrcTd>
 										</AtrcTr>
