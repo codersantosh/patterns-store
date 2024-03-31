@@ -6,14 +6,11 @@ import { arrowDown } from '@wordpress/icons';
 /* Library */
 import classNames from 'classnames';
 
-import { cloneDeep } from 'lodash';
-
 /*Atrc*/
 import {
 	AtrcText,
 	AtrcWireFrameContentSidebar,
 	AtrcWireFrameHeaderContentFooter,
-	AtrcPanelBody,
 	AtrcPrefix,
 	AtrcPanelRow,
 	AtrcControlSelectUser,
@@ -33,7 +30,7 @@ import {
 
 /*Inbuilt*/
 import { AtrcReduxContextData } from '../../../routes';
-import { DocsTitle } from '../../../components/molecules';
+
 /*Local*/
 const MainContent = ({ updateItemData, formInput }) => {
 	console.log(formInput);
@@ -194,52 +191,6 @@ const MainContent = ({ updateItemData, formInput }) => {
 	);
 };
 
-const Documentation = () => {
-	const data = useContext(AtrcReduxContextData);
-
-	const { lsSettings, lsSaveSettings } = data;
-	return (
-		<AtrcWireFrameHeaderContentFooter
-			headerRowProps={{
-				className: classNames(AtrcPrefix('header-docs'), 'at-m'),
-			}}
-			renderHeader={
-				<DocsTitle
-					onClick={() => {
-						const localStorageClone = cloneDeep(lsSettings);
-						localStorageClone.bmLlDocs1 = !localStorageClone.bmLlDocs1;
-						lsSaveSettings(localStorageClone);
-					}}
-				/>
-			}
-			renderContent={
-				<>
-					<AtrcPanelBody
-						className={classNames(AtrcPrefix('m-0'))}
-						title={__(
-							'What factors should be considered when adding custom sites to a website?',
-							'patterns-store'
-						)}
-						initialOpen={true}>
-						<AtrcText
-							tag='p'
-							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
-							{__(
-								"When adding custom sites to a website, several factors should be considered. First, it's important to only select the necessary sites to convey meaning or enhance the visual appeal of your website, as loading too many sites can slow down your website's performance. Second, you should consider the format of the sites, the site should be SVG files, and ensure that they are optimized for web use.",
-								'patterns-store'
-							)}
-						</AtrcText>
-					</AtrcPanelBody>
-				</>
-			}
-			allowHeaderRow={false}
-			allowHeaderCol={false}
-			allowContentRow={false}
-			allowContentCol={false}
-		/>
-	);
-};
-
 /*Local*/
 const Form = (props) => {
 	const { updateItemData, item, insertItem, updateItem, isLoading, canSave } =
@@ -274,23 +225,9 @@ const Form = (props) => {
 				/>
 			}
 			renderContent={
-				<AtrcWireFrameContentSidebar
-					wrapProps={{
-						tag: 'section',
-					}}
-					renderContent={
-						<MainContent
-							formInput={formInput}
-							updateItemData={updateItemData}
-						/>
-					}
-					renderSidebar={!siteEditDocs1 ? <Documentation /> : null}
-					contentProps={{
-						contentCol: siteEditDocs1 ? 'at-col-12' : 'at-col-9',
-					}}
-					sidebarProps={{
-						sidebarCol: 'at-col-3',
-					}}
+				<MainContent
+					formInput={formInput}
+					updateItemData={updateItemData}
 				/>
 			}
 			renderFooter={
