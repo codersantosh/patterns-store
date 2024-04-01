@@ -141,6 +141,7 @@ const Lists = (props) => {
 									0 !== items.length && items.length === selectedItems.length,
 								onChange: () => toggleSelectAll(),
 							},
+							showBulkActions: selectedItems.length,
 							actions: [
 								{
 									buttonProps: {
