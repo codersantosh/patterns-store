@@ -1,7 +1,6 @@
 /* WordPress */
 import { __ } from '@wordpress/i18n';
 import { useEffect, useState } from '@wordpress/element';
-import { arrowDown } from '@wordpress/icons';
 
 /* Library */
 
@@ -20,6 +19,7 @@ import {
 	AtrcDropdown,
 	AtrcMenuGroup,
 	AtrcMenuItemsChoice,
+	AtrcBadge,
 } from 'atrc/packages';
 
 import { BsPencilFill, BsTrash, BsThreeDots } from 'react-icons/bs';
@@ -45,7 +45,9 @@ const SiteCard = ({
 	}, [selectedIds]);
 
 	return (
-		<AtrcTr isOdd={isOdd}>
+		<AtrcTr
+			isOdd={isOdd}
+			isEven={!isOdd}>
 			<AtrcTd className={'at-p'}>
 				<AtrcControlCheckbox
 					checked={isChecked}
@@ -81,9 +83,11 @@ const SiteCard = ({
 				</AtrcText>
 			</AtrcTd>
 			<AtrcTd className={'at-p'}>
-				<AtrcText tag='span'>
+				<AtrcBadge
+					variant={'active' === item.status ? 'secondary' : 'tertiary'}
+					childVariant={'active' === item.status ? 'dark' : ''}>
 					{item.status || __('…', 'patterns-store')}
-				</AtrcText>
+				</AtrcBadge>
 			</AtrcTd>
 			<AtrcTd className={'at-p'}>
 				<AtrcTooltip text={item['created_details'].date}>
@@ -93,7 +97,6 @@ const SiteCard = ({
 			<AtrcTd className={'at-p'}>
 				<AtrcButtonGroup>
 					<AtrcButton
-						hasIcon={true}
 						variant='light'
 						onClick={() => {
 							setConfirmDelete({
@@ -109,27 +112,23 @@ const SiteCard = ({
 						</AtrcTooltip>
 					</AtrcButton>
 					<AtrcButton
-						hasIcon={true}
-						variant='light'>
+						variant='light'
+						isLink
+						type='router-link'
+						to={`edit/${item.id}`}>
 						<AtrcTooltip text={__('Edit', 'patterns-store')}>
-							<AtrcLink
-								variant='site'
-								type='router-link'
-								to={`edit/${item.id}`}>
-								<AtrcIcon
-									type='bootstrap'
-									icon={BsPencilFill}
-								/>
-							</AtrcLink>
+							<AtrcIcon
+								type='bootstrap'
+								icon={BsPencilFill}
+							/>
 						</AtrcTooltip>
 					</AtrcButton>
 
 					<AtrcDropdown
-						popoverProps={{ placement: 'bottom left' }}
+						popoverProps={{ placement: 'bottom-start' }}
 						renderToggle={({ isOpen, onToggle }) => (
 							<AtrcButton
 								onClick={onToggle}
-								hasIcon={true}
 								variant='light'>
 								<AtrcIcon
 									type='bootstrap'
@@ -140,6 +139,7 @@ const SiteCard = ({
 						renderContent={({ onToggle }) => (
 							<AtrcMenuGroup label={__('Change Status', 'atrc-prefix-atrc')}>
 								<AtrcMenuItemsChoice
+									value={item.status}
 									choices={[
 										{
 											value: 'active',
@@ -165,13 +165,12 @@ const SiteCard = ({
 											info: __('Mark as flagged.', 'atrc-prefix-atrc'),
 										},
 									]}
-									icon={arrowDown}
-									value=''
 									onSelect={(newValue) => {
 										const itemCloned = cloneDeep(item);
 										itemCloned.status = newValue;
 										updateItem(itemCloned);
-									}}></AtrcMenuItemsChoice>
+									}}
+								/>
 							</AtrcMenuGroup>
 						)}
 					/>

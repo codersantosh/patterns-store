@@ -1,7 +1,6 @@
 /* WordPress */
 import { __ } from '@wordpress/i18n';
 import { useMemo, useContext } from '@wordpress/element';
-import { arrowDown } from '@wordpress/icons';
 
 /* Library */
 import classNames from 'classnames';
@@ -26,6 +25,8 @@ import {
 	AtrcMenuGroup,
 	AtrcMenuItemsChoice,
 	AtrcButton,
+	AtrcWrapLib,
+	AtrcWrap,
 } from 'atrc/packages';
 
 /*Inbuilt*/
@@ -87,30 +88,48 @@ const MainContent = ({ updateItemData, formInput }) => {
 			renderSidebar={
 				<>
 					<AtrcPanelRow className={classNames('at-m')}>
-						<AtrcControlCheckbox
-							label={__('Stick to the top of the sites list', 'patterns-store')}
-							wrapProps={{
-								className: 'at-flx-grw-1',
-							}}
-							checked={formInput.is_sticky}
-							onChange={(newVal) =>
-								updateItemData('is_sticky', !formInput.is_sticky)
-							}
-						/>
+						<AtrcWrapLib>
+							<AtrcControlCheckbox
+								label={__(
+									'Stick to the top of the sites list',
+									'patterns-store'
+								)}
+								wrapProps={{
+									className: 'at-flx-grw-1',
+								}}
+								checked={formInput.is_sticky}
+								onChange={(newVal) =>
+									updateItemData('is_sticky', !formInput.is_sticky)
+								}
+							/>
+						</AtrcWrapLib>
 					</AtrcPanelRow>
-					<AtrcHr />
-					<AtrcPanelRow className={classNames('at-m')}>
+					<AtrcPanelRow className={classNames('at-m', 'at-m-0')}>
+						<AtrcHr className={classNames('at-flx-grw-1')} />
+					</AtrcPanelRow>
+					<AtrcPanelRow className={classNames('at-m', 'at-m-0')}>
+						<AtrcText className={classNames('at-m', 'at-m-0')}>
+							{__('Date', 'patterns-store')}
+						</AtrcText>
 						<AtrcControlDateTimePicker
-							label={__('Date', 'patterns-store')}
+							label=''
 							date={formInput.created_at}
 							onChange={(newVal) => updateItemData('created_at', newVal)}
 						/>
 					</AtrcPanelRow>
 					<AtrcPanelRow className={classNames('at-m')}>
-						<AtrcPanelRow className={classNames('at-m')}>
-							<AtrcText>{__('Status', 'patterns-store')}</AtrcText>
+						<AtrcWrap
+							className={classNames(
+								'at-flx',
+								'at-flx-grw-1',
+								'at-jfy-cont-btw',
+								'at-al-itm-ctr'
+							)}>
+							<AtrcText className={classNames('at-m', 'at-m-0')}>
+								{__('Status', 'patterns-store')}
+							</AtrcText>
 							<AtrcDropdown
-								popoverProps={{ placement: 'bottom left' }}
+								popoverProps={{ placement: 'bottom-start' }}
 								renderToggle={({ isOpen, onToggle }) => (
 									<AtrcButton
 										onClick={onToggle}
@@ -123,6 +142,7 @@ const MainContent = ({ updateItemData, formInput }) => {
 									<AtrcMenuGroup
 										label={__('Change Status', 'atrc-prefix-atrc')}>
 										<AtrcMenuItemsChoice
+											value={formInput.status}
 											choices={[
 												{
 													value: 'active',
@@ -148,17 +168,16 @@ const MainContent = ({ updateItemData, formInput }) => {
 													info: __('Mark as flagged', 'atrc-prefix-atrc'),
 												},
 											]}
-											icon={arrowDown}
-											value=''
-											onSelect={(newVal) =>
-												updateItemData('status', newVal)
-											}></AtrcMenuItemsChoice>
+											onSelect={(newVal) => updateItemData('status', newVal)}
+										/>
 									</AtrcMenuGroup>
 								)}
 							/>
-						</AtrcPanelRow>
+						</AtrcWrap>
 					</AtrcPanelRow>
-					<AtrcHr />
+					<AtrcPanelRow className={classNames('at-m', 'at-m-0')}>
+						<AtrcHr className={classNames('at-flx-grw-1')} />
+					</AtrcPanelRow>
 					<AtrcPanelRow className={classNames('at-m')}>
 						<AtrcControlSelectUser
 							label={__('Site author', 'patterns-store')}
@@ -225,30 +244,30 @@ const Form = (props) => {
 				/>
 			}
 			renderContent={
-				<MainContent
-					formInput={formInput}
-					updateItemData={updateItemData}
-				/>
-			}
-			renderFooter={
-				<AtrcFooterTemplate1 useDynamicPosition={true}>
-					<AtrcButtonSaveTemplate1
-						isLoading={isLoading}
-						canSave={canSave}
-						text={{
-							saved: __('Saved', 'patterns-store'),
-							save: __('Save site', 'patterns-store'),
-						}}
-						disabled={isLoading || !canSave}
-						onClick={() => {
-							if (formInput.id) {
-								updateItem(formInput);
-							} else {
-								insertItem(formInput);
-							}
-						}}
+				<>
+					<MainContent
+						formInput={formInput}
+						updateItemData={updateItemData}
 					/>
-				</AtrcFooterTemplate1>
+					<AtrcFooterTemplate1>
+						<AtrcButtonSaveTemplate1
+							isLoading={isLoading}
+							canSave={canSave}
+							text={{
+								saved: __('Saved', 'patterns-store'),
+								save: __('Save site', 'patterns-store'),
+							}}
+							disabled={isLoading || !canSave}
+							onClick={() => {
+								if (formInput.id) {
+									updateItem(formInput);
+								} else {
+									insertItem(formInput);
+								}
+							}}
+						/>
+					</AtrcFooterTemplate1>
+				</>
 			}
 			allowHeaderRow={false}
 			allowHeaderCol={false}

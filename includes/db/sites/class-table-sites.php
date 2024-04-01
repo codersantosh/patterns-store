@@ -305,4 +305,4 @@ function add_sample_data() {
 		echo ( patterns_store_table_sites()->insert( $data ) );
 	}
 }
-// add_action( 'init', 'add_sample_data' );
+//add_action( 'init', 'add_sample_data' );

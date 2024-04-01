@@ -22,7 +22,7 @@ import {
 	AtrcRepeaterGroupAdd,
 	AtrcControlToggle,
 	AtrcTitleTemplate1,
-} from 'atrc';
+} from 'atrc/packages';
 
 /* Inbuilt */
 import { AtrcReduxContextData } from '../../../routes';
