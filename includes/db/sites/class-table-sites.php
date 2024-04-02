@@ -52,6 +52,7 @@ class Patterns_Store_Table_Sites extends ATOMIC_WP_CUSTOM_TABLE {
 			'created_at'     => '%s',
 			'updated_at'     => '%s',
 			'ip_address'     => '%s',
+			'is_sticky'      => '%d',
 			'status'         => '%s',
 			'plugin_version' => '%s',
 		);
@@ -64,6 +65,7 @@ class Patterns_Store_Table_Sites extends ATOMIC_WP_CUSTOM_TABLE {
 			'created_at'     => gmdate( 'Y-m-d H:i:s' ),
 			'updated_at'     => gmdate( 'Y-m-d H:i:s' ),
 			'ip_address'     => '',
+			'is_sticky'      => 0,
 			'status'         => 'active',
 			'plugin_version' => '1.0.0',
 		);
@@ -166,6 +168,10 @@ class Patterns_Store_Table_Sites extends ATOMIC_WP_CUSTOM_TABLE {
 						$column_defs[] = "$column varchar(255) NOT NULL default '' COMMENT 'Site ip address'";
 						break;
 
+					case 'is_sticky':
+						$column_defs[] = "is_sticky TINYINT(1) NOT NULL default 0 COMMENT 'Is sticky'";
+						break;
+
 					case 'status':
 						$column_defs[] = "status varchar(20) NOT NULL default 'active' COMMENT 'Site status'";
 						break;
@@ -202,6 +208,7 @@ if ( ! function_exists( 'patterns_store_table_sites' ) ) {
 }
 
 
+/* Table sites */
 function add_sample_data() {
 	$sample_data = array(
 		array(
@@ -305,4 +312,5 @@ function add_sample_data() {
 		echo ( patterns_store_table_sites()->insert( $data ) );
 	}
 }
-//add_action( 'init', 'add_sample_data' );
+
+// add_action( 'init', 'add_sample_data' );

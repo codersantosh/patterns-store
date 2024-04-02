@@ -431,7 +431,7 @@ class Patterns_Store_Admin {
 				'contains_block_types' => $used_blocks,
 				'pattern_id'           => absint( $post_id ),
 			);
-			if ( ! empty( (array) $pattern_meta ) ) {
+			if ( $pattern_meta && ! empty( (array) $pattern_meta ) ) {
 				$meta_id = patterns_store_table_pattern_meta()->update(
 					$pattern_meta->id,
 					$data

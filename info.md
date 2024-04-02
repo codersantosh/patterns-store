@@ -9,30 +9,74 @@
 - **Single Pattern:** $5 to $9 per year
 - **Pattern Kits:** $19 per year
 
+### Pattern Plans:
+
+1. **Personal Plan:**
+
+   - Price: $9 per year, $29 lifetime
+   - License: 1 site (since users can copy-paste patterns from our site, it is not controllable)
+
+2. **Professional Plan:**
+
+   - Price: $19 per year, $49 lifetime
+   - License: 5 sites (since users can copy-paste patterns from our site, it is not controllable)
+
+3. **Business Plan:**
+
+   - Price: $39 per year, $99 lifetime
+   - License: 25 sites (since users can copy-paste patterns from our site, it is not controllable)
+
+4. **Agency Plan:**
+
+   - Price: $99 per year, $199 lifetime
+   - License: Unlimited sites (since users can copy-paste patterns from our site, it is not controllable)
+
+### Pattern Kits Plans:
+
+1. **Personal Plan:**
+
+   - Price: $19 per year, $69 lifetime
+   - License: 1 site (since users can copy-paste patterns from our site, it is not controllable)
+
+2. **Professional Plan:**
+
+   - Price: $49 per year, $119 lifetime
+   - License: 5 sites (since users can copy-paste patterns from our site, it is not controllable)
+
+3. **Business Plan:**
+
+   - Price: $99 per year, $149 lifetime
+   - License: 25 sites (since users can copy-paste patterns from our site, it is not controllable)
+
+4. **Agency Plan:**
+
+   - Price: $149 per year, $249 lifetime
+   - License: Unlimited sites (since users can copy-paste patterns from our site, it is not controllable)
+
 ### Bundle Plans:
 
 Choose from our bundle plans - Personal, Professional, Business, and Agency. All bundles have almost the same features with key differences.
 
 1. **Personal Plan:**
 
-   - Price: $59 per year, $149 lifetime
+   - Price: $69 per year, $179 lifetime
    - License: 1 site (since users can copy-paste patterns from our site, it is not controllable)
    - Includes 5 premium kits
 
 2. **Professional Plan:**
 
-   - Price: $99 per year, $199 lifetime
+   - Price: $199 per year, $239 lifetime
    - License: 5 sites (since users can copy-paste patterns from our site, it is not controllable)
    - Includes 15 premium kits
 
 3. **Business Plan:**
 
-   - Price: $149 per year, $499 lifetime
+   - Price: $199 per year, $549 lifetime
    - License: 25 sites (since users can copy-paste patterns from our site, it is not controllable)
    - Includes 25 premium kits
 
 4. **Agency Plan:**
-   - Price: $499 per year, $999 lifetime
+   - Price: $599 per year, $1199 lifetime
    - License: Unlimited sites (since users can copy-paste patterns from our site, it is not controllable)
    - Includes all premium kits
 

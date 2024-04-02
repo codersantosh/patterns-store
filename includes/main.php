@@ -183,6 +183,10 @@ class Patterns_Store {
 		/* Adds required extra fields to REST API responses of posts type 'download'. */
 		$this->loader->add_action( 'rest_api_init', $plugin_include, 'register_rest_fields' );
 
+		/* Adding shortcode */
+		add_shortcode( 'patterns-store-patterns', array( $plugin_include, 'add_patterns_html' ) );
+		add_shortcode( 'patterns-store-pattern', array( $plugin_include, 'add_pattern_html' ) );
+
 		/* Related to EDD */
 		$this->loader->add_filter( 'edd_download_post_type_args', $plugin_include, 'update_edd_download_post_type_args' );
 		$this->loader->add_filter( 'edd_download_supports', $plugin_include, 'update_edd_download_supports' );

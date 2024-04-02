@@ -501,21 +501,6 @@ class Patterns_Store_Include {
 		<?php
 	}
 
-	/**
-	 * Authentication callback for custom post meta
-	 *
-	 * @param bool   $allowed   Whether the current user is allowed to edit the post meta.
-	 * @param string $meta_key  The name of the custom meta key.
-	 * @param int    $post_id   The ID of the post for which the meta key is associated.
-	 * @param int    $user_id   The ID of the user making the request.
-	 * @param string $cap       The capability required to edit the post meta.
-	 * @param array  $caps      An array of all the capabilities of the user making the request.
-	 *
-	 * @return bool             True if the user has the necessary permissions, false otherwise.
-	 */
-	public function can_edit_this_pattern( $allowed, $meta_key, $post_id, $user_id, $cap, $caps ) {//phpcs:ignore
-		return current_user_can( 'edit_post', $post_id );
-	}
 
 	/**
 	 * Restrict the set of blocks allowed in block patterns.
@@ -790,6 +775,25 @@ class Patterns_Store_Include {
 			}
 		}
 		return $response;
+	}
+
+
+	/**
+	 * Callback function for shortcode "patterns-store-patterns"
+	 *
+	 * @return string             HTML container
+	 */
+	public function add_patterns_html() {
+		return "<div id='patterns-store-patterns-container' class='patterns-store-patterns-container'></div>";
+	}
+
+	/**
+	 * Callback function for shortcode "patterns-store-pattern"
+	 *
+	 * @return string             HTML container
+	 */
+	public function add_pattern_html() {
+		return "<div id='patterns-store-pattern-container' id='patterns-store-pattern-container'></div>";
 	}
 }
 
