@@ -40,7 +40,7 @@ const FilterProductTypes = ({ availableValues, setFilteValue, value }) => {
 	}, [availableValues]);
 
 	const { planView } = pricingData;
-	if ('variation' !== planView.column || !options) {
+	if ('variation' === planView.column || !options) {
 		return null;
 	}
 

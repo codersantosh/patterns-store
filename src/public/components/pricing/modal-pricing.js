@@ -90,7 +90,8 @@ const PricingContent = ({ checkoutData }) => {
 			<AtrcText tag='h2'>{pricingData.subtitle}</AtrcText>
 			{filter_product_types &&
 			filter_product_types.length &&
-			pricingData.planView.view ? (
+			pricingData.planView.view &&
+			'variation' !== pricingData.planView.column ? (
 				<FilterProductTypes
 					availableValues={filter_product_types}
 					value={filterProductType}
@@ -145,41 +146,106 @@ const PricingContent = ({ checkoutData }) => {
 							<AtrcWrap
 								className='at-col'
 								key={iDx}>
-								{currentProductInfo && currentProductInfo.title ? (
-									<AtrcText tag='h3'>{currentProductInfo.title}</AtrcText>
-								) : null}
-								{currentProductInfo && currentProductInfo.subtitle ? (
-									<AtrcText tag='h4'>{currentProductInfo.subtitle}</AtrcText>
-								) : null}
-								{item.price ? <AtrcText tag='h4'>{item.price}</AtrcText> : null}
-								{console.log(item)}
-								<AtrcWrap
-									className='popup'
-									dangerouslySetInnerHTML={{
-										__html: item['pricing-html'],
-									}}
-								/>
-								{currentLicenseInfo && currentLicenseInfo.desc ? (
-									<AtrcList>
-										{currentLicenseInfo.desc.map((itm) => (
-											<AtrcLi>{itm}</AtrcLi>
-										))}
-									</AtrcList>
-								) : null}
-								{currentRecurringInfo && currentRecurringInfo.desc ? (
-									<AtrcList>
-										{currentRecurringInfo.desc.map((itm) => (
-											<AtrcLi>{itm}</AtrcLi>
-										))}
-									</AtrcList>
-								) : null}
-								{currentProductInfo && currentProductInfo.desc ? (
-									<AtrcList>
-										{currentProductInfo.desc.map((itm) => (
-											<AtrcLi>{itm}</AtrcLi>
-										))}
-									</AtrcList>
-								) : null}
+								{pricingData.planContent.sort.map((sortItem) => {
+									const showItem = pricingData.planContent[sortItem];
+									switch (sortItem) {
+										case 'title':
+											return showItem &&
+												currentProductInfo &&
+												currentProductInfo.title ? (
+												<AtrcText tag='h3'>{currentProductInfo.title}</AtrcText>
+											) : null;
+											break;
+										case 'subTitle':
+											return showItem &&
+												currentProductInfo &&
+												currentProductInfo.subtitle ? (
+												<AtrcText tag='h4'>
+													{currentProductInfo.subtitle}
+												</AtrcText>
+											) : null;
+											break;
+										case 'price':
+											return showItem && item.price ? (
+												<AtrcText tag='h4'>{item.price}</AtrcText>
+											) : null;
+											break;
+
+										case 'purchaseButton':
+											return showItem && item['pricing-html'] ? (
+												<AtrcWrap
+													className='popup'
+													dangerouslySetInnerHTML={{
+														__html: item['pricing-html'],
+													}}
+												/>
+											) : null;
+											break;
+
+										case 'planDesc':
+											return showItem &&
+												currentProductInfo &&
+												currentProductInfo.desc ? (
+												<AtrcList>
+													{currentProductInfo.desc.map((itm) => (
+														<AtrcLi>{itm}</AtrcLi>
+													))}
+												</AtrcList>
+											) : null;
+											break;
+
+										case 'activationInfo':
+											return showItem &&
+												currentLicenseInfo &&
+												currentLicenseInfo.filterLabel ? (
+												<AtrcText>{currentLicenseInfo.filterLabe}</AtrcText>
+											) : null;
+											break;
+
+										case 'licenseDesc':
+											return showItem &&
+												currentLicenseInfo &&
+												currentLicenseInfo.desc ? (
+												<AtrcList>
+													{currentLicenseInfo.desc.map((itm) => (
+														<AtrcLi>{itm}</AtrcLi>
+													))}
+												</AtrcList>
+											) : null;
+											break;
+
+										case 'recurringInfo':
+											return showItem &&
+												currentRecurringInfo &&
+												currentRecurringInfo.filterLabel ? (
+												<AtrcText>{currentRecurringInfo.filterLabe}</AtrcText>
+											) : null;
+											break;
+
+										case 'recurringDesc':
+											return showItem &&
+												currentRecurringInfo &&
+												currentRecurringInfo.desc ? (
+												<AtrcList>
+													{currentRecurringInfo.desc.map((itm) => (
+														<AtrcLi>{itm}</AtrcLi>
+													))}
+												</AtrcList>
+											) : null;
+											break;
+
+										case 'productTypeInfo':
+											return showItem &&
+												currentProductInfo &&
+												currentProductInfo.filterLabel ? (
+												<AtrcText>{currentProductInfo.filterLabe}</AtrcText>
+											) : null;
+											break;
+
+										default:
+											break;
+									}
+								})}
 							</AtrcWrap>
 						);
 					}

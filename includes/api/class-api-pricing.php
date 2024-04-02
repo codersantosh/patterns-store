@@ -206,7 +206,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 
 				/* Main product */
 				foreach ( $variable_price as $key => $variable ) {
-					$pricing_filter[ $idx ]['pricing-html'] = $this->get_purchase_link( $item->ID, $key );
+					$pricing_filter[ $idx ]['pricing-html'] = 'Hello' . $this->get_purchase_link( $item->ID, $key );
 
 					$pricing_filter[ $idx ]['product-type'] = $product_type;
 					$pricing_filter[ $idx ]['price']        = $this->get_formatted_price( $variable['amount'] );

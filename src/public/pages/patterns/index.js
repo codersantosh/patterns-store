@@ -50,7 +50,6 @@ const InitPatternsLists = ({ categories }) => {
 };
 
 const PatternsWithCategories = (props) => {
-
 	const { items, totalPages } = props;
 	if (null === totalPages) {
 		return null;

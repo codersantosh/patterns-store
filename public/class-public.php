@@ -110,12 +110,16 @@ class Patterns_Store_Public {
 	 * @since    1.0.0
 	 */
 	public function single_pattern_preview( $template ) {
-		// Check if it's a single post of the desired post type.
-		if ( is_single() && get_post_type() === patterns_store_include()->post_type ) {
+
+		if ( isset( $_SERVER ) && isset( $_SERVER['REQUEST_URI'] ) && strpos( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ), 'checkout/?item-id=' ) !== false ) {
+
+			$template = PATTERNS_STORE_PATH . 'public/templates/pattern-only-preview.php';
+
+		} elseif ( is_single() && get_post_type() === patterns_store_include()->post_type ) {  // Check if it's a single post of the desired post type.
 			if ( isset( $_GET['view'] ) ) {
-				if ( 'patterns-store-pattern-only' === $_GET['view'] ) {
+				if ( 'pwp-pattern-only' === $_GET['view'] ) {
 					$template = PATTERNS_STORE_PATH . 'public/templates/pattern-only-preview.php';
-				} elseif ( 'patterns-store-header-pattern-footer' === $_GET['view'] ) {
+				} elseif ( 'pwp-header-pattern-footer' === $_GET['view'] ) {
 					$template = PATTERNS_STORE_PATH . 'public/templates/header-pattern-footer-preview.php';
 				}
 			}
