@@ -22,17 +22,17 @@ const Pattern = ({ onPreviewPatternChange }) => {
 		const item = await AtrcApis.doApi({
 			key: 'pwpGbp',
 			type: 'getItem',
-			rowId: pwpPatternsData.currentPattternId,
+			rowId: window.patternsStoreData.currentPattternId,
 		});
 		setPattern(item);
 	}
 
 	useEffect(() => {
-		if (!pwpPatternsData.currentPattternId) {
+		if (!window.patternsStoreData.currentPattternId) {
 			return;
 		}
 		fetchApi();
-	}, [pwpPatternsData.currentPattternId]);
+	}, [window.patternsStoreData.currentPattternId]);
 
 	if (null === pattern) {
 		return null;

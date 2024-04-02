@@ -6,7 +6,7 @@ import { AtrcButton, AtrcButtonGroup, AtrcControlSelect } from 'atrc';
 
 /* Local */
 export const getCurrentRecurringInfo = (id) => {
-	const recurring = pwpPatternsData.pricingData.recurring.details;
+	const recurring = window.patternsStoreData.pricingData.recurring.details;
 
 	// Find the recurring object with the specified id
 	const foundItem = recurring.find((item) => item.id === id);
@@ -16,7 +16,7 @@ export const getCurrentRecurringInfo = (id) => {
 };
 
 const FilterRecurring = ({ availableValues, setFilteValue, value }) => {
-	const { pricingData } = pwpPatternsData;
+	const { pricingData } = window.patternsStoreData;
 
 	/**
 	 * Memoized options for a dropdown based on available values and their current plans.

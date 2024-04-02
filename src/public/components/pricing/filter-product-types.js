@@ -7,7 +7,7 @@ import { AtrcButton, AtrcButtonGroup, AtrcControlSelect } from 'atrc';
 /* Local */
 
 export const getCurrentPlanInfo = (type) => {
-	const { pricingData } = pwpPatternsData;
+	const { pricingData } = window.patternsStoreData;
 	if ('pattern' === type) {
 		return pricingData.patternPlan;
 	}
@@ -21,7 +21,7 @@ export const getCurrentPlanInfo = (type) => {
 };
 
 const FilterProductTypes = ({ availableValues, setFilteValue, value }) => {
-	const { pricingData } = pwpPatternsData;
+	const { pricingData } = window.patternsStoreData;
 
 	/**
 	 * Memoized options for a dropdown based on available values and their current plans.

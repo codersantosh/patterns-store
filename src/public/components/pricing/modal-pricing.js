@@ -28,7 +28,7 @@ const isShow = ({
 	filterLicense,
 	filterRecurring,
 }) => {
-	const { pricingData } = pwpPatternsData;
+	const { pricingData } = window.patternsStoreData;
 
 	if (!item) {
 		return false;
@@ -82,7 +82,7 @@ const PricingContent = ({ checkoutData }) => {
 		filter_recurring && filter_recurring.length ? filter_recurring[0] : 0
 	);
 
-	const { pricingData } = pwpPatternsData;
+	const { pricingData } = window.patternsStoreData;
 
 	return (
 		<AtrcWrap>
@@ -194,7 +194,7 @@ const PricingContent = ({ checkoutData }) => {
 const GlobalPricingData = {};
 
 const ModalPricing = ({ id, setShowModal }) => {
-	const { pricingData } = pwpPatternsData;
+	const { pricingData } = window.patternsStoreData;
 
 	const [checkoutData, setCheckoutData] = useState(null);
 	const [loading, setLoading] = useState(true);
@@ -202,7 +202,7 @@ const ModalPricing = ({ id, setShowModal }) => {
 	const fetchPricing = async (productId) => {
 		try {
 			const response = await fetch(
-				`${pwpPatternsData.rest_url}patterns-store/v1/pricing/${productId}`
+				`${window.patternsStoreData.rest_url}patterns-store/v1/pricing/${productId}`
 			);
 			const responseJson = await response.json();
 			GlobalPricingData[id] = responseJson;

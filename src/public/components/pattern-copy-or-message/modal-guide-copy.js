@@ -8,7 +8,7 @@ import { AtrcImg, AtrcLi, AtrcList, AtrcText, AtrcModal } from 'atrc';
 /* Local */
 const CopyPasteImage = () => (
 	<AtrcImg
-		src={`${pwpPatternsData.PATTERNS_STORE_URL}assets/img/copy-paste-demo.gif`}
+		src={`${window.patternsStoreData.PATTERNS_STORE_URL}assets/img/copy-paste-demo.gif`}
 		alt={__('GIF of copy and pasting.', 'patterns-store')}
 	/>
 );

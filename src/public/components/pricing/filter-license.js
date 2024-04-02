@@ -6,7 +6,7 @@ import { AtrcButton, AtrcButtonGroup, AtrcControlSelect } from 'atrc';
 
 /* Local */
 export const getCurrentLicenseInfo = (limit) => {
-	const { pricingData } = pwpPatternsData;
+	const { pricingData } = window.patternsStoreData;
 	const { license } = pricingData;
 
 	// Find the license object with the specified limit
@@ -17,7 +17,7 @@ export const getCurrentLicenseInfo = (limit) => {
 };
 
 const FilterLicense = ({ availableValues, setFilteValue, value }) => {
-	const { pricingData } = pwpPatternsData;
+	const { pricingData } = window.patternsStoreData;
 
 	/**
 	 * Memoized options for a dropdown based on available values and their current plans.
