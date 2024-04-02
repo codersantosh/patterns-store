@@ -311,8 +311,14 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 				$plans[6]['amount'] = 99.00;
 				$plans[7]['amount'] = 199.00;
 			}
+			$new_plans = array();
+			$i         = 1;
+			foreach ( $plans as $plan ) {
+				$new_plans[ $i ] = $plan;
+				++$i;
+			}
 
-			$plans = apply_filters( 'patterns_store_default_edd_variable_prices', $plans, $request );
+			$plans = apply_filters( 'patterns_store_default_edd_variable_prices', $new_plans, $request );
 
 			update_post_meta( $pattern_id, '_edd_product_type', 'service' );
 			update_post_meta( $pattern_id, '_variable_pricing', true );

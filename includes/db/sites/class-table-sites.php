@@ -213,7 +213,7 @@ function add_sample_data() {
 	$download = edd_get_download( 57 );
 	echo '<pre>';
 
-	print_r( get_post_meta( 57 ) );
+	print_r( get_post_meta( 65, 'edd_variable_prices' ) );
 
 	exit;
 	$sample_data = array(

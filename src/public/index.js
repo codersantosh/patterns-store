@@ -180,6 +180,7 @@ AtrcApis.register({
 	},
 	queryArgs: {
 		'product-type': 'pattern-kits',
+		page: 1,
 	},
 	filterQueryArgs: ({ data, api, hiddenQueryArgsData }) => {
 		if (
