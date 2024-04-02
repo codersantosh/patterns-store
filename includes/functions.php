@@ -26,6 +26,7 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 				'excluded'  => array(), /*  Exclude from rest api */
 				'eddSlug'   => defined( 'EDD_SLUG' ) ? EDD_SLUG : 'downloads',
 				'offDirect' => false, /* Disable direct checkput */
+				'offEddApi' => true, /* Disable edd api bu default */
 			),
 			'pricing'  => array(
 				'template'       => 0,

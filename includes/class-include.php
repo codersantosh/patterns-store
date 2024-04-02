@@ -320,7 +320,7 @@ class Patterns_Store_Include {
 		 */
 		register_rest_field(
 			$this->post_type,
-			'author_meta',
+			'author_data',
 			array(
 				'get_callback' => function ( $post ) {
 					return array(
@@ -657,10 +657,8 @@ class Patterns_Store_Include {
 	 */
 	public function filter_response_fields( $response, $post, $request ) {
 
-		$do_filter = false;
-		if ( $request->get_param( 'product-type' ) && in_array( $request->get_param( 'product-type' ), array( 'patterns', 'pattern-kits' ), true ) ) {
-			$do_filter = true;
-		}
+		$do_filter = ! current_user_can( 'edit_post', $post->ID );
+
 		$do_filter = apply_filters(
 			'patterns_store_remove_unnecessary_response_fields',
 			$do_filter,
@@ -688,6 +686,7 @@ class Patterns_Store_Include {
 		$response->data['access'] = $access;
 
 		if ( ! $access['has_access'] ) {
+			$response->data['content']         = '';
 			$response->data['pattern_content'] = '';
 		}
 
@@ -777,6 +776,24 @@ class Patterns_Store_Include {
 		return $response;
 	}
 
+
+	/**
+	 * Filter the response data.
+	 * Dont return product info for other use except editor and admin.
+	 *
+	 * @param array $products The product.
+	 * @return array if user is editor or admin return product or empty.
+	 */
+	public function filter_edd_api_products( $products ) {
+		$setting_data = patterns_store_include()->get_settings();
+		$product_data = $setting_data['products'];
+		$off_edd_api  = rest_sanitize_boolean( $product_data['offEddApi'] );
+		if ( $off_edd_api ) {
+			return array();
+		}
+
+		return $products;
+	}
 
 	/**
 	 * Callback function for shortcode "patterns-store-patterns"

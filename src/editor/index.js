@@ -14,12 +14,20 @@ import classNames from 'classnames';
 
 /*Atrc*/
 import { AtrcApis } from 'atrc/packages/data';
-import { AtrcControlText, AtrcControlTextarea, AtrcPanelRow } from 'atrc/build';
+import {
+	AtrcButton,
+	AtrcButtonGroup,
+	AtrcControlText,
+	AtrcControlTextarea,
+	AtrcNotice,
+	AtrcPanelRow,
+} from 'atrc';
 
 /* Local */
 const PluginDocumentSettingPanelDemo = () => {
 	const [metaData, setMetaData] = useState();
 	const [timeoutId, setTimeoutId] = useState(null);
+	const [notice, setNotice] = useState();
 
 	const postId = useSelect((select) =>
 		select('core/editor').getCurrentPostId()
@@ -48,10 +56,33 @@ const PluginDocumentSettingPanelDemo = () => {
 			rowId: postId,
 			data: dataWithoutId,
 		});
-		if (!response.id) {
-			console.error(
-				__('Error saving metadata:', 'patterns-store') + response.error
+		if (response.code) {
+			setNotice(
+				__('Error saving metadata:', 'patterns-store') + response.message
 			);
+		} else {
+			setNotice(__('Saved metadata', 'patterns-store'));
+		}
+	};
+
+	const addVariablePricing = async (itemType) => {
+		const response = await AtrcApis.doApi({
+			key: 'patternMeta',
+			type: 'updateItem',
+			rowId: postId,
+			data: {
+				'product-type': itemType,
+				'is-pricing-data': true,
+				pattern_id: postId,
+			},
+		});
+
+		if (response.code) {
+			setNotice(
+				__('Error saving pricing:', 'patterns-store') + response.message
+			);
+		} else {
+			setNotice(__('Saved pricing, Refresh for changes.', 'patterns-store'));
 		}
 	};
 
@@ -74,7 +105,7 @@ const PluginDocumentSettingPanelDemo = () => {
 		debouncedSave(newMetaData);
 	};
 
-	if (!metaData || !metaData.id) {
+	if (!postId || !metaData || !metaData.id) {
 		return null;
 	}
 
@@ -82,6 +113,27 @@ const PluginDocumentSettingPanelDemo = () => {
 		<PluginDocumentSettingPanel
 			name='patterns-store-pattern-meta'
 			title={__('Patterns metadata', 'patterns-store')}>
+			{notice ? (
+				<AtrcNotice
+					onRemove={() => setNotice('')}
+					onAutoRemove={() => setNotice('')}>
+					{notice}
+				</AtrcNotice>
+			) : null}
+			<AtrcButtonGroup>
+				<AtrcButton
+					onClick={() => {
+						addVariablePricing('pattern');
+					}}>
+					{__('Insert pattern default variable pricing', 'patterns-store')}
+				</AtrcButton>
+				<AtrcButton
+					onClick={() => {
+						addVariablePricing('pattern-kits');
+					}}>
+					{__('Insert pattern kits default variable pricing', 'patterns-store')}
+				</AtrcButton>
+			</AtrcButtonGroup>
 			<AtrcPanelRow className={classNames('at-m')}>
 				<AtrcControlTextarea
 					label={__('Block types', 'patterns-store')}

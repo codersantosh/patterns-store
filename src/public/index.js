@@ -13,10 +13,10 @@ import Patterns from './pages/patterns';
 
 /* Local */
 /* Store Setup */
-
+console.log(pwpPatternsData);
 /* Base url */
 AtrcApis.baseUrl({
-	key: 'atrc-prefix-atrc-global',
+	key: 'atrc-global-api-base-url',
 	// eslint-disable-next-line no-undef
 	url: pwpPatternsData.rest_url,
 });

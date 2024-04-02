@@ -201,6 +201,10 @@ class Patterns_Store {
 		$this->loader->add_filter( 'rest_' . $plugin_include->post_type . '_collection_params', $plugin_include, 'filter_patterns_collection_params' );
 		$this->loader->add_filter( 'rest_' . $plugin_include->post_type . '_query', $plugin_include, 'filter_patterns_query_args', 10, 2 );
 		$this->loader->add_action( "rest_prepare_{$plugin_include->post_type}", $plugin_include, 'filter_response_fields', 10, 3 );
+
+		/* Dont expose EDD products via api */
+		$this->loader->add_filter( 'edd_api_products', $plugin_include, 'filter_edd_api_products' );
+		$this->loader->add_filter( 'edd_api_public_query_modes', $plugin_include, 'filter_edd_api_products' );
 	}
 
 	/**

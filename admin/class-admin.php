@@ -188,6 +188,9 @@ class Patterns_Store_Admin {
 						'offDirect' => array(
 							'type' => 'boolean',
 						),
+						'offEddApi' => array(
+							'type' => 'boolean',
+						),
 					),
 				),
 				/* Pricing */

@@ -210,6 +210,12 @@ if ( ! function_exists( 'patterns_store_table_sites' ) ) {
 
 /* Table sites */
 function add_sample_data() {
+	$download = edd_get_download( 57 );
+	echo '<pre>';
+
+	print_r( get_post_meta( 57 ) );
+
+	exit;
 	$sample_data = array(
 		array(
 			'title'          => 'Post 1',

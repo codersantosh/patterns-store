@@ -73,16 +73,16 @@ function Pattern({
 				</AtrcText>
 			)}
 			{showSubTitle && <SubTitle pattern={pattern} />}
-			{showAuthor && pattern.author_meta ? (
+			{showAuthor && pattern.author_data ? (
 				<AtrcLink
-					href={pattern.author_meta.url}
+					href={pattern.author_data.url}
 					className='patterns-store-author-avatar'
 					target={target}>
 					<AtrcImg
-						alt={pattern.author_meta.name}
-						src={pattern.author_meta.avatar}
+						alt={pattern.author_data.name}
+						src={pattern.author_data.avatar}
 					/>
-					{pattern.author_meta.name}
+					{pattern.author_data.name}
 				</AtrcLink>
 			) : null}
 

@@ -85,14 +85,17 @@ if ( ! class_exists( 'Patterns_Store_Api' ) ) {
 		 */
 		protected function get_user_data( $user_id ) {
 			if ( $user_id ) {
-				$user_info = get_userdata( $user_id )->data;
-				if ( $user_info ) {
-					return array(
-						'id'   => absint( $user_info->ID ),
-						'name' => esc_html( $user_info->display_name ),
-						'slug' => esc_html( $user_info->user_login ),
-						'img'  => esc_url( get_avatar_url( $user_info->ID, array( 'size' => 32 ) ) ),
-					);
+				$user_data = get_userdata( $user_id );
+				if ( $user_data ) {
+					$user_info = $user_data->data;
+					if ( $user_info ) {
+						return array(
+							'id'   => absint( $user_info->ID ),
+							'name' => esc_html( $user_info->display_name ),
+							'slug' => esc_html( $user_info->user_login ),
+							'img'  => esc_url( get_avatar_url( $user_info->ID, array( 'size' => 32 ) ) ),
+						);
+					}
 				}
 			}
 
