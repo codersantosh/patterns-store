@@ -15,7 +15,7 @@ function Canvas({ url }) {
 
 	return (
 		<AtrcIframe
-			className='pwp-iframe'
+			className='patterns-store-iframe'
 			title={__('Pattern Preview', 'patterns-store')}
 			tabIndex='-1'
 			style={style}

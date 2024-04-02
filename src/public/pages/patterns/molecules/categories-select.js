@@ -53,7 +53,7 @@ const SelectCategories = (props) => {
 	return (
 		<AtrcWrap tag='nav'>
 			<AtrcText tag='h2'>{label}</AtrcText>
-			<AtrcList className='pwp-cat'>
+			<AtrcList className='patterns-store-cat'>
 				{options.map((i) => (
 					<AtrcLi key={i.value}>
 						<AtrcControlToggle

@@ -15,7 +15,7 @@ const Pricing = ({ id }) => {
 	return (
 		<>
 			<AtrcButton
-				className='pwp-pricing'
+				className='patterns-store-pricing'
 				onClick={() => setShowModal(true)}>
 				{__('Pricing', 'patterns-store')}
 			</AtrcButton>

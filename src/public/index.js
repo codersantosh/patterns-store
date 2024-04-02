@@ -69,14 +69,20 @@ AtrcApis.register({
 AtrcRegisterStore('patterns-store');
 
 // Load the grid into the awaiting preview container.
-const gridContainer = document.getElementById('pwp-patterns-container');
-if (gridContainer) {
-	render(<Patterns />, gridContainer);
-}
+document.addEventListener('DOMContentLoaded', () => {
+	const gridContainer = document.getElementById(
+		'patterns-store-patterns-container'
+	);
+	if (gridContainer) {
+		render(<Patterns />, gridContainer);
+	}
 
-// Load the preview into any awaiting preview container.
-const patternPreview = document.getElementById('pwp-pattern-container');
+	// Load the preview into any awaiting preview container.
+	const patternPreview = document.getElementById(
+		'patterns-store-pattern-container'
+	);
 
-if (patternPreview) {
-	render(<Pattern patterns={[]} />, patternPreview);
-}
+	if (patternPreview) {
+		render(<Pattern patterns={[]} />, patternPreview);
+	}
+});

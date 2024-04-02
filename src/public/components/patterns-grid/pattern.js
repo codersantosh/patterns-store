@@ -76,7 +76,7 @@ function Pattern({
 			{showAuthor && pattern.author_meta ? (
 				<AtrcLink
 					href={pattern.author_meta.url}
-					className='pwp-author-avatar'
+					className='patterns-store-author-avatar'
 					target={target}>
 					<AtrcImg
 						alt={pattern.author_meta.name}
@@ -89,7 +89,7 @@ function Pattern({
 			<AtrcHr />
 			{onPreviewPatternChange ? (
 				<AtrcButton
-					className='pwp-preview'
+					className='patterns-store-preview'
 					onClick={() => onPreviewPatternChange(pattern)}>
 					{__('Preview', 'patterns-store')}
 				</AtrcButton>

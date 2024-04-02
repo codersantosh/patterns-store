@@ -57,7 +57,7 @@ const ModalGuideCopy = ({ setGuideType }) => {
 									'patterns-store'
 								),
 								{
-									kbd: <kbd className='pwp-guide-shortcut' />,
+									kbd: <kbd className='patterns-store-guide-shortcut' />,
 								}
 							)}
 						</AtrcText>

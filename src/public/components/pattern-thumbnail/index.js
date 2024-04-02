@@ -27,12 +27,14 @@ function PatternThumbnail(props) {
 	};
 
 	return (
-		<AtrcWrap className='pwp-frame'>
+		<AtrcWrap className='patterns-store-frame'>
 			{showPrice && (
 				<AtrcText
 					className={classNames(
-						'pwp-pricing',
-						pattern && pattern.price ? 'pwp-pro' : 'pwp-free'
+						'patterns-store-pricing',
+						pattern && pattern.price
+							? 'patterns-store-pro'
+							: 'patterns-store-free'
 					)}
 					tag='span'>
 					{pattern && pattern.price

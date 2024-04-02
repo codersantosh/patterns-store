@@ -113,9 +113,9 @@ class Patterns_Store_Public {
 		// Check if it's a single post of the desired post type.
 		if ( is_single() && get_post_type() === patterns_store_include()->post_type ) {
 			if ( isset( $_GET['view'] ) ) {
-				if ( 'pwp-pattern-only' === $_GET['view'] ) {
+				if ( 'patterns-store-pattern-only' === $_GET['view'] ) {
 					$template = PATTERNS_STORE_PATH . 'public/templates/pattern-only-preview.php';
-				} elseif ( 'pwp-header-pattern-footer' === $_GET['view'] ) {
+				} elseif ( 'patterns-store-header-pattern-footer' === $_GET['view'] ) {
 					$template = PATTERNS_STORE_PATH . 'public/templates/header-pattern-footer-preview.php';
 				}
 			}
