@@ -21,6 +21,7 @@ import {
 	AtrcControlTextarea,
 	AtrcNotice,
 	AtrcPanelRow,
+	AtrcText,
 } from 'atrc';
 
 /* Local */
@@ -111,6 +112,7 @@ const PluginDocumentSettingPanelDemo = () => {
 
 	return (
 		<PluginDocumentSettingPanel
+			className={classNames('ps-edit-pnl')}
 			name='patterns-store-pattern-meta'
 			title={__('Patterns metadata', 'patterns-store')}>
 			{notice ? (
@@ -120,22 +122,33 @@ const PluginDocumentSettingPanelDemo = () => {
 					{notice}
 				</AtrcNotice>
 			) : null}
-			<AtrcButtonGroup>
-				<AtrcButton
-					onClick={() => {
-						addVariablePricing('pattern');
-					}}>
-					{__('Insert pattern default variable pricing', 'patterns-store')}
-				</AtrcButton>
-				<AtrcButton
-					onClick={() => {
-						addVariablePricing('pattern-kits');
-					}}>
-					{__('Insert pattern kits default variable pricing', 'patterns-store')}
-				</AtrcButton>
-			</AtrcButtonGroup>
+			<AtrcPanelRow
+				className={classNames('at-m', 'at-flx-col', 'at-al-itm-st')}>
+				<AtrcText>{__('Insert default data', 'patterns-store')}</AtrcText>
+				<AtrcButtonGroup>
+					<AtrcButton
+						onClick={() => {
+							addVariablePricing('pattern');
+						}}>
+						{__('Section', 'patterns-store')}
+					</AtrcButton>
+					<AtrcButton
+						onClick={() => {
+							addVariablePricing('pattern');
+						}}>
+						{__('Pattern', 'patterns-store')}
+					</AtrcButton>
+					<AtrcButton
+						onClick={() => {
+							addVariablePricing('pattern-kits');
+						}}>
+						{__('Pattern kits', 'patterns-store')}
+					</AtrcButton>
+				</AtrcButtonGroup>
+			</AtrcPanelRow>
 			<AtrcPanelRow className={classNames('at-m')}>
 				<AtrcControlTextarea
+					allowReset={false}
 					label={__('Block types', 'patterns-store')}
 					value={metaData.block_types}
 					onChange={(newVal) => handleInputChange(newVal, 'block_types')}
@@ -143,6 +156,7 @@ const PluginDocumentSettingPanelDemo = () => {
 			</AtrcPanelRow>
 			<AtrcPanelRow className={classNames('at-m')}>
 				<AtrcControlTextarea
+					allowReset={false}
 					label={__('Contains block types', 'patterns-store')}
 					value={metaData.contains_block_types}
 					readOnly
@@ -150,6 +164,7 @@ const PluginDocumentSettingPanelDemo = () => {
 			</AtrcPanelRow>
 			<AtrcPanelRow className={classNames('at-m')}>
 				<AtrcControlTextarea
+					allowReset={false}
 					label={__('Footnotes', 'patterns-store')}
 					value={metaData.footnotes}
 					onChange={(newVal) => handleInputChange(newVal, 'footnotes')}
@@ -157,6 +172,7 @@ const PluginDocumentSettingPanelDemo = () => {
 			</AtrcPanelRow>
 			<AtrcPanelRow className={classNames('at-m')}>
 				<AtrcControlText
+					allowReset={false}
 					label={__('Viewport width', 'patterns-store')}
 					value={metaData.viewport_width}
 					onChange={(newVal) => handleInputChange(newVal, 'viewport_width')}
@@ -164,6 +180,7 @@ const PluginDocumentSettingPanelDemo = () => {
 			</AtrcPanelRow>
 			<AtrcPanelRow className={classNames('at-m')}>
 				<AtrcControlText
+					allowReset={false}
 					label={__('WP locale', 'patterns-store')}
 					value={metaData.wp_locale}
 					onChange={(newVal) => handleInputChange(newVal, 'wp_locale')}
@@ -171,6 +188,7 @@ const PluginDocumentSettingPanelDemo = () => {
 			</AtrcPanelRow>
 			<AtrcPanelRow className={classNames('at-m')}>
 				<AtrcControlText
+					allowReset={false}
 					label={__('WP version', 'patterns-store')}
 					value={metaData.wp_version}
 					onChange={(newVal) => handleInputChange(newVal, 'wp_version')}

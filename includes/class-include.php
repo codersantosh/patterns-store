@@ -801,7 +801,7 @@ class Patterns_Store_Include {
 	 * @return string             HTML container
 	 */
 	public function add_patterns_html() {
-		return "<div id='patterns-store-patterns-container' class='patterns-store-patterns-container'></div>";
+		return "<div id='patterns-store-patterns-container' class='patterns-store-patterns-container ps-cont alignfull'></div>";
 	}
 
 	/**

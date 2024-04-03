@@ -39,6 +39,7 @@ const MainContent = ({ updateItemData, formInput }) => {
 		<AtrcWireFrameContentSidebar
 			wrapProps={{
 				tag: 'section',
+				className: 'at-p',
 			}}
 			renderContent={
 				<>

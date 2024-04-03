@@ -1,6 +1,43 @@
+@import '../prefix-vars';
 @import '../../node_modules/atrc/build/index.css';
 
 /* for the message: pattern copied */
 .components-modal__screen-overlay {
-    z-index: 9999;
+	z-index: 9999;
+}
+
+#{$prjPrefix} {
+	&-cont {
+		#{$varPrefix}-fnt-fam: var(--wp--preset--font-family--inter);
+
+		.at-txt:not(.at-txt-p) {
+			#{$varPrefix}-fnt-fam: var(--wp--preset--font-family--mukta);
+		}
+	}
+	&-ls {
+		&-itm {
+			&-ttl {
+				#{$varPrefix}-fnt-sz: 18px;
+				&-lnk {
+					#{$varPrefix}-fnt-sz: inherit;
+				}
+			}
+			#{$prjPrefix} {
+				&-auth {
+					&-avatar {
+						&-img {
+							#{$varPrefix}-w: 30px;
+							#{$varPrefix}-h: 30px;
+							#{$varPrefix}-bdr-rad: 100px;
+						}
+					}
+				}
+			}
+			#{$appPrefix} {
+				&-cont {
+					#{$varPrefix}-p: 15px;
+				}
+			}
+		}
+	}
 }

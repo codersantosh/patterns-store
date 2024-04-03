@@ -2,6 +2,9 @@
 import { __, sprintf } from '@wordpress/i18n';
 import { decodeEntities } from '@wordpress/html-entities';
 
+/* Library */
+import classNames from 'classnames';
+
 /* Atrc */
 import {
 	AtrcText,
@@ -10,16 +13,20 @@ import {
 	AtrcButton,
 	AtrcWrap,
 	AtrcImg,
-} from 'atrc';
+	AtrcContent,
+} from 'atrc/packages';
 
 /* Inbuilt */
 import PatternThumbnail from '../pattern-thumbnail';
 import Pricing from '../pricing';
+import { AtrcButtonGroup } from 'atrc/build';
 
 const SubTitle = ({ pattern }) => {
 	if ('pattern-kit' === pattern['product-type']) {
 		return (
-			<AtrcText tag='span'>
+			<AtrcText
+				tag='span'
+				className={classNames('ps-ls-itm-ttl-sub')}>
 				{sprintf(
 					__('%d patterns', 'patterns-store'),
 					(pattern.patterns && pattern.patterns.length) || 0
@@ -28,12 +35,15 @@ const SubTitle = ({ pattern }) => {
 		);
 	}
 	return (
-		<AtrcText tag='span'>
-			{sprintf(
-				__('in %s', 'patterns-store'),
-				pattern['pattern-kit'] && pattern['pattern-kit'].title.rendered
-			)}
-		</AtrcText>
+		<AtrcWrap
+			tag='span'
+			className={classNames('ps-ls-itm-ttl-sub')}>
+			{__('in', 'patterns-store')}
+
+			<AtrcLink>
+				{pattern['pattern-kit'] && pattern['pattern-kit'].title.rendered}
+			</AtrcLink>
+		</AtrcWrap>
 	);
 };
 
@@ -54,48 +64,74 @@ function Pattern({
 }) {
 	return (
 		<AtrcWrap className={className}>
-			<PatternThumbnail
-				pattern={pattern}
-				showPrice={showPrice}
-				showThumbnail={showThumbnail}
-				showCopyOrMessage={showCopyOrMessage}
-				showGuide={showGuide}
-				target={target}
-			/>
+			<AtrcWrap className={classNames('ps-ls-itm', 'at-bg-cl', 'at-bg-white')}>
+				<PatternThumbnail
+					pattern={pattern}
+					showPrice={showPrice}
+					showThumbnail={showThumbnail}
+					showCopyOrMessage={showCopyOrMessage}
+					showGuide={showGuide}
+					target={target}
+				/>
+				<AtrcContent className={classNames('at-p')}>
+					{showTitle && (
+						<AtrcText
+							tag='h4'
+							className={classNames('ps-ls-itm-ttl')}>
+							<AtrcLink
+								className={classNames('ps-ls-itm-ttl-lnk')}
+								href={pattern.link}
+								target={target}>
+								{decodeEntities(pattern.title.rendered)}
+							</AtrcLink>
+						</AtrcText>
+					)}
+					{showSubTitle && <SubTitle pattern={pattern} />}
+					<AtrcHr />
+					<AtrcWrap className={classNames('at-flx')}>
+						{showAuthor && pattern.author_data ? (
+							<AtrcLink
+								href={pattern.author_data.url}
+								className={classNames(
+									'ps-auth-avatar',
+									'at-flx-srnk-1',
+									'at-flx',
+									'at-gap',
+									'at-al-itm-ctr'
+								)}
+								target={target}>
+								<AtrcImg
+									className={classNames(
+										'ps-auth-avatar-img',
+										'at-flx-srnk-1',
+										'at-flx',
+										'at-gap',
+										'at-w',
+										'at-h',
+										'at-bdr-rad'
+									)}
+									alt={pattern.author_data.name}
+									src={pattern.author_data.avatar}
+								/>
+								{pattern.author_data.name}
+							</AtrcLink>
+						) : null}
 
-			{showTitle && (
-				<AtrcText tag='h2'>
-					<AtrcLink
-						href={pattern.link}
-						target={target}>
-						{decodeEntities(pattern.title.rendered)}
-					</AtrcLink>
-				</AtrcText>
-			)}
-			{showSubTitle && <SubTitle pattern={pattern} />}
-			{showAuthor && pattern.author_data ? (
-				<AtrcLink
-					href={pattern.author_data.url}
-					className='patterns-store-author-avatar'
-					target={target}>
-					<AtrcImg
-						alt={pattern.author_data.name}
-						src={pattern.author_data.avatar}
-					/>
-					{pattern.author_data.name}
-				</AtrcLink>
-			) : null}
+						<AtrcButtonGroup
+							className={classNames('at-flx-grw-1', 'at-jfy-cont-end')}>
+							{onPreviewPatternChange ? (
+								<AtrcButton
+									variant='outline-light'
+									onClick={() => onPreviewPatternChange(pattern)}>
+									{__('Preview', 'patterns-store')}
+								</AtrcButton>
+							) : null}
 
-			<AtrcHr />
-			{onPreviewPatternChange ? (
-				<AtrcButton
-					className='patterns-store-preview'
-					onClick={() => onPreviewPatternChange(pattern)}>
-					{__('Preview', 'patterns-store')}
-				</AtrcButton>
-			) : null}
-
-			{showPurchase && <Pricing id={pattern.id} />}
+							{showPurchase && <Pricing id={pattern.id} />}
+						</AtrcButtonGroup>
+					</AtrcWrap>
+				</AtrcContent>
+			</AtrcWrap>
 		</AtrcWrap>
 	);
 }

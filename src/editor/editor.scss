@@ -2,3 +2,20 @@
 @import '../mixins';
 @import '../../node_modules/atrc/build/index.css';
 @import '../../node_modules/atrc/build/wp-admin.css';
+
+#{$prjPrefix} {
+	&-edit-pnl {
+		#{$appPrefix} {
+			&-txt-p {
+				#{$varPrefix}-cl: var(#{$varPrefix}-base-color);
+				#{$varPrefix}-fnt-sz: 13px;
+			}
+			&-wrp-lib {
+				.components-base-control__label {
+					#{$varPrefix}-fnt-wt: 400;
+					#{$varPrefix}-fnt-sz: 12px;
+				}
+			}
+		}
+	}
+}

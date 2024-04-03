@@ -101,7 +101,7 @@ const InitPricing = () => {
 		<AtrcWireFrameSidebarContent
 			wrapProps={{
 				tag: 'div',
-				className: 'at-ctnr-fld',
+				className: 'at-ctnr-fld at-p',
 			}}
 			rowProps={{}}
 			renderSidebar={

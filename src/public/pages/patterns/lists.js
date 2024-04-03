@@ -65,114 +65,117 @@ const Lists = (props) => {
 	}, [categories]);
 
 	return (
-		<AtrcWrap className={classNames('at-ctnr')}>
-			<AtrcWireFrameSidebarContent
-				wrapProps={{
-					className: classNames(AtrcPrefix('bg-white'), 'at-bg-cl'),
-				}}
-				renderContent={
-					<AtrcWireFrameHeaderContentFooter
-						renderHeader={
-							<AtrcWrap>
-								<AtrcWrap className='at-col-3'>
-									<AtrcButtonGroup>
-										<AtrcButton
-											onClick={() =>
-												setQueryArgs({
-													'product-type': 'pattern-kits',
-												})
-											}>
-											{__('Pattern Kits', 'patterns-store')}
-										</AtrcButton>
-										<AtrcButton
-											onClick={() =>
-												setQueryArgs({
-													'product-type': 'patterns',
-												})
-											}>
-											{__('Patterns', 'patterns-store')}
-										</AtrcButton>
-									</AtrcButtonGroup>
-								</AtrcWrap>
-								<AtrcWrap className='at-col-3'>
-									<PatternSearch
-										label={__('Search patterns', 'patterns-store')}
-										param='search'
-										setQueryArgs={setQueryArgs}
-										value={queryArgs && queryArgs.search}
-									/>
-								</AtrcWrap>
-								<AtrcWrap className='at-col-3'>
-									<PatternSelectControl
-										label={__('Filter by', 'patterns-store')}
-										param='type'
-										defaultValue=''
-										options={[
-											{
-												label: __('All', 'patterns-store'),
-												value: '',
-											},
-											{
-												label: __('Pro', 'patterns-store'),
-												value: 'pro',
-											},
-											{
-												label: __('Free', 'patterns-store'),
-												value: 'free',
-											},
-										]}
-										setQueryArgs={setQueryArgs}
-										value={queryArgs && queryArgs.type}
-									/>
-								</AtrcWrap>
+		<AtrcWireFrameSidebarContent
+			wrapProps={{
+				tag: 'div',
+				className: 'at-ctnr',
+			}}
+			renderContent={
+				<AtrcWireFrameHeaderContentFooter
+					renderHeader={
+						<AtrcWrap className={classNames('at-row')}>
+							<AtrcWrap className='at-col-3'>
+								<AtrcButtonGroup>
+									<AtrcButton
+										variant='light'
+										isActive={'patterns' !== queryArgs['product-type']}
+										onClick={() =>
+											setQueryArgs({
+												'product-type': 'pattern-kits',
+											})
+										}>
+										{__('Pattern Kits', 'patterns-store')}
+									</AtrcButton>
+									<AtrcButton
+										variant='light'
+										isActive={'patterns' === queryArgs['product-type']}
+										onClick={() =>
+											setQueryArgs({
+												'product-type': 'patterns',
+											})
+										}>
+										{__('Patterns', 'patterns-store')}
+									</AtrcButton>
+								</AtrcButtonGroup>
 							</AtrcWrap>
-						}
-						renderContent={<PatternsGridWithPreview patterns={patterns} />}
-						renderFooter={
-							<AtrcFooter
-								className={classNames(
-									AtrcPrefix('footer-tbl'),
-									'at-flx',
-									'at-p',
-									'at-jfy-cont-end'
-								)}>
-								{/* pagination */}
-								<Pagination
-									totalPages={parseInt(totalPages)}
-									currentPage={parseInt(queryArgs.page) || 1}
-									onNavigation={onNavigation}
+							<AtrcWrap className='at-col-3'>
+								<PatternSearch
+									label={__('Search patterns', 'patterns-store')}
+									param='search'
 									setQueryArgs={setQueryArgs}
-									param='page'
+									value={queryArgs && queryArgs.search}
 								/>
-							</AtrcFooter>
-						}
-						allowHeaderRow={false}
-						allowHeaderCol={false}
-						allowContentRow={false}
-						allowContentCol={false}
-						allowFooterRow={false}
-						allowFooterCol={false}
-					/>
-				}
-				renderSidebar={
-					<CategoriesSelectList
-						options={catOpts}
-						setQueryArgs={setQueryArgs}
-						value={queryArgs && queryArgs.categories}
-						param='categories'
-					/>
-				}
-				rowProps={{
-					className: classNames(AtrcPrefix('m-0'), 'at-m'),
-				}}
-				contentProps={{
-					contentCol: 'at-col-9',
-				}}
-				sidebarProps={{
-					sidebarCol: 'at-col-3',
-				}}
-			/>
-		</AtrcWrap>
+							</AtrcWrap>
+							<AtrcWrap className='at-col-3'>
+								<PatternSelectControl
+									label={__('Filter by', 'patterns-store')}
+									param='type'
+									defaultValue=''
+									options={[
+										{
+											label: __('All', 'patterns-store'),
+											value: '',
+										},
+										{
+											label: __('Pro', 'patterns-store'),
+											value: 'pro',
+										},
+										{
+											label: __('Free', 'patterns-store'),
+											value: 'free',
+										},
+									]}
+									setQueryArgs={setQueryArgs}
+									value={queryArgs && queryArgs.type}
+								/>
+							</AtrcWrap>
+						</AtrcWrap>
+					}
+					renderContent={<PatternsGridWithPreview patterns={patterns} />}
+					renderFooter={
+						<AtrcFooter
+							className={classNames(
+								AtrcPrefix('footer-tbl'),
+								'at-flx',
+								'at-p',
+								'at-jfy-cont-end'
+							)}>
+							{/* pagination */}
+							<Pagination
+								totalPages={parseInt(totalPages)}
+								currentPage={parseInt(queryArgs.page) || 1}
+								onNavigation={onNavigation}
+								setQueryArgs={setQueryArgs}
+								param='page'
+							/>
+						</AtrcFooter>
+					}
+					allowHeaderRow={false}
+					allowHeaderCol={false}
+					allowContentRow={false}
+					allowContentCol={false}
+					allowFooterRow={false}
+					allowFooterCol={false}
+				/>
+			}
+			renderSidebar={
+				<CategoriesSelectList
+					options={catOpts}
+					setQueryArgs={setQueryArgs}
+					value={queryArgs && queryArgs.categories}
+					param='categories'
+				/>
+			}
+			rowProps={{
+				className: classNames(AtrcPrefix('m-0'), 'at-m'),
+			}}
+			contentProps={{
+				contentCol: 'at-col-9',
+			}}
+			sidebarProps={{
+				sidebarCol: 'at-col-3',
+			}}
+		/>
 	);
 };
 

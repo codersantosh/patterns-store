@@ -1,6 +1,7 @@
 /* WordPress */
 import { __ } from '@wordpress/i18n';
 import { useContext } from '@wordpress/element';
+/*Library*/
 
 /*Atrc*/
 import {
@@ -67,6 +68,7 @@ const Settings = () => {
 			wrapProps={{
 				allowContainer: true,
 				type: 'fluid',
+				className: 'at-p',
 			}}
 			rowProps={{}}
 			renderSidebar={

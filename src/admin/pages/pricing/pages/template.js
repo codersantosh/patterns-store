@@ -641,6 +641,7 @@ const Settings = () => {
 						allowContainer: true,
 						type: 'fluid',
 						tag: 'section',
+						className: 'at-p',
 					}}
 					renderContent={<MainContent />}
 					renderSidebar={!gDocs1 ? <Documentation /> : null}
