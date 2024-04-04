@@ -26,7 +26,13 @@ const SubTitle = ({ pattern }) => {
 		return (
 			<AtrcText
 				tag='span'
-				className={classNames('ps-ls-itm-ttl-sub')}>
+				className={classNames(
+					'ps-ls-itm-ttl-sub',
+					'at-flx',
+					'at-gap',
+					'at-al-itm-ctr',
+					'at-txt'
+				)}>
 				{sprintf(
 					__('%d patterns', 'patterns-store'),
 					(pattern.patterns && pattern.patterns.length) || 0
@@ -37,7 +43,13 @@ const SubTitle = ({ pattern }) => {
 	return (
 		<AtrcWrap
 			tag='span'
-			className={classNames('ps-ls-itm-ttl-sub')}>
+			className={classNames(
+				'ps-ls-itm-ttl-sub',
+				'at-flx',
+				'at-gap',
+				'at-al-itm-ctr',
+				'at-txt'
+			)}>
 			{__('in', 'patterns-store')}
 
 			<AtrcLink>
@@ -64,7 +76,14 @@ function Pattern({
 }) {
 	return (
 		<AtrcWrap className={className}>
-			<AtrcWrap className={classNames('ps-ls-itm', 'at-bg-cl', 'at-bg-white')}>
+			<AtrcWrap
+				className={classNames(
+					'ps-ls-itm',
+					'at-bg-cl',
+					'at-bg-white',
+					'ps-card',
+					'at-bdr'
+				)}>
 				<PatternThumbnail
 					pattern={pattern}
 					showPrice={showPrice}
@@ -73,21 +92,41 @@ function Pattern({
 					showGuide={showGuide}
 					target={target}
 				/>
+
 				<AtrcContent className={classNames('at-p')}>
-					{showTitle && (
-						<AtrcText
-							tag='h4'
-							className={classNames('ps-ls-itm-ttl')}>
-							<AtrcLink
-								className={classNames('ps-ls-itm-ttl-lnk')}
-								href={pattern.link}
-								target={target}>
-								{decodeEntities(pattern.title.rendered)}
-							</AtrcLink>
-						</AtrcText>
-					)}
-					{showSubTitle && <SubTitle pattern={pattern} />}
+					<AtrcWrap className={classNames('at-flx', 'at-jfy-cont-btw')}>
+						<AtrcWrap className={classNames()}>
+							{showTitle && (
+								<AtrcText
+									tag='h4'
+									className={classNames('ps-ls-itm-ttl', 'at-m')}>
+									<AtrcLink
+										className={classNames('ps-ls-itm-ttl-lnk')}
+										href={pattern.link}
+										target={target}>
+										{decodeEntities(pattern.title.rendered)}
+									</AtrcLink>
+								</AtrcText>
+							)}
+							{showSubTitle && <SubTitle pattern={pattern} />}
+						</AtrcWrap>
+
+						{showPrice && (
+							<AtrcText
+								className={classNames(
+									'ps-ls-itm-pricing',
+									pattern && pattern.price ? 'ps-pro' : 'ps-free'
+								)}
+								tag='span'>
+								{pattern && pattern.price
+									? pattern.price
+									: __('Free', 'patterns-store')}
+							</AtrcText>
+						)}
+					</AtrcWrap>
+
 					<AtrcHr />
+
 					<AtrcWrap className={classNames('at-flx')}>
 						{showAuthor && pattern.author_data ? (
 							<AtrcLink

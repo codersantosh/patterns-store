@@ -8,14 +8,12 @@ import { AtrcIframe } from 'atrc';
 function Canvas({ url }) {
 	const style = {
 		width: '100%',
-		height: '50vh',
-		minHeight: '600px',
-		overflowY: 'auto',
+		height: '100%',
 	};
 
 	return (
 		<AtrcIframe
-			className='patterns-store-iframe'
+			className='ps-iframe'
 			title={__('Pattern Preview', 'patterns-store')}
 			tabIndex='-1'
 			style={style}

@@ -1,9 +1,7 @@
 /* WordPress */
 import { decodeEntities } from '@wordpress/html-entities';
-import { __ } from '@wordpress/i18n';
 
 /* Library */
-import classNames from 'classnames';
 
 /* Atrc */
 import { AtrcImg, AtrcLink, AtrcText, AtrcWrap } from 'atrc';
@@ -27,20 +25,7 @@ function PatternThumbnail(props) {
 	};
 
 	return (
-		<AtrcWrap className='ps-ls-itm-preview'>
-			{showPrice && (
-				<AtrcText
-					className={classNames(
-						'ps-ls-itm-pricing',
-						pattern && pattern.price ? 'ps-pro' : 'ps-free'
-					)}
-					tag='span'>
-					{pattern && pattern.price
-						? pattern.price
-						: __('Free', 'patterns-store')}
-				</AtrcText>
-			)}
-
+		<AtrcWrap className='ps-ls-itm-preview at-pos at-z-idx'>
 			{showThumbnail && (
 				<AtrcLink
 					href={pattern.link}

@@ -73,40 +73,31 @@ const Lists = (props) => {
 			renderContent={
 				<AtrcWireFrameHeaderContentFooter
 					renderHeader={
-						<AtrcWrap className={classNames('at-row')}>
-							<AtrcWrap className='at-col-3'>
-								<AtrcButtonGroup>
-									<AtrcButton
-										variant='light'
-										isActive={'patterns' !== queryArgs['product-type']}
-										onClick={() =>
-											setQueryArgs({
-												'product-type': 'pattern-kits',
-											})
-										}>
-										{__('Pattern Kits', 'patterns-store')}
-									</AtrcButton>
-									<AtrcButton
-										variant='light'
-										isActive={'patterns' === queryArgs['product-type']}
-										onClick={() =>
-											setQueryArgs({
-												'product-type': 'patterns',
-											})
-										}>
-										{__('Patterns', 'patterns-store')}
-									</AtrcButton>
-								</AtrcButtonGroup>
-							</AtrcWrap>
-							<AtrcWrap className='at-col-3'>
-								<PatternSearch
-									label={__('Search patterns', 'patterns-store')}
-									param='search'
-									setQueryArgs={setQueryArgs}
-									value={queryArgs && queryArgs.search}
-								/>
-							</AtrcWrap>
-							<AtrcWrap className='at-col-3'>
+						<AtrcWrap
+							className={classNames('at-flx', 'at-al-itm-ctr', 'at-gap')}>
+							<AtrcButtonGroup className={classNames('at-flx-grw-1')}>
+								<AtrcButton
+									variant='light'
+									isActive={'patterns' !== queryArgs['product-type']}
+									onClick={() =>
+										setQueryArgs({
+											'product-type': 'pattern-kits',
+										})
+									}>
+									{__('Pattern Kits', 'patterns-store')}
+								</AtrcButton>
+								<AtrcButton
+									variant='light'
+									isActive={'patterns' === queryArgs['product-type']}
+									onClick={() =>
+										setQueryArgs({
+											'product-type': 'patterns',
+										})
+									}>
+									{__('Patterns', 'patterns-store')}
+								</AtrcButton>
+							</AtrcButtonGroup>
+							<AtrcWrap>
 								<PatternSelectControl
 									label={__('Filter by', 'patterns-store')}
 									param='type'
@@ -129,6 +120,12 @@ const Lists = (props) => {
 									value={queryArgs && queryArgs.type}
 								/>
 							</AtrcWrap>
+							<PatternSearch
+								label={__('Search patterns', 'patterns-store')}
+								param='search'
+								setQueryArgs={setQueryArgs}
+								value={queryArgs && queryArgs.search}
+							/>
 						</AtrcWrap>
 					}
 					renderContent={<PatternsGridWithPreview patterns={patterns} />}
@@ -150,6 +147,9 @@ const Lists = (props) => {
 							/>
 						</AtrcFooter>
 					}
+					headerProps={{
+						className: 'ps-card ps-hdr-fl at-bg-white at-p at-bdr at-m',
+					}}
 					allowHeaderRow={false}
 					allowHeaderCol={false}
 					allowContentRow={false}

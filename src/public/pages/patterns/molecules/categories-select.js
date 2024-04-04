@@ -2,7 +2,14 @@
 import { __ } from '@wordpress/i18n';
 
 /* Atrc */
-import { AtrcLi, AtrcControlToggle, AtrcList, AtrcText, AtrcWrap } from 'atrc';
+import {
+	AtrcHr,
+	AtrcLi,
+	AtrcControlToggle,
+	AtrcList,
+	AtrcText,
+	AtrcWrap,
+} from 'atrc';
 
 /* Internal */
 const SelectCategories = (props) => {
@@ -51,9 +58,16 @@ const SelectCategories = (props) => {
 	};
 
 	return (
-		<AtrcWrap tag='nav'>
-			<AtrcText tag='h2'>{label}</AtrcText>
-			<AtrcList className='patterns-store-cat'>
+		<AtrcWrap
+			tag='div'
+			className='ps-card at-bg-cl at-bg-white at-p at-bdr at-m'>
+			<AtrcText
+				tag='h5'
+				className='at-m'>
+				{label}
+			</AtrcText>
+			<AtrcHr />
+			<AtrcList className='ps-cat at-flx at-flx-col at-gap at-m'>
 				{options.map((i) => (
 					<AtrcLi key={i.value}>
 						<AtrcControlToggle

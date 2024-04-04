@@ -21,6 +21,7 @@ const PatternSelectControl = ({
 
 	return (
 		<AtrcControlSelect
+			allowReset={false}
 			label={label}
 			hideLabelFromVision={hideLabel}
 			value={value}

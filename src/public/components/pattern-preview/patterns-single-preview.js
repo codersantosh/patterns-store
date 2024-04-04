@@ -116,6 +116,7 @@ const PatternSinglePreview = ({
 	};
 	return (
 		<AtrcModal
+			className='ps-preview__modal'
 			__experimentalHideHeader={true}
 			isFullScreen={true}
 			isDismissible={false}
@@ -124,20 +125,22 @@ const PatternSinglePreview = ({
 			style={style}>
 			<AtrcWrap
 				className={classNames(
-					'at-row',
-					hideControl ? 'patterns-store-hide-control' : '',
-					deviceControl ? 'patterns-store-device-' + deviceControl : ''
+					'ps-preview',
+					'at-flx',
+					'at-h',
+					hideControl ? 'ps-hide-ctrl' : '',
+					deviceControl ? 'ps-device-' + deviceControl : ''
 				)}>
-				<AtrcWrap className='at-col-3 patterns-store-preview__sidebar'>
-					<AtrcWrap className='patterns-store-preview__header'>
-						<div className='patterns-store-preview__actions'>
+				<AtrcWrap className='ps-preview__sidebar at-pos at-z-idx at-trs at-w at-h at-bg at-bdr'>
+					<AtrcWrap className='ps-preview__hdr'>
+						<div className='ps-preview__actions'>
 							<AtrcButton
-								className='patterns-store-preview__close'
+								className='ps-preview__close'
 								onClick={() => onPreviewPatternChange(null)}>
 								Close icon
 							</AtrcButton>
 							<AtrcButton
-								className='patterns-store-preview__prev'
+								className='ps-preview__prev'
 								disabled={!prevNextPattern.prev}
 								onClick={() => {
 									if (prevNextPattern.prev) {
@@ -147,7 +150,7 @@ const PatternSinglePreview = ({
 								Prev icon
 							</AtrcButton>
 							<AtrcButton
-								className='patterns-store-preview__next'
+								className='ps-preview__next'
 								disabled={!prevNextPattern.next}
 								onClick={() => {
 									if (prevNextPattern.next) {
@@ -159,7 +162,7 @@ const PatternSinglePreview = ({
 						</div>
 					</AtrcWrap>
 					{mainProduct ? (
-						<AtrcWrap className='patterns-store-preview__content'>
+						<AtrcWrap className='ps-preview__cont'>
 							<AtrcText tag='h4'>
 								{decodeEntities(mainProduct.title.rendered)}
 							</AtrcText>
@@ -185,12 +188,8 @@ const PatternSinglePreview = ({
 										pattern={post}
 										className={classNames(
 											'at-col-12',
-											post.id === currentPattern.id
-												? 'patterns-store-active'
-												: '',
-											deviceControl
-												? 'patterns-store-device-' + deviceControl
-												: ''
+											post.id === currentPattern.id ? 'ps-active' : '',
+											deviceControl ? 'ps-device-' + deviceControl : ''
 										)}
 										showPurchase={false}
 										showSubTitle={false}
@@ -203,23 +202,23 @@ const PatternSinglePreview = ({
 						</AtrcWrap>
 					) : null}
 
-					<AtrcWrap className='patterns-store-preview__footer'>
+					<AtrcWrap className='ps-preview__ftr'>
 						<AtrcButton
-							className='patterns-store-preview__collapse-btn'
+							className='ps-preview__collapse-btn'
 							onClick={() => setHideControl(!hideControl)}>
 							<AtrcText
 								tag='span'
-								className='patterns-store-preview__collapse-arrow'></AtrcText>
+								className='ps-preview__collapse-arrow'></AtrcText>
 							<AtrcText
 								tag='span'
-								className='patterns-store-preview__collapse-label'>
+								className='ps-preview__collapse-lbl'>
 								Hide Controls
 							</AtrcText>
 						</AtrcButton>
-						<AtrcWrap className='patterns-store-preview__devices-wrapper'>
-							<AtrcWrap className='patterns-store-preview__devices'>
+						<AtrcWrap className='ps-preview__devices-wrp'>
+							<AtrcWrap className='ps-preview__devices'>
 								<AtrcButton
-									className='patterns-store-preview__desktop active'
+									className='ps-preview__desktop active'
 									aria-pressed='true'
 									data-device='desktop'
 									onClick={() => setDeviceControl('')}>
@@ -230,7 +229,7 @@ const PatternSinglePreview = ({
 									</AtrcText>
 								</AtrcButton>
 								<AtrcButton
-									className='patterns-store-preview__tablet'
+									className='ps-preview__tablet'
 									aria-pressed='false'
 									data-device='tablet'
 									onClick={() => setDeviceControl('t')}>
@@ -241,7 +240,7 @@ const PatternSinglePreview = ({
 									</AtrcText>
 								</AtrcButton>
 								<AtrcButton
-									className='patterns-store-preview__mobile'
+									className='ps-preview__mobile'
 									aria-pressed='false'
 									data-device='mobile'
 									onClick={() => setDeviceControl('m')}>
@@ -255,10 +254,10 @@ const PatternSinglePreview = ({
 						</AtrcWrap>
 					</AtrcWrap>
 				</AtrcWrap>
-				<AtrcWrap className='at-col-9 patterns-store-preview__main'>
+				<AtrcWrap className='ps-preview__main at-w at-h at-pos at-z-idx'>
 					<Canvas
 						url={addQueryArgs(currentPattern.link, {
-							view: 'patterns-store-header-pattern-footer',
+							view: 'ps-hdr-pattern-ftr',
 						})}
 					/>
 				</AtrcWrap>

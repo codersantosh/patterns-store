@@ -1,4 +1,5 @@
 @import '../prefix-vars';
+@import '../_mixins';
 @import '../../node_modules/atrc/build/index.css';
 
 /* for the message: pattern copied */
@@ -6,12 +7,33 @@
 	z-index: 9999;
 }
 
+@include respond-above(md) {
+	:root {
+		--ps-sidebar-w: 270px;
+	}
+}
 #{$prjPrefix} {
 	&-cont {
 		#{$varPrefix}-fnt-fam: var(--wp--preset--font-family--inter);
-
+		.at-btn {
+			#{$varPrefix}-fnt-sz: 13px;
+		}
 		.at-txt:not(.at-txt-p) {
 			#{$varPrefix}-fnt-fam: var(--wp--preset--font-family--mukta);
+		}
+	}
+	&-card {
+		#{$varPrefix}-p: 15px;
+		#{$varPrefix}-bdr-w: 1px;
+		#{$varPrefix}-bdr-sty: solid;
+		#{$varPrefix}-bdr-cl: var(#{$varPrefix}-border-color);
+	}
+	&-cat {
+		#{$varPrefix}-m: 25px 0 0 0;
+	}
+	&-hdr {
+		&-fl {
+			#{$varPrefix}-m: 0 0 25px 0;
 		}
 	}
 	&-ls {
@@ -20,7 +42,38 @@
 				#{$varPrefix}-fnt-sz: 18px;
 				&-lnk {
 					#{$varPrefix}-fnt-sz: inherit;
+					#{$varPrefix}-cl: var(#{$varPrefix}-base-color);
 				}
+				&-sub {
+					#{$varPrefix}-gap: 5px;
+					#{$varPrefix}-fnt-sz: 13px;
+					#{$varPrefix}-fnt-w: 400;
+					#{$varPrefix}-ln-h: normal;
+
+					#{$appPrefix} {
+						&-txt {
+							#{$varPrefix}-fnt-sz: inherit;
+							#{$varPrefix}-fnt-w: inherit;
+							#{$varPrefix}-ln-h: inherit;
+							#{$varPrefix}-cl: var(#{$varPrefix}-primary);
+						}
+					}
+				}
+			}
+			&-pricing {
+				#{$varPrefix}-fnt-sz: 18px;
+				#{$varPrefix}-fnt-w: 600;
+				#{$varPrefix}-cl: var(#{$varPrefix}-base-color);
+			}
+			&-actions {
+				#{$varPrefix}-pos: absolute;
+				#{$varPrefix}-z-idx: 2;
+				#{$varPrefix}-t: 15px;
+				#{$varPrefix}-r: 15px;
+			}
+			&-preview {
+				#{$varPrefix}-pos: relative;
+				#{$varPrefix}-z-idx: 1;
 			}
 			#{$prjPrefix} {
 				&-auth {
@@ -36,6 +89,52 @@
 			#{$appPrefix} {
 				&-cont {
 					#{$varPrefix}-p: 15px;
+				}
+			}
+		}
+	}
+
+	&-preview {
+		#{$varPrefix}-h: 100vh;
+		&__modal {
+			.components-modal__content {
+				#{$varPrefix}-p: 0;
+				padding: var(#{$varPrefix}-p);
+			}
+		}
+		&__sidebar {
+			#{$varPrefix}-pos: fixed;
+			#{$varPrefix}-w: 100%;
+			#{$varPrefix}-h: 100%;
+			#{$varPrefix}-t: 0;
+			#{$varPrefix}-b: 0;
+			#{$varPrefix}-l: 0;
+			#{$varPrefix}-z-idx: 10;
+			#{$varPrefix}-bg-cl: var(#{$varPrefix}-light);
+			#{$varPrefix}-bdr-w: 0 1px 0 0;
+			#{$varPrefix}-bdr-sty: solid;
+			#{$varPrefix}-bdr-cl: var(#{$varPrefix}-border-color);
+			#{$varPrefix}-bdr-sty: all 0.2s;
+
+			@include respond-above(md) {
+				#{$varPrefix}-w: var(--ps-sidebar-w);
+			}
+		}
+		&__main {
+			#{$varPrefix}-w: 100%;
+			#{$varPrefix}-l: var(--ps-sidebar-w);
+			#{$varPrefix}-pos: absolute;
+			#{$varPrefix}-z-idx: 99;
+			#{$varPrefix}-h: 100%;
+		}
+	}
+}
+body {
+	&.admin-bar {
+		#{$prjPrefix} {
+			&-preview {
+				&__sidebar {
+					#{$varPrefix}-t: var(--wp-admin--admin-bar--height);
 				}
 			}
 		}
