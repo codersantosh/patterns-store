@@ -94,8 +94,9 @@ function Pattern({
 				/>
 
 				<AtrcContent className={classNames('at-p')}>
-					<AtrcWrap className={classNames('at-flx', 'at-jfy-cont-btw')}>
-						<AtrcWrap className={classNames()}>
+					<AtrcWrap
+						className={classNames('at-flx', 'at-jfy-cont-btw', 'at-gap')}>
+						<AtrcWrap className={classNames('ps-ls-itm-ttl-wrp')}>
 							{showTitle && (
 								<AtrcText
 									tag='h4'

@@ -7,13 +7,22 @@ import classNames from 'classnames';
 import { cloneDeep } from 'lodash';
 
 /* Atrc */
-import { AtrcButton, AtrcImg, AtrcModal, AtrcText, AtrcWrap } from 'atrc';
-
-/* Internal */
+import {
+	AtrcButton,
+	AtrcImg,
+	AtrcModal,
+	AtrcText,
+	AtrcWrap,
+	AtrcIcon,
+	AtrcButtonGroup,
+	AtrcHr,
+} from 'atrc';
 import Canvas from './canvas';
 import PatternCopyOrMessage from '../pattern-copy-or-message';
 import { addQueryArgs } from '@wordpress/url';
 import Pattern from '../patterns-grid/pattern';
+
+/* Internal */
 
 /* Local 
 Initial product is the product which first trigger this component.
@@ -112,7 +121,6 @@ const PatternSinglePreview = ({
 	const style = {
 		width: '100%',
 		height: '100%',
-		zIndex: '999',
 	};
 	return (
 		<AtrcModal
@@ -125,100 +133,141 @@ const PatternSinglePreview = ({
 			style={style}>
 			<AtrcWrap
 				className={classNames(
-					'ps-preview',
-					'at-flx',
+					'ps-preview__modal--body',
 					'at-h',
-					hideControl ? 'ps-hide-ctrl' : '',
-					deviceControl ? 'ps-device-' + deviceControl : ''
+					'at-pos',
+					'at-w',
+					deviceControl ? 'at-bg-cl' : '',
+					hideControl ? 'ps-preview__modal--hide-ctrl' : '',
+					deviceControl ? 'ps-preview__modal--device-' + deviceControl : ''
 				)}>
-				<AtrcWrap className='ps-preview__sidebar at-pos at-z-idx at-trs at-w at-h at-bg at-bdr'>
-					<AtrcWrap className='ps-preview__hdr'>
-						<div className='ps-preview__actions'>
+				<AtrcWrap className='ps-preview__modal--sidebar at-pos at-z-idx at-trs at-w at-h at-bg-cl at-bdr at-box-szg'>
+					<AtrcWrap className='ps-preview__modal--hdr at-pos at-z-idx at-bg-cl at-bdr'>
+						<AtrcButtonGroup className='ps-preview__modal--hdr-actions'>
 							<AtrcButton
-								className='ps-preview__close'
+								variant='light'
+								hasIcon='true'
+								className='ps-preview__modal--close at-m at-h'
 								onClick={() => onPreviewPatternChange(null)}>
-								Close icon
+								<AtrcIcon
+									type='svg'
+									svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16">  <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg>'
+								/>
 							</AtrcButton>
 							<AtrcButton
-								className='ps-preview__prev'
+								variant='light'
+								hasIcon='true'
+								className='ps-preview__modal--prev at-h at-m'
 								disabled={!prevNextPattern.prev}
 								onClick={() => {
 									if (prevNextPattern.prev) {
 										onPreviewPatternChange(prevNextPattern.prev);
 									}
 								}}>
-								Prev icon
+								<AtrcIcon
+									type='svg'
+									svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16"> <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/></svg>'
+								/>
 							</AtrcButton>
 							<AtrcButton
-								className='ps-preview__next'
+								variant='light'
+								hasIcon='true'
+								className='ps-preview__modal--next at-h'
 								disabled={!prevNextPattern.next}
 								onClick={() => {
 									if (prevNextPattern.next) {
 										onPreviewPatternChange(prevNextPattern.next);
 									}
 								}}>
-								Next Icon
+								<AtrcIcon
+									type='svg'
+									svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16"> <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg>'
+								/>
 							</AtrcButton>
-						</div>
+						</AtrcButtonGroup>
 					</AtrcWrap>
-					{mainProduct ? (
-						<AtrcWrap className='ps-preview__cont'>
-							<AtrcText tag='h4'>
-								{decodeEntities(mainProduct.title.rendered)}
-							</AtrcText>
-							<AtrcImg
-								src={mainProduct.featured_images.full.url}
-								alt={decodeEntities(mainProduct.title.rendered)}
-							/>
-							<PatternCopyOrMessage
-								pattern={mainProduct}
-								showGuide={false}
-							/>
-						</AtrcWrap>
-					) : null}
+					<AtrcWrap className='ps-preview__modal--cont at-p at-pos at-w at-h at-p at-ovf'>
+						<>
+							{mainProduct ? (
+								<AtrcWrap className='ps-preview__modal--cont-itm'>
+									<AtrcText tag='h4'>
+										{decodeEntities(mainProduct.title.rendered)}
+									</AtrcText>
+									<AtrcWrap className='ps-ls-itm-preview at-pos at-z-idx'>
+										<AtrcImg
+											src={mainProduct.featured_images.full.url}
+											alt={decodeEntities(mainProduct.title.rendered)}
+										/>
+										<PatternCopyOrMessage
+											pattern={mainProduct}
+											showGuide={false}
+										/>
+									</AtrcWrap>
+									<AtrcHr />
+								</AtrcWrap>
+							) : null}
 
-					{mainProduct &&
-					'pattern-kit' === mainProduct['product-type'] &&
-					relatedItems ? (
-						<AtrcWrap className='at-row'>
-							{relatedItems &&
-								relatedItems.map((post) => (
-									<Pattern
-										key={post.id}
-										pattern={post}
-										className={classNames(
-											'at-col-12',
-											post.id === currentPattern.id ? 'ps-active' : '',
-											deviceControl ? 'ps-device-' + deviceControl : ''
-										)}
-										showPurchase={false}
-										showSubTitle={false}
-										showAuthor={false}
-										showGuide={false}
-										onPreviewPatternChange={onPreviewPatternChange}
-										target='__blank'
-									/>
-								))}
-						</AtrcWrap>
-					) : null}
-
-					<AtrcWrap className='ps-preview__ftr'>
+							{mainProduct &&
+							'pattern-kit' === mainProduct['product-type'] &&
+							relatedItems ? (
+								<AtrcWrap className='ps-preview__modal--cont-ls at-flx at-flx-col at-gap'>
+									{relatedItems &&
+										relatedItems.map((post) => (
+											<Pattern
+												key={post.id}
+												pattern={post}
+												className={classNames(
+													'ps-preview__modal--cont-ls-itm',
+													'at-opa',
+													'at-trs',
+													post.id === currentPattern.id ? 'ps-current-itm' : '',
+													deviceControl ? 'ps-device-' + deviceControl : ''
+												)}
+												showPurchase={false}
+												showSubTitle={false}
+												showAuthor={false}
+												showGuide={false}
+												onPreviewPatternChange={onPreviewPatternChange}
+												target='__blank'
+											/>
+										))}
+								</AtrcWrap>
+							) : null}
+						</>
+					</AtrcWrap>
+					<AtrcWrap className='ps-preview__modal--ftr at-pos at-w at-h at-bdr at-bg-cl at-flx at-al-itm-strh at-jfy-cont-btw'>
 						<AtrcButton
-							className='ps-preview__collapse-btn'
+							hasIcon='true'
+							variant=''
+							className={classNames(
+								'ps-preview__collapse--btn',
+								hideControl ? 'at-pos at-z-idx' : ''
+							)}
 							onClick={() => setHideControl(!hideControl)}>
-							<AtrcText
-								tag='span'
-								className='ps-preview__collapse-arrow'></AtrcText>
-							<AtrcText
-								tag='span'
-								className='ps-preview__collapse-lbl'>
-								Hide Controls
-							</AtrcText>
+							<AtrcIcon
+								className={classNames(
+									'ps-preview__collapse--arrow',
+									'at-trs',
+									'at-tf',
+									hideControl ? 'ps-preview__collapse--arrow-open' : ''
+								)}
+								type='svg'
+								svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M6.79 5.093A.5.5 0 0 0 6 5.5v5a.5.5 0 0 0 .79.407l3.5-2.5a.5.5 0 0 0 0-.814z"/></svg>'
+							/>
+							{!hideControl ? (
+								<AtrcText
+									tag='span'
+									className='ps-preview__collapse-lbl'>
+									Hide Controls
+								</AtrcText>
+							) : null}
 						</AtrcButton>
-						<AtrcWrap className='ps-preview__devices-wrp'>
-							<AtrcWrap className='ps-preview__devices'>
+
+						{!hideControl ? (
+							<AtrcButtonGroup className='ps-preview__modal--devices'>
 								<AtrcButton
-									className='ps-preview__desktop active'
+									variant='active'
+									className='ps-preview__modal--devices-d'
 									aria-pressed='true'
 									data-device='desktop'
 									onClick={() => setDeviceControl('')}>
@@ -227,9 +276,14 @@ const PatternSinglePreview = ({
 										className='screen-reader-text'>
 										Enter desktop preview mode
 									</AtrcText>
+									<AtrcIcon
+										type='svg'
+										svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16"><path d="M0 4s0-2 2-2h12s2 0 2 2v6s0 2-2 2h-4q0 1 .25 1.5H11a.5.5 0 0 1 0 1H5a.5.5 0 0 1 0-1h.75Q6 13 6 12H2s-2 0-2-2zm1.398-.855a.76.76 0 0 0-.254.302A1.5 1.5 0 0 0 1 4.01V10c0 .325.078.502.145.602q.105.156.302.254a1.5 1.5 0 0 0 .538.143L2.01 11H14c.325 0 .502-.078.602-.145a.76.76 0 0 0 .254-.302 1.5 1.5 0 0 0 .143-.538L15 9.99V4c0-.325-.078-.502-.145-.602a.76.76 0 0 0-.302-.254A1.5 1.5 0 0 0 13.99 3H2c-.325 0-.502.078-.602.145"/></svg>'
+									/>
 								</AtrcButton>
 								<AtrcButton
-									className='ps-preview__tablet'
+									variant=''
+									className='ps-preview__modal--devices-t'
 									aria-pressed='false'
 									data-device='tablet'
 									onClick={() => setDeviceControl('t')}>
@@ -238,9 +292,14 @@ const PatternSinglePreview = ({
 										className='screen-reader-text'>
 										Enter tablet preview mode
 									</AtrcText>
+									<AtrcIcon
+										type='svg'
+										svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16"> <path d="M12 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM4 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"/><path d="M8 14a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg>'
+									/>
 								</AtrcButton>
 								<AtrcButton
-									className='ps-preview__mobile'
+									variant=''
+									className='ps-preview__modal--devices-m'
 									aria-pressed='false'
 									data-device='mobile'
 									onClick={() => setDeviceControl('m')}>
@@ -249,12 +308,25 @@ const PatternSinglePreview = ({
 										className='screen-reader-text'>
 										Enter mobile preview mode
 									</AtrcText>
+									<AtrcIcon
+										type='svg'
+										svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16"> <path d="M11 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM5 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"/><path d="M8 14a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg>'
+									/>
 								</AtrcButton>
-							</AtrcWrap>
-						</AtrcWrap>
+							</AtrcButtonGroup>
+						) : null}
 					</AtrcWrap>
 				</AtrcWrap>
-				<AtrcWrap className='ps-preview__main at-w at-h at-pos at-z-idx'>
+				<AtrcWrap
+					className={classNames(
+						'at-trs',
+						'at-p',
+						'at-pos',
+						'at-h',
+						'at-w',
+						'ps-preview__modal--main',
+						deviceControl ? 'at-m' : ''
+					)}>
 					<Canvas
 						url={addQueryArgs(currentPattern.link, {
 							view: 'ps-hdr-pattern-ftr',
