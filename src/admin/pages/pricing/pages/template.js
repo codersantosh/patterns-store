@@ -84,7 +84,7 @@ const MainContent = () => {
 			</AtrcPanelRow>
 			<AtrcPanelRow className={classNames('at-m')}>
 				<AtrcPanelBody
-					className={classNames(AtrcPrefix('m-0'))}
+					className={classNames(AtrcPrefix('m-0'), 'at-flx-grw-1')}
 					title={__('Plan view', 'patterns-store')}
 					initialOpen={true}>
 					<AtrcPanelRow className={classNames('at-m')}>
@@ -126,44 +126,43 @@ const MainContent = () => {
 							}}
 						/>
 					</AtrcPanelRow>
-					{'variation' === planView.column ? (
-						<AtrcPanelRow className={classNames('at-m')}>
-							<AtrcControlSelect
-								label={__('Plan view', 'patterns-store')}
-								help={__(
-									'The plans are customizable on variation of item and can be tailored to suit individual, professional, business, and agency needs as per your specifications.',
-									'patterns-store'
-								)}
-								wrapProps={{
-									className: 'at-flx-grw-1',
-								}}
-								value={planView.view}
-								options={[
-									{
-										value: '',
-										label: __('Hide', 'patterns-store'),
-									},
-									{
-										value: 'select',
-										label: __('Select', 'patterns-store'),
-									},
-									{
-										value: 'button',
-										label: __('Button', 'patterns-store'),
-									},
-								]}
-								onChange={(newVal) => {
-									const updatedSettings = getUpdatedByKeyLevel2({
-										settings: pricing,
-										key1: 'planView',
-										key2: 'view',
-										val2: newVal,
-									});
-									dbUpdateSetting('pricing', updatedSettings);
-								}}
-							/>
-						</AtrcPanelRow>
-					) : null}
+					<AtrcPanelRow className={classNames('at-m')}>
+						<AtrcControlSelect
+							label={__('Plan view', 'patterns-store')}
+							help={__(
+								'The plans are customizable on variation of item and can be tailored to suit individual, professional, business, and agency needs as per your specifications.',
+								'patterns-store'
+							)}
+							wrapProps={{
+								className: 'at-flx-grw-1',
+							}}
+							value={planView.view}
+							options={[
+								{
+									value: '',
+									label: __('Hide', 'patterns-store'),
+								},
+								{
+									value: 'select',
+									label: __('Select', 'patterns-store'),
+								},
+								{
+									value: 'button',
+									label: __('Button', 'patterns-store'),
+								},
+							]}
+							onChange={(newVal) => {
+								const updatedSettings = getUpdatedByKeyLevel2({
+									settings: pricing,
+									key1: 'planView',
+									key2: 'view',
+									val2: newVal,
+								});
+								dbUpdateSetting('pricing', updatedSettings);
+							}}
+						/>
+					</AtrcPanelRow>
+
 					<AtrcPanelRow className={classNames('at-flx-col', 'at-al-itm-st')}>
 						<AtrcControlSortable
 							label={__(

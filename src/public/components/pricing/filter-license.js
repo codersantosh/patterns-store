@@ -45,9 +45,12 @@ const FilterLicense = ({ availableValues, setFilteValue, value }) => {
 
 	if ('button' === licView) {
 		return (
-			<AtrcButtonGroup>
+			<AtrcButtonGroup className='ps-plan__btn-grp at-jfy-cont-ctr at-m'>
 				{options.map((item) => (
-					<AtrcButton onClick={() => setFilteValue(item.value)}>
+					<AtrcButton
+						isActive={value === item.value}
+						variant='light'
+						onClick={() => setFilteValue(item.value)}>
 						{item.label}
 					</AtrcButton>
 				))}
@@ -56,6 +59,7 @@ const FilterLicense = ({ availableValues, setFilteValue, value }) => {
 	}
 	return (
 		<AtrcControlSelect
+			allowReset={false}
 			options={options}
 			onChange={(newVal) => {
 				setFilteValue(newVal);

@@ -12,6 +12,7 @@ import {
 	AtrcList,
 	AtrcText,
 	AtrcWrap,
+	AtrcIcon,
 } from 'atrc';
 
 /* Inbuilt */
@@ -90,40 +91,47 @@ const PricingContent = ({ checkoutData }) => {
 	const { pricingData } = window.patternsStoreData;
 
 	return (
-		<AtrcWrap>
-			<AtrcText tag='h1'>{pricingData.title}</AtrcText>
-			<AtrcText tag='h2'>{pricingData.subtitle}</AtrcText>
-			{filter_product_types &&
-			filter_product_types.length &&
-			pricingData.planView.view &&
-			'variation' === pricingData.planView.column ? (
-				<FilterProductTypes
-					availableValues={filter_product_types}
-					value={filterProductType}
-					setFilteValue={(newVal) => {
-						setFilterProductType(newVal);
-					}}
-				/>
-			) : null}
-			{filter_licenses && filter_licenses.length && pricingData.licView ? (
-				<FilterLicense
-					availableValues={filter_licenses}
-					value={filterLicense}
-					setFilteValue={(newVal) => {
-						setFilterLicense(newVal);
-					}}
-				/>
-			) : null}
+		<AtrcWrap className='ps-pricing__modal--cont'>
+			<AtrcWrap className='at-txt-al ps-pricing__modal--cont-hdr at-m'>
+				<AtrcText
+					tag='h1'
+					className='at-m'>
+					{pricingData.title}
+				</AtrcText>
+				<AtrcText tag='p'>{pricingData.subtitle}</AtrcText>
+			</AtrcWrap>
+			<AtrcWrap className='at-flx at-jfy-cont-btw'>
+				{filter_product_types &&
+				filter_product_types.length &&
+				pricingData.planView.view ? (
+					<FilterProductTypes
+						availableValues={filter_product_types}
+						value={filterProductType}
+						setFilteValue={(newVal) => {
+							setFilterProductType(newVal);
+						}}
+					/>
+				) : null}
+				{filter_licenses && filter_licenses.length && pricingData.licView ? (
+					<FilterLicense
+						availableValues={filter_licenses}
+						value={filterLicense}
+						setFilteValue={(newVal) => {
+							setFilterLicense(newVal);
+						}}
+					/>
+				) : null}
 
-			{filter_recurring && filter_recurring.length && pricingData.recView ? (
-				<FilterRecurring
-					availableValues={filter_recurring}
-					value={filterRecurring}
-					setFilteValue={(newVal) => {
-						setFilterRecurring(newVal);
-					}}
-				/>
-			) : null}
+				{filter_recurring && filter_recurring.length && pricingData.recView ? (
+					<FilterRecurring
+						availableValues={filter_recurring}
+						value={filterRecurring}
+						setFilteValue={(newVal) => {
+							setFilterRecurring(newVal);
+						}}
+					/>
+				) : null}
+			</AtrcWrap>
 
 			<AtrcWrap className={classNames('at-row')}>
 				{checkoutData.filter.map((item, iDx) => {
@@ -151,106 +159,124 @@ const PricingContent = ({ checkoutData }) => {
 							<AtrcWrap
 								className='at-col'
 								key={iDx}>
-								{pricingData.planContent.sort.map((sortItem) => {
-									const showItem = pricingData.planContent[sortItem];
-									switch (sortItem) {
-										case 'title':
-											return showItem &&
-												currentProductInfo &&
-												currentProductInfo.title ? (
-												<AtrcText tag='h3'>{currentProductInfo.title}</AtrcText>
-											) : null;
-											break;
-										case 'subTitle':
-											return showItem &&
-												currentProductInfo &&
-												currentProductInfo.subtitle ? (
-												<AtrcText tag='h4'>
-													{currentProductInfo.subtitle}
-												</AtrcText>
-											) : null;
-											break;
-										case 'price':
-											return showItem && item.price ? (
-												<AtrcText tag='h4'>{item.price}</AtrcText>
-											) : null;
-											break;
+								<AtrcWrap className='ps-card at-bdr at-p'>
+									{pricingData.planContent.sort.map((sortItem) => {
+										const showItem = pricingData.planContent[sortItem];
+										switch (sortItem) {
+											case 'title':
+												return showItem &&
+													currentProductInfo &&
+													currentProductInfo.title ? (
+													<AtrcText
+														tag='h5'
+														className='at-m ps-plan__ttl'>
+														{currentProductInfo.title}
+													</AtrcText>
+												) : null;
+												break;
+											case 'subTitle':
+												return showItem &&
+													currentProductInfo &&
+													currentProductInfo.subtitle ? (
+													<AtrcText tag='p'>
+														{currentProductInfo.subtitle}
+													</AtrcText>
+												) : null;
+												break;
+											case 'price':
+												return showItem && item.price ? (
+													<AtrcText
+														tag='h3'
+														className='ps-plan__price'>
+														{item.price}
+													</AtrcText>
+												) : null;
+												break;
 
-										case 'purchaseButton':
-											return showItem && item['pricing-html'] ? (
-												<AtrcWrap
-													className='popup'
-													dangerouslySetInnerHTML={{
-														__html: item['pricing-html'],
-													}}
-												/>
-											) : null;
-											break;
+											case 'purchaseButton':
+												return showItem && item['pricing-html'] ? (
+													<AtrcWrap
+														className='popup'
+														dangerouslySetInnerHTML={{
+															__html: item['pricing-html'],
+														}}
+													/>
+												) : null;
+												break;
 
-										case 'planDesc':
-											return showItem &&
-												currentProductInfo &&
-												currentProductInfo.desc ? (
-												<AtrcList>
-													{currentProductInfo.desc.map((itm) => (
-														<AtrcLi>{itm}</AtrcLi>
-													))}
-												</AtrcList>
-											) : null;
-											break;
+											case 'planDesc':
+												return showItem &&
+													currentProductInfo &&
+													currentProductInfo.desc ? (
+													<AtrcList className='ps-plan__desc at-m at-bdr at-p at-gap at-flx at-flx-col'>
+														{currentProductInfo.desc.map((itm) => (
+															<AtrcLi className='at-flx at-gap at-al-itm-st at-txt at-bdr at-p'>
+																<AtrcIcon
+																	type='svg'
+																	svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16">  <path d="M3 14.5A1.5 1.5 0 0 1 1.5 13V3A1.5 1.5 0 0 1 3 1.5h8a.5.5 0 0 1 0 1H3a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V8a.5.5 0 0 1 1 0v5a1.5 1.5 0 0 1-1.5 1.5z"/><path d="m8.354 10.354 7-7a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0"/></svg>'
+																/>
+																{itm}
+															</AtrcLi>
+														))}
+													</AtrcList>
+												) : null;
+												break;
 
-										case 'activationInfo':
-											return showItem &&
-												currentLicenseInfo &&
-												currentLicenseInfo.filterLabel ? (
-												<AtrcText>{currentLicenseInfo.filterLabe}</AtrcText>
-											) : null;
-											break;
+											case 'activationInfo':
+												return showItem &&
+													currentLicenseInfo &&
+													currentLicenseInfo.filterLabel ? (
+													<AtrcText>{currentLicenseInfo.filterLabe}</AtrcText>
+												) : null;
+												break;
 
-										case 'licenseDesc':
-											return showItem &&
-												currentLicenseInfo &&
-												currentLicenseInfo.desc ? (
-												<AtrcList>
-													{currentLicenseInfo.desc.map((itm) => (
-														<AtrcLi>{itm}</AtrcLi>
-													))}
-												</AtrcList>
-											) : null;
-											break;
+											case 'licenseDesc':
+												return showItem &&
+													currentLicenseInfo &&
+													currentLicenseInfo.desc ? (
+													<AtrcList className='ps-plan__desc-license'>
+														{currentLicenseInfo.desc.map((itm) => (
+															<AtrcLi>{itm}</AtrcLi>
+														))}
+													</AtrcList>
+												) : null;
+												break;
 
-										case 'recurringInfo':
-											return showItem &&
-												currentRecurringInfo &&
-												currentRecurringInfo.filterLabel ? (
-												<AtrcText>{currentRecurringInfo.filterLabe}</AtrcText>
-											) : null;
-											break;
+											case 'recurringInfo':
+												return showItem &&
+													currentRecurringInfo &&
+													currentRecurringInfo.filterLabel ? (
+													<AtrcText>
+														{currentRecurringInfo.filterLabel}
+													</AtrcText>
+												) : null;
+												break;
 
-										case 'recurringDesc':
-											return showItem &&
-												currentRecurringInfo &&
-												currentRecurringInfo.desc ? (
-												<AtrcList>
-													{currentRecurringInfo.desc.map((itm) => (
-														<AtrcLi>{itm}</AtrcLi>
-													))}
-												</AtrcList>
-											) : null;
-											break;
+											case 'recurringDesc':
+												return showItem &&
+													currentRecurringInfo &&
+													currentRecurringInfo.desc ? (
+													<AtrcList>
+														{currentRecurringInfo.desc.map((itm) => (
+															<AtrcLi>{itm}</AtrcLi>
+														))}
+													</AtrcList>
+												) : null;
+												break;
 
-										case 'productTypeInfo':
-											return showItem &&
-												currentProductInfo &&
-												currentProductInfo.filterLabel ? (
-												<AtrcText>{currentProductInfo.filterLabe}</AtrcText>
-											) : null;
-											break;
+											case 'productTypeInfo':
+												return showItem &&
+													currentProductInfo &&
+													currentProductInfo.filterLabel ? (
+													<AtrcText>{currentProductInfo.filterLabel}</AtrcText>
+												) : null;
+												break;
 
-										default:
-											break;
-									}
-								})}
+											default:
+												break;
+										}
+									})}
+								</AtrcWrap>
 							</AtrcWrap>
 						);
 					}
@@ -304,6 +330,7 @@ const ModalPricing = ({ id, setShowModal }) => {
 
 	return (
 		<AtrcModal
+			className='ps-pricing__modal'
 			title={checkoutData && pricingData.title}
 			shouldCloseOnClickOutside={false}
 			onRequestClose={() => setShowModal(false)}>

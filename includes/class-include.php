@@ -571,6 +571,10 @@ class Patterns_Store_Include {
 	 * @return array Filtered args.
 	 */
 	public function filter_patterns_query_args( $args, $request ) {
+        if(!$request->get_param( 'pattern-store' )){
+            return $args;
+        }
+        
 		$setting_data = patterns_store_include()->get_settings();
 		$product_data = $setting_data['products'];
 		$all_access   = absint( $product_data['allAccess'] );

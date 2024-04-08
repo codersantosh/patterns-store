@@ -40,15 +40,15 @@ const FilterProductTypes = ({ availableValues, setFilteValue, value }) => {
 	}, [availableValues]);
 
 	const { planView } = pricingData;
-	if ('variation' === planView.column || !options) {
-		return null;
-	}
 
 	if ('button' === planView.view) {
 		return (
-			<AtrcButtonGroup>
+			<AtrcButtonGroup className='ps-plan__btn-grp at-jfy-cont-ctr at-m'>
 				{options.map((item) => (
-					<AtrcButton onClick={() => setFilteValue(item.value)}>
+					<AtrcButton
+						isActive={value === item.value}
+						variant='light'
+						onClick={() => setFilteValue(item.value)}>
 						{item.label}
 					</AtrcButton>
 				))}
@@ -57,6 +57,7 @@ const FilterProductTypes = ({ availableValues, setFilteValue, value }) => {
 	}
 	return (
 		<AtrcControlSelect
+			allowReset={false}
 			options={options}
 			onChange={(newVal) => {
 				setFilteValue(newVal);
