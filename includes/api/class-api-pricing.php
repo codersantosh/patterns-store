@@ -319,7 +319,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 						$filter_product_type[] = 'pattern-kit';
 
 						++$idx;
-						$pricing_filter[ $idx ]['pricing-html'] = $this->get_purchase_link( $pattern_kit_item->ID, $variable['index'] );
+						$pricing_filter[ $idx ]['pricing-html'] = $this->get_purchase_link( $pattern_kit_item->ID );
 						$pricing_filter[ $idx ]['product-type'] = 'pattern-kit';
 						$pricing_filter[ $idx ]['price']        = $this->get_formatted_price( $pattern_kit_item->price );
 

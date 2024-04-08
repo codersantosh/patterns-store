@@ -43,7 +43,10 @@ const FilterRecurring = ({ availableValues, setFilteValue, value }) => {
 		return (
 			<AtrcButtonGroup>
 				{options.map((item) => (
-					<AtrcButton onClick={() => setFilteValue(item.value)}>
+					<AtrcButton
+						isActive={value === item.value}
+						onClick={() => setFilteValue(item.value)}
+						variant='light'>
 						{item.label}
 					</AtrcButton>
 				))}

@@ -34,6 +34,11 @@ const isShow = ({
 		return false;
 	}
 
+	/* if product type wise pricing show all columns because each column show product type pricing */
+	if ('variation' !== pricingData.planView.column) {
+		return true;
+	}
+
 	if (
 		pricingData.planView.view &&
 		'product-type' in item &&
@@ -91,7 +96,7 @@ const PricingContent = ({ checkoutData }) => {
 			{filter_product_types &&
 			filter_product_types.length &&
 			pricingData.planView.view &&
-			'variation' !== pricingData.planView.column ? (
+			'variation' === pricingData.planView.column ? (
 				<FilterProductTypes
 					availableValues={filter_product_types}
 					value={filterProductType}
