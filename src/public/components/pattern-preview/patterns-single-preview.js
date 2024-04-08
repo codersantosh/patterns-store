@@ -266,8 +266,8 @@ const PatternSinglePreview = ({
 						{!hideControl ? (
 							<AtrcButtonGroup className='ps-preview__modal--devices'>
 								<AtrcButton
-									variant='active'
-									className='ps-preview__modal--devices-d'
+									variant=''
+									isActive={'' === deviceControl}
 									aria-pressed='true'
 									data-device='desktop'
 									onClick={() => setDeviceControl('')}>
@@ -283,7 +283,7 @@ const PatternSinglePreview = ({
 								</AtrcButton>
 								<AtrcButton
 									variant=''
-									className='ps-preview__modal--devices-t'
+									isActive={'t' === deviceControl}
 									aria-pressed='false'
 									data-device='tablet'
 									onClick={() => setDeviceControl('t')}>
@@ -299,7 +299,7 @@ const PatternSinglePreview = ({
 								</AtrcButton>
 								<AtrcButton
 									variant=''
-									className='ps-preview__modal--devices-m'
+									isActive={'m' === deviceControl}
 									aria-pressed='false'
 									data-device='mobile'
 									onClick={() => setDeviceControl('m')}>

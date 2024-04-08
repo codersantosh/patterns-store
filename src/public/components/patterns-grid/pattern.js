@@ -7,13 +7,13 @@ import classNames from 'classnames';
 
 /* Atrc */
 import {
-	AtrcText,
-	AtrcLink,
-	AtrcHr,
-	AtrcButton,
-	AtrcWrap,
-	AtrcImg,
-	AtrcContent,
+    AtrcText,
+    AtrcLink,
+    AtrcHr,
+    AtrcButton,
+    AtrcWrap,
+    AtrcImg,
+    AtrcContent,
 } from 'atrc/packages';
 
 /* Inbuilt */
@@ -166,8 +166,7 @@ function Pattern({
 									{__('Preview', 'patterns-store')}
 								</AtrcButton>
 							) : null}
-
-							{showPurchase && <Pricing id={pattern.id} />}
+							{showPurchase && <Pricing pattern={pattern} />}
 						</AtrcButtonGroup>
 					</AtrcWrap>
 				</AtrcContent>

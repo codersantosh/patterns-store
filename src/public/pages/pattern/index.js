@@ -40,27 +40,27 @@ const Pattern = ({ onPreviewPatternChange }) => {
 
 	return (
 		<AtrcWrap className='at-ctnr'>
-			<AtrcHeader className='patterns-store-pattern-header'>
+			<AtrcHeader>
 				<AtrcText
 					tag='h1'
-					className='patterns-store-title'>
+					>
 					{decodeEntities(pattern.title.rendered)}
 				</AtrcText>
 			</AtrcHeader>
 			<PatternThumbnail pattern={pattern} />
 			<AtrcButton
-				className='patterns-store-preview'
+			
 				onClick={() => onPreviewPatternChange(pattern)}>
 				{__('Preview', 'patterns-store')}
 			</AtrcButton>
 			{'pattern' === pattern['product-type'] && pattern['pattern-kit'] ? (
 				<AtrcLink
-					className='patterns-store-pattern-link'
+				
 					href={pattern['pattern-kit'].link}>
 					{__('View pattern kit', 'patterns-store')}
 				</AtrcLink>
 			) : null}
-			<Pricing id={pattern.id} />
+			<Pricing pattern={pattern} />
 
 			{'pattern-kit' === pattern['product-type'] && pattern.patterns ? (
 				<PatternsGrid

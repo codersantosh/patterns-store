@@ -9,22 +9,30 @@ import { AtrcButton } from 'atrc';
 import ModalPricing from './modal-pricing';
 
 /* Local */
-const Pricing = ({ id }) => {
+const Pricing = ({ pattern }) => {
 	const [showModal, setShowModal] = useState(false);
-
+	if (pattern.price) {
+		return (
+			<>
+				<AtrcButton onClick={() => setShowModal(true)}>
+					{__('Pricing', 'patterns-store')}
+				</AtrcButton>
+				{showModal && (
+					<ModalPricing
+						id={pattern.id}
+						setShowModal={setShowModal}
+					/>
+				)}
+			</>
+		);
+	}
 	return (
 		<>
 			<AtrcButton
-				className='patterns-store-pricing'
-				onClick={() => setShowModal(true)}>
-				{__('Pricing', 'patterns-store')}
+				isLink
+				href='#'>
+				{__('Get Free', 'patterns-store')}
 			</AtrcButton>
-			{showModal && (
-				<ModalPricing
-					id={id}
-					setShowModal={setShowModal}
-				/>
-			)}
 		</>
 	);
 };
