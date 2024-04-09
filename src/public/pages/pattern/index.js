@@ -37,26 +37,18 @@ const Pattern = ({ onPreviewPatternChange }) => {
 	if (null === pattern) {
 		return null;
 	}
-
+	console.log(pattern);
 	return (
 		<AtrcWrap className='at-ctnr'>
-			<AtrcHeader>
-				<AtrcText
-					tag='h1'
-					>
-					{decodeEntities(pattern.title.rendered)}
-				</AtrcText>
-			</AtrcHeader>
-			<PatternThumbnail pattern={pattern} />
-			<AtrcButton
-			
-				onClick={() => onPreviewPatternChange(pattern)}>
+			<PatternThumbnail
+				showCopyOrMessage={false}
+				pattern={pattern}
+			/>
+			<AtrcButton onClick={() => onPreviewPatternChange(pattern)}>
 				{__('Preview', 'patterns-store')}
 			</AtrcButton>
 			{'pattern' === pattern['product-type'] && pattern['pattern-kit'] ? (
-				<AtrcLink
-				
-					href={pattern['pattern-kit'].link}>
+				<AtrcLink href={pattern['pattern-kit'].link}>
 					{__('View pattern kit', 'patterns-store')}
 				</AtrcLink>
 			) : null}
