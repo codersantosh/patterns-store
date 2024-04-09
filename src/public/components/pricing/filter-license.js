@@ -2,7 +2,7 @@
 import { useMemo } from '@wordpress/element';
 
 /* Atrc */
-import { AtrcButton, AtrcButtonGroup, AtrcControlSelect } from 'atrc';
+import { AtrcButton, AtrcButtonGroup, AtrcControlSelect } from 'atrc/packages';
 
 /* Local */
 export const getCurrentLicenseInfo = (limit) => {
@@ -45,7 +45,7 @@ const FilterLicense = ({ availableValues, setFilteValue, value }) => {
 
 	if ('button' === licView) {
 		return (
-			<AtrcButtonGroup className='ps-plan__btn-grp at-jfy-cont-ctr at-m'>
+			<AtrcButtonGroup className='ps-plan__btn-grp at-jfy-cont-ctr'>
 				{options.map((item) => (
 					<AtrcButton
 						isActive={value === item.value}
@@ -59,6 +59,9 @@ const FilterLicense = ({ availableValues, setFilteValue, value }) => {
 	}
 	return (
 		<AtrcControlSelect
+			wrapProps={{
+				className: '',
+			}}
 			allowReset={false}
 			options={options}
 			onChange={(newVal) => {

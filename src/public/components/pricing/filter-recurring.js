@@ -41,7 +41,7 @@ const FilterRecurring = ({ availableValues, setFilteValue, value }) => {
 
 	if ('button' === recView) {
 		return (
-			<AtrcButtonGroup className='ps-plan__btn-grp at-jfy-cont-ctr at-m'>
+			<AtrcButtonGroup className='ps-plan__btn-grp at-jfy-cont-ctr'>
 				{options.map((item) => (
 					<AtrcButton
 						isActive={value === item.value}

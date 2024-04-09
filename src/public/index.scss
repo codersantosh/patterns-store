@@ -341,6 +341,13 @@
 						}
 					}
 				}
+				&-flt {
+					#{$varPrefix}-m: 25px 0;
+					.components-base-control__field {
+						#{$varPrefix}-m: 0;
+						margin: var(#{$varPrefix}-m) !important;
+					}
+				}
 				.edd-submit {
 					#{$varPrefix}-bdr-rad: 0;
 					background: var(#{$varPrefix}-primary) !important;

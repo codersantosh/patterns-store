@@ -100,15 +100,13 @@ const PricingContent = ({ checkoutData }) => {
 				</AtrcText>
 				<AtrcText tag='p'>{pricingData.subtitle}</AtrcText>
 			</AtrcWrap>
-			<AtrcWrap className='at-flx at-jfy-cont-btw'>
-				{filter_product_types &&
-				filter_product_types.length &&
-				pricingData.planView.view ? (
-					<FilterProductTypes
-						availableValues={filter_product_types}
-						value={filterProductType}
+			<AtrcWrap className='at-flx at-al-itm-ctr at-gap at-jfy-cont-btw ps-pricing__modal--cont-flt at-m'>
+				{filter_recurring && filter_recurring.length && pricingData.recView ? (
+					<FilterRecurring
+						availableValues={filter_recurring}
+						value={filterRecurring}
 						setFilteValue={(newVal) => {
-							setFilterProductType(newVal);
+							setFilterRecurring(newVal);
 						}}
 					/>
 				) : null}
@@ -122,12 +120,14 @@ const PricingContent = ({ checkoutData }) => {
 					/>
 				) : null}
 
-				{filter_recurring && filter_recurring.length && pricingData.recView ? (
-					<FilterRecurring
-						availableValues={filter_recurring}
-						value={filterRecurring}
+				{filter_product_types &&
+				filter_product_types.length &&
+				pricingData.planView.view ? (
+					<FilterProductTypes
+						availableValues={filter_product_types}
+						value={filterProductType}
 						setFilteValue={(newVal) => {
-							setFilterRecurring(newVal);
+							setFilterProductType(newVal);
 						}}
 					/>
 				) : null}
@@ -234,9 +234,15 @@ const PricingContent = ({ checkoutData }) => {
 												return showItem &&
 													currentLicenseInfo &&
 													currentLicenseInfo.desc ? (
-													<AtrcList className='ps-plan__desc-license'>
+													<AtrcList className='ps-plan__desc at-m at-bdr at-p at-gap at-flx at-flx-col'>
 														{currentLicenseInfo.desc.map((itm) => (
-															<AtrcLi>{itm}</AtrcLi>
+															<AtrcLi className='at-flx at-gap at-al-itm-st at-txt at-bdr at-p'>
+																<AtrcIcon
+																	type='svg'
+																	svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16">  <path d="M3 14.5A1.5 1.5 0 0 1 1.5 13V3A1.5 1.5 0 0 1 3 1.5h8a.5.5 0 0 1 0 1H3a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V8a.5.5 0 0 1 1 0v5a1.5 1.5 0 0 1-1.5 1.5z"/><path d="m8.354 10.354 7-7a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0"/></svg>'
+																/>
+																{itm}
+															</AtrcLi>
 														))}
 													</AtrcList>
 												) : null;
@@ -256,9 +262,15 @@ const PricingContent = ({ checkoutData }) => {
 												return showItem &&
 													currentRecurringInfo &&
 													currentRecurringInfo.desc ? (
-													<AtrcList>
+													<AtrcList className='ps-plan__desc at-m at-bdr at-p at-gap at-flx at-flx-col'>
 														{currentRecurringInfo.desc.map((itm) => (
-															<AtrcLi>{itm}</AtrcLi>
+															<AtrcLi className='at-flx at-gap at-al-itm-st at-txt at-bdr at-p'>
+																<AtrcIcon
+																	type='svg'
+																	svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16">  <path d="M3 14.5A1.5 1.5 0 0 1 1.5 13V3A1.5 1.5 0 0 1 3 1.5h8a.5.5 0 0 1 0 1H3a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V8a.5.5 0 0 1 1 0v5a1.5 1.5 0 0 1-1.5 1.5z"/><path d="m8.354 10.354 7-7a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0"/></svg>'
+																/>
+																{itm}
+															</AtrcLi>
 														))}
 													</AtrcList>
 												) : null;
