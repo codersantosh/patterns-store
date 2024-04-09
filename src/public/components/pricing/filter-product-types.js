@@ -2,7 +2,12 @@
 import { useMemo } from '@wordpress/element';
 
 /* Atrc */
-import { AtrcButton, AtrcButtonGroup, AtrcControlSelect } from 'atrc';
+import {
+	AtrcButton,
+	AtrcButtonGroup,
+	AtrcControlSelect,
+	AtrcTooltip,
+} from 'atrc';
 
 /* Local */
 
@@ -30,11 +35,13 @@ const FilterProductTypes = ({ availableValues, setFilteValue, value }) => {
 	const options = useMemo(() => {
 		const newOptions = [];
 		availableValues.forEach((item) => {
-			const currentPlan = getCurrentPlanInfo(item);
+			const currentItem = getCurrentPlanInfo(item);
 			const label =
-				currentPlan && currentPlan.filterLabel ? currentPlan.filterLabel : item;
+				currentItem && currentItem.filterLabel ? currentItem.filterLabel : item;
+			const desc =
+				currentItem && currentItem.filterDesc ? currentItem.filterDesc : '';
 
-			newOptions.push({ value: item, label });
+			newOptions.push({ value: item, label, desc });
 		});
 		return newOptions;
 	}, [availableValues]);
@@ -49,7 +56,16 @@ const FilterProductTypes = ({ availableValues, setFilteValue, value }) => {
 						isActive={value === item.value}
 						variant='light'
 						onClick={() => setFilteValue(item.value)}>
-						{item.label}
+						{item.desc ? (
+							<AtrcTooltip
+								placement='top'
+								delay={0}
+								text={item.desc}>
+								{item.label}
+							</AtrcTooltip>
+						) : (
+							item.label
+						)}
 					</AtrcButton>
 				))}
 			</AtrcButtonGroup>

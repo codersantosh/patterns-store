@@ -2,7 +2,12 @@
 import { useMemo } from '@wordpress/element';
 
 /* Atrc */
-import { AtrcButton, AtrcButtonGroup, AtrcControlSelect } from 'atrc/packages';
+import {
+	AtrcButton,
+	AtrcButtonGroup,
+	AtrcControlSelect,
+	AtrcTooltip,
+} from 'atrc/packages';
 
 /* Local */
 export const getCurrentLicenseInfo = (limit) => {
@@ -26,13 +31,13 @@ const FilterLicense = ({ availableValues, setFilteValue, value }) => {
 	const options = useMemo(() => {
 		const newOptions = [];
 		availableValues.forEach((item) => {
-			const currentLimit = getCurrentLicenseInfo(item);
+			const currentItem = getCurrentLicenseInfo(item);
 			const label =
-				currentLimit && currentLimit.filterLabel
-					? currentLimit.filterLabel
-					: item;
+				currentItem && currentItem.filterLabel ? currentItem.filterLabel : item;
+			const desc =
+				currentItem && currentItem.filterDesc ? currentItem.filterDesc : '';
 
-			newOptions.push({ value: item, label });
+			newOptions.push({ value: item, label, desc });
 		});
 		return newOptions;
 	}, [availableValues]);
@@ -51,7 +56,16 @@ const FilterLicense = ({ availableValues, setFilteValue, value }) => {
 						isActive={value === item.value}
 						variant='light'
 						onClick={() => setFilteValue(item.value)}>
-						{item.label}
+						{item.desc ? (
+							<AtrcTooltip
+								placement='top'
+								delay={0}
+								text={item.desc}>
+								{item.label}
+							</AtrcTooltip>
+						) : (
+							item.label
+						)}
 					</AtrcButton>
 				))}
 			</AtrcButtonGroup>

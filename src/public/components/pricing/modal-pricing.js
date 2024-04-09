@@ -13,6 +13,7 @@ import {
 	AtrcText,
 	AtrcWrap,
 	AtrcIcon,
+	AtrcButton,
 } from 'atrc';
 
 /* Inbuilt */
@@ -67,7 +68,7 @@ const isShow = ({
 	return true;
 };
 
-const PricingContent = ({ checkoutData }) => {
+const PricingContent = ({ checkoutData, setShowModal }) => {
 	const {
 		initial,
 		filter,
@@ -91,7 +92,17 @@ const PricingContent = ({ checkoutData }) => {
 	const { pricingData } = window.patternsStoreData;
 
 	return (
-		<AtrcWrap className='ps-pricing__modal--cont'>
+		<AtrcWrap className='ps-pricing__modal--cont at-pos'>
+			<AtrcButton
+				isLink
+				variant=''
+				className='at-pos ps-pricing__modal--close'
+				onClick={() => setShowModal(false)}>
+				<AtrcIcon
+					type='svg'
+					svg='<svg xmlns="http://www.w3.org/2000/svg" class="at-svg" viewBox="0 0 384 512"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg>'
+				/>
+			</AtrcButton>
 			<AtrcWrap className='at-txt-al ps-pricing__modal--cont-hdr at-m'>
 				<AtrcText
 					tag='h1'
@@ -196,7 +207,7 @@ const PricingContent = ({ checkoutData }) => {
 											case 'purchaseButton':
 												return showItem && item['pricing-html'] ? (
 													<AtrcWrap
-														className='popup'
+														className='ps-plan__btn--purchase'
 														dangerouslySetInnerHTML={{
 															__html: item['pricing-html'],
 														}}
@@ -336,13 +347,20 @@ const ModalPricing = ({ id, setShowModal }) => {
 	}, [id]);
 
 	const memoizedPricingContent = useMemo(
-		() => <PricingContent checkoutData={checkoutData} />,
+		() => (
+			<PricingContent
+				checkoutData={checkoutData}
+				setShowModal={setShowModal}
+			/>
+		),
 		[checkoutData]
 	);
 
 	return (
 		<AtrcModal
 			className='ps-pricing__modal'
+			__experimentalHideHeader
+			bodyOpenClassName='ps-pricing__modal-open'
 			title={checkoutData && pricingData.title}
 			shouldCloseOnClickOutside={false}
 			onRequestClose={() => setShowModal(false)}>

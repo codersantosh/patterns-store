@@ -2,7 +2,12 @@
 import { useMemo } from '@wordpress/element';
 
 /* Atrc */
-import { AtrcButton, AtrcButtonGroup, AtrcControlSelect } from 'atrc';
+import {
+	AtrcButton,
+	AtrcButtonGroup,
+	AtrcControlSelect,
+	AtrcTooltip,
+} from 'atrc';
 
 /* Local */
 export const getCurrentRecurringInfo = (id) => {
@@ -26,10 +31,14 @@ const FilterRecurring = ({ availableValues, setFilteValue, value }) => {
 		const newOptions = [];
 		availableValues.forEach((item) => {
 			const currentItem = getCurrentRecurringInfo(item);
+
 			const label =
 				currentItem && currentItem.filterLabel ? currentItem.filterLabel : item;
 
-			newOptions.push({ value: item, label });
+			const desc =
+				currentItem && currentItem.filterDesc ? currentItem.filterDesc : '';
+
+			newOptions.push({ value: item, label, desc });
 		});
 		return newOptions;
 	}, [availableValues]);
@@ -47,7 +56,16 @@ const FilterRecurring = ({ availableValues, setFilteValue, value }) => {
 						isActive={value === item.value}
 						onClick={() => setFilteValue(item.value)}
 						variant='light'>
-						{item.label}
+						{item.desc ? (
+							<AtrcTooltip
+								placement='top'
+								delay={0}
+								text={item.desc}>
+								{item.label}
+							</AtrcTooltip>
+						) : (
+							item.label
+						)}
 					</AtrcButton>
 				))}
 			</AtrcButtonGroup>

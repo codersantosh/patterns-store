@@ -68,7 +68,7 @@ const Lists = (props) => {
 		<AtrcWireFrameSidebarContent
 			wrapProps={{
 				tag: 'div',
-				className: 'at-ctnr',
+				// className: 'at-ctnr',
 			}}
 			renderContent={
 				<AtrcWireFrameHeaderContentFooter

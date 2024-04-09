@@ -332,6 +332,8 @@
 	&-pricing {
 		&__modal {
 			&--cont {
+				#{$varPrefix}-pos: relative;
+
 				&-hdr {
 					#{$varPrefix}-txt-al: center;
 					#{$varPrefix}-m: 0 0 15px 0;
@@ -348,15 +350,19 @@
 						margin: var(#{$varPrefix}-m) !important;
 					}
 				}
-				.edd-submit {
-					#{$varPrefix}-bdr-rad: 0;
-					background: var(#{$varPrefix}-primary) !important;
-					border-color: var(#{$varPrefix}-primary) !important;
-					border-radius: var(#{$varPrefix}-bdr-rad);
-					&:hover,
-					&:focus {
-						background: var(#{$varPrefix}-primary--hover) !important;
-						border-color: var(#{$varPrefix}-primary--hover) !important;
+			}
+			&-open {
+				#{$varPrefix}-ovf: hidden;
+				overflow: var(#{$varPrefix}-ovf);
+			}
+			&--close {
+				#{$varPrefix}-pos: absolute;
+				#{$varPrefix}-t: -15px;
+				#{$varPrefix}-r: -15px;
+				#{$appPrefix} {
+					&-svg {
+						#{$varPrefix}-w: 18px;
+						#{$varPrefix}-h: 18px;
 					}
 				}
 			}
@@ -404,8 +410,25 @@
 		&__ttl {
 			#{$varPrefix}-fnt-sz: 20px;
 		}
-		&__btn-grp {
-			#{$varPrefix}-m: 25px 0;
+		&__btn {
+			&-grp {
+				#{$varPrefix}-m: 25px 0;
+			}
+			&--purchase {
+				.edd-submit {
+					#{$varPrefix}-pos: relative;
+					#{$varPrefix}-bdr-rad: 0;
+					background: var(#{$varPrefix}-primary) !important;
+					border-color: var(#{$varPrefix}-primary) !important;
+					border-radius: var(#{$varPrefix}-bdr-rad);
+					position: var(#{$varPrefix}-pos);
+					&:hover,
+					&:focus {
+						background: var(#{$varPrefix}-primary--hover) !important;
+						border-color: var(#{$varPrefix}-primary--hover) !important;
+					}
+				}
+			}
 		}
 	}
 }
