@@ -440,8 +440,40 @@
 		}
 	}
 	&__single {
+		&--feature {
+			&-img {
+				#{$varPrefix}-pos: relative;
+				#{$appPrefix} {
+					&-btn {
+						#{$varPrefix}-pos: absolute;
+						#{$varPrefix}-t: 15px;
+						#{$varPrefix}-l: 15px;
+						#{$varPrefix}-z-idx: 10;
+					}
+				}
+			}
+		}
 		&-actions {
 			#{$varPrefix}-m: 25px 0;
+		}
+		&--ttl {
+			#{$varPrefix}-m: 0;
+			&-sub {
+				#{$varPrefix}-m: 0;
+				#{$varPrefix}-gap: 5px;
+				#{$varPrefix}-fnt-sz: 13px;
+				#{$varPrefix}-fnt-w: 400;
+				#{$varPrefix}-ln-h: normal;
+
+				#{$appPrefix} {
+					&-txt {
+						#{$varPrefix}-fnt-sz: inherit;
+						#{$varPrefix}-fnt-w: inherit;
+						#{$varPrefix}-ln-h: inherit;
+						#{$varPrefix}-cl: var(#{$varPrefix}-primary);
+					}
+				}
+			}
 		}
 	}
 }

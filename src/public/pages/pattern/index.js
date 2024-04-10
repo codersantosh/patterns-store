@@ -66,26 +66,38 @@ const Pattern = ({
 			}}
 			renderContent={
 				<>
-					<PatternThumbnail
-						showCopyOrMessage={false}
-						pattern={pattern}
-					/>
-					{'pattern-kit' === pattern['product-type'] && pattern.patterns ? (
-						<>
-							<AtrcText
-								tag='h6'
-								className={classNames('at-m')}>
-								{__('Availabel Patterns', 'patterns-store')}
-							</AtrcText>
-							<AtrcHr />
-							<PatternsGrid
-								patterns={pattern.patterns}
-								onPreviewPatternChange={onPreviewPatternChange}
+					{pattern &&
+					pattern.featured_images &&
+					pattern.featured_images.full &&
+					pattern.featured_images.full.url ? (
+						<AtrcWrap
+							className={classNames(
+								'ps-card',
+								'at-bdr',
+								'at-p',
+								'at-bg-cl',
+								'at-bg-white',
+								'at-h',
+								'at-flx',
+								'at-al-itm-ctr',
+								'at-jfy-cont-ctr',
+								'ps__single--feature-img',
+								'at-pos'
+							)}>
+							<AtrcImg
+								src={pattern.featured_images.full.url}
+								alt={decodeEntities(pattern.title.rendered)}
 							/>
-						</>
+							<AtrcButton
+								className={classNames('at-pos', 'at-z-idx')}
+								variant='info'
+								onClick={() => onPreviewPatternChange(pattern)}>
+								{__('Live Preview', 'patterns-store')}
+							</AtrcButton>
+						</AtrcWrap>
 					) : null}
 
-					<AtrcWrap
+					{/* <AtrcWrap
 						className={classNames(
 							'at-bg-cl',
 							'at-bg-white',
@@ -97,20 +109,7 @@ const Pattern = ({
 							'at-m',
 							'ps__single-actions'
 						)}>
-						<AtrcButtonGroup>
-							<AtrcButton onClick={() => onPreviewPatternChange(pattern)}>
-								{__('Preview', 'patterns-store')}
-							</AtrcButton>
-							{'pattern' === pattern['product-type'] &&
-							pattern['pattern-kit'] ? (
-								<AtrcButton
-									isLink
-									href={pattern['pattern-kit'].link}>
-									{__('View pattern kit', 'patterns-store')}
-								</AtrcButton>
-							) : null}
-							<Pricing pattern={pattern} />
-						</AtrcButtonGroup>
+					
 
 						<AtrcWrap
 							className={classNames('at-flx', 'at-gap', 'at-al-itm-ctr')}>
@@ -143,7 +142,31 @@ const Pattern = ({
 								/>
 							</AtrcWrap>
 						</AtrcWrap>
-					</AtrcWrap>
+					</AtrcWrap> */}
+
+					{'pattern-kit' === pattern['product-type'] && pattern.patterns ? (
+						<>
+							<AtrcText
+								tag='h4'
+								className={classNames('at-m')}>
+								{__('Availabel Patterns', 'patterns-store')}
+							</AtrcText>
+							<AtrcHr />
+							<PatternsGrid
+								patterns={pattern.patterns}
+								onPreviewPatternChange={onPreviewPatternChange}
+								showThumbnail={true}
+								showAuthor={false}
+								showPrice={false}
+								showTitle={true}
+								showSubTitle={false}
+								showPreview={false}
+								showPurchase={false}
+								showCopyOrMessage={false}
+							/>
+						</>
+					) : null}
+
 					<AtrcWrap
 						className='ps__single--desc'
 						dangerouslySetInnerHTML={{
@@ -166,21 +189,69 @@ const Pattern = ({
 							<AtrcText
 								tag='h6'
 								className={classNames('at-m')}>
-								{__('Purchase', 'patterns-store')}
-							</AtrcText>
-							<AtrcHr />
-							<AtrcText
-								className={classNames(
-									'ps-ls-itm-pricing',
-									pattern && pattern.price ? 'ps-pro' : 'ps-free'
-								)}
-								tag='span'>
 								{pattern && pattern.price
-									? pattern.price
+									? __('Purchase', 'patterns-store')
 									: __('Free', 'patterns-store')}
 							</AtrcText>
+							<AtrcHr />
+							<AtrcWrap
+								className={classNames('at-flx', 'at-flx-col', 'at-gap')}>
+								{pattern.price ? (
+									<AtrcText
+										className={classNames('ps-ls-itm-pricing')}
+										tag='span'>
+										{__('Start From : ', 'patterns-store')}
+										{pattern.price}
+									</AtrcText>
+								) : null}
+
+								<Pricing pattern={pattern} />
+							</AtrcWrap>
 						</AtrcWrap>
 					)}
+
+					{'pattern' === pattern['product-type'] && pattern['pattern-kit'] ? (
+						<AtrcWrap
+							className={classNames(
+								'ps-card',
+								'at-bdr',
+								'at-p',
+								'at-bg-cl',
+								'at-bg-white'
+							)}>
+							<AtrcWrap>
+								<AtrcText
+									tag='h4'
+									className={classNames('at-m', 'ps__single--ttl')}>
+									{pattern.title.rendered}
+								</AtrcText>
+								{pattern['pattern-kit'] && (
+									<AtrcWrap
+										tag='span'
+										className={classNames(
+											'at-m',
+											'at-flx',
+											'at-al-itm-ctr',
+											'at-gap',
+											'ps__single--ttl-sub'
+										)}>
+										{__('in', 'patterns-store')}
+										<AtrcText tag='span'>
+											{pattern['pattern-kit'] &&
+												pattern['pattern-kit'].title.rendered}
+										</AtrcText>
+									</AtrcWrap>
+								)}
+							</AtrcWrap>
+							<AtrcHr />
+							<AtrcButton
+								isLink
+								variant='outline-light'
+								href={pattern['pattern-kit'].link}>
+								{__('View pattern kit', 'patterns-store')}
+							</AtrcButton>
+						</AtrcWrap>
+					) : null}
 
 					{showAuthor && pattern.author_data ? (
 						<AtrcWrap
@@ -282,10 +353,10 @@ const Pattern = ({
 				</AtrcWrap>
 			}
 			contentProps={{
-				contentCol: 'at-col-9',
+				contentCol: 'at-col-8',
 			}}
 			sidebarProps={{
-				sidebarCol: 'at-col-3',
+				sidebarCol: 'at-col-4',
 			}}
 		/>
 	);

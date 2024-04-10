@@ -225,8 +225,9 @@ const PatternSinglePreview = ({
 												)}
 												showPurchase={false}
 												showSubTitle={false}
-												showAuthor={false}
+												showAuthor={true}
 												showGuide={false}
+												showPreview={true}
 												onPreviewPatternChange={onPreviewPatternChange}
 												target='__blank'
 											/>
