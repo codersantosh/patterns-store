@@ -431,4 +431,17 @@
 			}
 		}
 	}
+	&-social-icon {
+		#{$appPrefix} {
+			&-svg {
+				#{$varPrefix}-w: 16px;
+				#{$varPrefix}-h: 16px;
+			}
+		}
+	}
+	&__single {
+		&-actions {
+			#{$varPrefix}-m: 25px 0;
+		}
+	}
 }
