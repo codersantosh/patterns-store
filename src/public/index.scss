@@ -475,5 +475,14 @@
 				}
 			}
 		}
+		&--desc {
+			#{$varPrefix}-m: 25px 0 0 0;
+		}
+		&--pattern-grid {
+			#{$varPrefix}-m: 40px 0 0 0;
+			&-ttl {
+				#{$varPrefix}-m: 25px 0 0 0;
+			}
+		}
 	}
 }

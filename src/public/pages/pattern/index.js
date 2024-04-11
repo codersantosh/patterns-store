@@ -148,27 +148,29 @@ const Pattern = ({
 						<>
 							<AtrcText
 								tag='h4'
-								className={classNames('at-m')}>
+								className={classNames('at-m', 'ps__single--pattern-grid-ttl')}>
 								{__('Availabel Patterns', 'patterns-store')}
 							</AtrcText>
 							<AtrcHr />
-							<PatternsGrid
-								patterns={pattern.patterns}
-								onPreviewPatternChange={onPreviewPatternChange}
-								showThumbnail={true}
-								showAuthor={false}
-								showPrice={false}
-								showTitle={true}
-								showSubTitle={false}
-								showPreview={false}
-								showPurchase={false}
-								showCopyOrMessage={false}
-							/>
+							<AtrcWrap className='ps__single--pattern-grid at-m'>
+								<PatternsGrid
+									patterns={pattern.patterns}
+									onPreviewPatternChange={onPreviewPatternChange}
+									showThumbnail={true}
+									showAuthor={false}
+									showPrice={false}
+									showTitle={true}
+									showSubTitle={false}
+									showPreview={false}
+									showPurchase={false}
+									showCopyOrMessage={false}
+								/>
+							</AtrcWrap>
 						</>
 					) : null}
 
 					<AtrcWrap
-						className='ps__single--desc'
+						className='ps__single--desc at-m'
 						dangerouslySetInnerHTML={{
 							__html: pattern.excerpt.rendered,
 						}}
