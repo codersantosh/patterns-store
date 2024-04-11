@@ -13,7 +13,7 @@ function PatternsGrid(props) {
 		return <EmptyResult />;
 	}
 	return (
-		<AtrcWrap className='at-row'>
+		<AtrcWrap className='at-row at-gap'>
 			{patterns &&
 				patterns.map((post) => (
 					<Pattern

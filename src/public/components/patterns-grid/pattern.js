@@ -63,7 +63,7 @@ const SubTitle = ({ pattern }) => {
 };
 
 function Pattern({
-	className = 'at-col-4',
+	className = 'at-col-md-6 at-col-lg-4',
 	pattern,
 	onPreviewPatternChange,
 	showThumbnail = true,

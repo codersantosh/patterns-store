@@ -12,6 +12,15 @@
 		--ps-sidebar-w: 270px;
 	}
 }
+#{$appPrefix} {
+	&-row {
+		#{$varPrefix}-gap: 15px;
+		@include respond-above(sm) {
+			#{$varPrefix}-gap: 30px 0;
+		}
+	}
+}
+
 #{$prjPrefix} {
 	&-cont {
 		#{$varPrefix}-fnt-fam: var(--wp--preset--font-family--inter);
@@ -20,6 +29,11 @@
 		}
 		.at-txt:not(.at-txt-p) {
 			#{$varPrefix}-fnt-fam: var(--wp--preset--font-family--mukta);
+		}
+	}
+	&-auth {
+		&-avatar {
+			#{$varPrefix}-gap: 10px;
 		}
 	}
 	&-card {
@@ -33,12 +47,32 @@
 	}
 	&-hdr {
 		&-fl {
-			#{$varPrefix}-m: 0 0 25px 0;
+			#{$varPrefix}-m: 25px 0;
+			@include respond-above(sm) {
+				#{$varPrefix}-m: 0 0 25px 0;
+			}
+			#{$appPrefix} {
+				&-wrp-lib {
+					.components-base-control__field {
+						#{$varPrefix}-m: 0;
+						margin: var(#{$varPrefix}-m) !important;
+					}
+				}
+				&-search {
+					.components-input-control__input {
+						#{$varPrefix}-h: 34px;
+						#{$varPrefix}-min-h: 34px;
+						height: var(#{$varPrefix}-h) !important;
+						min-height: var(#{$varPrefix}-min-h) !important;
+					}
+				}
+			}
 		}
 	}
 	&-ls {
 		&-itm {
 			&-ttl {
+				#{$varPrefix}-m: 0;
 				#{$varPrefix}-fnt-sz: 18px;
 				#{$varPrefix}-ln-h: 1;
 				&-lnk {
@@ -72,11 +106,29 @@
 				#{$varPrefix}-t: 15px;
 				#{$varPrefix}-r: 15px;
 				#{$varPrefix}-l: initial;
+				#{$varPrefix}-opa: 0;
+				#{$varPrefix}-tf: translateX(10px);
+				#{$varPrefix}-trs: all 0.5s ease;
+				#{$varPrefix}-vis: hidden;
 			}
 			&-preview {
 				#{$varPrefix}-pos: relative;
 				#{$varPrefix}-z-idx: 1;
 				#{$varPrefix}-t: initial;
+
+				&:hover {
+					#{$prjPrefix} {
+						&-ls {
+							&-itm {
+								&-actions {
+									#{$varPrefix}-opa: 1;
+									#{$varPrefix}-vis: visible;
+									#{$varPrefix}-tf: translateX(0);
+								}
+							}
+						}
+					}
+				}
 			}
 			#{$prjPrefix} {
 				&-auth {
@@ -90,6 +142,17 @@
 				}
 			}
 			#{$appPrefix} {
+				&-btn {
+					#{$varPrefix}-fnt-sz: 13px;
+					@include respond-between(md, lg) {
+						#{$varPrefix}-p: 6px;
+						#{$varPrefix}-fnt-sz: 12px;
+					}
+					@include respond-between(sm, md) {
+						#{$varPrefix}-p: 6px;
+						#{$varPrefix}-fnt-sz: 11px;
+					}
+				}
 				&-cont {
 					#{$varPrefix}-p: 15px;
 				}
@@ -327,6 +390,10 @@
 			&--close {
 				#{$varPrefix}-m: 0 auto 0 0;
 			}
+			&-open {
+				#{$varPrefix}-ovf: hidden;
+				overflow: var(#{$varPrefix}-ovf);
+			}
 		}
 	}
 	&-pricing {
@@ -482,6 +549,25 @@
 			#{$varPrefix}-m: 40px 0 0 0;
 			&-ttl {
 				#{$varPrefix}-m: 25px 0 0 0;
+			}
+		}
+		&--purchase {
+			#{$appPrefix} {
+				&-btn {
+					#{$varPrefix}-txt-al: center;
+					text-align: var(#{$varPrefix}-txt-al);
+				}
+			}
+		}
+		&--sidebar {
+			#{$varPrefix}-m: 25px 0 0 0;
+			@include respond-above(sm) {
+				#{$varPrefix}-m: 0;
+			}
+			#{$appPrefix} {
+				&-txt-h6 {
+					#{$varPrefix}-m: 0;
+				}
 			}
 		}
 	}

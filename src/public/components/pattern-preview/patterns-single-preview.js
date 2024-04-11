@@ -126,6 +126,7 @@ const PatternSinglePreview = ({
 		<AtrcModal
 			className='ps-preview__modal'
 			__experimentalHideHeader={true}
+			bodyOpenClassName='ps-preview__modal-open'
 			isFullScreen={true}
 			isDismissible={false}
 			shouldCloseOnClickOutside={false}

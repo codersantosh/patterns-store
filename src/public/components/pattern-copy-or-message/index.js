@@ -26,7 +26,7 @@ const PatternCopyOrMessage = ({ pattern, showGuide = true }) => {
 	const [guideType, setGuideType] = useState(false);
 
 	return (
-		<AtrcWrap className='ps-ls-itm-actions at-pos at-z-idx'>
+		<AtrcWrap className='ps-ls-itm-actions at-pos at-z-idx at-vis at-opa at-trs at-tf'>
 			<CopyOrBuy
 				setMessageType={(type) => setMessageType(type)}
 				access={access}

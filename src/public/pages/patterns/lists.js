@@ -68,14 +68,23 @@ const Lists = (props) => {
 		<AtrcWireFrameSidebarContent
 			wrapProps={{
 				tag: 'div',
-				// className: 'at-ctnr',
+				allowContainer: true,
+				type: 'fluid',
+				// className: '',
 			}}
 			renderContent={
 				<AtrcWireFrameHeaderContentFooter
 					renderHeader={
 						<AtrcWrap
-							className={classNames('at-flx', 'at-al-itm-ctr', 'at-gap')}>
-							<AtrcButtonGroup className={classNames('at-flx-grw-1')}>
+							className={classNames(
+								'at-flx',
+								'at-al-itm-ctr',
+								'at-gap',
+								'at-flx-md-row',
+								'at-flx-col',
+								'at-jfy-cont-btw'
+							)}>
+							<AtrcButtonGroup>
 								<AtrcButton
 									variant='light'
 									isActive={'patterns' !== queryArgs['product-type']}
@@ -97,7 +106,15 @@ const Lists = (props) => {
 									{__('Patterns', 'patterns-store')}
 								</AtrcButton>
 							</AtrcButtonGroup>
-							<AtrcWrap>
+
+							<AtrcWrap
+								className={classNames(
+									'at-flx',
+									'at-al-itm-ctr',
+									'at-gap',
+									'at-flx-md-row',
+									'at-flx-col'
+								)}>
 								<PatternSelectControl
 									label={__('Filter by', 'patterns-store')}
 									param='type'
@@ -119,13 +136,13 @@ const Lists = (props) => {
 									setQueryArgs={setQueryArgs}
 									value={queryArgs && queryArgs.type}
 								/>
+								<PatternSearch
+									label={__('Search patterns', 'patterns-store')}
+									param='search'
+									setQueryArgs={setQueryArgs}
+									value={queryArgs && queryArgs.search}
+								/>
 							</AtrcWrap>
-							<PatternSearch
-								label={__('Search patterns', 'patterns-store')}
-								param='search'
-								setQueryArgs={setQueryArgs}
-								value={queryArgs && queryArgs.search}
-							/>
 						</AtrcWrap>
 					}
 					renderContent={<PatternsGridWithPreview patterns={patterns} />}
@@ -166,14 +183,11 @@ const Lists = (props) => {
 					param='categories'
 				/>
 			}
-			rowProps={{
-				className: classNames(AtrcPrefix('m-0'), 'at-m'),
-			}}
 			contentProps={{
-				contentCol: 'at-col-9',
+				contentCol: 'at-col-md-8 at-col-lg-9',
 			}}
 			sidebarProps={{
-				sidebarCol: 'at-col-3',
+				sidebarCol: 'at-col-md-4 at-col-lg-3',
 			}}
 		/>
 	);

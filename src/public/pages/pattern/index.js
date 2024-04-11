@@ -62,7 +62,8 @@ const Pattern = ({
 		<AtrcWireFrameContentSidebar
 			wrapProps={{
 				tag: 'div',
-				className: 'at-ctnr alignfull',
+				allowContainer: true,
+				className: 'alignfull',
 			}}
 			renderContent={
 				<>
@@ -186,7 +187,8 @@ const Pattern = ({
 								'at-bdr',
 								'at-p',
 								'at-bg-cl',
-								'at-bg-white'
+								'at-bg-white',
+								'ps__single--purchase'
 							)}>
 							<AtrcText
 								tag='h6'
@@ -355,10 +357,10 @@ const Pattern = ({
 				</AtrcWrap>
 			}
 			contentProps={{
-				contentCol: 'at-col-8',
+				contentCol: 'at-col-md-8',
 			}}
 			sidebarProps={{
-				sidebarCol: 'at-col-4',
+				sidebarCol: 'at-col-md-4 at-m ps__single--sidebar',
 			}}
 		/>
 	);
