@@ -187,7 +187,7 @@ const PatternSinglePreview = ({
 							</AtrcButton>
 						</AtrcButtonGroup>
 					</AtrcWrap>
-					<AtrcWrap className='ps-preview__modal--cont at-p at-pos at-w at-h at-p at-ovf'>
+					<AtrcWrap className='ps-preview__modal--cont at-p at-pos at-w at-h at-p at-ovf at-d-non at-lg-blk'>
 						<>
 							{mainProduct ? (
 								<AtrcWrap className='ps-preview__modal--cont-itm'>
@@ -237,86 +237,88 @@ const PatternSinglePreview = ({
 							) : null}
 						</>
 					</AtrcWrap>
-					<AtrcWrap className='ps-preview__modal--ftr at-pos at-w at-h at-bdr at-bg-cl at-flx at-al-itm-strh at-jfy-cont-btw'>
-						<AtrcButton
-							hasIcon='true'
-							variant=''
-							className={classNames(
-								'ps-preview__collapse--btn',
-								hideControl ? 'at-pos at-z-idx' : ''
-							)}
-							onClick={() => setHideControl(!hideControl)}>
-							<AtrcIcon
+					<AtrcWrap className='ps-preview__modal--ftr at-pos at-w  at-bdr at-bg-cl at-d-non at-lg-blk'>
+						<AtrcWrap className='at-h at-flx at-al-itm-strh at-jfy-cont-btw'>
+							<AtrcButton
+								hasIcon='true'
+								variant=''
 								className={classNames(
-									'ps-preview__collapse--arrow',
-									'at-trs',
-									'at-tf',
-									hideControl ? 'ps-preview__collapse--arrow-open' : ''
+									'ps-preview__collapse--btn',
+									hideControl ? 'at-pos at-z-idx' : ''
 								)}
-								type='svg'
-								svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M6.79 5.093A.5.5 0 0 0 6 5.5v5a.5.5 0 0 0 .79.407l3.5-2.5a.5.5 0 0 0 0-.814z"/></svg>'
-							/>
-							{!hideControl ? (
-								<AtrcText
-									tag='span'
-									className='ps-preview__collapse-lbl'>
-									Hide Controls
-								</AtrcText>
-							) : null}
-						</AtrcButton>
+								onClick={() => setHideControl(!hideControl)}>
+								<AtrcIcon
+									className={classNames(
+										'ps-preview__collapse--arrow',
+										'at-trs',
+										'at-tf',
+										hideControl ? 'ps-preview__collapse--arrow-open' : ''
+									)}
+									type='svg'
+									svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M6.79 5.093A.5.5 0 0 0 6 5.5v5a.5.5 0 0 0 .79.407l3.5-2.5a.5.5 0 0 0 0-.814z"/></svg>'
+								/>
+								{!hideControl ? (
+									<AtrcText
+										tag='span'
+										className='ps-preview__collapse-lbl'>
+										Hide Controls
+									</AtrcText>
+								) : null}
+							</AtrcButton>
 
-						{!hideControl ? (
-							<AtrcButtonGroup className='ps-preview__modal--devices'>
-								<AtrcButton
-									variant=''
-									isActive={'' === deviceControl}
-									aria-pressed='true'
-									data-device='desktop'
-									onClick={() => setDeviceControl('')}>
-									<AtrcText
-										tag='span'
-										className='screen-reader-text'>
-										Enter desktop preview mode
-									</AtrcText>
-									<AtrcIcon
-										type='svg'
-										svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16"><path d="M0 4s0-2 2-2h12s2 0 2 2v6s0 2-2 2h-4q0 1 .25 1.5H11a.5.5 0 0 1 0 1H5a.5.5 0 0 1 0-1h.75Q6 13 6 12H2s-2 0-2-2zm1.398-.855a.76.76 0 0 0-.254.302A1.5 1.5 0 0 0 1 4.01V10c0 .325.078.502.145.602q.105.156.302.254a1.5 1.5 0 0 0 .538.143L2.01 11H14c.325 0 .502-.078.602-.145a.76.76 0 0 0 .254-.302 1.5 1.5 0 0 0 .143-.538L15 9.99V4c0-.325-.078-.502-.145-.602a.76.76 0 0 0-.302-.254A1.5 1.5 0 0 0 13.99 3H2c-.325 0-.502.078-.602.145"/></svg>'
-									/>
-								</AtrcButton>
-								<AtrcButton
-									variant=''
-									isActive={'t' === deviceControl}
-									aria-pressed='false'
-									data-device='tablet'
-									onClick={() => setDeviceControl('t')}>
-									<AtrcText
-										tag='span'
-										className='screen-reader-text'>
-										Enter tablet preview mode
-									</AtrcText>
-									<AtrcIcon
-										type='svg'
-										svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16"> <path d="M12 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM4 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"/><path d="M8 14a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg>'
-									/>
-								</AtrcButton>
-								<AtrcButton
-									variant=''
-									isActive={'m' === deviceControl}
-									aria-pressed='false'
-									data-device='mobile'
-									onClick={() => setDeviceControl('m')}>
-									<AtrcText
-										tag='span'
-										className='screen-reader-text'>
-										Enter mobile preview mode
-									</AtrcText>
-									<AtrcIcon
-										type='svg'
-										svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16"> <path d="M11 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM5 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"/><path d="M8 14a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg>'
-									/>
-								</AtrcButton>
-							</AtrcButtonGroup>
-						) : null}
+							{!hideControl ? (
+								<AtrcButtonGroup className='ps-preview__modal--devices'>
+									<AtrcButton
+										variant=''
+										isActive={'' === deviceControl}
+										aria-pressed='true'
+										data-device='desktop'
+										onClick={() => setDeviceControl('')}>
+										<AtrcText
+											tag='span'
+											className='screen-reader-text'>
+											Enter desktop preview mode
+										</AtrcText>
+										<AtrcIcon
+											type='svg'
+											svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16"><path d="M0 4s0-2 2-2h12s2 0 2 2v6s0 2-2 2h-4q0 1 .25 1.5H11a.5.5 0 0 1 0 1H5a.5.5 0 0 1 0-1h.75Q6 13 6 12H2s-2 0-2-2zm1.398-.855a.76.76 0 0 0-.254.302A1.5 1.5 0 0 0 1 4.01V10c0 .325.078.502.145.602q.105.156.302.254a1.5 1.5 0 0 0 .538.143L2.01 11H14c.325 0 .502-.078.602-.145a.76.76 0 0 0 .254-.302 1.5 1.5 0 0 0 .143-.538L15 9.99V4c0-.325-.078-.502-.145-.602a.76.76 0 0 0-.302-.254A1.5 1.5 0 0 0 13.99 3H2c-.325 0-.502.078-.602.145"/></svg>'
+										/>
+									</AtrcButton>
+									<AtrcButton
+										variant=''
+										isActive={'t' === deviceControl}
+										aria-pressed='false'
+										data-device='tablet'
+										onClick={() => setDeviceControl('t')}>
+										<AtrcText
+											tag='span'
+											className='screen-reader-text'>
+											Enter tablet preview mode
+										</AtrcText>
+										<AtrcIcon
+											type='svg'
+											svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16"> <path d="M12 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM4 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"/><path d="M8 14a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg>'
+										/>
+									</AtrcButton>
+									<AtrcButton
+										variant=''
+										isActive={'m' === deviceControl}
+										aria-pressed='false'
+										data-device='mobile'
+										onClick={() => setDeviceControl('m')}>
+										<AtrcText
+											tag='span'
+											className='screen-reader-text'>
+											Enter mobile preview mode
+										</AtrcText>
+										<AtrcIcon
+											type='svg'
+											svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16"> <path d="M11 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM5 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"/><path d="M8 14a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg>'
+										/>
+									</AtrcButton>
+								</AtrcButtonGroup>
+							) : null}
+						</AtrcWrap>
 					</AtrcWrap>
 				</AtrcWrap>
 				<AtrcWrap

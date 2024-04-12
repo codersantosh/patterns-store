@@ -162,6 +162,10 @@
 
 	&-preview {
 		&__modal {
+			@include respond-below(sm) {
+				#{$varPrefix}-m: 0;
+				margin: var(#{$varPrefix}-m);
+			}
 			&--body {
 				#{$varPrefix}-h: 100vh;
 				#{$varPrefix}-pos: fixed;
@@ -199,14 +203,14 @@
 				padding: var(#{$varPrefix}-p);
 			}
 			&--sidebar {
-				#{$varPrefix}-light: #f1f1f1;
 				#{$varPrefix}-pos: fixed;
 				#{$varPrefix}-w: 100%;
-				#{$varPrefix}-h: 100%;
+				#{$varPrefix}-h: 40px;
 				#{$varPrefix}-t: 0;
 				#{$varPrefix}-b: 0;
 				#{$varPrefix}-l: 0;
 				#{$varPrefix}-z-idx: 10;
+				#{$varPrefix}-light: #f1f1f1;
 				#{$varPrefix}-bg-cl: var(#{$varPrefix}-light);
 				#{$varPrefix}-bdr-w: 0 1px 0 0;
 				#{$varPrefix}-bdr-sty: solid;
@@ -216,6 +220,7 @@
 
 				@include respond-above(md) {
 					#{$varPrefix}-w: var(--ps-sidebar-w);
+					#{$varPrefix}-h: 100%;
 				}
 			}
 			&--hdr {
@@ -257,6 +262,7 @@
 				#{$varPrefix}-h: 90%;
 				#{$varPrefix}-ovf: hidden auto;
 				#{$varPrefix}-p: 20px;
+
 				&-itm {
 					#{$appPrefix} {
 						&-hr {

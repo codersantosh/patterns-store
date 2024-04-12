@@ -111,7 +111,7 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
 				</AtrcText>
 				<AtrcText tag='p'>{pricingData.subtitle}</AtrcText>
 			</AtrcWrap>
-			<AtrcWrap className='at-flx at-al-itm-ctr at-gap at-jfy-cont-btw ps-pricing__modal--cont-flt at-m'>
+			<AtrcWrap className='at-flx at-flx-col at-flx-md-row at-al-itm-ctr at-gap at-jfy-cont-btw ps-pricing__modal--cont-flt at-m'>
 				{filter_recurring && filter_recurring.length && pricingData.recView ? (
 					<FilterRecurring
 						availableValues={filter_recurring}
@@ -144,7 +144,7 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
 				) : null}
 			</AtrcWrap>
 
-			<AtrcWrap className={classNames('at-row')}>
+			<AtrcWrap className={classNames('at-row', 'at-gap')}>
 				{checkoutData.filter.map((item, iDx) => {
 					if (
 						isShow({
@@ -168,7 +168,7 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
 
 						return (
 							<AtrcWrap
-								className='at-col'
+								className='at-col-md-6 at-col-lg-3'
 								key={iDx}>
 								<AtrcWrap className='ps-card at-bdr at-p'>
 									{pricingData.planContent.sort.map((sortItem) => {
