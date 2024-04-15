@@ -1,5 +1,6 @@
 /* Atrc */
 import { AtrcApplyWithItems } from 'atrc/packages/data';
+import { AtrcSpinner } from 'atrc';
 
 /* Inbuilt */
 import PatternsLists from './lists';
@@ -12,11 +13,11 @@ const PatternsListsWrap = (props) => {
 		countQueryItems,
 		queryArgs,
 		setQueryArgs,
-		categories,
+		categories = [],
 	} = props;
 
 	if (null === totalPages) {
-		return null;
+		return <AtrcSpinner />;
 	}
 
 	const setQueryArgsWithHiddenData = (args) => {
@@ -50,9 +51,9 @@ const InitPatternsLists = ({ categories }) => {
 };
 
 const PatternsWithCategories = (props) => {
-	const { items, totalPages } = props;
-	if (null === totalPages) {
-		return null;
+	const { items, isLoading } = props;
+	if (isLoading) {
+		return <AtrcSpinner />;
 	}
 	return <InitPatternsLists categories={items} />;
 };

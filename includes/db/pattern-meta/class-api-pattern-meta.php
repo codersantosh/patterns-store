@@ -229,8 +229,8 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 			$plans = array(
 				array(
 					'index'                                => 1,
-					'name'                                 => 'Personal Plan',
-					'amount'                               => 19.00,
+					'name'                                 => __( 'Personal Plan', 'patterns-store' ),
+					'amount'                               => 19.99,
 					'patterns_store_item_activation_limit' => 1,
 					'recurring'                            => 'yes',
 					'trial-quantity'                       => '',
@@ -241,8 +241,8 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 				),
 				array(
 					'index'                                => 2,
-					'name'                                 => 'Professional Plan',
-					'amount'                               => 49.00,
+					'name'                                 => __( 'Professional Plan', 'patterns-store' ),
+					'amount'                               => 49.99,
 					'patterns_store_item_activation_limit' => 5,
 					'recurring'                            => 'yes',
 					'trial-quantity'                       => '',
@@ -252,8 +252,8 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 				),
 				array(
 					'index'                                => 3,
-					'name'                                 => 'Business Plan',
-					'amount'                               => 99.00,
+					'name'                                 => __( 'Business Plan', 'patterns-store' ),
+					'amount'                               => 99.99,
 					'patterns_store_item_activation_limit' => 25,
 					'recurring'                            => 'yes',
 					'trial-quantity'                       => '',
@@ -263,8 +263,8 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 				),
 				array(
 					'index'                                => 4,
-					'name'                                 => 'Agency Plan',
-					'amount'                               => 149.00,
+					'name'                                 => __( 'Agency Plan', 'patterns-store' ),
+					'amount'                               => 149.99,
 					'patterns_store_item_activation_limit' => 0,
 					'recurring'                            => 'yes',
 					'trial-quantity'                       => '',
@@ -274,42 +274,81 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 				),
 				array(
 					'index'                                => 5,
-					'name'                                 => 'Personal Plan',
-					'amount'                               => 29.00,
+					'name'                                 => __( 'Personal Plan', 'patterns-store' ),
+					'amount'                               => 29.99,
 					'patterns_store_item_activation_limit' => 1,
 					'recurring'                            => 'no',
 				),
 				array(
 					'index'                                => 6,
-					'name'                                 => 'Professional Plan',
-					'amount'                               => 79.00,
+					'name'                                 => __( 'Professional Plan', 'patterns-store' ),
+					'amount'                               => 79.99,
 					'patterns_store_item_activation_limit' => 5,
 					'recurring'                            => 'no',
 				),
 				array(
 					'index'                                => 7,
-					'name'                                 => 'Business Plan',
-					'amount'                               => 159.00,
+					'name'                                 => __( 'Business Plan', 'patterns-store' ),
+					'amount'                               => 159.99,
 					'patterns_store_item_activation_limit' => 25,
 					'recurring'                            => 'no',
 				),
 				array(
 					'index'                                => 8,
-					'name'                                 => 'Agency Plan',
-					'amount'                               => 249.00,
+					'name'                                 => __( 'Agency Plan', 'patterns-store' ),
+					'amount'                               => 249.99,
 					'patterns_store_item_activation_limit' => 0,
 					'recurring'                            => 'no',
 				),
 			);
-			if ( 'pattern' === $product_type ) {
-				$plans[0]['amount'] = 9.00;
-				$plans[1]['amount'] = 19.00;
-				$plans[2]['amount'] = 39.00;
-				$plans[3]['amount'] = 99.00;
-				$plans[4]['amount'] = 29.00;
-				$plans[5]['amount'] = 49.00;
-				$plans[6]['amount'] = 99.00;
-				$plans[7]['amount'] = 199.00;
+			if ( 'pattern-kits' === $product_type ) {
+				$plans[0]['amount'] = 24.99;
+				$plans[1]['amount'] = 59.99;
+				$plans[2]['amount'] = 119.99;
+				$plans[3]['amount'] = 179.99;
+				$plans[4]['amount'] = 34.99;
+				$plans[5]['amount'] = 89.99;
+				$plans[6]['amount'] = 169.99;
+				$plans[7]['amount'] = 259.99;
+			} elseif ( 'pattern' === $product_type ) {
+				$plans[0]['amount'] = 9.99;
+				$plans[1]['amount'] = 19.99;
+				$plans[2]['amount'] = 39.99;
+				$plans[3]['amount'] = 89.99;
+				$plans[4]['amount'] = 24.99;
+				$plans[5]['amount'] = 49.99;
+				$plans[6]['amount'] = 89.99;
+				$plans[7]['amount'] = 199.99;
+			} elseif ( 'section' === $product_type ) {
+				$plans[0]['amount'] = 5.99;
+				$plans[1]['amount'] = 9.99;
+				$plans[2]['amount'] = 17.99;
+				$plans[3]['amount'] = 37.99;
+				$plans[4]['amount'] = 14.99;
+				$plans[5]['amount'] = 18.99;
+				$plans[6]['amount'] = 34.99;
+				$plans[7]['amount'] = 74.99;
+			} elseif ( 'all-access' === $product_type ) {/* no other plans */
+				$plans = array(
+					array(
+						'index'          => 0,
+						'name'           => __( 'Annual Plan', 'patterns-store' ),
+						'amount'         => 599.99,
+						'patterns_store_item_activation_limit' => 0,
+						'recurring'      => 'yes',
+						'trial-quantity' => '',
+						'period'         => 'year',
+						'times'          => '',
+						'signup_fee'     => '',
+					),
+					array(
+						'index'     => 1,
+						'name'      => __( 'Lifetime Plan', 'patterns-store' ),
+						'amount'    => 1199.99,
+						'patterns_store_item_activation_limit' => 0,
+						'recurring' => 'no',
+					),
+				);
 			}
 			$new_plans = array();
 			$i         = 1;

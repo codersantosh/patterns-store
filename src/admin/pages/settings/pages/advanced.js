@@ -36,7 +36,7 @@ const MainContent = () => {
 
 	const { dbSettings, dbUpdateSetting } = data;
 
-	const { products = {} } = dbSettings;
+	const { products = {}, deleteAll = false } = dbSettings;
 	const { eddSlug = '', offDirect = false, offEddApi = false } = products;
 
 	const updateSettingKey = (key, val) => {
@@ -82,6 +82,16 @@ const MainContent = () => {
 					)}
 					checked={offEddApi}
 					onChange={() => updateSettingKey('offEddApi', !offEddApi)}
+				/>
+			</AtrcPanelRow>
+			<AtrcPanelRow>
+				<AtrcControlToggle
+					label={__(
+						'Remove all plugin settings when deactivating.',
+						'patterns-store'
+					)}
+					checked={deleteAll}
+					onChange={() => dbUpdateSetting('deleteAll', !deleteAll)}
 				/>
 			</AtrcPanelRow>
 		</>

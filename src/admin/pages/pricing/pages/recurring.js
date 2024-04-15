@@ -38,7 +38,6 @@ import {
 } from '../utils';
 
 /*Local*/
-
 const getLabelByRedurrindId = (id) => {
 	if ('day' === id) {
 		return __('Daily', 'patterns-store');
@@ -63,6 +62,7 @@ const getLabelByRedurrindId = (id) => {
 	}
 	return null;
 };
+
 const MainContent = () => {
 	const data = useContext(AtrcReduxContextData);
 

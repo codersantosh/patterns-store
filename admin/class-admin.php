@@ -164,7 +164,7 @@ class Patterns_Store_Admin {
 				===Settings===
 				*/
 				/* Product */
-				'products' => array(
+				'products'  => array(
 					'type'       => 'object',
 					'properties' => array(
 						'offRename' => array(
@@ -194,7 +194,7 @@ class Patterns_Store_Admin {
 					),
 				),
 				/* Pricing */
-				'pricing'  => array(
+				'pricing'   => array(
 					'type'       => 'object',
 					'properties' => array(
 						'template'       => array(
@@ -374,6 +374,11 @@ class Patterns_Store_Admin {
 							),
 						),
 					),
+				),
+
+				/* Reset */
+				'deleteAll' => array(
+					'type' => 'boolean',
 				),
 			),
 		);

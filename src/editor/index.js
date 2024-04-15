@@ -14,6 +14,7 @@ import classNames from 'classnames';
 
 /*Atrc*/
 import { AtrcApis } from 'atrc/packages/data';
+
 import {
 	AtrcButton,
 	AtrcButtonGroup,
@@ -22,6 +23,7 @@ import {
 	AtrcNotice,
 	AtrcPanelRow,
 	AtrcText,
+	AtrcSpinner,
 } from 'atrc';
 
 /* Local */
@@ -29,6 +31,7 @@ const PluginDocumentSettingPanelDemo = () => {
 	const [metaData, setMetaData] = useState();
 	const [timeoutId, setTimeoutId] = useState(null);
 	const [notice, setNotice] = useState();
+	const [isLoading, setLoading] = useState(false);
 
 	const postId = useSelect((select) =>
 		select('core/editor').getCurrentPostId()
@@ -67,6 +70,7 @@ const PluginDocumentSettingPanelDemo = () => {
 	};
 
 	const addVariablePricing = async (itemType) => {
+		setLoading(true);
 		const response = await AtrcApis.doApi({
 			key: 'patternMeta',
 			type: 'updateItem',
@@ -77,6 +81,7 @@ const PluginDocumentSettingPanelDemo = () => {
 				pattern_id: postId,
 			},
 		});
+		setLoading(false);
 
 		if (response.code) {
 			setNotice(
@@ -123,28 +128,44 @@ const PluginDocumentSettingPanelDemo = () => {
 				</AtrcNotice>
 			) : null}
 			<AtrcPanelRow
-				className={classNames('at-m', 'at-flx-col', 'at-al-itm-st')}>
+				className={classNames(
+					'at-m',
+					'at-flx-col',
+					'at-al-itm-st',
+					'at-pos',
+					'ps-default-pricing'
+				)}>
 				<AtrcText>{__('Insert default data', 'patterns-store')}</AtrcText>
-				<AtrcButtonGroup>
-					<AtrcButton
-						onClick={() => {
-							addVariablePricing('pattern');
-						}}>
-						{__('Section', 'patterns-store')}
-					</AtrcButton>
-					<AtrcButton
-						onClick={() => {
-							addVariablePricing('pattern');
-						}}>
-						{__('Pattern', 'patterns-store')}
-					</AtrcButton>
-					<AtrcButton
-						onClick={() => {
-							addVariablePricing('pattern-kits');
-						}}>
-						{__('Pattern kits', 'patterns-store')}
-					</AtrcButton>
-				</AtrcButtonGroup>
+				{isLoading ? (
+					<AtrcSpinner />
+				) : (
+					<AtrcButtonGroup>
+						<AtrcButton
+							onClick={() => {
+								addVariablePricing('section');
+							}}>
+							{__('Section', 'patterns-store')}
+						</AtrcButton>
+						<AtrcButton
+							onClick={() => {
+								addVariablePricing('pattern');
+							}}>
+							{__('Pattern', 'patterns-store')}
+						</AtrcButton>
+						<AtrcButton
+							onClick={() => {
+								addVariablePricing('pattern-kits');
+							}}>
+							{__('Pattern kits', 'patterns-store')}
+						</AtrcButton>
+						<AtrcButton
+							onClick={() => {
+								addVariablePricing('all-access');
+							}}>
+							{__('All access', 'patterns-store')}
+						</AtrcButton>
+					</AtrcButtonGroup>
+				)}
 			</AtrcPanelRow>
 			<AtrcPanelRow className={classNames('at-m')}>
 				<AtrcControlTextarea

@@ -181,7 +181,7 @@ AtrcApis.register({
 	queryArgs: {
 		'product-type': 'pattern-kits',
 		page: 1,
-        'pattern-store':true,
+		'pattern-store': true,
 	},
 	filterQueryArgs: ({ data, api, hiddenQueryArgsData }) => {
 		if (

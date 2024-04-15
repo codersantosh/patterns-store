@@ -71,7 +71,7 @@ Choose from our bundle plans - Personal, Professional, Business, and Agency. All
 
 3. **Business Plan:**
 
-   - Price: $199 per year, $549 lifetime
+   - Price: $299 per year, $549 lifetime
    - License: 25 sites (since users can copy-paste patterns from our site, it is not controllable)
    - Includes 25 premium kits
 
