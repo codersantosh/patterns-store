@@ -390,6 +390,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 			$data = array();
 
 			$data['id']                   = absint( $item->id );
+			$data['image_sources']        = esc_html( $item->image_sources );
 			$data['viewport_width']       = esc_html( $item->viewport_width );
 			$data['block_types']          = esc_html( $item->block_types );
 			$data['wp_locale']            = esc_html( $item->wp_locale );
@@ -456,6 +457,11 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 						'type'        => 'integer',
 						'context'     => array( 'view', 'edit' ),
 						'readonly'    => true,
+					),
+					'image_sources'        => array(
+						'description' => __( 'Image sources used in pattern.', 'patterns-store' ),
+						'type'        => 'string',
+						'context'     => array( 'view', 'edit' ),
 					),
 					'viewport_width'       => array(
 						'description' => __( 'Pattern view port width.', 'patterns-store' ),
@@ -542,6 +548,11 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 		protected function prepare_item_for_database( $request ) {
 			$prepared_pattern_meta = new stdClass();
 			$schema                = $this->get_item_schema();
+
+			/*Image sources.*/
+			if ( ! empty( $schema['properties']['image_sources'] ) && isset( $request['image_sources'] ) ) {
+				$prepared_pattern_meta->image_sources = $request['image_sources'];
+			}
 
 			/*Viewport width.*/
 			if ( ! empty( $schema['properties']['viewport_width'] ) && isset( $request['viewport_width'] ) ) {

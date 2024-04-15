@@ -571,10 +571,10 @@ class Patterns_Store_Include {
 	 * @return array Filtered args.
 	 */
 	public function filter_patterns_query_args( $args, $request ) {
-        if(!$request->get_param( 'pattern-store' )){
-            return $args;
-        }
-        
+		if ( ! $request->get_param( 'pattern-store' ) ) {
+			return $args;
+		}
+
 		$setting_data = patterns_store_include()->get_settings();
 		$product_data = $setting_data['products'];
 		$all_access   = absint( $product_data['allAccess'] );
@@ -714,6 +714,7 @@ class Patterns_Store_Include {
 			if ( ! is_wp_error( $pattern_meta ) && $pattern_meta && isset( $pattern_meta->id ) ) {
 
 				$response->data['patterns_meta'] = array(
+					'image_sources'        => esc_html( $pattern_meta->image_sources ),
 					'viewport_width'       => esc_html( $pattern_meta->viewport_width ),
 					'block_types'          => esc_html( $pattern_meta->block_types ),
 					'wp_locale'            => esc_html( $pattern_meta->wp_locale ),

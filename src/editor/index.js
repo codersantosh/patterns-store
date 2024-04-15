@@ -176,6 +176,14 @@ const PluginDocumentSettingPanelDemo = () => {
 				/>
 			</AtrcPanelRow>
 			<AtrcPanelRow className={classNames('at-m')}>
+				<AtrcControlText
+					allowReset={false}
+					label={__('Image sources used in pattern(if any)', 'patterns-store')}
+					value={metaData.image_sources}
+					onChange={(newVal) => handleInputChange(newVal, 'image_sources')}
+				/>
+			</AtrcPanelRow>
+			<AtrcPanelRow className={classNames('at-m')}>
 				<AtrcControlTextarea
 					allowReset={false}
 					label={__('Contains block types', 'patterns-store')}

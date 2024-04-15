@@ -40,6 +40,7 @@ class Patterns_Store_Table_Pattern_Meta extends ATOMIC_WP_CUSTOM_TABLE {
 
 		$this->table_columns = array(
 			'id'                   => '%d',
+			'image_sources'        => '%s',
 			'viewport_width'       => '%s',
 			'block_types'          => '%s',
 			'wp_locale'            => '%s',
@@ -54,6 +55,7 @@ class Patterns_Store_Table_Pattern_Meta extends ATOMIC_WP_CUSTOM_TABLE {
 
 		$this->table_columns_defaults = array(
 			'id'                   => 0,
+			'image_sources'        => '',
 			'viewport_width'       => '',
 			'block_types'          => '',
 			'wp_locale'            => '',
@@ -129,6 +131,7 @@ class Patterns_Store_Table_Pattern_Meta extends ATOMIC_WP_CUSTOM_TABLE {
 						$column_defs[] = "id bigint(20) unsigned NOT NULL auto_increment COMMENT 'Meta id'";
 						break;
 
+					case 'image_sources':
 					case 'viewport_width':
 					case 'block_types':
 					case 'wp_locale':
@@ -173,3 +176,5 @@ if ( ! function_exists( 'patterns_store_table_pattern_meta' ) ) {
 		return Patterns_Store_Table_Pattern_Meta::get_instance();
 	}
 }
+
+// patterns_store_table_pattern_meta()->alter_table( 'ADD', 'image_sources', 'varchar(255)', "NOT NULL default ''" );
