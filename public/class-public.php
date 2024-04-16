@@ -108,18 +108,23 @@ class Patterns_Store_Public {
 	 * Check if the view parameter is set in the URL.
 	 *
 	 * @since    1.0.0
+	 * @param string $template The path of the template to include.
 	 */
 	public function single_pattern_preview( $template ) {
 
 		if ( isset( $_SERVER ) && isset( $_SERVER['REQUEST_URI'] ) && strpos( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ), 'checkout/?item-id=' ) !== false ) {
 
+			remove_action( 'edd_after_download_content', 'edd_append_purchase_link' );
 			$template = PATTERNS_STORE_PATH . 'public/templates/pattern-only-preview.php';
 
 		} elseif ( is_single() && get_post_type() === patterns_store_include()->post_type ) {  // Check if it's a single post of the desired post type.
 			if ( isset( $_GET['view'] ) ) {
-				if ( 'pwp-pattern-only' === $_GET['view'] ) {
+				if ( 'patterns-store-pattern-only' === $_GET['view'] ) {
+					remove_action( 'edd_after_download_content', 'edd_append_purchase_link' );
 					$template = PATTERNS_STORE_PATH . 'public/templates/pattern-only-preview.php';
-				} elseif ( 'pwp-header-pattern-footer' === $_GET['view'] ) {
+				} elseif ( 'patterns-store-header-pattern-footer' === $_GET['view'] ) {
+					remove_action( 'edd_after_download_content', 'edd_append_purchase_link' );
+
 					$template = PATTERNS_STORE_PATH . 'public/templates/header-pattern-footer-preview.php';
 				}
 			}
