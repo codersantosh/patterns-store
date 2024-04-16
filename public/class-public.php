@@ -89,13 +89,14 @@ class Patterns_Store_Public {
 				rawurlencode(
 					wp_json_encode(
 						array(
-							'thumbnailVersion'   => 1, // cachebuster for the generated thumbnail image.
-							'PATTERNS_STORE_URL' => PATTERNS_STORE_URL,
-							'site_url'           => esc_url( home_url() ),
-							'currentPattternId'  => is_singular( patterns_store_include()->post_type ) ? intval( get_the_ID() ) : null,
-							'rest_url'           => get_rest_url(),
-							'pricingData'        => patterns_store_include()->get_settings()['pricing'],
-							'hasEddRecurring'    => function_exists( 'EDD_Recurring' ),
+							'thumbnailVersion'       => 1, // cachebuster for the generated thumbnail image.
+							'PATTERNS_STORE_URL'     => PATTERNS_STORE_URL,
+							'site_url'               => esc_url( home_url() ),
+							'currentPattternId'      => is_singular( patterns_store_include()->post_type ) ? intval( get_the_ID() ) : null,
+							'rest_url'               => get_rest_url(),
+							'pricingData'            => patterns_store_include()->get_settings()['pricing'],
+							'hasEddRecurring'        => function_exists( 'EDD_Recurring' ),
+							'patterns_store_archive' => patterns_store_archive(),
 						)
 					)
 				),

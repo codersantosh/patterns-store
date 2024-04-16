@@ -7,8 +7,7 @@ import { __ } from '@wordpress/i18n';
 import classnames from 'classnames';
 
 /* Atrc */
-import { AtrcIframe } from 'atrc';
-import { AtrcSpinner } from 'atrc';
+import { AtrcIframe, AtrcSpinner } from 'atrc';
 
 /* Local */
 function Canvas({ url }) {

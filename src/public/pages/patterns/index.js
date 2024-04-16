@@ -37,7 +37,7 @@ const PatternsListsWrap = (props) => {
 };
 const PatternsListsWithHoc = AtrcApplyWithItems(PatternsListsWrap);
 
-const InitPatternsLists = ({ categories }) => {
+const InitPatternsLists = ({ categories, archive }) => {
 	return (
 		<PatternsListsWithHoc
 			atrcStore='patterns-store'
@@ -64,6 +64,15 @@ const PatternsWithCategoriesWithHoc = AtrcApplyWithItems(
 );
 
 const InitPatternsWithCategoriesWithHoc = () => {
+	/* For  archive page no need of filter of categories*/
+	console.log(window.patternsStoreData.patterns_store_archive);
+	if (
+		window.patternsStoreData.patterns_store_archive &&
+		window.patternsStoreData.patterns_store_archive.archive_type
+	) {
+		return <InitPatternsLists categories={[]} />;
+	}
+
 	return (
 		<PatternsWithCategoriesWithHoc
 			atrcStore='patterns-store'

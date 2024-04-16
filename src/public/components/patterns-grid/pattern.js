@@ -53,8 +53,8 @@ const SubTitle = ({ pattern }) => {
 				)}>
 				{__('in', 'patterns-store')}
 
-				<AtrcLink>
-					{pattern['pattern-kit'] && pattern['pattern-kit'].title.rendered}
+				<AtrcLink href={pattern['pattern-kit'].link}>
+					{pattern['pattern-kit'].title.rendered}
 				</AtrcLink>
 			</AtrcWrap>
 		);

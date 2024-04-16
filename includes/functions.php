@@ -610,7 +610,6 @@ if ( ! function_exists( 'patterns_store_sanitize_ip' ) ) {
 	}
 }
 
-
 if ( ! function_exists( 'patterns_store_api_get_ip_address' ) ) {
 	/**
 	 * Sanitize IP address.
@@ -634,5 +633,45 @@ if ( ! function_exists( 'patterns_store_api_get_ip_address' ) ) {
 		}
 
 		return patterns_store_sanitize_ip( $ip_address );
+	}
+}
+
+
+if ( ! function_exists( 'patterns_store_archive' ) ) {
+	/**
+	 * Archive page details for pattern ReactJS.
+	 *
+	 * @since    1.0.0
+	 *
+	 * @return array some general archive page details.
+	 */
+	function patterns_store_archive() {
+		$download_taxonomies = array( 'download_category', 'download_tag', 'patterns_store_pattern_plugin' );
+
+		if ( is_tax( $download_taxonomies ) ) {
+			global $wp_query;
+			$term_object = $wp_query->queried_object;
+			$taxonomy    = get_taxonomy( $term_object->taxonomy );
+
+			return array(
+				'archive_type' => $term_object->taxonomy,
+				'id'           => $term_object->term_id,
+				'name'         => $term_object->name,
+				'slug'         => $term_object->slug,
+				'rest_base'    => $taxonomy->rest_base,
+			);
+		}
+		if ( is_author() ) {
+			global $wp_query;
+			$author_object = $wp_query->queried_object->data;
+			return array(
+				'archive_type' => 'author',
+				'rest_base'    => 'author',
+				'id'           => $author_object->ID,
+				'name'         => $author_object->display_name,
+				'slug'         => $author_object->user_login,
+			);
+		}
+		return array();
 	}
 }

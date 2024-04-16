@@ -239,10 +239,9 @@ const Pattern = ({
 											'ps__single--ttl-sub'
 										)}>
 										{__('in', 'patterns-store')}
-										<AtrcText tag='span'>
-											{pattern['pattern-kit'] &&
-												pattern['pattern-kit'].title.rendered}
-										</AtrcText>
+										<AtrcLink href={pattern['pattern-kit'].link}>
+											{pattern['pattern-kit'].title.rendered}
+										</AtrcLink>
 									</AtrcWrap>
 								)}
 							</AtrcWrap>
@@ -299,60 +298,87 @@ const Pattern = ({
 							</AtrcLink>
 						</AtrcWrap>
 					) : null}
+					{pattern.patterns_tax_terms &&
+					pattern.patterns_tax_terms.download_category ? (
+						<AtrcWrap
+							className={classNames(
+								'ps-card',
+								'at-bdr',
+								'at-p',
+								'at-bg-cl',
+								'at-bg-white'
+							)}>
+							<AtrcText
+								tag='h6'
+								className={classNames('at-m')}>
+								{__('Categories', 'patterns-store')}
+							</AtrcText>
+							<AtrcHr />
 
-					<AtrcWrap
-						className={classNames(
-							'ps-card',
-							'at-bdr',
-							'at-p',
-							'at-bg-cl',
-							'at-bg-white'
-						)}>
-						<AtrcText
-							tag='h6'
-							className={classNames('at-m')}>
-							{__('Categories', 'patterns-store')}
-						</AtrcText>
-						<AtrcHr />
+							{pattern.patterns_tax_terms.download_category.map((term) => (
+								<AtrcLink
+									href={term.link}
+									key={term.id}>
+									{term.name}
+								</AtrcLink>
+							))}
+						</AtrcWrap>
+					) : null}
+					{pattern.patterns_tax_terms &&
+					pattern.patterns_tax_terms.download_tag ? (
+						<AtrcWrap
+							className={classNames(
+								'ps-card',
+								'at-bdr',
+								'at-p',
+								'at-bg-cl',
+								'at-bg-white'
+							)}>
+							<AtrcText
+								tag='h6'
+								className={classNames('at-m')}>
+								{__('Tags', 'patterns-store')}
+							</AtrcText>
+							<AtrcHr />
 
-						{/* {pattern.edd - categories} */}
-						{__('Categories Goes Here', 'patterns-store')}
-					</AtrcWrap>
-					<AtrcWrap
-						className={classNames(
-							'ps-card',
-							'at-bdr',
-							'at-p',
-							'at-bg-cl',
-							'at-bg-white'
-						)}>
-						<AtrcText
-							tag='h6'
-							className={classNames('at-m')}>
-							{__('Tags', 'patterns-store')}
-						</AtrcText>
-						<AtrcHr />
+							{pattern.patterns_tax_terms.download_tag.map((term) => (
+								<AtrcLink
+									href={term.link}
+									key={term.id}>
+									{term.name}
+								</AtrcLink>
+							))}
+						</AtrcWrap>
+					) : null}
 
-						{/* {pattern.edd - tags} */}
-						{__('Tags Goes Here', 'patterns-store')}
-					</AtrcWrap>
-					<AtrcWrap
-						className={classNames(
-							'ps-card',
-							'at-bdr',
-							'at-p',
-							'at-bg-cl',
-							'at-bg-white'
-						)}>
-						<AtrcText
-							tag='h6'
-							className={classNames('at-m')}>
-							{__('Required Plugins', 'patterns-store')}
-						</AtrcText>
-						<AtrcHr />
+					{pattern.patterns_tax_terms &&
+					pattern.patterns_tax_terms.patterns_store_pattern_plugin ? (
+						<AtrcWrap
+							className={classNames(
+								'ps-card',
+								'at-bdr',
+								'at-p',
+								'at-bg-cl',
+								'at-bg-white'
+							)}>
+							<AtrcText
+								tag='h6'
+								className={classNames('at-m')}>
+								{__('Required Plugins', 'patterns-store')}
+							</AtrcText>
+							<AtrcHr />
 
-						{__('Required Plugins Goes Here', 'patterns-store')}
-					</AtrcWrap>
+							{pattern.patterns_tax_terms.patterns_store_pattern_plugin.map(
+								(term) => (
+									<AtrcLink
+										href={term.link}
+										key={term.id}>
+										{term.name}
+									</AtrcLink>
+								)
+							)}
+						</AtrcWrap>
+					) : null}
 				</AtrcWrap>
 			}
 			contentProps={{

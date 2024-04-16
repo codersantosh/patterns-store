@@ -35,6 +35,123 @@ import Pagination from './molecules/pagination';
 /* Local */
 const PatternsGridWithPreview = withPreviewPattern(PatternsGrid);
 
+const PattersHeaderContentFooter = (props) => {
+	const {
+		patterns,
+		categories,
+		totalPages,
+		countQueryItems,
+		queryArgs,
+		setQueryArgs,
+	} = props;
+
+	const [ref, onNavigation] = useFocusOnNavigation();
+
+	return (
+		<AtrcWireFrameHeaderContentFooter
+			renderHeader={
+				<AtrcWrap
+					className={classNames(
+						'at-flx',
+						'at-al-itm-ctr',
+						'at-gap',
+						'at-flx-md-row',
+						'at-flx-col',
+						'at-jfy-cont-btw'
+					)}>
+					<AtrcButtonGroup>
+						<AtrcButton
+							variant='light'
+							isActive={'patterns' !== queryArgs['product-type']}
+							onClick={() =>
+								setQueryArgs({
+									'product-type': 'pattern-kits',
+								})
+							}>
+							{__('Pattern Kits', 'patterns-store')}
+						</AtrcButton>
+						<AtrcButton
+							variant='light'
+							isActive={'patterns' === queryArgs['product-type']}
+							onClick={() =>
+								setQueryArgs({
+									'product-type': 'patterns',
+								})
+							}>
+							{__('Patterns', 'patterns-store')}
+						</AtrcButton>
+					</AtrcButtonGroup>
+
+					<AtrcWrap
+						className={classNames(
+							'at-flx',
+							'at-al-itm-ctr',
+							'at-gap',
+							'at-flx-md-row',
+							'at-flx-col'
+						)}>
+						<PatternSelectControl
+							label={__('Filter by', 'patterns-store')}
+							param='type'
+							defaultValue=''
+							options={[
+								{
+									label: __('All', 'patterns-store'),
+									value: '',
+								},
+								{
+									label: __('Pro', 'patterns-store'),
+									value: 'pro',
+								},
+								{
+									label: __('Free', 'patterns-store'),
+									value: 'free',
+								},
+							]}
+							setQueryArgs={setQueryArgs}
+							value={queryArgs && queryArgs.type}
+						/>
+						<PatternSearch
+							label={__('Search patterns', 'patterns-store')}
+							param='search'
+							setQueryArgs={setQueryArgs}
+							value={queryArgs && queryArgs.search}
+						/>
+					</AtrcWrap>
+				</AtrcWrap>
+			}
+			renderContent={<PatternsGridWithPreview patterns={patterns} />}
+			renderFooter={
+				<AtrcFooter
+					className={classNames(
+						AtrcPrefix('footer-tbl'),
+						'at-flx',
+						'at-p',
+						'at-jfy-cont-end'
+					)}>
+					{/* pagination */}
+					<Pagination
+						totalPages={parseInt(totalPages)}
+						currentPage={parseInt(queryArgs.page) || 1}
+						onNavigation={onNavigation}
+						setQueryArgs={setQueryArgs}
+						param='page'
+					/>
+				</AtrcFooter>
+			}
+			headerProps={{
+				className: 'ps-card ps-hdr-fl at-bg-white at-p at-bdr at-m',
+			}}
+			allowHeaderRow={false}
+			allowHeaderCol={false}
+			allowContentRow={false}
+			allowContentCol={false}
+			allowFooterRow={false}
+			allowFooterCol={false}
+		/>
+	);
+};
+
 const Lists = (props) => {
 	const {
 		patterns,
@@ -50,8 +167,6 @@ const Lists = (props) => {
 	}
 	const [catOpts, setCatOpt] = useState(false);
 
-	const [ref, onNavigation] = useFocusOnNavigation();
-
 	useEffect(() => {
 		const newCatOpts = [];
 		categories &&
@@ -64,6 +179,12 @@ const Lists = (props) => {
 		setCatOpt(newCatOpts);
 	}, [categories]);
 
+	/* Without categoreis filter */
+	if (!categories || !categories.length) {
+		return <PattersHeaderContentFooter {...props} />;
+	}
+
+	/* with categories filter */
 	return (
 		<AtrcWireFrameSidebarContent
 			wrapProps={{
@@ -72,109 +193,7 @@ const Lists = (props) => {
 				type: 'fluid',
 				// className: '',
 			}}
-			renderContent={
-				<AtrcWireFrameHeaderContentFooter
-					renderHeader={
-						<AtrcWrap
-							className={classNames(
-								'at-flx',
-								'at-al-itm-ctr',
-								'at-gap',
-								'at-flx-md-row',
-								'at-flx-col',
-								'at-jfy-cont-btw'
-							)}>
-							<AtrcButtonGroup>
-								<AtrcButton
-									variant='light'
-									isActive={'patterns' !== queryArgs['product-type']}
-									onClick={() =>
-										setQueryArgs({
-											'product-type': 'pattern-kits',
-										})
-									}>
-									{__('Pattern Kits', 'patterns-store')}
-								</AtrcButton>
-								<AtrcButton
-									variant='light'
-									isActive={'patterns' === queryArgs['product-type']}
-									onClick={() =>
-										setQueryArgs({
-											'product-type': 'patterns',
-										})
-									}>
-									{__('Patterns', 'patterns-store')}
-								</AtrcButton>
-							</AtrcButtonGroup>
-
-							<AtrcWrap
-								className={classNames(
-									'at-flx',
-									'at-al-itm-ctr',
-									'at-gap',
-									'at-flx-md-row',
-									'at-flx-col'
-								)}>
-								<PatternSelectControl
-									label={__('Filter by', 'patterns-store')}
-									param='type'
-									defaultValue=''
-									options={[
-										{
-											label: __('All', 'patterns-store'),
-											value: '',
-										},
-										{
-											label: __('Pro', 'patterns-store'),
-											value: 'pro',
-										},
-										{
-											label: __('Free', 'patterns-store'),
-											value: 'free',
-										},
-									]}
-									setQueryArgs={setQueryArgs}
-									value={queryArgs && queryArgs.type}
-								/>
-								<PatternSearch
-									label={__('Search patterns', 'patterns-store')}
-									param='search'
-									setQueryArgs={setQueryArgs}
-									value={queryArgs && queryArgs.search}
-								/>
-							</AtrcWrap>
-						</AtrcWrap>
-					}
-					renderContent={<PatternsGridWithPreview patterns={patterns} />}
-					renderFooter={
-						<AtrcFooter
-							className={classNames(
-								AtrcPrefix('footer-tbl'),
-								'at-flx',
-								'at-p',
-								'at-jfy-cont-end'
-							)}>
-							{/* pagination */}
-							<Pagination
-								totalPages={parseInt(totalPages)}
-								currentPage={parseInt(queryArgs.page) || 1}
-								onNavigation={onNavigation}
-								setQueryArgs={setQueryArgs}
-								param='page'
-							/>
-						</AtrcFooter>
-					}
-					headerProps={{
-						className: 'ps-card ps-hdr-fl at-bg-white at-p at-bdr at-m',
-					}}
-					allowHeaderRow={false}
-					allowHeaderCol={false}
-					allowContentRow={false}
-					allowContentCol={false}
-					allowFooterRow={false}
-					allowFooterCol={false}
-				/>
-			}
+			renderContent={<PattersHeaderContentFooter {...props} />}
 			renderSidebar={
 				<CategoriesSelectList
 					options={catOpts}

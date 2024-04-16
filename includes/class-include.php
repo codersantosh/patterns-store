@@ -683,6 +683,27 @@ class Patterns_Store_Include {
 			foreach ( $response->get_links() as $key => $val ) {
 				$response->remove_link( $key );
 			}
+
+			/* Add taxonomy terms data */
+			if ( $request->get_param( 'id' ) ) {
+				$response->data['patterns_tax_terms'] = array();
+
+				$download_taxonomies = array( 'download_category', 'download_tag', 'patterns_store_pattern_plugin' );
+				foreach ( $download_taxonomies as $tax ) {
+					$terms = get_the_terms( $response->data['id'], $tax );
+
+					if ( $terms && ! is_wp_error( $terms ) ) {
+
+						$terms_data = array();
+						foreach ( $terms as $idx => $term ) {
+							$terms_data[ $idx ]['id']   = absint( $term->term_id );
+							$terms_data[ $idx ]['name'] = esc_html( $term->name );
+							$terms_data[ $idx ]['link'] = esc_url( get_term_link( $term->slug, $tax ) );
+						}
+						$response->data['patterns_tax_terms'][ $tax ] = $terms_data;
+					}
+				}
+			}
 		}
 
 		/* if user has access can copy or use pattern content*/
@@ -780,7 +801,6 @@ class Patterns_Store_Include {
 		}
 		return $response;
 	}
-
 
 	/**
 	 * Filter the response data.
