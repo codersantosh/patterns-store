@@ -137,6 +137,7 @@ class Patterns_Store_Admin {
 				'has_edd_recurring'  => class_exists( 'EDD_Recurring' ),
 				'postType'           => patterns_store_include()->post_type,
 				'white_label'        => patterns_store_include()->get_white_label(),
+				'wp_block_link'      => admin_url( 'edit.php?post_type=wp_block' ),
 			)
 		);
 
@@ -164,7 +165,7 @@ class Patterns_Store_Admin {
 				===Settings===
 				*/
 				/* Product */
-				'products'  => array(
+				'products'       => array(
 					'type'       => 'object',
 					'properties' => array(
 						'offRename' => array(
@@ -194,7 +195,7 @@ class Patterns_Store_Admin {
 					),
 				),
 				/* Pricing */
-				'pricing'   => array(
+				'pricing'        => array(
 					'type'       => 'object',
 					'properties' => array(
 						'template'       => array(
@@ -377,7 +378,19 @@ class Patterns_Store_Admin {
 				),
 
 				/* Reset */
-				'deleteAll' => array(
+				'previewPattern' => array(
+					'type'       => 'object',
+					'properties' => array(
+						'header' => array(
+							'type' => 'integer',
+						),
+						'footer' => array(
+							'type' => 'integer',
+						),
+					),
+				),
+				/* Reset */
+				'deleteAll'      => array(
 					'type' => 'boolean',
 				),
 			),

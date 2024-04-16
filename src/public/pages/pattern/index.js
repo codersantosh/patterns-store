@@ -57,7 +57,6 @@ const Pattern = ({
 	if (null === pattern) {
 		return null;
 	}
-	console.log(pattern);
 	return (
 		<AtrcWireFrameContentSidebar
 			wrapProps={{

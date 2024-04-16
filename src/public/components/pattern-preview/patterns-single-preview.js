@@ -71,7 +71,6 @@ const PatternSinglePreview = ({
 
 	/* mainProduct is initial product for Pattern Kit but each time different for Pattern*/
 	useEffect(() => {
-		console.log(initialProduct);
 		if (initialProduct && currentPattern) {
 			if ('pattern-kit' === initialProduct['product-type']) {
 				setMainProduct(initialProduct);

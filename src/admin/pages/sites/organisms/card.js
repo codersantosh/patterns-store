@@ -137,32 +137,29 @@ const SiteCard = ({
 							</AtrcButton>
 						)}
 						renderContent={({ onToggle }) => (
-							<AtrcMenuGroup label={__('Change Status', 'atrc-prefix-atrc')}>
+							<AtrcMenuGroup label={__('Change Status', 'patterns-store')}>
 								<AtrcMenuItemsChoice
 									value={item.status}
 									choices={[
 										{
 											value: 'active',
-											label: __('Active', 'atrc-prefix-atrc'),
-											info: __('Activate the site.', 'atrc-prefix-atrc'),
+											label: __('Active', 'patterns-store'),
+											info: __('Activate the site.', 'patterns-store'),
 										},
 										{
 											value: 'inactive',
-											label: __('Inactive', 'atrc-prefix-atrc'),
-											info: __('Mark as inactive.', 'atrc-prefix-atrc'),
+											label: __('Inactive', 'patterns-store'),
+											info: __('Mark as inactive.', 'patterns-store'),
 										},
 										{
 											value: 'denied',
-											label: __('Access denied', 'atrc-prefix-atrc'),
-											info: __(
-												'Access denied to the site.',
-												'atrc-prefix-atrc'
-											),
+											label: __('Access denied', 'patterns-store'),
+											info: __('Access denied to the site.', 'patterns-store'),
 										},
 										{
 											value: 'flag',
-											label: __('Flag', 'atrc-prefix-atrc'),
-											info: __('Mark as flagged.', 'atrc-prefix-atrc'),
+											label: __('Flag', 'patterns-store'),
+											info: __('Mark as flagged.', 'patterns-store'),
 										},
 									]}
 									onSelect={(newValue) => {

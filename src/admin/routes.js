@@ -28,6 +28,7 @@ import AdminHeader from './components/organisms/admin-header';
 import Initlanding from './pages/landing';
 import InitSettings from './pages/settings/routes';
 import InitPricing from './pages/pricing/routes';
+import InitPreviewPattern from './pages/preview-pattern/routes';
 import InitSites from './pages/sites/routes';
 
 /* Local */
@@ -62,7 +63,11 @@ const AdminRoutes = () => {
 						path='/pricing/*'
 						element={<InitPricing />}
 					/>
-
+					<AtrcRoute
+						exact
+						path='/preview-pattern/*'
+						element={<InitPreviewPattern />}
+					/>
 					<AtrcRoute
 						exact
 						path='/sites/*'

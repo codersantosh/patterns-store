@@ -19,7 +19,7 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 	 */
 	function patterns_store_default_options() {
 		$default_options = array(
-			'products'  => array(
+			'products'       => array(
 				'offKits'   => false, /* disable pattern kits and sell only patterns */
 				'offRename' => false, /* disable renaming downloads to pattern */
 				'allAccess' => 0, /* All access product id, will be excluded from the rest api too */
@@ -28,7 +28,7 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 				'offDirect' => false, /* Disable direct checkput */
 				'offEddApi' => true, /* Disable edd api bu default */
 			),
-			'pricing'   => array(
+			'pricing'        => array(
 				'template'       => 0,
 				'title'          => __( 'Plans & pricing', 'patterns-store' ),
 				'subtitle'       => __( 'Launch your website today. Choose a plan and get started!', 'patterns-store' ),
@@ -48,7 +48,7 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 					'recurringDesc'   => false,
 					'productTypeInfo' => false,
 					'sort'            => array(
-                        'title',
+						'title',
 						'subTitle',
 						'price',
 						'purchaseButton',
@@ -163,7 +163,11 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 					),
 				),
 			),
-			'deleteAll' => false,
+			'previewPattern' => array(
+				'header' => 0,
+				'footer' => 0,
+			),
+			'deleteAll'      => false,
 		);
 
 		return apply_filters( 'patterns_store_default_options', $default_options );
