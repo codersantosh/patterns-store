@@ -20,6 +20,7 @@ import {
 import FilterProductTypes, { getCurrentPlanInfo } from './filter-product-types';
 import FilterLicense, { getCurrentLicenseInfo } from './filter-license';
 import FilterRecurring, { getCurrentRecurringInfo } from './filter-recurring';
+import PatternsStoreGetColClasses from '../../utils';
 
 /* Local */
 
@@ -91,6 +92,21 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
 
 	const { pricingData } = window.patternsStoreData;
 
+	const filteredItems = useMemo(() => {
+		return filter.filter((item) => {
+			return isShow({
+				item,
+				filterProductType,
+				filterLicense,
+				filterRecurring,
+			});
+		});
+	}, [filter, filterProductType, filterLicense, filterRecurring]);
+
+	const atColClasses = useMemo(() => {
+		return PatternsStoreGetColClasses(filteredItems.length);
+	}, [filteredItems]);
+
 	return (
 		<AtrcWrap className='ps-pricing__modal--cont at-pos'>
 			<AtrcButton
@@ -145,7 +161,7 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
 			</AtrcWrap>
 
 			<AtrcWrap className={classNames('at-row', 'at-gap')}>
-				{checkoutData.filter.map((item, iDx) => {
+				{filteredItems.map((item, iDx) => {
 					if (
 						isShow({
 							item,
@@ -168,7 +184,7 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
 
 						return (
 							<AtrcWrap
-								className='at-col-md-6 at-col-lg-3'
+								className={atColClasses}
 								key={iDx}>
 								<AtrcWrap className='ps-card at-bdr at-p'>
 									{pricingData.planContent.sort.map((sortItem) => {

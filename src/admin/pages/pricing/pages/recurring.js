@@ -121,17 +121,25 @@ const MainContent = () => {
 							val2: newVal,
 						});
 						const newTabs = updatedSettings.recurring.tabs;
-						const details = [];
+						const clonedDetails = cloneDeep(updatedSettings.recurring.details);
+						const newDetails = [];
 						if (newTabs) {
 							newTabs.forEach((newTab) => {
-								details.push({
-									label: '',
-									id: newTab,
-									desc: [],
-								});
+								const existingDetail = clonedDetails.find(
+									(obj) => obj.id === newTab
+								);
+								if (existingDetail) {
+									newDetails.push(existingDetail);
+								} else {
+									newDetails.push({
+										label: '',
+										id: newTab,
+										desc: [],
+									});
+								}
 							});
 						}
-						updatedSettings.recurring.details = details;
+						updatedSettings.recurring.details = newDetails;
 						dbUpdateSetting('pricing', updatedSettings);
 					}}
 				/>
