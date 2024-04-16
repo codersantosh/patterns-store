@@ -176,7 +176,7 @@ const PluginDocumentSettingPanelDemo = () => {
 				/>
 			</AtrcPanelRow>
 			<AtrcPanelRow className={classNames('at-m')}>
-				<AtrcControlText
+				<AtrcControlTextarea
 					allowReset={false}
 					label={__('Image sources used in pattern(if any)', 'patterns-store')}
 					value={metaData.image_sources}

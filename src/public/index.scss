@@ -424,21 +424,6 @@
 					}
 				}
 			}
-			&-open {
-				#{$varPrefix}-ovf: hidden;
-				overflow: var(#{$varPrefix}-ovf);
-			}
-			&--close {
-				#{$varPrefix}-pos: absolute;
-				#{$varPrefix}-t: -15px;
-				#{$varPrefix}-r: -15px;
-				#{$appPrefix} {
-					&-svg {
-						#{$varPrefix}-w: 18px;
-						#{$varPrefix}-h: 18px;
-					}
-				}
-			}
 		}
 	}
 	&-plan {
@@ -577,10 +562,75 @@
 			}
 		}
 	}
+	&-modal {
+		&__open {
+			#{$varPrefix}-ovf: hidden;
+			overflow: var(#{$varPrefix}-ovf);
+		}
+		&__close {
+			#{$varPrefix}-pos: absolute;
+			#{$varPrefix}-t: -15px;
+			#{$varPrefix}-r: -15px;
+			#{$appPrefix} {
+				&-svg {
+					#{$varPrefix}-w: 18px;
+					#{$varPrefix}-h: 18px;
+				}
+			}
+		}
+		&--cont {
+			#{$varPrefix}-pos: relative;
+		}
+	}
+	&-guide {
+		&__modal {
+			#{$varPrefix}-max-w: 400px;
+
+			#{$prjPrefix} {
+				&-modal {
+					&__close {
+						#{$varPrefix}-t: -20px;
+						#{$varPrefix}-r: -25px;
+					}
+				}
+			}
+
+			#{$appPrefix} {
+				&-fig {
+					#{$varPrefix}-m: 0 0 15px 0;
+				}
+				&-txt {
+					#{$varPrefix}-cl: var(#{$varPrefix}-base-color);
+				}
+				&-ls {
+					#{$varPrefix}-ls-typ: decimal;
+					#{$varPrefix}-m: 0 0 0 15px;
+
+					li {
+						&:not(:last-child) {
+							#{$varPrefix}-m: 0 0 15px 0;
+						}
+						&::marker {
+							#{$varPrefix}-mkr-sz: 14px;
+							#{$varPrefix}-mkr-cl: var(#{$varPrefix}-base-color);
+						}
+					}
+				}
+			}
+		}
+		&__shortcut {
+			#{$varPrefix}-bg-cl: var(#{$varPrefix}-secondary);
+			#{$varPrefix}-bdr-cl: var(#{$varPrefix}-secondary--hover);
+			#{$varPrefix}-bdr-sty: solid;
+			#{$varPrefix}-bdr-w: 1px;
+			#{$varPrefix}-p: 2px 5px;
+			#{$varPrefix}-fnt-wt: 600;
+			font-weight: var(#{$varPrefix}-fnt-wt);
+		}
+	}
 }
 
-
 /* Testing css */
-.patterns-store-patterns-container{
-    position: relative;
+.patterns-store-patterns-container {
+	position: relative;
 }

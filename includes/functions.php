@@ -34,7 +34,7 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 				'subtitle'       => __( 'Launch your website today. Choose a plan and get started!', 'patterns-store' ),
 				'planView'       => array(
 					'column' => 'variation',
-					'view'   => '',
+					'view'   => 'button',
 				),
 				'planContent'    => array(
 					'title'           => true,
@@ -42,19 +42,19 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 					'price'           => true,
 					'purchaseButton'  => true,
 					'planDesc'        => true,
-					'activationInfo'  => true,
+					'activationInfo'  => false,
 					'licenseDesc'     => true,
 					'recurringInfo'   => false,
 					'recurringDesc'   => false,
 					'productTypeInfo' => false,
 					'sort'            => array(
-						'price',
-						'title',
+                        'title',
 						'subTitle',
-						'activationInfo',
+						'price',
 						'purchaseButton',
 						'planDesc',
 						'licenseDesc',
+						'activationInfo',
 						'recurringInfo',
 						'recurringDesc',
 						'productTypeInfo',
@@ -101,7 +101,7 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 					),
 				),
 				'onLicense'      => true,
-				'licView'        => 'select',
+				'licView'        => '',
 				'license'        => array(
 					array(
 						'filterLabel' => __( '1 site license', 'patterns-store' ),

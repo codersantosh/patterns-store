@@ -55,6 +55,7 @@ const PatternsWithCategories = (props) => {
 	if (isLoading) {
 		return <AtrcSpinner />;
 	}
+
 	return <InitPatternsLists categories={items} />;
 };
 

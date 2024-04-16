@@ -96,7 +96,7 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
 			<AtrcButton
 				isLink
 				variant=''
-				className='at-pos ps-pricing__modal--close'
+				className='at-pos ps-modal__close'
 				onClick={() => setShowModal(false)}>
 				<AtrcIcon
 					type='svg'
@@ -360,7 +360,7 @@ const ModalPricing = ({ id, setShowModal }) => {
 		<AtrcModal
 			className='ps-pricing__modal'
 			__experimentalHideHeader
-			bodyOpenClassName='ps-pricing__modal-open'
+			bodyOpenClassName='ps-modal__open'
 			title={checkoutData && pricingData.title}
 			shouldCloseOnClickOutside={false}
 			onRequestClose={() => setShowModal(false)}>
