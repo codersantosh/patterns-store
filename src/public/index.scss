@@ -632,5 +632,6 @@
 
 /* Testing css */
 .patterns-store-patterns-container {
-	position: relative;
+	#{$varPrefix}-pos: relative;
+	position: var(#{$varPrefix}-pos);
 }
