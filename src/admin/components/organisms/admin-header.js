@@ -33,10 +33,6 @@ const AdminHeader = () => {
 			children: __('Pricing', 'patterns-store'),
 		},
 		{
-			to: '/preview-pattern',
-			children: __('Preview pattern', 'patterns-store'),
-		},
-		{
 			to: '/sites',
 			children: __('Sites', 'patterns-store'),
 		},

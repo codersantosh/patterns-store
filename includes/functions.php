@@ -163,10 +163,6 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 					),
 				),
 			),
-			'previewPattern' => array(
-				'header' => 0,
-				'footer' => 0,
-			),
 			'deleteAll'      => false,
 		);
 

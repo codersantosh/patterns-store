@@ -6,9 +6,10 @@
 // .components-modal__screen-overlay {
 // 	z-index: 9999;
 // }
+:root {
+	#{$varPrefix}-box-szg: border-box;
 
-@include respond-above(md) {
-	:root {
+	@include respond-above(md) {
 		--ps-sidebar-w: 270px;
 	}
 }
@@ -41,6 +42,24 @@
 		#{$varPrefix}-bdr-w: 1px;
 		#{$varPrefix}-bdr-sty: solid;
 		#{$varPrefix}-bdr-cl: var(#{$varPrefix}-border-color);
+
+		#{$appPrefix} {
+			&-hr {
+				#{$varPrefix}-m: 15px 0 30px 0;
+			}
+			&-li {
+				&-has-icon {
+					#{$varPrefix}-gap: 0 5px;
+					#{$appPrefix} {
+						&-svg {
+							#{$varPrefix}-cl: var(#{$varPrefix}-primary);
+							#{$varPrefix}-w: 18px;
+							#{$varPrefix}-h: 18px;
+						}
+					}
+				}
+			}
+		}
 	}
 	&-cat {
 		#{$varPrefix}-m: 25px 0 0 0;
@@ -180,7 +199,7 @@
 						&-preview {
 							&__modal {
 								&--main {
-									#{$varPrefix}-p: 0 0 0 var(--ps-sidebar-w);
+									#{$varPrefix}-p: 0 0 0 var(--ps-sidebar-w, initial);
 								}
 							}
 						}
@@ -262,6 +281,7 @@
 				#{$varPrefix}-h: 90%;
 				#{$varPrefix}-ovf: hidden auto;
 				#{$varPrefix}-p: 20px;
+				#{$varPrefix}-z-idx: -1;
 
 				&-itm {
 					#{$appPrefix} {
@@ -305,7 +325,7 @@
 				#{$varPrefix}-b: 0;
 				#{$varPrefix}-t: initial;
 				#{$varPrefix}-z-idx: 10;
-				#{$varPrefix}-bdr-w: 1px 0 0 0;
+				#{$varPrefix}-bdr-w: 1px 1px 0 0;
 				#{$varPrefix}-bdr-sty: solid;
 				#{$varPrefix}-bdr-cl: #ddd;
 				#{$varPrefix}-bg-cl: #eee;
@@ -318,6 +338,7 @@
 								#{$varPrefix}-pos: fixed;
 								#{$varPrefix}-b: 8px;
 								#{$varPrefix}-l: 0;
+								#{$varPrefix}-r: initial;
 								#{$varPrefix}-z-idx: 99999;
 								#{$varPrefix}-bg-cl: transparent;
 

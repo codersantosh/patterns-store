@@ -11,6 +11,7 @@ import PatternsGrid from '../patterns-grid';
 const ModalPatternsGrid = ({ patterns, setGuideType }) => {
 	return (
 		<AtrcModal
+			bodyOpenClassName='ps-modal__open'
 			onRequestClose={() => setGuideType('')}
 			title={__(
 				'Explore all patterns within this pattern kit.',

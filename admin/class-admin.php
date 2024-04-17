@@ -378,18 +378,6 @@ class Patterns_Store_Admin {
 				),
 
 				/* Reset */
-				'previewPattern' => array(
-					'type'       => 'object',
-					'properties' => array(
-						'header' => array(
-							'type' => 'integer',
-						),
-						'footer' => array(
-							'type' => 'integer',
-						),
-					),
-				),
-				/* Reset */
 				'deleteAll'      => array(
 					'type' => 'boolean',
 				),

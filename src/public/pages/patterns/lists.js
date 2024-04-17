@@ -43,6 +43,7 @@ const PattersHeaderContentFooter = (props) => {
 		countQueryItems,
 		queryArgs,
 		setQueryArgs,
+		isArchive,
 	} = props;
 
 	const [ref, onNavigation] = useFocusOnNavigation();
@@ -120,7 +121,12 @@ const PattersHeaderContentFooter = (props) => {
 					</AtrcWrap>
 				</AtrcWrap>
 			}
-			renderContent={<PatternsGridWithPreview patterns={patterns} />}
+			renderContent={
+				<PatternsGridWithPreview
+					patterns={patterns}
+					isArchive={isArchive}
+				/>
+			}
 			renderFooter={
 				<AtrcFooter
 					className={classNames(
@@ -181,7 +187,11 @@ const Lists = (props) => {
 
 	/* Without categoreis filter */
 	if (!categories || !categories.length) {
-		return <PattersHeaderContentFooter {...props} />;
+		return (
+			<AtrcWrap className='at-ctnr-fld'>
+				<PattersHeaderContentFooter {...props} />
+			</AtrcWrap>
+		);
 	}
 
 	/* with categories filter */

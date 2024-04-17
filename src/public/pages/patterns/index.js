@@ -14,6 +14,7 @@ const PatternsListsWrap = (props) => {
 		queryArgs,
 		setQueryArgs,
 		categories = [],
+		isArchive = false,
 	} = props;
 
 	if (null === totalPages) {
@@ -31,13 +32,14 @@ const PatternsListsWrap = (props) => {
 			totalPages={totalPages}
 			countQueryItems={countQueryItems}
 			queryArgs={queryArgs}
+			isArchive={isArchive}
 			setQueryArgs={setQueryArgsWithHiddenData}
 		/>
 	);
 };
 const PatternsListsWithHoc = AtrcApplyWithItems(PatternsListsWrap);
 
-const InitPatternsLists = ({ categories, archive }) => {
+const InitPatternsLists = ({ categories, isArchive = false }) => {
 	return (
 		<PatternsListsWithHoc
 			atrcStore='patterns-store'
@@ -46,6 +48,7 @@ const InitPatternsLists = ({ categories, archive }) => {
 				categories: categories,
 			}}
 			categories={categories}
+			isArchive={isArchive}
 		/>
 	);
 };
@@ -65,12 +68,17 @@ const PatternsWithCategoriesWithHoc = AtrcApplyWithItems(
 
 const InitPatternsWithCategoriesWithHoc = () => {
 	/* For  archive page no need of filter of categories*/
-	console.log(window.patternsStoreData.patterns_store_archive);
+
 	if (
 		window.patternsStoreData.patterns_store_archive &&
 		window.patternsStoreData.patterns_store_archive.archive_type
 	) {
-		return <InitPatternsLists categories={[]} />;
+		return (
+			<InitPatternsLists
+				categories={[]}
+				isArchive={true}
+			/>
+		);
 	}
 
 	return (
