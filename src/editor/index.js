@@ -178,6 +178,18 @@ const PluginDocumentSettingPanelDemo = () => {
 			<AtrcPanelRow className={classNames('at-m')}>
 				<AtrcControlTextarea
 					allowReset={false}
+					label={__('Custom theme.json', 'patterns-store')}
+					label={__(
+						'Patterns will automatically use pattern kits theme json',
+						'patterns-store'
+					)}
+					value={metaData.theme_json}
+					onChange={(newVal) => handleInputChange(newVal, 'theme_json')}
+				/>
+			</AtrcPanelRow>
+			<AtrcPanelRow className={classNames('at-m')}>
+				<AtrcControlTextarea
+					allowReset={false}
 					label={__('Image sources used in pattern(if any)', 'patterns-store')}
 					value={metaData.image_sources}
 					onChange={(newVal) => handleInputChange(newVal, 'image_sources')}

@@ -735,7 +735,6 @@ class Patterns_Store_Include {
 			if ( ! is_wp_error( $pattern_meta ) && $pattern_meta && isset( $pattern_meta->id ) ) {
 
 				$response->data['patterns_meta'] = array(
-					'image_sources'        => esc_html( $pattern_meta->image_sources ),
 					'viewport_width'       => esc_html( $pattern_meta->viewport_width ),
 					'block_types'          => esc_html( $pattern_meta->block_types ),
 					'wp_locale'            => esc_html( $pattern_meta->wp_locale ),

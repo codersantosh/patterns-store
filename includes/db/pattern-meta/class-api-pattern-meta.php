@@ -389,7 +389,15 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 		public function prepare_item_for_response( $item, $request ) {
 			$data = array();
 
-			$data['id']                   = absint( $item->id );
+			$data['id'] = absint( $item->id );
+
+			$data['theme_json'] = '';
+			if ( $item->theme_json ) {
+				$theme_json         = json_decode( stripslashes( $item->theme_json ), true );
+				$theme_json         = WP_Theme_JSON::remove_insecure_properties( $theme_json );
+				$data['theme_json'] = wp_json_encode( $theme_json );
+			}
+
 			$data['image_sources']        = esc_html( $item->image_sources );
 			$data['viewport_width']       = esc_html( $item->viewport_width );
 			$data['block_types']          = esc_html( $item->block_types );
@@ -457,6 +465,14 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 						'type'        => 'integer',
 						'context'     => array( 'view', 'edit' ),
 						'readonly'    => true,
+					),
+					'theme_json'           => array(
+						'description' => __( 'Custom theme json used in the pattern.', 'patterns-store' ),
+						'type'        => 'string',
+						'context'     => array( 'view', 'edit' ),
+						'arg_options' => array(
+							'sanitize_callback' => 'patterns_store_sanitize_theme_json',
+						),
 					),
 					'image_sources'        => array(
 						'description' => __( 'Image sources used in pattern.', 'patterns-store' ),
@@ -548,6 +564,11 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 		protected function prepare_item_for_database( $request ) {
 			$prepared_pattern_meta = new stdClass();
 			$schema                = $this->get_item_schema();
+
+			/*Image sources.*/
+			if ( ! empty( $schema['properties']['theme_json'] ) && isset( $request['theme_json'] ) ) {
+				$prepared_pattern_meta->theme_json = $request['theme_json'];
+			}
 
 			/*Image sources.*/
 			if ( ! empty( $schema['properties']['image_sources'] ) && isset( $request['image_sources'] ) ) {

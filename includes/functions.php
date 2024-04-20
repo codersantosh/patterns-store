@@ -19,7 +19,7 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 	 */
 	function patterns_store_default_options() {
 		$default_options = array(
-			'products'       => array(
+			'products'  => array(
 				'offKits'   => false, /* disable pattern kits and sell only patterns */
 				'offRename' => false, /* disable renaming downloads to pattern */
 				'allAccess' => 0, /* All access product id, will be excluded from the rest api too */
@@ -28,7 +28,7 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 				'offDirect' => false, /* Disable direct checkput */
 				'offEddApi' => true, /* Disable edd api bu default */
 			),
-			'pricing'        => array(
+			'pricing'   => array(
 				'template'       => 0,
 				'title'          => __( 'Plans & pricing', 'patterns-store' ),
 				'subtitle'       => __( 'Launch your website today. Choose a plan and get started!', 'patterns-store' ),
@@ -163,7 +163,7 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 					),
 				),
 			),
-			'deleteAll'      => false,
+			'deleteAll' => false,
 		);
 
 		return apply_filters( 'patterns_store_default_options', $default_options );
@@ -671,3 +671,65 @@ if ( ! function_exists( 'patterns_store_archive' ) ) {
 		return array();
 	}
 }
+
+
+if ( ! function_exists( 'patterns_store_sanitize_theme_json' ) ) {
+	/**
+	 * Sanitize theme.json
+	 *
+	 * @since    1.0.0
+	 * @param string|array $theme_json if string it should be json encoded string.
+	 * @return string sanitized theme.json.
+	 */
+	function patterns_store_sanitize_theme_json( $theme_json ) {
+		$sanized_json_string = '';
+		if ( is_string( $theme_json ) ) {
+			$theme_json = json_decode( stripslashes( $theme_json ), true );
+		}
+
+		if ( $theme_json && is_array( $theme_json ) ) {
+			$theme_json = WP_Theme_JSON::remove_insecure_properties( $theme_json );
+			if ( $theme_json ) {
+				$sanized_json_string = wp_json_encode( $theme_json );
+			}
+		}
+
+		return $sanized_json_string;
+	}
+}
+
+/**
+ * Returns core's origin config.
+ *
+ * @since 5.8.0
+ *
+ * @return WP_Theme_JSON Entity that holds core data.
+ */
+function patterns_store_get_theme_json_data() {
+
+	$file_path          = __DIR__ . '/theme.json';
+	$config             = wp_json_file_decode( $file_path, array( 'associative' => true ) );
+		$data_to_encode = patterns_store_sanitize_theme_json( $config );
+
+			$config = ( new WP_Theme_JSON( $config, 'custom' ) )->get_stylesheet();
+			echo '<pre>';
+	print_r( $config );
+	exit;
+
+	/**
+	 * Filters the default data provided by WordPress for global styles & settings.
+	 *
+	 * @since 6.1.0
+	 *
+	 * @param WP_Theme_JSON_Data $theme_json Class to access and update the underlying data.
+	 */
+	$theme_json = apply_filters( 'wp_theme_json_data_default', new WP_Theme_JSON_Data( $config, 'uniqueOrigin' ) );
+	$config     = $theme_json->get_data();
+
+	echo '<pre>';
+	print_r( new WP_Theme_JSON( $config, 'uniqueOrigin' ) );
+	exit;
+	return new WP_Theme_JSON( $config, 'uniqueOrigin' );
+}
+
+// add_action( 'init', 'patterns_store_get_theme_json_data' );
