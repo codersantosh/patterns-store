@@ -698,38 +698,21 @@ if ( ! function_exists( 'patterns_store_sanitize_theme_json' ) ) {
 	}
 }
 
-/**
- * Returns core's origin config.
- *
- * @since 5.8.0
- *
- * @return WP_Theme_JSON Entity that holds core data.
- */
-function patterns_store_get_theme_json_data() {
-
-	$file_path          = __DIR__ . '/theme.json';
-	$config             = wp_json_file_decode( $file_path, array( 'associative' => true ) );
-		$data_to_encode = patterns_store_sanitize_theme_json( $config );
-
-			$config = ( new WP_Theme_JSON( $config, 'custom' ) )->get_stylesheet();
-			echo '<pre>';
-	print_r( $config );
-	exit;
+if ( ! function_exists( 'patterns_store_get_theme_json_style' ) ) {
 
 	/**
-	 * Filters the default data provided by WordPress for global styles & settings.
+	 * Return stylesheet from theme.json
 	 *
-	 * @since 6.1.0
+	 * @since 1.0.0
+	 * @param string|array $theme_json if string it should be json encoded string.
 	 *
-	 * @param WP_Theme_JSON_Data $theme_json Class to access and update the underlying data.
+	 * @return string Return stylesheet from theme.json.
 	 */
-	$theme_json = apply_filters( 'wp_theme_json_data_default', new WP_Theme_JSON_Data( $config, 'uniqueOrigin' ) );
-	$config     = $theme_json->get_data();
+	function patterns_store_get_theme_json_style( $theme_json ) {
+		if ( is_string( $theme_json ) ) {
+			$theme_json = json_decode( stripslashes( $theme_json ), true );
+		}
 
-	echo '<pre>';
-	print_r( new WP_Theme_JSON( $config, 'uniqueOrigin' ) );
-	exit;
-	return new WP_Theme_JSON( $config, 'uniqueOrigin' );
+		return ( new WP_Theme_JSON( $theme_json, 'patterns_store' ) )->get_stylesheet();
+	}
 }
-
-// add_action( 'init', 'patterns_store_get_theme_json_data' );

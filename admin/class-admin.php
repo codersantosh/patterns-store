@@ -165,7 +165,7 @@ class Patterns_Store_Admin {
 				===Settings===
 				*/
 				/* Product */
-				'products'       => array(
+				'products'  => array(
 					'type'       => 'object',
 					'properties' => array(
 						'offRename' => array(
@@ -195,7 +195,7 @@ class Patterns_Store_Admin {
 					),
 				),
 				/* Pricing */
-				'pricing'        => array(
+				'pricing'   => array(
 					'type'       => 'object',
 					'properties' => array(
 						'template'       => array(
@@ -378,7 +378,7 @@ class Patterns_Store_Admin {
 				),
 
 				/* Reset */
-				'deleteAll'      => array(
+				'deleteAll' => array(
 					'type' => 'boolean',
 				),
 			),
@@ -463,6 +463,11 @@ class Patterns_Store_Admin {
 	 */
 	public function block_editor_assets() {
 		if ( get_post_type() === patterns_store_include()->post_type ) {
+
+			wp_enqueue_code_editor( array( 'type' => 'application/json' ) );
+			wp_enqueue_script( 'wp-theme-plugin-editor' );
+			wp_enqueue_style( 'wp-codemirror' );
+
 			/*Scripts dependency files*/
 			$deps_file = PATTERNS_STORE_PATH . 'build/editor/editor.asset.php';
 

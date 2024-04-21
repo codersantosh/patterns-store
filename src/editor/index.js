@@ -26,12 +26,17 @@ import {
 	AtrcSpinner,
 } from 'atrc';
 
+/* Inbuilt */
+import ModelThemeJson from './theme-json';
+
 /* Local */
 const PluginDocumentSettingPanelDemo = () => {
 	const [metaData, setMetaData] = useState();
 	const [timeoutId, setTimeoutId] = useState(null);
 	const [notice, setNotice] = useState();
-	const [isLoading, setLoading] = useState(false);
+	const [defaultPricingLoading, setDefaultPricingLoading] = useState(false);
+	const [isSaving, setIsSaving] = useState(false);
+	const [isOpenThemeJson, setIsOpenThemeJson] = useState(false);
 
 	const postId = useSelect((select) =>
 		select('core/editor').getCurrentPostId()
@@ -52,6 +57,7 @@ const PluginDocumentSettingPanelDemo = () => {
 	}, [postId]);
 
 	const saveMetaData = async (updatedData) => {
+		setIsSaving(true);
 		const { id, ...dataWithoutId } = updatedData;
 		dataWithoutId.pattern_id = postId;
 		const response = await AtrcApis.doApi({
@@ -67,10 +73,11 @@ const PluginDocumentSettingPanelDemo = () => {
 		} else {
 			setNotice(__('Saved metadata', 'patterns-store'));
 		}
+		setIsSaving(false);
 	};
 
 	const addVariablePricing = async (itemType) => {
-		setLoading(true);
+		setDefaultPricingLoading(true);
 		const response = await AtrcApis.doApi({
 			key: 'patternMeta',
 			type: 'updateItem',
@@ -81,7 +88,7 @@ const PluginDocumentSettingPanelDemo = () => {
 				pattern_id: postId,
 			},
 		});
-		setLoading(false);
+		setDefaultPricingLoading(false);
 
 		if (response.code) {
 			setNotice(
@@ -120,13 +127,6 @@ const PluginDocumentSettingPanelDemo = () => {
 			className={classNames('ps-edit-pnl')}
 			name='patterns-store-pattern-meta'
 			title={__('Patterns metadata', 'patterns-store')}>
-			{notice ? (
-				<AtrcNotice
-					onRemove={() => setNotice('')}
-					onAutoRemove={() => setNotice('')}>
-					{notice}
-				</AtrcNotice>
-			) : null}
 			<AtrcPanelRow
 				className={classNames(
 					'at-m',
@@ -135,8 +135,16 @@ const PluginDocumentSettingPanelDemo = () => {
 					'at-pos',
 					'ps-default-pricing'
 				)}>
+				{isSaving ? <AtrcSpinner /> : null}
+				{notice ? (
+					<AtrcNotice
+						onRemove={() => setNotice('')}
+						onAutoRemove={() => setNotice('')}>
+						{notice}
+					</AtrcNotice>
+				) : null}
 				<AtrcText>{__('Insert default data', 'patterns-store')}</AtrcText>
-				{isLoading ? (
+				{defaultPricingLoading ? (
 					<AtrcSpinner />
 				) : (
 					<AtrcButtonGroup>
@@ -176,16 +184,22 @@ const PluginDocumentSettingPanelDemo = () => {
 				/>
 			</AtrcPanelRow>
 			<AtrcPanelRow className={classNames('at-m')}>
-				<AtrcControlTextarea
-					allowReset={false}
-					label={__('Custom theme.json', 'patterns-store')}
-					label={__(
-						'Patterns will automatically use pattern kits theme json',
-						'patterns-store'
-					)}
-					value={metaData.theme_json}
-					onChange={(newVal) => handleInputChange(newVal, 'theme_json')}
-				/>
+				<AtrcButton
+					onClick={() => {
+						setIsOpenThemeJson(true);
+					}}>
+					{__('Set theme.json', 'patterns-store')}
+				</AtrcButton>
+				{isOpenThemeJson ? (
+					<ModelThemeJson
+						isSaving={isSaving}
+						setIsOpenThemeJson={setIsOpenThemeJson}
+						value={metaData.theme_json}
+						generated_css={metaData.generated_css}
+						postId={postId}
+						onChange={(newVal) => handleInputChange(newVal, 'theme_json')}
+					/>
+				) : null}
 			</AtrcPanelRow>
 			<AtrcPanelRow className={classNames('at-m')}>
 				<AtrcControlTextarea

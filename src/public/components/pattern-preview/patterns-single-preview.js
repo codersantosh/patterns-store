@@ -332,7 +332,7 @@ const PatternSinglePreview = ({
 					)}>
 					<Canvas
 						url={addQueryArgs(currentPattern.link, {
-							view: 'patterns-store-header-pattern-footer',
+							view: 'patterns-store-pattern-only',
 						})}
 					/>
 				</AtrcWrap>

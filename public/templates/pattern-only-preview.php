@@ -1,6 +1,6 @@
 <?php
 /**
- * Single patter preview.
+ * Single pattern preview.
  */
 ?>
 <!DOCTYPE html>
@@ -13,14 +13,18 @@
 
 <body>
 	<?php
-	// Start the loop.
+
+	/* Main loop */
 	while ( have_posts() ) :
 		the_post();
 
 		the_content();
 
-		endwhile; // End of the loop.
-		// Output the wp_footer() hook content and the HTML footer.
+	endwhile; // End of the loop.
+
+
+
+	/* Wp footer */
 	wp_footer();
 	?>
 </body>

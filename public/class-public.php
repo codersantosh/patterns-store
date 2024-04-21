@@ -54,11 +54,65 @@ class Patterns_Store_Public {
 	}
 
 	/**
+	 * Check if is pattern preview
+	 *
+	 * @since    1.0.0
+	 * @return boolean true if pattern previewing.
+	 */
+	public function is_pattern_preview() {
+		if ( is_single() && get_post_type() === patterns_store_include()->post_type && isset( $_GET['view'] ) && 'patterns-store-pattern-only' === $_GET['view'] && 'patterns-store-pattern-only' === $_GET['view'] ) {
+			return true;
+		}
+		return false;
+	}
+
+	/**
+	 * Load pattern style.
+	 *
+	 * @since    1.0.0
+	 * @return void.
+	 */
+	public function load_pattern_style() {
+
+		$file_system = patterns_store_file_system();
+		$upload_dir  = wp_upload_dir();
+
+		/* First check if style with the post id present */
+		$css_prefix = absint( get_the_ID() );
+		$css_path   = $upload_dir['basedir'] . '/patterns-store/p-' . $css_prefix . '.css';
+
+		if ( file_exists( $css_path ) ) {
+
+			/* remove default global stuyles */
+			wp_dequeue_style( 'global-styles' );
+
+			$css_url = trailingslashit( $upload_dir['baseurl'] ) . 'patterns-store/p-' . $css_prefix . '.css';
+			wp_enqueue_style( 'patterns-store-custom-theme-json-style-' . $css_prefix, esc_url( $css_url ), array(), filemtime( $css_path ) );
+		} else {
+			$pattern_kit = get_post_parent();
+			if ( $pattern_kit ) {
+
+				$css_prefix = absint( $pattern_kit->ID );
+				$css_path   = $upload_dir['basedir'] . '/patterns-store/p-' . $css_prefix . '.css';
+
+				if ( file_exists( $css_path ) ) {
+					/* remove default global stuyles */
+					wp_dequeue_style( 'global-styles' );
+
+					$css_url = trailingslashit( $upload_dir['baseurl'] ) . 'patterns-store/p-' . $css_prefix . '.css';
+					wp_enqueue_style( 'patterns-store-custom-theme-json-style-' . $css_prefix, esc_url( $css_url ), array(), filemtime( $css_path ) );
+				}
+			}
+		}
+	}
+
+	/**
 	 * Register the JavaScript and stylesheets for the public-facing side of the site.
 	 *
 	 * @since    1.0.0
 	 */
 	public function enqueue_public_resources() {
+
 		/* Atomic CSS */
 		wp_enqueue_style( 'atomic' );
 
@@ -103,6 +157,10 @@ class Patterns_Store_Public {
 			),
 			'before'
 		);
+
+		if ( $this->is_pattern_preview() ) {
+			$this->load_pattern_style();
+		}
 	}
 
 	/**
@@ -112,25 +170,12 @@ class Patterns_Store_Public {
 	 * @param string $template The path of the template to include.
 	 */
 	public function single_pattern_preview( $template ) {
-
-		if ( isset( $_SERVER ) && isset( $_SERVER['REQUEST_URI'] ) && strpos( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ), 'checkout/?item-id=' ) !== false ) {
+		if ( $this->is_pattern_preview() ) {
 
 			remove_action( 'edd_after_download_content', 'edd_append_purchase_link' );
 			$template = PATTERNS_STORE_PATH . 'public/templates/pattern-only-preview.php';
 
-		} elseif ( is_single() && get_post_type() === patterns_store_include()->post_type ) {  // Check if it's a single post of the desired post type.
-			if ( isset( $_GET['view'] ) ) {
-				if ( 'patterns-store-pattern-only' === $_GET['view'] ) {
-					remove_action( 'edd_after_download_content', 'edd_append_purchase_link' );
-					$template = PATTERNS_STORE_PATH . 'public/templates/pattern-only-preview.php';
-				} elseif ( 'patterns-store-header-pattern-footer' === $_GET['view'] ) {
-					remove_action( 'edd_after_download_content', 'edd_append_purchase_link' );
-
-					$template = PATTERNS_STORE_PATH . 'public/templates/header-pattern-footer-preview.php';
-				}
-			}
 		}
-
 		return $template;
 	}
 }
