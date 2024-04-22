@@ -13,6 +13,7 @@ import {
 	AtrcButton,
 	AtrcNotice,
 	AtrcPreTemplate1,
+	AtrcFormatCss,
 } from 'atrc';
 
 /* Local */
@@ -42,7 +43,6 @@ const ModelThemeJson = ({
 	const generateCss = async () => {
 		setIsCssSaving(true);
 		try {
-
 			const response = await AtrcApis.doApi({
 				key: 'patternMeta',
 				type: 'updateItem',
@@ -121,7 +121,7 @@ const ModelThemeJson = ({
 							<AtrcButton onClick={() => generateCss()}>
 								{__('Generate CSS from theme.json', 'patterns-store')}
 							</AtrcButton>
-							<AtrcPreTemplate1 content={themeJsonCSS} />
+							<AtrcPreTemplate1 content={AtrcFormatCss(themeJsonCSS)} />
 						</>
 					);
 				}}

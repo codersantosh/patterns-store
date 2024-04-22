@@ -30,35 +30,14 @@ import PatternThumbnail from '../../components/pattern-thumbnail';
 import Pricing from '../../components/pricing';
 import PatternsGrid from '../../components/patterns-grid';
 
-const Pattern = ({
+const PatternDetails = ({
 	onPreviewPatternChange,
 	excerpt,
 	showAuthor = true,
 	target = null,
 	showPrice = true,
+	pattern,
 }) => {
-	const [pattern, setPattern] = useState(null);
-	const [onPreview, setOnPattern] = useState(false);
-
-	async function fetchApi(params) {
-		const item = await AtrcApis.doApi({
-			key: 'pwpGbp',
-			type: 'getItem',
-			rowId: window.patternsStoreData.currentPattternId,
-		});
-		setPattern(item);
-	}
-
-	useEffect(() => {
-		if (!window.patternsStoreData.currentPattternId) {
-			return;
-		}
-		fetchApi();
-	}, [window.patternsStoreData.currentPattternId]);
-
-	if (null === pattern) {
-		return null;
-	}
 	return (
 		<AtrcWireFrameContentSidebar
 			wrapProps={{
@@ -410,4 +389,35 @@ const Pattern = ({
 	);
 };
 
-export default withPreviewPattern(Pattern);
+const PatternWithPreviewPattern = withPreviewPattern(PatternDetails);
+
+const SinglePattern = () => {
+	const [pattern, setPattern] = useState(null);
+
+	async function fetchApi(params) {
+		const item = await AtrcApis.doApi({
+			key: 'pwpGbp',
+			type: 'getItem',
+			rowId: window.patternsStoreData.currentPattternId,
+		});
+		setPattern(item);
+	}
+
+	useEffect(() => {
+		if (!window.patternsStoreData.currentPattternId) {
+			return;
+		}
+		fetchApi();
+	}, []);
+	if (null === pattern) {
+		return null;
+	}
+
+	return (
+		<PatternWithPreviewPattern
+			patterns={[]}
+			pattern={pattern}
+		/>
+	);
+};
+export default SinglePattern;

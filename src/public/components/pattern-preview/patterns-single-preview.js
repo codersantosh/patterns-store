@@ -54,7 +54,11 @@ const PatternSinglePreview = ({
 			if ('pattern-kit' === currentPattern['product-type']) {
 				if (currentPattern.patterns) {
 					const items = cloneDeep(currentPattern.patterns);
-					items.unshift(currentPattern);
+
+					/* For pattern first preview is items 0 */
+					if (items && items[0]) {
+						onPreviewPatternChange(items[0]);
+					}
 					setRelatedItems(items);
 				}
 			} else {

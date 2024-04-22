@@ -238,6 +238,6 @@ document.addEventListener('DOMContentLoaded', () => {
 	);
 
 	if (patternPreview) {
-		render(<Pattern patterns={[]} />, patternPreview);
+		render(<Pattern />, patternPreview);
 	}
 });
