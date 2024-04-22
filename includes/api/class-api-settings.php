@@ -88,7 +88,6 @@ if ( ! class_exists( 'Patterns_Store_Api_Settings' ) ) {
 			return current_user_can( 'manage_options' );
 		}
 
-
 		/**
 		 * Retrieves the settings.
 		 *
@@ -121,18 +120,6 @@ if ( ! class_exists( 'Patterns_Store_Api_Settings' ) ) {
 		protected function prepare_value( $value, $schema ) {
 
 			$sanitized_value = rest_sanitize_value_from_schema( $value, $schema );
-
-			/* further sanitized if there is sanitize_callback because rest_sanitize_value_from_schema doesnot support sanitize_callback */
-			if ( isset( $sanitized_value['exclude']['ips'] ) ) {
-				$sanitized_ips = array();
-				foreach ( $sanitized_value['exclude']['ips'] as $key => $val ) {
-					$sanitized_ip = patterns_store_sanitize_ip( $val );
-					if ( $sanitized_ip ) {
-						$sanitized_ips[] = $sanitized_ip;
-					}
-				}
-				$sanitized_value['exclude']['ips'] = $sanitized_ips;
-			}
 
 			return $sanitized_value;
 		}

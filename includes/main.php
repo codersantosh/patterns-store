@@ -231,8 +231,6 @@ class Patterns_Store {
 		/* Add block editor assets */
 		$this->loader->add_action( 'enqueue_block_editor_assets', $plugin_admin, 'block_editor_assets' );
 
-		/* disable_block_directory for this post */
-		$this->loader->add_action( 'enqueue_block_editor_assets', $plugin_admin, 'disable_block_directory', 0 );
 	}
 
 	/**

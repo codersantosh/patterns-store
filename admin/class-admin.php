@@ -194,6 +194,7 @@ class Patterns_Store_Admin {
 						),
 					),
 				),
+
 				/* Pricing */
 				'pricing'   => array(
 					'type'       => 'object',
@@ -508,21 +509,7 @@ class Patterns_Store_Admin {
 
 		}
 	}
-
-	/**
-	 * Disable the block directory in wp-admin for patterns.
-	 *
-	 * The block directory file isn't loaded on the frontend, so this is only needed for site admins who can open
-	 * the pattern in the "real" wp-admin editor.
-	 */
-	public function disable_block_directory() {
-		if ( is_admin() && get_post_type() === patterns_store_include()->post_type ) {
-			remove_action( 'enqueue_block_editor_assets', 'wp_enqueue_editor_block_directory_assets' );
-			remove_action( 'enqueue_block_editor_assets', 'gutenberg_enqueue_block_editor_assets_block_directory' );
-		}
-	}
 }
-
 
 if ( ! function_exists( 'patterns_store_admin' ) ) {
 	/**
