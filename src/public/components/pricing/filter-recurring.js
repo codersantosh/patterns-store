@@ -44,6 +44,7 @@ const FilterRecurring = ({ availableValues, setFilteValue, value }) => {
 	}, [availableValues]);
 
 	const { recView } = pricingData;
+
 	if (!options) {
 		return null;
 	}

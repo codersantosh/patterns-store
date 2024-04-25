@@ -1,6 +1,7 @@
 /* WordPress */
 import { decodeEntities } from '@wordpress/html-entities';
 import { useState, useEffect } from '@wordpress/element';
+import { addQueryArgs } from '@wordpress/url';
 
 /* Library */
 import classNames from 'classnames';
@@ -17,12 +18,11 @@ import {
 	AtrcButtonGroup,
 	AtrcHr,
 } from 'atrc';
-import Canvas from './canvas';
-import PatternCopyOrMessage from '../pattern-copy-or-message';
-import { addQueryArgs } from '@wordpress/url';
-import Pattern from '../patterns-grid/pattern';
 
 /* Internal */
+import Canvas from './canvas';
+import PatternCopyOrMessage from '../pattern-copy-or-message';
+import Pattern from '../patterns-grid/pattern';
 
 /* Local 
 Initial product is the product which first trigger this component.
@@ -46,7 +46,7 @@ const PatternSinglePreview = ({
 	const [deviceControl, setDeviceControl] = useState('');
 
 	/* Related items are directly related to the first currentPattern that is loaded to this component,
-	for pattern kis patterns and for pattern all posts.
+	for pattern kits patterns and for pattern all posts.
 	Also added initial Product.
 	*/
 	useEffect(() => {
@@ -125,6 +125,7 @@ const PatternSinglePreview = ({
 		width: '100%',
 		height: '100%',
 	};
+
 	return (
 		<AtrcModal
 			className='ps-preview__modal'

@@ -116,16 +116,15 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 		 * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
 		 */
 		public function get_item( $request ) {
+			/* Here $request['id'] is pattern id not patterns meta id. */
 			$pattern_meta = patterns_store_table_pattern_meta()->get_by( 'pattern_id', absint( $request['id'] ) );
 
 			if ( is_wp_error( $pattern_meta ) ) {
 				return $pattern_meta;
 			}
 
-			$data     = $this->prepare_item_for_response( $pattern_meta, $request );
-			$response = rest_ensure_response( $data );
-
-			return $response;
+			$data = $this->prepare_item_for_response( $pattern_meta, $request );
+			return rest_ensure_response( $data );
 		}
 
 		/**
@@ -159,6 +158,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 				return $this->update_css( $request );
 			}
 
+			/* Updating actual meta */
 			$pattern_meta = patterns_store_table_pattern_meta()->get_by( 'pattern_id', absint( $request['pattern_id'] ) );
 
 			if ( ! $pattern_meta ) {
@@ -190,14 +190,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 			}
 
 			if ( is_wp_error( $pattern_meta_id ) ) {
-				if ( is_wp_error( $pattern_meta_id ) ) {
-					return $pattern_meta_id;
-				}
-				return new WP_Error(
-					'rest_user_cannot_update_pattern_meta',
-					__( 'Sorry, you are not allowed to update this pattern meta.', 'patterns-store' ),
-					array( 'status' => rest_authorization_required_code() )
-				);
+				return $pattern_meta_id;
 			}
 
 			$pattern_meta = patterns_store_table_pattern_meta()->get_by( 'id', $pattern_meta_id );
@@ -222,20 +215,18 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 			$pattern_id   = absint( $request->get_param( 'pattern_id' ) );
 			$product_type = sanitize_key( $request->get_param( 'product-type' ) );
 
-			if ( ! $pattern_id || ! $product_type ) {
-				if ( ! $pattern_id ) {
-					return new WP_Error(
-						'rest_user_cannot_update_pattern_price',
-						__( 'Sorry, you are not allowed to edit this pattern.', 'patterns-store' ),
-						array( 'status' => rest_authorization_required_code() )
-					);
-				}
+			if ( ! $pattern_id || ! $product_type || ! in_array( $product_type, array( 'section', 'pattern', 'pattern-kits', 'all-access' ), true ) ) {
+				return new WP_Error(
+					'rest_user_cannot_update_pattern_price',
+					__( 'Sorry, you are not allowed to update the price of the pattern.', 'patterns-store' ),
+					array( 'status' => rest_authorization_required_code() )
+				);
 			}
+
 			$plans = array(
 				array(
 					'index'                                => 1,
 					'name'                                 => __( 'Personal Plan', 'patterns-store' ),
-					'amount'                               => 19.99,
 					'patterns_store_item_activation_limit' => 1,
 					'recurring'                            => 'yes',
 					'trial-quantity'                       => '',
@@ -247,7 +238,6 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 				array(
 					'index'                                => 2,
 					'name'                                 => __( 'Professional Plan', 'patterns-store' ),
-					'amount'                               => 49.99,
 					'patterns_store_item_activation_limit' => 5,
 					'recurring'                            => 'yes',
 					'trial-quantity'                       => '',
@@ -258,7 +248,6 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 				array(
 					'index'                                => 3,
 					'name'                                 => __( 'Business Plan', 'patterns-store' ),
-					'amount'                               => 99.99,
 					'patterns_store_item_activation_limit' => 25,
 					'recurring'                            => 'yes',
 					'trial-quantity'                       => '',
@@ -269,7 +258,6 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 				array(
 					'index'                                => 4,
 					'name'                                 => __( 'Agency Plan', 'patterns-store' ),
-					'amount'                               => 149.99,
 					'patterns_store_item_activation_limit' => 0,
 					'recurring'                            => 'yes',
 					'trial-quantity'                       => '',
@@ -280,32 +268,29 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 				array(
 					'index'                                => 5,
 					'name'                                 => __( 'Personal Plan', 'patterns-store' ),
-					'amount'                               => 29.99,
 					'patterns_store_item_activation_limit' => 1,
 					'recurring'                            => 'no',
 				),
 				array(
 					'index'                                => 6,
 					'name'                                 => __( 'Professional Plan', 'patterns-store' ),
-					'amount'                               => 79.99,
 					'patterns_store_item_activation_limit' => 5,
 					'recurring'                            => 'no',
 				),
 				array(
 					'index'                                => 7,
 					'name'                                 => __( 'Business Plan', 'patterns-store' ),
-					'amount'                               => 159.99,
 					'patterns_store_item_activation_limit' => 25,
 					'recurring'                            => 'no',
 				),
 				array(
 					'index'                                => 8,
 					'name'                                 => __( 'Agency Plan', 'patterns-store' ),
-					'amount'                               => 249.99,
 					'patterns_store_item_activation_limit' => 0,
 					'recurring'                            => 'no',
 				),
 			);
+
 			if ( 'pattern-kits' === $product_type ) {
 				$plans[0]['amount'] = 24.99;
 				$plans[1]['amount'] = 59.99;
@@ -333,7 +318,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 				$plans[5]['amount'] = 18.99;
 				$plans[6]['amount'] = 34.99;
 				$plans[7]['amount'] = 74.99;
-			} elseif ( 'all-access' === $product_type ) {/* no other plans */
+			} elseif ( 'all-access' === $product_type ) {/* no other plans except annual and lifetime */
 				$plans = array(
 					array(
 						'index'          => 0,
@@ -355,6 +340,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 					),
 				);
 			}
+
 			$new_plans = array();
 			$i         = 1;
 			foreach ( $plans as $plan ) {
@@ -486,6 +472,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 		 * @since 1.0.0
 		 * @access public
 		 * @param WP_REST_Request $request Full details about the request.
+		 * @throws Exception If the function encounters a specific condition.
 		 * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
 		 */
 		public function update_css( $request ) {
@@ -740,8 +727,6 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 			return $this->add_additional_fields_schema( $schema );
 		}
 
-
-
 		/**
 		 * Prepares a single pattern-meta for create or update.
 		 *
@@ -787,11 +772,6 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 			/*contains_block_types.*/
 			if ( ! empty( $schema['properties']['contains_block_types'] ) && isset( $request['contains_block_types'] ) ) {
 				$prepared_pattern_meta->contains_block_types = $request['contains_block_types'];
-			}
-
-			/*footnotes.*/
-			if ( ! empty( $schema['properties']['footnotes'] ) && isset( $request['footnotes'] ) ) {
-				$prepared_pattern_meta->footnotes = $request['footnotes'];
 			}
 
 			/*footnotes.*/

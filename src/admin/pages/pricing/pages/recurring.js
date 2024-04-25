@@ -23,19 +23,16 @@ import {
 	AtrcRepeater,
 	AtrcRepeaterGroupAdd,
 	AtrcRepeaterGroup,
+	AtrcNestedObjAddByKey4,
+	AtrcNestedObjDeleteByKey5,
+	AtrcNestedObjUpdateByKey2,
+	AtrcNestedObjUpdateByKey4,
+	AtrcNestedObjUpdateByKey5,
 } from 'atrc/packages';
 
 /* Inbuilt */
 import { AtrcReduxContextData } from '../../../routes';
 import { DocsTitle } from '../../../components/molecules';
-
-import {
-	getAddedByKeyLevel4,
-	getDeletedByKeyLevel5,
-	getUpdatedByKeyLevel2,
-	getUpdatedByKeyLevel4,
-	getUpdatedByKeyLevel5,
-} from '../utils';
 
 /*Local*/
 const getLabelByRedurrindId = (id) => {
@@ -114,7 +111,7 @@ const MainContent = () => {
 						},
 					]}
 					onChange={(newVal) => {
-						const updatedSettings = getUpdatedByKeyLevel2({
+						const updatedSettings = AtrcNestedObjUpdateByKey2({
 							settings: pricing,
 							key1: 'recurring',
 							key2: 'tabs',
@@ -161,7 +158,7 @@ const MainContent = () => {
 											label={__('Filter label', 'patterns-store')}
 											value={group.filterLabel}
 											onChange={(newVal) => {
-												const updatedSettings = getUpdatedByKeyLevel4({
+												const updatedSettings = AtrcNestedObjUpdateByKey4({
 													settings: pricing,
 													key1: 'recurring',
 													key2: 'details',
@@ -178,7 +175,7 @@ const MainContent = () => {
 											label={__('Filter description', 'patterns-store')}
 											value={group.filterDesc}
 											onChange={(newVal) => {
-												const updatedSettings = getUpdatedByKeyLevel4({
+												const updatedSettings = AtrcNestedObjUpdateByKey4({
 													settings: pricing,
 													key1: 'recurring',
 													key2: 'details',
@@ -199,14 +196,16 @@ const MainContent = () => {
 														key={itemIndex}
 														groupIndex={itemIndex}
 														deleteGroup={(itmIndex) => {
-															const updatedSettings = getDeletedByKeyLevel5({
-																settings: pricing,
-																key1: 'recurring',
-																key2: 'details',
-																key3: groupIndex,
-																key4: 'desc',
-																key5: itemIndex,
-															});
+															const updatedSettings = AtrcNestedObjDeleteByKey5(
+																{
+																	settings: pricing,
+																	key1: 'recurring',
+																	key2: 'details',
+																	key3: groupIndex,
+																	key4: 'desc',
+																	key5: itemIndex,
+																}
+															);
 															dbUpdateSetting('pricing', updatedSettings);
 														}}
 														groupTitle={sprintf(
@@ -220,8 +219,8 @@ const MainContent = () => {
 																label={__('Item description', 'patterns-store')}
 																value={item}
 																onChange={(newVal) => {
-																	const updatedSettings = getUpdatedByKeyLevel5(
-																		{
+																	const updatedSettings =
+																		AtrcNestedObjUpdateByKey5({
 																			settings: pricing,
 																			key1: 'recurring',
 																			key2: 'details',
@@ -229,8 +228,7 @@ const MainContent = () => {
 																			key4: 'desc',
 																			key5: itemIndex,
 																			val5: newVal,
-																		}
-																	);
+																		});
 																	dbUpdateSetting('pricing', updatedSettings);
 																}}
 															/>
@@ -241,7 +239,7 @@ const MainContent = () => {
 											addGroup={() => (
 												<AtrcRepeaterGroupAdd
 													addGroup={() => {
-														const addedSettings = getAddedByKeyLevel4({
+														const addedSettings = AtrcNestedObjAddByKey4({
 															settings: pricing,
 															key1: 'recurring',
 															key2: 'details',

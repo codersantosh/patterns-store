@@ -1,6 +1,6 @@
 <?php
 /**
- * Single pattern preview.
+ * Single pattern live preview.
  */
 ?>
 <!DOCTYPE html>

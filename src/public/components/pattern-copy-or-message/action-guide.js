@@ -8,6 +8,7 @@ const ActionGuide = ({ type, setMessageType, setGuideType, patterns, id }) => {
 	if ('copy' === type) {
 		return <ModalGuideCopy setGuideType={setGuideType} />;
 	}
+
 	if ('patterns' === type) {
 		return (
 			<ModalPatternsGrid
@@ -16,6 +17,7 @@ const ActionGuide = ({ type, setMessageType, setGuideType, patterns, id }) => {
 			/>
 		);
 	}
+
 	if ('access-denied' === type) {
 		return (
 			<ModalPricing

@@ -30,7 +30,6 @@ import { AtrcReduxContextData } from '../../../routes';
 import DocsTitle from '../../../components/molecules/docs-title';
 
 /*Local*/
-
 const MainContent = () => {
 	const data = useContext(AtrcReduxContextData);
 

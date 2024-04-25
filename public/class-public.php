@@ -23,34 +23,26 @@
 class Patterns_Store_Public {
 
 	/**
-	 * The ID of this plugin.
+	 * Gets an instance of this object.
+	 * Prevents duplicate instances which avoid artefacts and improves performance.
 	 *
-	 * @since    1.0.0
-	 * @access   private
-	 * @var      string    $plugin_name    The ID of this plugin.
+	 * @static
+	 * @access public
+	 * @return object
+	 * @since 1.0.0
 	 */
-	private $plugin_name;
+	public static function get_instance() {
+		// Store the instance locally to avoid private static replication.
+		static $instance = null;
 
-	/**
-	 * The version of this plugin.
-	 *
-	 * @since    1.0.0
-	 * @access   private
-	 * @var      string    $version    The current version of this plugin.
-	 */
-	private $version;
+		// Only run these methods if they haven't been ran previously.
+		if ( null === $instance ) {
 
-	/**
-	 * Initialize the class and set its properties.
-	 *
-	 * @since    1.0.0
-	 * @param      string $plugin_name       The name of the plugin.
-	 * @param      string $version    The version of this plugin.
-	 */
-	public function __construct( $plugin_name, $version ) {
+			$instance = new self();
+		}
 
-		$this->plugin_name = $plugin_name;
-		$this->version     = $version;
+		// Always return the instance.
+		return $instance;
 	}
 
 	/**
@@ -116,9 +108,9 @@ class Patterns_Store_Public {
 		/* Atomic CSS */
 		wp_enqueue_style( 'atomic' );
 
-		$version = $this->version;
+		$version = PATTERNS_STORE_VERSION;
 
-		wp_enqueue_style( $this->plugin_name, PATTERNS_STORE_URL . 'build/public/public.css', array( 'wp-components' ), $version );
+		wp_enqueue_style( PATTERNS_STORE_PLUGIN_NAME, PATTERNS_STORE_URL . 'build/public/public.css', array( 'wp-components' ), $version );
 
 		/*Scripts dependency files*/
 		$deps_file = PATTERNS_STORE_PATH . 'build/public/public.asset.php';
@@ -133,11 +125,11 @@ class Patterns_Store_Public {
 			$version    = $deps_file['version'];
 		}
 
-		wp_enqueue_script( $this->plugin_name, PATTERNS_STORE_URL . 'build/public/public.js', $dependency, $version, true );
-		wp_set_script_translations( $this->plugin_name, $this->plugin_name );
+		wp_enqueue_script( PATTERNS_STORE_PLUGIN_NAME, PATTERNS_STORE_URL . 'build/public/public.js', $dependency, $version, true );
+		wp_set_script_translations( PATTERNS_STORE_PLUGIN_NAME, PATTERNS_STORE_PLUGIN_NAME );
 
 		wp_add_inline_script(
-			$this->plugin_name,
+			PATTERNS_STORE_PLUGIN_NAME,
 			sprintf(
 				"var pwpPatternsData = JSON.parse( decodeURIComponent( '%s' ) );",
 				rawurlencode(
@@ -177,5 +169,18 @@ class Patterns_Store_Public {
 
 		}
 		return $template;
+	}
+}
+
+if ( ! function_exists( 'patterns_store_public' ) ) {
+	/**
+	 * Return instance of  Patterns_Store_Public class
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return Patterns_Store_Public
+	 */
+	function patterns_store_public() {//phpcs:ignore
+		return Patterns_Store_Public::get_instance();
 	}
 }

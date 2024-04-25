@@ -4,8 +4,6 @@ import { __ } from '@wordpress/i18n';
 import { useMemo, useContext } from '@wordpress/element';
 
 /* Library */
-
-/* Library */
 import classNames from 'classnames';
 import { BsTrash } from 'react-icons/bs';
 

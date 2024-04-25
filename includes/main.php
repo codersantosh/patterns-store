@@ -230,7 +230,6 @@ class Patterns_Store {
 
 		/* Add block editor assets */
 		$this->loader->add_action( 'enqueue_block_editor_assets', $plugin_admin, 'block_editor_assets' );
-
 	}
 
 	/**
@@ -242,7 +241,7 @@ class Patterns_Store {
 	 */
 	private function define_public_hooks() {
 
-		$plugin_public = new Patterns_Store_Public( $this->get_plugin_name(), $this->get_version() );
+		$plugin_public = patterns_store_public();
 
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_public_resources' );
 		$this->loader->add_filter( 'template_include', $plugin_public, 'single_pattern_preview' );

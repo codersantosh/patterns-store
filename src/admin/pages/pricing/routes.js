@@ -90,6 +90,7 @@ const InitPricing = () => {
 			children: __('License', 'patterns-store'),
 		},
 	];
+
 	if (PatternsStoreLocalize.has_edd_recurring) {
 		pricingNavs.push({
 			to: 'recurring',

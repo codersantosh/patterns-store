@@ -22,24 +22,20 @@ import {
 	AtrcRepeaterGroupAdd,
 	AtrcControlToggle,
 	AtrcTitleTemplate1,
+	AtrcNestedObjAddByKey1,
+	AtrcNestedObjAddByKey3,
+	AtrcNestedObjDeleteByKey2,
+	AtrcNestedObjDeleteByKey4,
+	AtrcNestedObjUpdateByKey1,
+	AtrcNestedObjUpdateByKey3,
+	AtrcNestedObjUpdateByKey4,
 } from 'atrc/packages';
 
 /* Inbuilt */
 import { AtrcReduxContextData } from '../../../routes';
 import { DocsTitle } from '../../../components/molecules';
 
-import {
-	getAddedByKeyLevel1,
-	getAddedByKeyLevel3,
-	getDeletedByKeyLevel2,
-	getDeletedByKeyLevel4,
-	getUpdatedByKeyLevel1,
-	getUpdatedByKeyLevel3,
-	getUpdatedByKeyLevel4,
-} from '../utils';
-
 /*Local*/
-
 const MainContent = () => {
 	const data = useContext(AtrcReduxContextData);
 
@@ -60,7 +56,7 @@ const MainContent = () => {
 					)}
 					checked={onLicense}
 					onChange={() => {
-						const updatedSettings = getUpdatedByKeyLevel1({
+						const updatedSettings = AtrcNestedObjUpdateByKey1({
 							settings: pricing,
 							key1: 'onLicense',
 							val1: !onLicense,
@@ -79,7 +75,7 @@ const MainContent = () => {
 									key={groupIndex}
 									groupIndex={groupIndex}
 									deleteGroup={(itmIndex) => {
-										const updatedSettings = getDeletedByKeyLevel2({
+										const updatedSettings = AtrcNestedObjDeleteByKey2({
 											settings: pricing,
 											key1: 'license',
 											key2: groupIndex,
@@ -97,7 +93,7 @@ const MainContent = () => {
 											label={__('Filter label', 'patterns-store')}
 											value={group.filterLabel}
 											onChange={(newVal) => {
-												const updatedSettings = getUpdatedByKeyLevel3({
+												const updatedSettings = AtrcNestedObjUpdateByKey3({
 													settings: pricing,
 													key1: 'license',
 													key2: groupIndex,
@@ -113,7 +109,7 @@ const MainContent = () => {
 											label={__('Filter description', 'patterns-store')}
 											value={group.filterDesc}
 											onChange={(newVal) => {
-												const updatedSettings = getUpdatedByKeyLevel3({
+												const updatedSettings = AtrcNestedObjUpdateByKey3({
 													settings: pricing,
 													key1: 'license',
 													key2: groupIndex,
@@ -130,7 +126,7 @@ const MainContent = () => {
 											value={group.limit}
 											type='number'
 											onChange={(newVal) => {
-												const updatedSettings = getUpdatedByKeyLevel3({
+												const updatedSettings = AtrcNestedObjUpdateByKey3({
 													settings: pricing,
 													key1: 'license',
 													key2: groupIndex,
@@ -150,13 +146,15 @@ const MainContent = () => {
 														key={itemIndex}
 														groupIndex={itemIndex}
 														deleteGroup={(itmIndex) => {
-															const updatedSettings = getDeletedByKeyLevel4({
-																settings: pricing,
-																key1: 'license',
-																key2: groupIndex,
-																key3: 'desc',
-																key4: itemIndex,
-															});
+															const updatedSettings = AtrcNestedObjDeleteByKey4(
+																{
+																	settings: pricing,
+																	key1: 'license',
+																	key2: groupIndex,
+																	key3: 'desc',
+																	key4: itemIndex,
+																}
+															);
 															dbUpdateSetting('pricing', updatedSettings);
 														}}
 														groupTitle={sprintf(
@@ -170,16 +168,15 @@ const MainContent = () => {
 																label={__('Item description', 'patterns-store')}
 																value={item}
 																onChange={(newVal) => {
-																	const updatedSettings = getUpdatedByKeyLevel4(
-																		{
+																	const updatedSettings =
+																		AtrcNestedObjUpdateByKey4({
 																			settings: pricing,
 																			key1: 'license',
 																			key2: groupIndex,
 																			key3: 'desc',
 																			key4: itemIndex,
 																			val4: newVal,
-																		}
-																	);
+																		});
 																	dbUpdateSetting('pricing', updatedSettings);
 																}}
 															/>
@@ -190,7 +187,7 @@ const MainContent = () => {
 											addGroup={() => (
 												<AtrcRepeaterGroupAdd
 													addGroup={() => {
-														const addedSettings = getAddedByKeyLevel3({
+														const addedSettings = AtrcNestedObjAddByKey3({
 															settings: pricing,
 															key1: 'license',
 															key2: groupIndex,
@@ -211,7 +208,7 @@ const MainContent = () => {
 						addGroup={() => (
 							<AtrcRepeaterGroupAdd
 								addGroup={() => {
-									const addedSettings = getAddedByKeyLevel1({
+									const addedSettings = AtrcNestedObjAddByKey1({
 										settings: pricing,
 										key1: 'license',
 										val1: {

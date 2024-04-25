@@ -10,7 +10,6 @@ import {
 } from 'atrc';
 
 /* Local */
-
 export const getCurrentPlanInfo = (type) => {
 	const { pricingData } = window.patternsStoreData;
 	if ('pattern' === type) {

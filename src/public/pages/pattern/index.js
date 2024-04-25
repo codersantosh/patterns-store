@@ -10,12 +10,10 @@ import classNames from 'classnames';
 import {
 	AtrcHr,
 	AtrcWrap,
-	AtrcHeader,
 	AtrcText,
 	AtrcButton,
 	AtrcLink,
 	AtrcImg,
-	AtrcButtonGroup,
 	AtrcWireFrameContentSidebar,
 	AtrcIcon,
 	AtrcList,
@@ -26,7 +24,6 @@ import { AtrcApis } from 'atrc/packages/data';
 
 /* Internal */
 import withPreviewPattern from '../../components/pattern-preview/hoc-preview-pattern';
-import PatternThumbnail from '../../components/pattern-thumbnail';
 import Pricing from '../../components/pricing';
 import PatternsGrid from '../../components/patterns-grid';
 

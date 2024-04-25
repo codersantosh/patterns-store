@@ -133,7 +133,6 @@ class Patterns_Store_Table_Pattern_Meta extends ATOMIC_WP_CUSTOM_TABLE {
 						$column_defs[] = "id bigint(20) unsigned NOT NULL auto_increment COMMENT 'Meta id'";
 						break;
 
-					case 'theme_json':
 					case 'image_sources':
 					case 'viewport_width':
 					case 'block_types':
@@ -141,7 +140,11 @@ class Patterns_Store_Table_Pattern_Meta extends ATOMIC_WP_CUSTOM_TABLE {
 					case 'wp_version':
 					case 'contains_block_types':
 					case 'footnotes':
-						$column_defs[] = "$column varchar(255) NOT NULL COMMENT 'Meta $column'";
+						$column_defs[] = "$column varchar(255) NOT NULL default '' COMMENT 'Meta $column'";
+						break;
+
+					case 'theme_json':
+						$column_defs[] = "$column longtext NOT NULL default '' COMMENT '$column'";
 						break;
 
 					case 'created_at':
@@ -179,5 +182,3 @@ if ( ! function_exists( 'patterns_store_table_pattern_meta' ) ) {
 		return Patterns_Store_Table_Pattern_Meta::get_instance();
 	}
 }
-
-// patterns_store_table_pattern_meta()->alter_table( 'ADD', 'theme_json', 'longtext', "NOT NULL default ''" );

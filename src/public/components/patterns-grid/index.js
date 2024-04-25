@@ -1,5 +1,4 @@
 /* WordPress */
-import { useMemo } from '@wordpress/element';
 
 /* Atrc */
 import { AtrcWrap } from 'atrc';
