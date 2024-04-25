@@ -25,13 +25,13 @@ import {
 	AtrcControlText,
 	AtrcControlSortable,
 	AtrcControlCheckbox,
+	AtrcNestedObjUpdateByKey1,
+	AtrcNestedObjUpdateByKey2,
 } from 'atrc';
 
 /* Inbuilt */
 import { AtrcReduxContextData } from '../../../routes';
-import { getUpdatedByKeyLevel1, getUpdatedByKeyLevel2 } from '../utils';
 import { DocsTitle } from '../../../components/molecules';
-import { AtrcNestedObjUpdateByKey2 } from 'atrc/packages';
 
 /*Local*/
 const MainContent = () => {
@@ -59,7 +59,7 @@ const MainContent = () => {
 					label={__('Pricing main title', 'patterns-store')}
 					value={title}
 					onChange={(newVal) => {
-						const updatedSettings = getUpdatedByKeyLevel1({
+						const updatedSettings = AtrcNestedObjUpdateByKey1({
 							settings: pricing,
 							key1: 'title',
 							val1: newVal,
@@ -73,7 +73,7 @@ const MainContent = () => {
 					label={__('Pricing main subtitle', 'patterns-store')}
 					value={subtitle}
 					onChange={(newVal) => {
-						const updatedSettings = getUpdatedByKeyLevel1({
+						const updatedSettings = AtrcNestedObjUpdateByKey1({
 							settings: pricing,
 							key1: 'subtitle',
 							val1: newVal,
@@ -116,7 +116,7 @@ const MainContent = () => {
 								},
 							]}
 							onChange={(newVal) => {
-								const updatedSettings = getUpdatedByKeyLevel2({
+								const updatedSettings = AtrcNestedObjUpdateByKey2({
 									settings: pricing,
 									key1: 'planView',
 									key2: 'column',
@@ -152,7 +152,7 @@ const MainContent = () => {
 								},
 							]}
 							onChange={(newVal) => {
-								const updatedSettings = getUpdatedByKeyLevel2({
+								const updatedSettings = AtrcNestedObjUpdateByKey2({
 									settings: pricing,
 									key1: 'planView',
 									key2: 'view',
@@ -390,7 +390,7 @@ const MainContent = () => {
 							},
 						]}
 						onChange={(newVal) => {
-							const updatedSettings = getUpdatedByKeyLevel1({
+							const updatedSettings = AtrcNestedObjUpdateByKey1({
 								settings: pricing,
 								key1: 'licView',
 								val1: newVal,
@@ -428,7 +428,7 @@ const MainContent = () => {
 							},
 						]}
 						onChange={(newVal) => {
-							const updatedSettings = getUpdatedByKeyLevel1({
+							const updatedSettings = AtrcNestedObjUpdateByKey1({
 								settings: pricing,
 								key1: 'recView',
 								val1: newVal,
