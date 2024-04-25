@@ -14,7 +14,7 @@ import {
 	AtrcWrap,
 	AtrcImg,
 	AtrcContent,
-} from 'atrc/packages';
+} from 'atrc';
 
 /* Inbuilt */
 import PatternThumbnail from '../pattern-thumbnail';

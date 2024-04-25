@@ -1,7 +1,7 @@
 /* WordPress */
 
 /* Atrc */
-import { Atrc404Template1 } from 'atrc/packages';
+import { Atrc404Template1 } from 'atrc';
 
 /* Local */
 function EmptyResult() {

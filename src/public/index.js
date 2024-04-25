@@ -5,7 +5,7 @@ import './index.scss';
 import { render } from '@wordpress/element';
 
 /* Atrc */
-import { AtrcApis, AtrcRegisterStore } from 'atrc/packages/data';
+import { AtrcApis, AtrcRegisterStore } from 'atrc/build/data';
 
 /* Internal */
 import Pattern from './pages/pattern';

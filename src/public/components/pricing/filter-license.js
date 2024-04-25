@@ -7,7 +7,7 @@ import {
 	AtrcButtonGroup,
 	AtrcControlSelect,
 	AtrcTooltip,
-} from 'atrc/packages';
+} from 'atrc';
 
 /* Local */
 export const getCurrentLicenseInfo = (limit) => {

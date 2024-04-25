@@ -20,7 +20,7 @@ import {
 	AtrcLi,
 } from 'atrc';
 
-import { AtrcApis } from 'atrc/packages/data';
+import { AtrcApis } from 'atrc/build/data';
 
 /* Internal */
 import withPreviewPattern from '../../components/pattern-preview/hoc-preview-pattern';

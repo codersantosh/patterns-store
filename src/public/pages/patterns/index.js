@@ -1,5 +1,5 @@
 /* Atrc */
-import { AtrcApplyWithItems } from 'atrc/packages/data';
+import { AtrcApplyWithItems } from 'atrc/build/data';
 import { AtrcSpinner } from 'atrc';
 
 /* Inbuilt */
