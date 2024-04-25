@@ -90,7 +90,7 @@ Thank you for contributing to this project!
 
 - **Santosh Kunwar** - [codersantosh](https://twitter.com/codersantosh)
 
-See also the list of [contributors](https://github.com/codersantosh/acme-coming-soon/graphs/contributors) who participated in this project.
+See also the list of [contributors](https://github.com/codersantosh/patterns-store/graphs/contributors) who participated in this project.
 
 ## Recommendations
 

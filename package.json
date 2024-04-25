@@ -16,7 +16,7 @@
 		"copy": "node .bin/copy.js",
 		"replace": "node .bin/replace-texts.js",
 		"makejsstring": "node .bin/make-string.js",
-		"makepot": "wp i18n make-pot . languages/acme-coming-soon.pot --skip-js --exclude=src,vendor,node_modules --merge=languages/js.pot",
+		"makepot": "wp i18n make-pot . languages/patterns-store.pot --skip-js --exclude=src,vendor,node_modules --merge=languages/js.pot",
 		"deploy": "npm-run-all build replace makepot copy"
 	},
 	"dependencies": {
@@ -26,6 +26,7 @@
 		"@wordpress/compose": "6.6.0",
 		"@wordpress/core-data": "6.6.0",
 		"@wordpress/data": "8.6.0",
+		"@wordpress/edit-post": "7.6.0",
 		"@wordpress/edit-post": "7.6.0",
 		"@wordpress/editor": "13.6.0",
 		"@wordpress/element": "5.6.0",

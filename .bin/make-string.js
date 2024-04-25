@@ -16,7 +16,7 @@ console.log('Input path:', inputPath);
 console.log('Output path:', outputPath);
 
 const files = glob.sync(inputPath);
-const pattern = /\(['"]([^'"]+)['"],\s*['"]acme-coming-soon['"]\)/g;
+const pattern = /\(['"]([^'"]+)['"],\s*['"]patterns-store['"]\)/g;
 
 let matches = [];
 let match;
