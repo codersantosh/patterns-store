@@ -109,6 +109,9 @@ class Patterns_Store {
 		/**Plugin Core Functions*/
 		require_once PATTERNS_STORE_PATH . 'includes/functions.php';
 
+		/* hass access */
+		require_once PATTERNS_STORE_PATH . 'includes/class-has-access.php';
+
 		/**
 		 * The class responsible for orchestrating the actions and filters of the
 		 * core plugin.

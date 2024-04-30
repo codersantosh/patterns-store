@@ -707,7 +707,7 @@ class Patterns_Store_Include {
 		}
 
 		/* if user has access can copy or use pattern content*/
-		$access                   = patterns_store_has_pattern_access();
+		$access                   = patterns_store_has_pattern_access( $post->ID, $request );
 		$response->data['access'] = $access;
 
 		if ( ! $access['has_access'] ) {

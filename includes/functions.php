@@ -550,40 +550,6 @@ if ( ! function_exists( 'patterns_store_decode_pattern_content' ) ) {
 	}
 }
 
-if ( ! function_exists( 'patterns_store_has_pattern_access' ) ) {
-	/**
-	 * Check if the user with the email has access to the pattern
-	 *
-	 * TODO
-	 *
-	 * @since 1.0.0
-	 * @access public
-	 *
-	 * @see Reference to a function, method, or class that is heavily-relied on within
-	 * @link URL that provides more information. This should never be used to reference another function, hook, class, or method,
-	 *
-	 * @param string      $email user email.
-	 * @param int         $pattern_id pattern id.
-	 * @param int         $site_id Site id.
-	 * @param null|object $request request details (optional).
-	 * @return array array with message.
-	 */
-	function patterns_store_has_pattern_access( $email = '', $pattern_id = 0, $site_id = 0, $request = null ) {
-		$random = 1;
-		if ( $random ) {
-			return array(
-				'has_access' => true,
-				'msg'        => __( 'You have access', 'patterns-store' ),
-				'code'       => 5,
-			);
-		}
-		return array(
-			'has_access' => false,
-			'msg'        => __( 'You don\'t have access', 'patterns-store' ),
-			'code'       => 10,
-		);
-	}
-}
 
 if ( ! function_exists( 'patterns_store_sanitize_ip' ) ) {
 	/**
