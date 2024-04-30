@@ -26,17 +26,16 @@ const CopyPasteImage = () => (
 	/>
 );
 
-const ModalGuideCopy = ({ setGuideType }) => {
+const ModalGuideCopy = ({
+	setGuideType,
+	title = __('How to use patterns on your WordPress site.', 'patterns-store'),
+}) => {
 	return (
 		<AtrcModal
 			className={classnames('ps-guide__modal')}
 			__experimentalHideHeader
 			bodyOpenClassName='ps-modal__open'
-			onRequestClose={() => setGuideType('')}
-			title={__(
-				'How to use patterns on your WordPress site.',
-				'patterns-store'
-			)}>
+			onRequestClose={() => setGuideType('')}>
 			<AtrcWrap className={classnames('ps-modal--cont', 'at-pos')}>
 				<AtrcButton
 					isLink
@@ -49,9 +48,7 @@ const ModalGuideCopy = ({ setGuideType }) => {
 					/>
 				</AtrcButton>
 
-				<AtrcText tag='h4'>
-					{__('How to use patterns on your WordPress site.', 'patterns-store')}
-				</AtrcText>
+				<AtrcText tag='h4'>{title}</AtrcText>
 				<CopyPasteImage />
 				<AtrcText tag='p'>
 					{__(
