@@ -77,17 +77,20 @@ class Patterns_Store_Has_Access {
 	public function edd_get_users_purchases_by_download_id( $user_id, $download_id ) {
 		$user_download_payments = array();
 		$payments               = edd_get_users_purchases( $user_id, 100, true, 'complete' );
-		foreach ( $payments as $payment ) {
-			$payment = new EDD_Payment( $payment->ID );
-			if ( is_array( $payment->downloads ) ) {
-				foreach ( $payment->downloads as $download => $data ) {
-					/*Type*/
-					if ( $download_id == $data['id'] ) {
-						$user_download_payments[] = $payment;
+		if ( $payments ) {
+			foreach ( $payments as $payment ) {
+						$payment = new EDD_Payment( $payment->ID );
+				if ( is_array( $payment->downloads ) ) {
+					foreach ( $payment->downloads as $download => $data ) {
+						/*Type*/
+						if ( $download_id == $data['id'] ) {
+							$user_download_payments[] = $payment;
+						}
 					}
 				}
 			}
 		}
+
 		return $user_download_payments;
 	}
 

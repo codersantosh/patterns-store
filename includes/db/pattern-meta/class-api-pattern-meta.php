@@ -321,7 +321,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 			} elseif ( 'all-access' === $product_type ) {/* no other plans except annual and lifetime */
 				$plans = array(
 					array(
-						'index'          => 0,
+						'index'          => 1,
 						'name'           => __( 'Annual Plan', 'patterns-store' ),
 						'amount'         => 599.99,
 						'patterns_store_item_activation_limit' => 0,
@@ -332,7 +332,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 						'signup_fee'     => '',
 					),
 					array(
-						'index'     => 1,
+						'index'     => 2,
 						'name'      => __( 'Lifetime Plan', 'patterns-store' ),
 						'amount'    => 1199.99,
 						'patterns_store_item_activation_limit' => 0,

@@ -141,6 +141,7 @@ class Patterns_Store_Public {
 							'currentPattternId'      => is_singular( patterns_store_include()->post_type ) ? intval( get_the_ID() ) : null,
 							'rest_url'               => get_rest_url(),
 							'pricingData'            => patterns_store_include()->get_settings()['pricing'],
+							'offKits'                => patterns_store_include()->get_settings()['products']['offKits'],
 							'hasEddRecurring'        => function_exists( 'EDD_Recurring' ),
 							'patterns_store_archive' => patterns_store_archive(),
 						)

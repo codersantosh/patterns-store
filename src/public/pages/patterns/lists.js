@@ -60,28 +60,30 @@ const PattersHeaderContentFooter = (props) => {
 						'at-flx-col',
 						'at-jfy-cont-btw'
 					)}>
-					<AtrcButtonGroup>
-						<AtrcButton
-							variant='light'
-							isActive={'patterns' !== queryArgs['product-type']}
-							onClick={() =>
-								setQueryArgs({
-									'product-type': 'pattern-kits',
-								})
-							}>
-							{__('Pattern Kits', 'patterns-store')}
-						</AtrcButton>
-						<AtrcButton
-							variant='light'
-							isActive={'patterns' === queryArgs['product-type']}
-							onClick={() =>
-								setQueryArgs({
-									'product-type': 'patterns',
-								})
-							}>
-							{__('Patterns', 'patterns-store')}
-						</AtrcButton>
-					</AtrcButtonGroup>
+					{!window.patternsStoreData.offKits ? (
+						<AtrcButtonGroup>
+							<AtrcButton
+								variant='light'
+								isActive={'patterns' !== queryArgs['product-type']}
+								onClick={() =>
+									setQueryArgs({
+										'product-type': 'pattern-kits',
+									})
+								}>
+								{__('Pattern Kits', 'patterns-store')}
+							</AtrcButton>
+							<AtrcButton
+								variant='light'
+								isActive={'patterns' === queryArgs['product-type']}
+								onClick={() =>
+									setQueryArgs({
+										'product-type': 'patterns',
+									})
+								}>
+								{__('Patterns', 'patterns-store')}
+							</AtrcButton>
+						</AtrcButtonGroup>
+					) : null}
 
 					<AtrcWrap
 						className={classNames(
