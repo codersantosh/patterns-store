@@ -95,8 +95,11 @@ class Patterns_Store_Has_Access {
 	}
 
 	/**
+     * TODO
 	 * If user hass access to the item, check number of sites too.
 	 * if site id is 0, it is request from the our website so no need to check site id.
+	 * Need to check all access plan, pattern kits and patterns.
+	 * annual and lifetime.
 	 *
 	 * @since 1.0.0
 	 *
