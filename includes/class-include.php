@@ -842,6 +842,26 @@ class Patterns_Store_Include {
 	public function add_pattern_html() {
 		return "<div id='patterns-store-pattern-container' id='patterns-store-pattern-container'></div>";
 	}
+
+	/**
+	 * Dynamic blocks are registered separately.
+	 * Include all dynamic blocks files
+	 *
+	 * @since 1.0.0
+	 */
+	public function register_blocks() {
+		// Get the list of directories inside the "blocks" folder.
+		$directories = glob( PATTERNS_STORE_PATH . 'build/blocks/*', GLOB_ONLYDIR );
+
+		// Loop through each directory and include the "index.php" file.
+		foreach ( $directories as $directory ) {
+			$index_file = $directory . '/index.php';
+
+			if ( file_exists( $index_file ) ) {
+				require $index_file;
+			}
+		}
+	}
 }
 
 

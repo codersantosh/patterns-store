@@ -177,6 +177,9 @@ class Patterns_Store {
 
 		$plugin_include = patterns_store_include();
 
+		/** Register blocks.*/
+		$plugin_include->register_blocks();
+
 		/* Register required data like categories, post meta etc */
 		$this->loader->add_action( 'init', $plugin_include, 'register_data' );
 
