@@ -340,7 +340,7 @@ if ( ! function_exists( 'patterns_store_get_white_label' ) ) :
 						'normalText' => sprintf(
 							/* translators: %s is the plugin name */
 							esc_html__(
-								"If you have any questions or need assistance, please don't hesitate to contact us for support. The %1\$s plugin caters to WordPress developers and designers seeking to create and display patterns and pattern kits for their users or clients. It is specifically crafted to facilitate the development and showcasing of various design elements within the WordPress platform. It seamlessly integrates with the Easy Digital Download Plugin (EDD), a free plugin that enables you to display patterns for free. If you decide to sell patterns, you can upgrade to the premium version of %2\$s. We hope you enjoy using %3\$s and we can't wait to see the amazing designs you offer with it.",
+								'If you have any questions or need assistance, please do not hesitate to contact us for support. The %1$s plugin caters to WordPress developers and designers seeking to create and display patterns and pattern kits for their users or clients. It is specifically crafted to facilitate the development and showcasing of various design elements within the WordPress platform. It seamlessly integrates with the Easy Digital Download Plugin (EDD). If you decide to sell patterns, you can upgrade to the premium version of %2$s. We hope you enjoy using %3$s and we cannot wait to see the amazing designs you offer with it.',
 								'patterns-store'
 							),
 							$plugin_name,

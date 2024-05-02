@@ -367,7 +367,7 @@ class Patterns_Store_Has_Access {
 	 * @param array $account  account info.
 	 * @return array Array with message.
 	 */
-	public function has_access( $download_id = 0, $account ) {
+	public function has_access( $download_id, $account ) {
 		if ( edd_is_free_download( $download_id ) ) {
 			return array(
 				'has_access' => true,
