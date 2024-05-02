@@ -142,8 +142,10 @@ class Patterns_Store_Public {
 							'rest_url'               => get_rest_url(),
 							'pricingData'            => patterns_store_include()->get_settings()['pricing'],
 							'offKits'                => patterns_store_include()->get_settings()['products']['offKits'],
+							'allAccess'              => patterns_store_include()->get_settings()['products']['allAccess'],
 							'hasEddRecurring'        => function_exists( 'EDD_Recurring' ),
 							'patterns_store_archive' => patterns_store_archive(),
+							'nonce'                  => wp_create_nonce( 'wp_rest' ),
 						)
 					)
 				),

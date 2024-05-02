@@ -81,6 +81,7 @@ AtrcApis.register({
 		return data;
 	},
 });
+AtrcApis.xWpNonce(pwpPatternsData.nonce);
 
 AtrcRegisterStore('patterns-store');
 

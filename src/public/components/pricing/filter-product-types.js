@@ -1,5 +1,5 @@
 /* WordPress */
-import { useMemo } from '@wordpress/element';
+import { useMemo, useEffect } from '@wordpress/element';
 
 /* Atrc */
 import {
@@ -25,7 +25,15 @@ export const getCurrentPlanInfo = (type) => {
 };
 
 const FilterProductTypes = ({ availableValues, setFilteValue, value }) => {
-	const { pricingData } = window.patternsStoreData;
+	const { pricingData, allAccess, currentPattternId } =
+		window.patternsStoreData;
+
+	/* if current product is all-access */
+	useEffect(() => {
+		if (allAccess === currentPattternId) {
+			setFilteValue('all-access');
+		}
+	}, [allAccess, currentPattternId]);
 
 	/**
 	 * Memoized options for a dropdown based on available values and their current plans.
@@ -46,6 +54,11 @@ const FilterProductTypes = ({ availableValues, setFilteValue, value }) => {
 	}, [availableValues]);
 
 	const { planView } = pricingData;
+
+	/* if current product is all-access */
+	if (allAccess === currentPattternId) {
+		return null;
+	}
 
 	if ('button' === planView.view) {
 		return (

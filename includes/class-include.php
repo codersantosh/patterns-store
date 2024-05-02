@@ -707,11 +707,17 @@ class Patterns_Store_Include {
 		}
 
 		/* if user has access can copy or use pattern content*/
-		$access                   = patterns_store_has_pattern_access( $post->ID, $request );
+		$account = array();
+		if ( $request->has_param( 'account' ) ) {
+			$account = $request->get_param( 'account' );
+		}
+		$access                   = patterns_store_has_pattern_access( $post->ID, $account );
 		$response->data['access'] = $access;
 
 		if ( ! $access['has_access'] ) {
-			$response->data['content']         = '';
+			if ( ! current_user_can( 'edit_post', $post->ID ) ) {
+				$response->data['content'] = '';
+			}
 			$response->data['pattern_content'] = '';
 		}
 
