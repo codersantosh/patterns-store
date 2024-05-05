@@ -56,6 +56,10 @@ function PatternsStoreCloseButton() {
 
 	return atrcCloseButton;
 }
+/* Pricing Modal */
+function PatternsStoreModalPricing({ id }) {
+	console.log(id);
+}
 
 /* List patterns of pattern kits on modal */
 /* For caching */
@@ -63,8 +67,9 @@ const PatternsStoreGlobalPatternsKitPatterns = {};
 const PatternsStoreGlobalPatternsKitPatternsHTML = {};
 function PatternsStorePatternModalPatternsKitPatterns({ patterns, id }) {
 	/* Modal */
-	const atrcModal = PatternsStoreModal();
 	if (!PatternsStoreGlobalPatternsKitPatternsHTML.hasOwnProperty(id)) {
+		const atrcModal = PatternsStoreModal();
+
 		/* Modal Content */
 		const atrcModalContent = PatternsStoreModalContent();
 
@@ -72,7 +77,9 @@ function PatternsStorePatternModalPatternsKitPatterns({ patterns, id }) {
 		const atrcCloseButton = PatternsStoreCloseButton();
 		// Add click event listener to close button
 		atrcCloseButton.addEventListener('click', () => {
-			atrcModal.parentNode.removeChild(atrcModal);
+			if (atrcModal.parentNode) {
+				atrcModal.parentNode.removeChild(atrcModal);
+			}
 		});
 
 		atrcModalContent.appendChild(atrcCloseButton);
@@ -204,14 +211,13 @@ function PatternsStorePatternModalPatternsKitPatterns({ patterns, id }) {
 		}
 
 		/* Caching */
-		PatternsStoreGlobalPatternsKitPatternsHTML[id] = atrcModalContent;
+		// Append the atrcModalContent to modal
+		atrcModal.appendChild(atrcModalContent);
+		PatternsStoreGlobalPatternsKitPatternsHTML[id] = atrcModal;
 	}
 
-	// Append the atrcModalContent to modal
-	atrcModal.appendChild(PatternsStoreGlobalPatternsKitPatternsHTML[id]);
-
 	// Append the modal directly to the body
-	document.body.appendChild(atrcModal);
+	document.body.appendChild(PatternsStoreGlobalPatternsKitPatternsHTML[id]);
 }
 async function PatternsStorePatternsKitPatterns({ id }) {
 	try {
@@ -456,12 +462,9 @@ function PatternsStorePatternCopyMsg({ type, id }) {
 				break;
 
 			case 'access-denied':
-				messageContent.title = __('Access denied!', 'patterns-store');
-				messageContent.subTitle = __(
-					'You need to purchase the item to gain access.',
-					'patterns-store'
-				);
-				messageContent.btnText = __('View pricing plan', 'patterns-store');
+				PatternsStoreModalPricing({
+					id,
+				});
 				break;
 
 			default:
