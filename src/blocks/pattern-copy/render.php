@@ -44,6 +44,7 @@ if ( ! $label ) {
 		disabled="disabled"
 		data-label="<?php echo esc_attr( $label ); ?>"
 		data-label-success="<?php echo esc_attr( $label_success ); ?>"
+		data-id="<?php echo esc_attr( $current_post_id ); ?>"
 	>
 		<?php echo esc_attr( $label ); ?>
 	</button>

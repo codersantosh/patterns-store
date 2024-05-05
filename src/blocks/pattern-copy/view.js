@@ -6,6 +6,27 @@ import { speak } from '@wordpress/a11y';
 import copyToClipboard from '../../utils/copy-to-clipboard';
 
 /* Local */
+/* Elements */
+/* Modals */
+function PatternsStoreModal() {
+	// Check for existing notice element and remove it if present
+	const existingModal = document.querySelector('.patterns-store-modal');
+	if (existingModal) {
+		existingModal.parentNode.removeChild(existingModal);
+	}
+
+	const atrcModal = document.createElement('div');
+	atrcModal.classList.add('patterns-store-modal', 'at-pos');
+	return atrcModal;
+}
+
+function PatternsStoreModalContent() {
+	const atrcModalContent = document.createElement('div');
+	atrcModalContent.classList.add('patterns-store-modal-content');
+	return atrcModalContent;
+}
+
+/* Modal */
 /* Close button */
 function PatternsStoreCloseButton() {
 	const atrcCloseButton = document.createElement('button');
@@ -36,27 +57,202 @@ function PatternsStoreCloseButton() {
 	return atrcCloseButton;
 }
 
+/* List patterns of pattern kits on modal */
+/* For caching */
+const PatternsStoreGlobalPatternsKitPatterns = {};
+const PatternsStoreGlobalPatternsKitPatternsHTML = {};
+function PatternsStorePatternModalPatternsKitPatterns({ patterns, id }) {
+	/* Modal */
+	const atrcModal = PatternsStoreModal();
+	if (!PatternsStoreGlobalPatternsKitPatternsHTML.hasOwnProperty(id)) {
+		/* Modal Content */
+		const atrcModalContent = PatternsStoreModalContent();
+
+		/* Close button */
+		const atrcCloseButton = PatternsStoreCloseButton();
+		// Add click event listener to close button
+		atrcCloseButton.addEventListener('click', () => {
+			atrcModal.parentNode.removeChild(atrcModal);
+		});
+
+		atrcModalContent.appendChild(atrcCloseButton);
+
+		/* Title */
+		const titleElement = document.createElement('h4');
+		titleElement.textContent = __(
+			'Explore all patterns within this pattern kit.',
+			'patterns-store'
+		);
+		atrcModalContent.appendChild(titleElement);
+
+		/* Loop patterns */
+		if (patterns) {
+			patterns.forEach((item) => {
+				/* Item container */
+				const itemContainer = document.createElement('div');
+				itemContainer.classList.add(
+					'patterns-store-ls-itm',
+					'at-bg-cl',
+					'at-bg-white',
+					'at-bdr'
+				);
+
+				/* Item link */
+				const itemLink = document.createElement('a');
+				itemLink.classList.add('at-lnk', 'at-txt');
+				itemLink.href = item.link;
+
+				/* Featured Image */
+				const itemFigure = document.createElement('figure');
+				itemFigure.classList.add('at-fig', 'at-fig-img');
+
+				const itemFi = document.createElement('img');
+				itemFi.classList.add('at-img');
+				itemFi.src = item.featured_images.full.url;
+				itemFi.alt = item.title.rendered;
+
+				/* Item ctions */
+				const itemActions = document.createElement('div');
+				itemActions.classList.add(
+					'patterns-store-ls-itm-actions',
+					'at-pos',
+					'at-z-idx',
+					'at-vis',
+					'at-opa',
+					'at-trs',
+					'at-tf'
+				);
+
+				/* Item Copy */
+				const itemCopy = document.createElement('button');
+				itemCopy.classList.add('at-btn', 'at-btn-primary');
+				itemCopy.textContent = __('Copy', 'patterns-store');
+				itemCopy.dataset.label = __('Copy', 'patterns-store');
+				itemCopy.dataset.labelSuccess = __('Copied', 'patterns-store');
+
+				itemCopy.onclick = async ({ target }) => {
+					const content = item.pattern_content;
+
+					const success = copyToClipboard(content);
+
+					// Make sure we reset focus in case it was lost in the 'copy' command.
+					target.focus();
+
+					if (success) {
+						speak(__('Copied pattern to clipboard.', 'patterns-store'));
+						itemCopy.innerText = itemCopy.dataset.labelSuccess;
+						setTimeout(() => {
+							itemCopy.innerText = itemCopy.dataset.label;
+						}, 5000);
+					}
+				};
+
+				/* Content */
+				const itemContent = document.createElement('div');
+				itemContent.classList.add('at-cont', 'at-p');
+
+				/* Title with price */
+				const itemTitleWrap = document.createElement('div');
+				itemTitleWrap.classList.add('at-flx', 'at-jfy-cont-btw', 'at-gap');
+
+				/* Title */
+				const itemTitleheading = document.createElement('h4');
+				itemTitleheading.classList.add(
+					'at-txt',
+					'patterns-store-ls-itm-ttl',
+					'at-m',
+					'at-txt-h4'
+				);
+
+				const titleLink = document.createElement('a');
+				titleLink.classList.add(
+					'at-lnk',
+					'at-txt',
+					'patterns-store-ls-itm-ttl-lnk'
+				);
+				titleLink.href = item.link;
+				titleLink.textContent = item.title.rendered;
+
+				const itemPricing = document.createElement('span');
+				itemPricing.classList.add(
+					'at-txt',
+					'patterns-store-ls-itm-pricing',
+					'patterns-store-free',
+					'at-txt-span'
+				);
+				itemPricing.textContent = item.price
+					? item.price
+					: __('Free', 'patterns-store');
+
+				itemFigure.appendChild(itemFi);
+				itemLink.appendChild(itemFigure);
+
+				itemActions.appendChild(itemCopy);
+
+				itemTitleheading.appendChild(titleLink);
+				itemTitleWrap.appendChild(itemTitleheading);
+				itemTitleWrap.appendChild(itemPricing);
+
+				itemContent.appendChild(itemLink);
+				itemContent.appendChild(itemTitleWrap);
+				itemContent.appendChild(itemActions);
+
+				itemContainer.appendChild(itemContent);
+
+				atrcModalContent.appendChild(itemContainer);
+			});
+		}
+
+		/* Caching */
+		PatternsStoreGlobalPatternsKitPatternsHTML[id] = atrcModalContent;
+	}
+
+	// Append the atrcModalContent to modal
+	atrcModal.appendChild(PatternsStoreGlobalPatternsKitPatternsHTML[id]);
+
+	// Append the modal directly to the body
+	document.body.appendChild(atrcModal);
+}
+async function PatternsStorePatternsKitPatterns({ id }) {
+	try {
+		if (!PatternsStoreGlobalPatternsKitPatterns.hasOwnProperty(id)) {
+			const urlObject = new URL(
+				`${pwpPatternsData.rest_url}wp/v2/edd-downloads`
+			);
+			const searchParams = urlObject.searchParams;
+			searchParams.set('parent', id);
+
+			const response = await fetch(urlObject.toString());
+			if (!response.ok) {
+				throw new Error(`Error fetching posts: ${response.statusText}`);
+			}
+			const data = await response.json();
+
+			/* Caching */
+			PatternsStoreGlobalPatternsKitPatterns[id] = data;
+		}
+
+		PatternsStorePatternModalPatternsKitPatterns({
+			id: id,
+			patterns: PatternsStoreGlobalPatternsKitPatterns[id],
+		});
+	} catch (error) {
+		console.error('Error fetching posts:', error);
+	}
+}
+
+/* Modal Copy Guide */
 function PatternsStorePatternModalCopyGuide() {
 	const title = __(
 		'How to use patterns on your WordPress site.',
 		'patterns-store'
 	);
 
-	// Check for existing notice element and remove it if present
-	const existingAtrcBottomFloat = document.querySelector(
-		'.patterns-store-modal'
-	);
-	if (existingAtrcBottomFloat) {
-		return;
-	}
-
 	/* Modal */
-	const atrcModal = document.createElement('div');
-	atrcModal.classList.add('patterns-store-modal', 'at-pos');
+	const atrcModal = PatternsStoreModal();
 
 	/* Modal Content */
-	const atrcModalContent = document.createElement('div');
-	atrcModalContent.classList.add('patterns-store-modal-content');
+	const atrcModalContent = PatternsStoreModalContent();
 
 	/* Close button */
 	const atrcCloseButton = PatternsStoreCloseButton();
@@ -161,7 +357,7 @@ function PatternsStorePatternModalCopyGuide() {
 	document.body.appendChild(atrcModal);
 }
 
-function PatternsStorePatternCopyMsg({ type }) {
+function PatternsStorePatternCopyMsg({ type, id }) {
 	const messageContent = {
 		title: '',
 		subTitle: '',
@@ -209,7 +405,7 @@ function PatternsStorePatternCopyMsg({ type }) {
 		'.patterns-store-bottom-msg'
 	);
 	if (existingAtrcBottomFloat) {
-		return;
+		existingAtrcBottomFloat.parentNode.removeChild(existingAtrcBottomFloat);
 	}
 
 	/* Bottom floating */
@@ -248,7 +444,29 @@ function PatternsStorePatternCopyMsg({ type }) {
 	buttonElement.classList.add('patterns-store-notice-button');
 	buttonElement.textContent = messageContent.btnText;
 	buttonElement.addEventListener('click', () => {
-		PatternsStorePatternModalCopyGuide();
+		switch (type) {
+			case 'copy':
+				PatternsStorePatternModalCopyGuide();
+				break;
+
+			case 'patterns':
+				PatternsStorePatternsKitPatterns({
+					id,
+				});
+				break;
+
+			case 'access-denied':
+				messageContent.title = __('Access denied!', 'patterns-store');
+				messageContent.subTitle = __(
+					'You need to purchase the item to gain access.',
+					'patterns-store'
+				);
+				messageContent.btnText = __('View pricing plan', 'patterns-store');
+				break;
+
+			default:
+				break;
+		}
 	});
 	atrcNoticeWrap.appendChild(buttonElement);
 
@@ -290,7 +508,10 @@ const init = () => {
 					if (success) {
 						speak(__('Copied pattern to clipboard.', 'patterns-store'));
 						button.innerText = button.dataset.labelSuccess;
-						PatternsStorePatternCopyMsg({ type: 'copy' });
+						PatternsStorePatternCopyMsg({
+							type: 'copy',
+							id: button.getAttribute('data-id'),
+						});
 						setTimeout(() => {
 							button.innerText = button.dataset.label;
 						}, 5000);
@@ -298,11 +519,17 @@ const init = () => {
 				} else if (
 					button.classList.contains('pattern-store-button-pattern-kit')
 				) {
-					PatternsStorePatternCopyMsg({ type: 'patterns' });
+					PatternsStorePatternCopyMsg({
+						type: 'patterns',
+						id: button.getAttribute('data-id'),
+					});
 				} else if (
 					button.classList.contains('pattern-store-button-no-access')
 				) {
-					PatternsStorePatternCopyMsg({ type: 'access-denied' });
+					PatternsStorePatternCopyMsg({
+						type: 'access-denied',
+						id: button.getAttribute('data-id'),
+					});
 				}
 			};
 		});
