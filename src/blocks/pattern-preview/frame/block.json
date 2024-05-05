@@ -1,13 +1,13 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 2,
-	"name": "wporg/pattern-preview",
+	"name": "patterns-store/pattern-preview",
 	"version": "0.1.0",
 	"title": "Pattern Preview",
 	"category": "design",
 	"icon": "",
 	"description": "Display a preview for the current pattern.",
-	"textdomain": "wporg",
+	"textdomain": "patterns-store",
 	"supports": {
 		"align": ["wide", "full"],
 		"html": false,
@@ -17,9 +17,9 @@
 			"blockGap": false
 		}
 	},
-	"usesContext": [ "postId", "postType", "queryId" ],
+	"usesContext": ["postId", "postType", "queryId"],
 	"editorScript": "file:./index.js",
 	"style": "file:./style-index.css",
-	"viewScriptModule": "wporg-pattern-view-control-view-script-module",
+	"viewScriptModule": "patterns-store-pattern-view-control-view-script-module",
 	"render": "file:./render.php"
 }

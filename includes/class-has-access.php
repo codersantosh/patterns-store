@@ -410,7 +410,7 @@ if ( ! function_exists( 'patterns_store_has_pattern_access' ) ) {
 	 * @param array   $account  account info.
 	 * @return array array with message.
 	 */
-	function patterns_store_has_pattern_access( $download_id = 0, $account = array() ) {//phpcs:ignore
+	function patterns_store_has_pattern_access( $download_id, $account = array() ) {//phpcs:ignore
 
 		$access_manager = new Patterns_Store_Has_Access();
 		return $access_manager->has_access( $download_id, $account );

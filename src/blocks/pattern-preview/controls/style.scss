@@ -1,41 +1,41 @@
 @use "sass:math";
 
-.wp-block-wporg-pattern-view-control {
+.wp-block-patterns-store-pattern-view-control {
 	position: relative;
 	width: 100%;
-	--wp--custom--wporg-pattern-preview--border--width: clamp(4px, calc(1.33vw - 1.33px), 20px);
-	--wp--custom--wporg-pattern-preview--border--radius: clamp(4px, calc(1.33vw - 1.33px), 20px);
+	--wp--custom--patterns-store-pattern-preview--border--width: clamp(4px, calc(1.33vw - 1.33px), 20px);
+	--wp--custom--patterns-store-pattern-preview--border--radius: clamp(4px, calc(1.33vw - 1.33px), 20px);
 
-	.wp-block-wporg-pattern-preview {
+	.wp-block-patterns-store-pattern-preview {
 		box-sizing: content-box;
 		border: none;
 		width: auto;
-		padding: var(--wp--custom--wporg-pattern-preview--border--width);
+		padding: var(--wp--custom--patterns-store-pattern-preview--border--width);
 		display: flex;
 		justify-content: center;
 	}
 
-	.wp-block-wporg-pattern-preview__container {
+	.wp-block-patterns-store-pattern-preview__container {
 		max-width: 100%;
-		border-radius: var(--wp--custom--wporg-pattern-preview--border--radius);
-		outline-color: var(--wp--custom--wporg-pattern-preview--border--color);
+		border-radius: var(--wp--custom--patterns-store-pattern-preview--border--radius);
+		outline-color: var(--wp--custom--patterns-store-pattern-preview--border--color);
 		outline-style: solid;
-		outline-width: var(--wp--custom--wporg-pattern-preview--border--width);
+		outline-width: var(--wp--custom--patterns-store-pattern-preview--border--width);
 
 		> iframe {
 			margin: 0;
 			display: block;
-			border-radius: var(--wp--custom--wporg-pattern-preview--border--radius);
+			border-radius: var(--wp--custom--patterns-store-pattern-preview--border--radius);
 			pointer-events: auto;
 		}
 	}
 
-	&.is-dragging .wp-block-wporg-pattern-preview__container > iframe {
+	&.is-dragging .wp-block-patterns-store-pattern-preview__container > iframe {
 		pointer-events: none;
 	}
 }
 
-.wporg-pattern-view-control__controls {
+.patterns-store-pattern-view-control__controls {
 	margin-bottom: var(--wp--preset--spacing--20);
 	display: flex;
 	justify-content: center;
@@ -57,13 +57,13 @@
 	}
 }
 
-.wporg-pattern-preview__drag-container {
+.patterns-store-pattern-preview__drag-container {
 	display: flex;
 	align-items: center;
 	justify-content: center;
 }
 
-.wporg-pattern-view-control__drag-handle {
+.patterns-store-pattern-view-control__drag-handle {
 	$height: 52px;
 	$width: 4px;
 	height: $height;

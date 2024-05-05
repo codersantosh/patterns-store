@@ -3,7 +3,7 @@
  * Block Name: Pattern View Control, Pattern Preview
  * Description: Two blocks, a pattern preview, with a wrapper block to control the viewport size.
  *
- * @package wporg
+ * @package patterns-store
  */
 
 namespace WordPressdotorg\Theme\Pattern_Directory_2024\Pattern_Preview_Blocks;

@@ -6,7 +6,7 @@ if ( ! isset( $block->context['postId'] ) ) {
 	return '';
 }
 
-$view_url = get_pattern_preview_url( $block->context['postId'] );
+$view_url       = get_pattern_preview_url( $block->context['postId'] );
 $viewport_width = get_post_meta( $block->context['postId'], 'wpop_viewport_width', true );
 
 if ( ! $viewport_width ) {
@@ -14,27 +14,27 @@ if ( ! $viewport_width ) {
 }
 
 // Initial state to pass to Interactivity API.
-$init_state = [
-	'url' => $view_url,
-	'previewWidth' => $viewport_width,
+$init_state    = array(
+	'url'           => $view_url,
+	'previewWidth'  => $viewport_width,
 	'previewHeight' => 200,
-	'isControlled' => false,
-];
+	'isControlled'  => false,
+);
 $encoded_state = wp_json_encode( $init_state );
 
 ?>
 <div
 	<?php echo get_block_wrapper_attributes(); // phpcs:ignore ?>
-	data-wp-interactive="wporg/patterns/preview"
+	data-wp-interactive="patterns-store/patterns/preview"
 	data-wp-context="<?php echo esc_attr( $encoded_state ); ?>"
 	data-wp-style--height="state.previewHeightCSS"
 	data-wp-init="actions.handleOnResize"
 	data-wp-on-window--resize="actions.handleOnResize"
 	tabIndex="-1"
 >
-	<div class="wp-block-wporg-pattern-preview__container">
+	<div class="wp-block-patterns-store-pattern-preview__container">
 		<iframe
-			title="<?php esc_html_e( 'Pattern Preview', 'wporg-patterns' ); ?>"
+			title="<?php esc_html_e( 'Pattern Preview', 'patterns-store' ); ?>"
 			tabIndex="-1"
 			src="<?php echo esc_url( $view_url ); ?>"
 			data-wp-style--width="state.iframeWidthCSS"

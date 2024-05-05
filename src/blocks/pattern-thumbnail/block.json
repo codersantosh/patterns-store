@@ -1,13 +1,13 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 2,
-	"name": "wporg/pattern-thumbnail",
+	"name": "patterns-store/pattern-thumbnail",
 	"version": "0.1.0",
 	"title": "Pattern Thumbnail",
 	"category": "design",
 	"icon": "",
 	"description": "Display a thumbnail for the current pattern.",
-	"textdomain": "wporg",
+	"textdomain": "patterns-store",
 	"attributes": {
 		"isLink": {
 			"type": "boolean",
@@ -27,7 +27,7 @@
 			"blockGap": false
 		}
 	},
-	"usesContext": [ "postId", "postType", "queryId" ],
+	"usesContext": ["postId", "postType", "queryId"],
 	"editorScript": "file:./index.js",
 	"style": "file:./style-index.css",
 	"viewScriptModule": "file:./view.js",

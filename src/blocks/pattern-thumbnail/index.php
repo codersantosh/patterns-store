@@ -3,7 +3,7 @@
  * Block Name: Pattern Thumbnail
  * Description: Display a thumbnail for the current pattern.
  *
- * @package wporg
+ * @package patterns-store
  */
 
 namespace WordPressdotorg\Theme\Pattern_Directory_2024\Pattern_Thumbnail_Block;

@@ -10,7 +10,7 @@ import { getContext, store } from '@wordpress/interactivity';
 const MAX_ATTEMPTS = 10;
 const RETRY_DELAY = 2000;
 
-const { actions, state } = store( 'wporg/patterns/thumbnail', {
+const { actions, state } = store('patterns-store/patterns/thumbnail', {
 	state: {
 		get attempts() {
 			return getContext().attempts;
@@ -29,44 +29,44 @@ const { actions, state } = store( 'wporg/patterns/thumbnail', {
 		},
 	},
 	actions: {
-		setShouldRetry( value ) {
+		setShouldRetry(value) {
 			const context = getContext();
 			context.shouldRetry = value;
 		},
 
-		setHasError( value ) {
+		setHasError(value) {
 			const context = getContext();
 			context.hasError = value;
 		},
 
-		setBase64Image( value ) {
+		setBase64Image(value) {
 			const context = getContext();
 			context.base64Image = value;
 		},
 
-		*fetchImage( fullUrl ) {
+		*fetchImage(fullUrl) {
 			try {
 				const context = getContext();
-				const res = yield fetch( fullUrl );
+				const res = yield fetch(fullUrl);
 				context.attempts++;
 
-				if ( res.redirected ) {
-					actions.setShouldRetry( true );
-				} else if ( res.status === 200 && ! res.redirected ) {
+				if (res.redirected) {
+					actions.setShouldRetry(true);
+				} else if (res.status === 200 && !res.redirected) {
 					const blob = yield res.blob();
 
-					const value = yield new Promise( ( resolve ) => {
+					const value = yield new Promise((resolve) => {
 						const reader = new FileReader();
-						reader.onloadend = () => resolve( reader.result );
-						reader.readAsDataURL( blob );
-					} );
+						reader.onloadend = () => resolve(reader.result);
+						reader.readAsDataURL(blob);
+					});
 
-					actions.setBase64Image( value );
-					actions.setShouldRetry( false );
+					actions.setBase64Image(value);
+					actions.setShouldRetry(false);
 				}
-			} catch ( error ) {
-				actions.setHasError( true );
-				actions.setShouldRetry( false );
+			} catch (error) {
+				actions.setHasError(true);
+				actions.setShouldRetry(false);
 			}
 		},
 	},
@@ -76,22 +76,22 @@ const { actions, state } = store( 'wporg/patterns/thumbnail', {
 		*init() {
 			const { src } = getContext();
 
-			if ( ! state.base64Image ) {
+			if (!state.base64Image) {
 				// Initial fetch.
-				yield actions.fetchImage( src );
+				yield actions.fetchImage(src);
 
-				while ( state.shouldRetry ) {
-					yield new Promise( ( resolve ) => {
-						setTimeout( () => resolve(), RETRY_DELAY );
-					} );
-					yield actions.fetchImage( src );
+				while (state.shouldRetry) {
+					yield new Promise((resolve) => {
+						setTimeout(() => resolve(), RETRY_DELAY);
+					});
+					yield actions.fetchImage(src);
 
-					if ( state.attempts >= MAX_ATTEMPTS ) {
-						actions.setHasError( true );
-						actions.setShouldRetry( false );
+					if (state.attempts >= MAX_ATTEMPTS) {
+						actions.setHasError(true);
+						actions.setShouldRetry(false);
 					}
 				}
 			}
 		},
 	},
-} );
+});
