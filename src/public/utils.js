@@ -20,7 +20,7 @@ const PatternsStoreGetColClasses = (numOfCol) => {
 
 	const colSuffixNum = getColSuffixNum(numOfCol);
 
-	inhCls += colSuffixNum ? ` at-col-${colSuffixNum}` : ' at-col';
+	inhCls += colSuffixNum ? `at-col-${colSuffixNum}` : 'at-col';
 
 	return inhCls;
 };

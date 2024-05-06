@@ -140,6 +140,41 @@ const isShow = ({
 
 	return true;
 };
+function PatternsStoreFilterPricingDescList({ descList }) {
+	const atrcList = document.createElement('ul');
+	atrcList.classList.add(
+		'ps-plan__desc',
+		'at-m',
+		'at-bdr',
+		'at-p',
+		'at-gap',
+		'at-flx',
+		'at-flx-col'
+	);
+	descList.forEach((itm) => {
+		const atrcLi = document.createElement('li');
+		atrcList.classList.add(
+			'at-flx',
+			'at-gap',
+			'at-al-itm-st',
+			'at-txt',
+			'at-bdr',
+			'at-p'
+		);
+
+		const atrcIcon = document.createElement('span');
+		atrcIcon.innerHTML =
+			'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16">  <path d="M3 14.5A1.5 1.5 0 0 1 1.5 13V3A1.5 1.5 0 0 1 3 1.5h8a.5.5 0 0 1 0 1H3a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V8a.5.5 0 0 1 1 0v5a1.5 1.5 0 0 1-1.5 1.5z"/><path d="m8.354 10.354 7-7a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0"/></svg>';
+
+		const atrcText = document.createTextNode(itm);
+
+		atrcLi.appendChild(atrcIcon);
+		atrcLi.appendChild(atrcText);
+
+		atrcList.appendChild(atrcLi);
+	});
+	return atrcList;
+}
 
 function PatternsStoreFilterPricing({ filterData, filterWrap, checkoutData }) {
 	const existingEl = document.querySelector('.patterns-store-filter-pricing');
@@ -173,7 +208,6 @@ function PatternsStoreFilterPricing({ filterData, filterWrap, checkoutData }) {
 		'at-row',
 		'at-gap'
 	);
-	filterPricingElement.textContent = JSON.stringify(filterData);
 
 	if (filteredItems) {
 		filteredItems.forEach((item, iDx) => {
@@ -231,97 +265,63 @@ function PatternsStoreFilterPricing({ filterData, filterWrap, checkoutData }) {
 
 						case 'purchaseButton':
 							if (item['pricing-html']) {
-								const priceElement = document.createElement('h3');
-								priceElement.classList.add('ps-plan__price');
-								priceElement.textContent = item.price;
-								itemCard.appendChild(priceElement);
+								const priceHtml = document.createElement('div');
+								priceHtml.classList.add('ps-plan__btn--purchase');
+								priceHtml.innerHTML = item['pricing-html'];
+								itemCard.appendChild(priceHtml);
 							}
-							return showItem && item['pricing-html'] ? (
-								<AtrcWrap
-									className='ps-plan__btn--purchase'
-									dangerouslySetInnerHTML={{
-										__html: item['pricing-html'],
-									}}
-								/>
-							) : null;
 							break;
 
 						case 'planDesc':
-							return showItem &&
-								currentProductInfo &&
-								currentProductInfo.desc ? (
-								<AtrcList className='ps-plan__desc at-m at-bdr at-p at-gap at-flx at-flx-col'>
-									{currentProductInfo.desc.forEach((itm) => (
-										<AtrcLi className='at-flx at-gap at-al-itm-st at-txt at-bdr at-p'>
-											<AtrcIcon
-												type='svg'
-												svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16">  <path d="M3 14.5A1.5 1.5 0 0 1 1.5 13V3A1.5 1.5 0 0 1 3 1.5h8a.5.5 0 0 1 0 1H3a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V8a.5.5 0 0 1 1 0v5a1.5 1.5 0 0 1-1.5 1.5z"/><path d="m8.354 10.354 7-7a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0"/></svg>'
-											/>
-											{itm}
-										</AtrcLi>
-									))}
-								</AtrcList>
-							) : null;
-							break;
-
-						case 'activationInfo':
-							return showItem &&
-								currentLicenseInfo &&
-								currentLicenseInfo.filterLabel ? (
-								<AtrcText>{currentLicenseInfo.filterLabe}</AtrcText>
-							) : null;
+							if (currentProductInfo && currentProductInfo.desc) {
+								const atrcList = PatternsStoreFilterPricingDescList({
+									descList: currentProductInfo.desc,
+								});
+								itemCard.appendChild(atrcList);
+							}
 							break;
 
 						case 'licenseDesc':
-							return showItem &&
-								currentLicenseInfo &&
-								currentLicenseInfo.desc ? (
-								<AtrcList className='ps-plan__desc at-m at-bdr at-p at-gap at-flx at-flx-col'>
-									{currentLicenseInfo.desc.forEach((itm) => (
-										<AtrcLi className='at-flx at-gap at-al-itm-st at-txt at-bdr at-p'>
-											<AtrcIcon
-												type='svg'
-												svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16">  <path d="M3 14.5A1.5 1.5 0 0 1 1.5 13V3A1.5 1.5 0 0 1 3 1.5h8a.5.5 0 0 1 0 1H3a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V8a.5.5 0 0 1 1 0v5a1.5 1.5 0 0 1-1.5 1.5z"/><path d="m8.354 10.354 7-7a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0"/></svg>'
-											/>
-											{itm}
-										</AtrcLi>
-									))}
-								</AtrcList>
-							) : null;
-							break;
-
-						case 'recurringInfo':
-							return showItem &&
-								currentRecurringInfo &&
-								currentRecurringInfo.filterLabel ? (
-								<AtrcText>{currentRecurringInfo.filterLabel}</AtrcText>
-							) : null;
+							if (currentLicenseInfo && currentLicenseInfo.desc) {
+								const atrcList = PatternsStoreFilterPricingDescList({
+									descList: currentLicenseInfo.desc,
+								});
+								itemCard.appendChild(atrcList);
+							}
 							break;
 
 						case 'recurringDesc':
-							return showItem &&
-								currentRecurringInfo &&
-								currentRecurringInfo.desc ? (
-								<AtrcList className='ps-plan__desc at-m at-bdr at-p at-gap at-flx at-flx-col'>
-									{currentRecurringInfo.desc.forEach((itm) => (
-										<AtrcLi className='at-flx at-gap at-al-itm-st at-txt at-bdr at-p'>
-											<AtrcIcon
-												type='svg'
-												svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16">  <path d="M3 14.5A1.5 1.5 0 0 1 1.5 13V3A1.5 1.5 0 0 1 3 1.5h8a.5.5 0 0 1 0 1H3a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V8a.5.5 0 0 1 1 0v5a1.5 1.5 0 0 1-1.5 1.5z"/><path d="m8.354 10.354 7-7a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0"/></svg>'
-											/>
-											{itm}
-										</AtrcLi>
-									))}
-								</AtrcList>
-							) : null;
+							if (currentRecurringInfo && currentRecurringInfo.desc) {
+								const atrcList = PatternsStoreFilterPricingDescList({
+									descList: currentRecurringInfo.desc,
+								});
+								itemCard.appendChild(atrcList);
+							}
+							break;
+
+						case 'activationInfo':
+							if (currentLicenseInfo && currentLicenseInfo.filterLabel) {
+								const activeElement = document.createElement('p');
+								activeElement.textContent = currentLicenseInfo.filterLabel;
+								itemCard.appendChild(activeElement);
+							}
+
+							break;
+
+						case 'recurringInfo':
+							if (currentRecurringInfo && currentRecurringInfo.filterLabel) {
+								const recurringElement = document.createElement('p');
+								recurringElement.textContent = currentRecurringInfo.filterLabel;
+								itemCard.appendChild(recurringElement);
+							}
 							break;
 
 						case 'productTypeInfo':
-							return showItem &&
-								currentProductInfo &&
-								currentProductInfo.filterLabel ? (
-								<AtrcText>{currentProductInfo.filterLabel}</AtrcText>
-							) : null;
+							if (currentProductInfo && currentProductInfo.filterLabel) {
+								const productType = document.createElement('p');
+								productType.textContent = currentProductInfo.filterLabel;
+								itemCard.appendChild(productType);
+							}
 							break;
 
 						default:
@@ -329,6 +329,9 @@ function PatternsStoreFilterPricing({ filterData, filterWrap, checkoutData }) {
 					}
 				}
 			});
+
+			itemContainer.appendChild(itemCard);
+			filterPricingElement.appendChild(itemContainer);
 		});
 	}
 
