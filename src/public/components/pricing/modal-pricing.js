@@ -162,164 +162,152 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
 
 			<AtrcWrap className={classNames('at-row', 'at-gap')}>
 				{filteredItems.map((item, iDx) => {
-					if (
-						isShow({
-							item,
-							filterProductType,
-							filterLicense,
-							filterRecurring,
-						})
-					) {
-						const currentProductInfo = getCurrentPlanInfo(item['product-type']);
+					const currentProductInfo = getCurrentPlanInfo(item['product-type']);
 
-						let currentLicenseInfo;
-						if ('license' in item) {
-							currentLicenseInfo = getCurrentLicenseInfo(item['license']);
-						}
-
-						let currentRecurringInfo;
-						if ('recurring' in item) {
-							currentRecurringInfo = getCurrentRecurringInfo(item['recurring']);
-						}
-
-						return (
-							<AtrcWrap
-								className={atColClasses}
-								key={iDx}>
-								<AtrcWrap className='ps-card at-bdr at-p'>
-									{pricingData.planContent.sort.map((sortItem) => {
-										const showItem = pricingData.planContent[sortItem];
-										switch (sortItem) {
-											case 'title':
-												return showItem &&
-													currentProductInfo &&
-													currentProductInfo.title ? (
-													<AtrcText
-														tag='h5'
-														className='at-m ps-plan__ttl'>
-														{currentProductInfo.title}
-													</AtrcText>
-												) : null;
-												break;
-											case 'subTitle':
-												return showItem &&
-													currentProductInfo &&
-													currentProductInfo.subtitle ? (
-													<AtrcText tag='p'>
-														{currentProductInfo.subtitle}
-													</AtrcText>
-												) : null;
-												break;
-											case 'price':
-												return showItem && item.price ? (
-													<AtrcText
-														tag='h3'
-														className='ps-plan__price'>
-														{item.price}
-													</AtrcText>
-												) : null;
-												break;
-
-											case 'purchaseButton':
-												return showItem && item['pricing-html'] ? (
-													<AtrcWrap
-														className='ps-plan__btn--purchase'
-														dangerouslySetInnerHTML={{
-															__html: item['pricing-html'],
-														}}
-													/>
-												) : null;
-												break;
-
-											case 'planDesc':
-												return showItem &&
-													currentProductInfo &&
-													currentProductInfo.desc ? (
-													<AtrcList className='ps-plan__desc at-m at-bdr at-p at-gap at-flx at-flx-col'>
-														{currentProductInfo.desc.map((itm) => (
-															<AtrcLi className='at-flx at-gap at-al-itm-st at-txt at-bdr at-p'>
-																<AtrcIcon
-																	type='svg'
-																	svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16">  <path d="M3 14.5A1.5 1.5 0 0 1 1.5 13V3A1.5 1.5 0 0 1 3 1.5h8a.5.5 0 0 1 0 1H3a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V8a.5.5 0 0 1 1 0v5a1.5 1.5 0 0 1-1.5 1.5z"/><path d="m8.354 10.354 7-7a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0"/></svg>'
-																/>
-																{itm}
-															</AtrcLi>
-														))}
-													</AtrcList>
-												) : null;
-												break;
-
-											case 'activationInfo':
-												return showItem &&
-													currentLicenseInfo &&
-													currentLicenseInfo.filterLabel ? (
-													<AtrcText>{currentLicenseInfo.filterLabe}</AtrcText>
-												) : null;
-												break;
-
-											case 'licenseDesc':
-												return showItem &&
-													currentLicenseInfo &&
-													currentLicenseInfo.desc ? (
-													<AtrcList className='ps-plan__desc at-m at-bdr at-p at-gap at-flx at-flx-col'>
-														{currentLicenseInfo.desc.map((itm) => (
-															<AtrcLi className='at-flx at-gap at-al-itm-st at-txt at-bdr at-p'>
-																<AtrcIcon
-																	type='svg'
-																	svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16">  <path d="M3 14.5A1.5 1.5 0 0 1 1.5 13V3A1.5 1.5 0 0 1 3 1.5h8a.5.5 0 0 1 0 1H3a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V8a.5.5 0 0 1 1 0v5a1.5 1.5 0 0 1-1.5 1.5z"/><path d="m8.354 10.354 7-7a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0"/></svg>'
-																/>
-																{itm}
-															</AtrcLi>
-														))}
-													</AtrcList>
-												) : null;
-												break;
-
-											case 'recurringInfo':
-												return showItem &&
-													currentRecurringInfo &&
-													currentRecurringInfo.filterLabel ? (
-													<AtrcText>
-														{currentRecurringInfo.filterLabel}
-													</AtrcText>
-												) : null;
-												break;
-
-											case 'recurringDesc':
-												return showItem &&
-													currentRecurringInfo &&
-													currentRecurringInfo.desc ? (
-													<AtrcList className='ps-plan__desc at-m at-bdr at-p at-gap at-flx at-flx-col'>
-														{currentRecurringInfo.desc.map((itm) => (
-															<AtrcLi className='at-flx at-gap at-al-itm-st at-txt at-bdr at-p'>
-																<AtrcIcon
-																	type='svg'
-																	svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16">  <path d="M3 14.5A1.5 1.5 0 0 1 1.5 13V3A1.5 1.5 0 0 1 3 1.5h8a.5.5 0 0 1 0 1H3a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V8a.5.5 0 0 1 1 0v5a1.5 1.5 0 0 1-1.5 1.5z"/><path d="m8.354 10.354 7-7a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0"/></svg>'
-																/>
-																{itm}
-															</AtrcLi>
-														))}
-													</AtrcList>
-												) : null;
-												break;
-
-											case 'productTypeInfo':
-												return showItem &&
-													currentProductInfo &&
-													currentProductInfo.filterLabel ? (
-													<AtrcText>{currentProductInfo.filterLabel}</AtrcText>
-												) : null;
-												break;
-
-											default:
-												break;
-										}
-									})}
-								</AtrcWrap>
-							</AtrcWrap>
-						);
+					let currentLicenseInfo;
+					if ('license' in item) {
+						currentLicenseInfo = getCurrentLicenseInfo(item['license']);
 					}
-					return null;
+
+					let currentRecurringInfo;
+					if ('recurring' in item) {
+						currentRecurringInfo = getCurrentRecurringInfo(item['recurring']);
+					}
+
+					return (
+						<AtrcWrap
+							className={atColClasses}
+							key={iDx}>
+							<AtrcWrap className='ps-card at-bdr at-p'>
+								{pricingData.planContent.sort.map((sortItem) => {
+									const showItem = pricingData.planContent[sortItem];
+									switch (sortItem) {
+										case 'title':
+											return showItem &&
+												currentProductInfo &&
+												currentProductInfo.title ? (
+												<AtrcText
+													tag='h5'
+													className='at-m ps-plan__ttl'>
+													{currentProductInfo.title}
+												</AtrcText>
+											) : null;
+											break;
+										case 'subTitle':
+											return showItem &&
+												currentProductInfo &&
+												currentProductInfo.subtitle ? (
+												<AtrcText tag='p'>
+													{currentProductInfo.subtitle}
+												</AtrcText>
+											) : null;
+											break;
+										case 'price':
+											return showItem && item.price ? (
+												<AtrcText
+													tag='h3'
+													className='ps-plan__price'>
+													{item.price}
+												</AtrcText>
+											) : null;
+											break;
+
+										case 'purchaseButton':
+											return showItem && item['pricing-html'] ? (
+												<AtrcWrap
+													className='ps-plan__btn--purchase'
+													dangerouslySetInnerHTML={{
+														__html: item['pricing-html'],
+													}}
+												/>
+											) : null;
+											break;
+
+										case 'planDesc':
+											return showItem &&
+												currentProductInfo &&
+												currentProductInfo.desc ? (
+												<AtrcList className='ps-plan__desc at-m at-bdr at-p at-gap at-flx at-flx-col'>
+													{currentProductInfo.desc.map((itm) => (
+														<AtrcLi className='at-flx at-gap at-al-itm-st at-txt at-bdr at-p'>
+															<AtrcIcon
+																type='svg'
+																svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16">  <path d="M3 14.5A1.5 1.5 0 0 1 1.5 13V3A1.5 1.5 0 0 1 3 1.5h8a.5.5 0 0 1 0 1H3a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V8a.5.5 0 0 1 1 0v5a1.5 1.5 0 0 1-1.5 1.5z"/><path d="m8.354 10.354 7-7a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0"/></svg>'
+															/>
+															{itm}
+														</AtrcLi>
+													))}
+												</AtrcList>
+											) : null;
+											break;
+
+										case 'activationInfo':
+											return showItem &&
+												currentLicenseInfo &&
+												currentLicenseInfo.filterLabel ? (
+												<AtrcText>{currentLicenseInfo.filterLabe}</AtrcText>
+											) : null;
+											break;
+
+										case 'licenseDesc':
+											return showItem &&
+												currentLicenseInfo &&
+												currentLicenseInfo.desc ? (
+												<AtrcList className='ps-plan__desc at-m at-bdr at-p at-gap at-flx at-flx-col'>
+													{currentLicenseInfo.desc.map((itm) => (
+														<AtrcLi className='at-flx at-gap at-al-itm-st at-txt at-bdr at-p'>
+															<AtrcIcon
+																type='svg'
+																svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16">  <path d="M3 14.5A1.5 1.5 0 0 1 1.5 13V3A1.5 1.5 0 0 1 3 1.5h8a.5.5 0 0 1 0 1H3a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V8a.5.5 0 0 1 1 0v5a1.5 1.5 0 0 1-1.5 1.5z"/><path d="m8.354 10.354 7-7a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0"/></svg>'
+															/>
+															{itm}
+														</AtrcLi>
+													))}
+												</AtrcList>
+											) : null;
+											break;
+
+										case 'recurringInfo':
+											return showItem &&
+												currentRecurringInfo &&
+												currentRecurringInfo.filterLabel ? (
+												<AtrcText>{currentRecurringInfo.filterLabel}</AtrcText>
+											) : null;
+											break;
+
+										case 'recurringDesc':
+											return showItem &&
+												currentRecurringInfo &&
+												currentRecurringInfo.desc ? (
+												<AtrcList className='ps-plan__desc at-m at-bdr at-p at-gap at-flx at-flx-col'>
+													{currentRecurringInfo.desc.map((itm) => (
+														<AtrcLi className='at-flx at-gap at-al-itm-st at-txt at-bdr at-p'>
+															<AtrcIcon
+																type='svg'
+																svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16">  <path d="M3 14.5A1.5 1.5 0 0 1 1.5 13V3A1.5 1.5 0 0 1 3 1.5h8a.5.5 0 0 1 0 1H3a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V8a.5.5 0 0 1 1 0v5a1.5 1.5 0 0 1-1.5 1.5z"/><path d="m8.354 10.354 7-7a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0"/></svg>'
+															/>
+															{itm}
+														</AtrcLi>
+													))}
+												</AtrcList>
+											) : null;
+											break;
+
+										case 'productTypeInfo':
+											return showItem &&
+												currentProductInfo &&
+												currentProductInfo.filterLabel ? (
+												<AtrcText>{currentProductInfo.filterLabel}</AtrcText>
+											) : null;
+											break;
+
+										default:
+											break;
+									}
+								})}
+							</AtrcWrap>
+						</AtrcWrap>
+					);
 				})}
 			</AtrcWrap>
 		</AtrcWrap>

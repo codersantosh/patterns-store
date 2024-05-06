@@ -1,39 +1,6 @@
 /* Local */
-export const getCurrentLicenseInfo = (limit) => {
-	const { pricingData } = patternsStoreData;
-	const { license } = pricingData;
-
-	// Find the license object with the specified limit
-	const foundLicense = license.find((item) => item.limit === limit);
-
-	// If a license with the given limit is found, return it; otherwise, return null
-	return foundLicense || null;
-};
-
-const FilterLicense = ({ availableValues, value }) => {
-	const { pricingData } = patternsStoreData;
-
-	const options = (() => {
-		const newOptions = [];
-		availableValues.forEach((item) => {
-			const currentItem = getCurrentLicenseInfo(item);
-			const label =
-				currentItem && currentItem.filterLabel ? currentItem.filterLabel : item;
-			const desc =
-				currentItem && currentItem.filterDesc ? currentItem.filterDesc : '';
-
-			newOptions.push({ value: item, label, desc });
-		});
-		return newOptions;
-	})();
-
-	if (!options) {
-		return null;
-	}
-
-	const { licView } = pricingData;
-
-	if ('button' === licView) {
+const Filters = ({ options, viewType, onChange }) => {
+	if ('button' === viewType) {
 		const buttonGroupElement = document.createElement('div');
 		buttonGroupElement.classList.add(
 			'patterns-store-plan__btn-grp',
@@ -61,6 +28,7 @@ const FilterLicense = ({ availableValues, value }) => {
 					siblings[i].classList.remove('patterns-store-__btn-active');
 				}
 				buttonElement.classList.add('patterns-store-__btn-active');
+				onChange(item.value);
 			});
 			buttonGroupElement.appendChild(buttonElement);
 		});
@@ -76,7 +44,11 @@ const FilterLicense = ({ availableValues, value }) => {
 		optionElement.textContent = item.label;
 		selectElement.appendChild(optionElement);
 	});
+	selectElement.addEventListener('change', function (event) {
+		const selectedValue = event.target.value;
+		onChange(selectedValue);
+	});
 	return selectElement;
 };
 
-export default FilterLicense;
+export default Filters;

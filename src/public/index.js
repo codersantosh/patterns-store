@@ -11,7 +11,7 @@ import { AtrcApis, AtrcRegisterStore } from 'atrc/build/data';
 import Pattern from './pages/pattern';
 import Patterns from './pages/patterns';
 
-window.patternsStoreData = pwpPatternsData;
+window.patternsStoreData = patternsStoreData;
 
 /* Local */
 /* Store Setup */
@@ -81,7 +81,7 @@ AtrcApis.register({
 		return data;
 	},
 });
-AtrcApis.xWpNonce(pwpPatternsData.nonce);
+AtrcApis.xWpNonce(patternsStoreData.nonce);
 
 AtrcRegisterStore('patterns-store');
 
