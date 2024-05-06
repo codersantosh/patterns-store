@@ -14,7 +14,7 @@
 		"start:public": "wp-scripts start src/public.js --webpack-copy-php --output-path=build/public",
 		"start:editor": "wp-scripts start src/editor.js --webpack-copy-php --output-path=build/editor",
 		"start:blocks": "wp-scripts start --webpack-src-dir=src/blocks --webpack-copy-php --output-path=build/blocks",
-		"start": "npm-run-all --parallel start:admin start:public start:editor",
+		"start": "npm-run-all --parallel start:admin start:public start:editor start:blocks",
 		"copy": "node .bin/copy.js",
 		"replace": "node .bin/replace-texts.js",
 		"makejsstring": "node .bin/make-string.js",
