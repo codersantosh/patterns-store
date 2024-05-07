@@ -1,11 +1,11 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 2,
-	"name": "patterns-store/pattern-copy",
+	"name": "patterns-store/pattern-preview",
 	"version": "1.0.0",
-	"title": "Pattern Copy",
+	"title": "Pattern Preview",
 	"category": "design",
-	"description": "A button which will copy the current pattern code to the clipboard.",
+	"description": "A button which will show preview the current pattern.",
 	"textdomain": "patterns-store",
 	"attributes": {},
 	"supports": {

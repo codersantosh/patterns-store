@@ -15,12 +15,12 @@ $item = get_post( $current_post_id );
 
 $access       = patterns_store_has_pattern_access( $current_post_id );
 $product_type = $item->post_parent ? 'pattern' : 'pattern-kit';
-if ( $access['has_access'] ) {
-	$label           = __( 'Access Denied ! ', 'patterns-store' );
-	$button_classes .= ' pattern-store-button-no-access';
-} elseif ( 'pattern-kit' === $product_type ) {
+if ( 'pattern-kit' === $product_type ) {
 	$label           = __( 'View Patterns', 'patterns-store' );
 	$button_classes .= ' pattern-store-button-pattern-kit';
+} elseif ( ! $access['has_access'] ) {
+	$label           = __( 'Access Denied ! ', 'patterns-store' );
+	$button_classes .= ' pattern-store-button-no-access';
 } elseif ( 'pattern' === $product_type ) {
 	$label           = __( 'Copy', 'patterns-store' );
 	$label_success   = __( 'Copied', 'patterns-store' );
