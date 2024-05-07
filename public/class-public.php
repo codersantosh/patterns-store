@@ -149,7 +149,7 @@ class Patterns_Store_Public {
 						)
 					)
 				),
-			),
+			) . 'const PatternsStoreGlobalPatternsKitPatterns = {};', // global variables used for live preview and patters kit patterns.
 			'before'
 		);
 

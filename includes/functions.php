@@ -684,7 +684,7 @@ if ( ! function_exists( 'patterns_store_get_theme_json_style' ) ) {
 }
 /* testing */
 
-add_filter( 'query_loop_block_query_vars', 'modify_query_loop_block_query_vars', 10, 3 );
+// add_filter( 'query_loop_block_query_vars', 'modify_query_loop_block_query_vars', 10, 3 );
 // add_filter( 'pre_get_posts', 'modify_query_loop_block_query_vars', 10, 3 );
 
 /**

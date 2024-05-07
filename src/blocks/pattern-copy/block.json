@@ -7,9 +7,7 @@
 	"category": "design",
 	"description": "A button which will copy the current pattern code to the clipboard.",
 	"textdomain": "patterns-store",
-	"attributes": {
-		
-	},
+	"attributes": {},
 	"supports": {
 		"html": false
 	},

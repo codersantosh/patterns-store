@@ -1,3 +1,47 @@
+export const PatternsStoreFilterPricingIsShow = ({
+	item,
+	filterProductType,
+	filterLicense,
+	filterRecurring,
+}) => {
+	const { pricingData } = window.patternsStoreData;
+
+	if (!item) {
+		return false;
+	}
+
+	/* if product type wise pricing show all columns because each column show product type pricing */
+	if ('variation' !== pricingData.planView.column) {
+		return true;
+	}
+
+	if (
+		pricingData.planView.view &&
+		'product-type' in item &&
+		item['product-type'] !== filterProductType
+	) {
+		return false;
+	}
+
+	if (
+		pricingData.licView &&
+		'license' in item &&
+		parseInt(item['license']) !== parseInt(filterLicense)
+	) {
+		return false;
+	}
+
+	if (
+		pricingData.recView &&
+		'recurring' in item &&
+		item['recurring'] !== filterRecurring
+	) {
+		return false;
+	}
+
+	return true;
+};
+
 const getColSuffixNum = (colNum) => {
 	const colNumCases = new Map([
 		[5, 3],

@@ -20,54 +20,13 @@ import {
 import FilterProductTypes, { getCurrentPlanInfo } from './filter-product-types';
 import FilterLicense, { getCurrentLicenseInfo } from './filter-license';
 import FilterRecurring, { getCurrentRecurringInfo } from './filter-recurring';
-import PatternsStoreGetColClasses from '../../utils';
+import PatternsStoreGetColClasses, {
+	PatternsStoreFilterPricingIsShow,
+} from '../../utils';
 
 /* Local */
 
 /* return boolean */
-const isShow = ({
-	item,
-	filterProductType,
-	filterLicense,
-	filterRecurring,
-}) => {
-	const { pricingData } = window.patternsStoreData;
-
-	if (!item) {
-		return false;
-	}
-
-	/* if product type wise pricing show all columns because each column show product type pricing */
-	if ('variation' !== pricingData.planView.column) {
-		return true;
-	}
-
-	if (
-		pricingData.planView.view &&
-		'product-type' in item &&
-		item['product-type'] !== filterProductType
-	) {
-		return false;
-	}
-
-	if (
-		pricingData.licView &&
-		'license' in item &&
-		parseInt(item['license']) !== parseInt(filterLicense)
-	) {
-		return false;
-	}
-
-	if (
-		pricingData.recView &&
-		'recurring' in item &&
-		item['recurring'] !== filterRecurring
-	) {
-		return false;
-	}
-
-	return true;
-};
 
 const PricingContent = ({ checkoutData, setShowModal }) => {
 	const {
@@ -94,7 +53,7 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
 
 	const filteredItems = useMemo(() => {
 		return filter.filter((item) => {
-			return isShow({
+			return PatternsStoreFilterPricingIsShow({
 				item,
 				filterProductType,
 				filterLicense,

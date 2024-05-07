@@ -1,19 +1,17 @@
 <?php
 /**
- * Block Name: Pattern View Control, Pattern Preview
- * Description: Two blocks, a pattern preview, with a wrapper block to control the viewport size.
+ * Block Name: Pattern Copy
+ * Description: A button which will copy the current pattern code to the clipboard.
  *
  * @package patterns-store
  */
 
-namespace WordPressdotorg\Theme\Pattern_Directory_2024\Pattern_Preview_Blocks;
-
-add_action( 'init', __NAMESPACE__ . '\init' );
-
 /**
- * Register the blocks.
+ * Registers the `dynamic block` block on the server.
  */
-function init() {
-	register_block_type( __DIR__ . '/../../../build/blocks/pattern-preview/controls' );
-	register_block_type( __DIR__ . '/../../../build/blocks/pattern-preview/frame' );
+function patterns_store_register_block_pattern_copy() {
+	register_block_type(
+		__DIR__
+	);
 }
+add_action( 'init', 'patterns_store_register_block_pattern_copy' );

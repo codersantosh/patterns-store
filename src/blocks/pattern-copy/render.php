@@ -1,7 +1,5 @@
 <?php //phpcs:ignore
 
-$variant = $attributes['variant'] ?? 'default';
-
 $current_post_id = $block->context['postId'];
 if ( ! $current_post_id ) {
 	return '';
@@ -10,13 +8,8 @@ if ( ! $current_post_id ) {
 $label         = '';
 $label_success = '';
 
-$classes        = array( 'is-small', 'pattern-store-button' );
+$classes        = array( 'pattern-store-button' );
 $button_classes = 'pattern-store-button';
-
-if ( 'small' === $variant ) {
-	$classes[] = 'is-variant-small';
-	$classes[] = 'is-style-outline';
-}
 
 $item = get_post( $current_post_id );
 
