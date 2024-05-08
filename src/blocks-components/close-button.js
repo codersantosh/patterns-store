@@ -1,6 +1,7 @@
 /* Close button */
 export function PatternsStoreCloseButton() {
 	const atrcCloseButton = document.createElement('button');
+	// atrcCloseButton.classList.add('patterns-store-bottom-msg','abc');
 	atrcCloseButton.type = 'button';
 
 	const atrcCloseIcon = document.createElementNS(

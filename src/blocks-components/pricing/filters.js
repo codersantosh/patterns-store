@@ -1,6 +1,8 @@
 /* Local */
 const Filters = ({ options, viewType, onChange }) => {
 	if ('button' === viewType) {
+		//TO DO
+		const value = '';
 		const buttonGroupElement = document.createElement('div');
 		buttonGroupElement.classList.add(
 			'patterns-store-plan__btn-grp',
