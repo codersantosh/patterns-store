@@ -95,11 +95,11 @@ document.addEventListener('DOMContentLoaded', () => {
 	}
 
 	// Load the preview into any awaiting preview container.
-	const patternPreview = document.getElementById(
+	const singleContainer = document.getElementById(
 		'patterns-store-pattern-container'
 	);
 
-	if (patternPreview) {
-		render(<Pattern />, patternPreview);
+	if (singleContainer) {
+		render(<Pattern />, singleContainer);
 	}
 });

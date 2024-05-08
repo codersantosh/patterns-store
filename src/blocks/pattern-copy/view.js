@@ -6,9 +6,14 @@ import { render } from '@wordpress/element';
 /* Internal */
 import { BlocksPatternCopyOrMessage } from '../../public/components/pattern-copy-or-message';
 import { AtrcCopyToClipboard } from 'atrc';
+import PatternsStoreDynamicElement from '../../utils/dynamic-div';
 
 /* Local */
-//PatternsStoreGlobalPatternsKitPatterns is global on pyblic js
+/* Caching in global Variables*/
+if (!window.PatternsStoreGlobalPatternsKitPatterns) {
+	window.PatternsStoreGlobalPatternsKitPatterns = {};
+}
+
 async function PatternsStorePatternsKitPatterns({ id }) {
 	try {
 		if (!PatternsStoreGlobalPatternsKitPatterns.hasOwnProperty(id)) {
@@ -25,12 +30,12 @@ async function PatternsStorePatternsKitPatterns({ id }) {
 			const data = await response.json();
 
 			/* Caching */
-			PatternsStoreGlobalPatternsKitPatterns[id] = data;
+			window.PatternsStoreGlobalPatternsKitPatterns[id] = data;
 		}
 
-		return PatternsStoreGlobalPatternsKitPatterns[id];
+		return window.PatternsStoreGlobalPatternsKitPatterns[id];
 	} catch (error) {
-		console.error('Error fetching posts:', error);
+		console.error(__('Error fetching posts:', 'patterns-store'), error);
 	}
 	return null;
 }
@@ -47,6 +52,7 @@ const PatternsStorePatternCopyInit = () => {
 			button.onclick = async ({ target }) => {
 				const patternInfo = { id: button.getAttribute('data-id') };
 				let messageType = '';
+				let popupType = '';
 				if (button.classList.contains('pattern-store-button-pattern')) {
 					const input = element.querySelector(
 						'.wp-block-patterns-store-copy-button__content'
@@ -69,7 +75,7 @@ const PatternsStorePatternCopyInit = () => {
 				} else if (
 					button.classList.contains('pattern-store-button-pattern-kit')
 				) {
-					messageType = 'patterns';
+					popupType = 'patterns';
 					const getPatternKit = await PatternsStorePatternsKitPatterns({
 						id: patternInfo.id,
 					});
@@ -82,22 +88,22 @@ const PatternsStorePatternCopyInit = () => {
 					messageType = 'access-denied';
 				}
 
-				if (!messageType) {
+				if (!messageType && !popupType) {
 					return null;
 				}
 
-				// Plain JavaScript - Create a dynamic component and append it to the body
-				const dynamicDiv = document.createElement('div');
-				dynamicDiv.setAttribute('id', 'dynamicDiv');
-				document.body.appendChild(dynamicDiv);
+				// Add element to dom/body
+				const patternStoreDynamicDiv = PatternsStoreDynamicElement();
+				document.body.appendChild(patternStoreDynamicDiv);
 
-				// Render the component into the root element
+				// Render the component into the dynamic element
 				render(
 					<BlocksPatternCopyOrMessage
 						messageType={messageType}
+						popupType={popupType}
 						pattern={patternInfo}
 					/>,
-					dynamicDiv
+					patternStoreDynamicDiv
 				);
 			};
 		});

@@ -1,0 +1,33 @@
+/* WordPress */
+import { useBlockProps, useInnerBlocksProps } from '@wordpress/block-editor';
+
+/*Atrc*/
+import { AtrcWrap } from 'atrc';
+
+/*Local*/
+function Edit({ attributes, clientId }) {
+	const blockProps = useBlockProps();
+
+	/* Inner blocks template and props */
+	const TEMPLATE = [
+		[
+			'core/button',
+			{
+				tagName: 'button',
+			},
+		],
+	];
+
+	const innerProps = {
+		allowedBlocks: ['core/button'],
+		template: TEMPLATE,
+		templateLock: true,
+		renderAppender: false,
+	};
+
+	const InnerBlocksProps = useInnerBlocksProps(blockProps, innerProps);
+
+	return <AtrcWrap {...InnerBlocksProps} />;
+}
+
+export default Edit;

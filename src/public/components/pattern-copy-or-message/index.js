@@ -59,11 +59,12 @@ export default PatternCopyOrMessage;
 export const BlocksPatternCopyOrMessage = ({
 	pattern = {},
 	messageType = '',
+	popupType = '',
 }) => {
 	const { id, patterns } = pattern;
 
 	const [msgType, setMessageType] = useState(messageType);
-	const [guideType, setGuideType] = useState(false);
+	const [guideType, setGuideType] = useState(popupType);
 
 	return (
 		<>
