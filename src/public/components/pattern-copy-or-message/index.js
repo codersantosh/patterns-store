@@ -55,3 +55,33 @@ const PatternCopyOrMessage = ({ pattern, showGuide = true }) => {
 };
 
 export default PatternCopyOrMessage;
+
+export const BlocksPatternCopyOrMessage = ({
+	pattern = {},
+	messageType = '',
+}) => {
+	const { id, patterns } = pattern;
+
+	const [msgType, setMessageType] = useState(messageType);
+	const [guideType, setGuideType] = useState(false);
+
+	return (
+		<>
+			{msgType ? (
+				<ActionMsg
+					type={msgType}
+					setGuideType={(type) => setGuideType(type)}
+					setMessageType={(type) => setMessageType(type)}
+				/>
+			) : null}
+			{guideType ? (
+				<ActionGuide
+					type={guideType}
+					setGuideType={(type) => setGuideType(type)}
+					patterns={patterns}
+					id={id}
+				/>
+			) : null}
+		</>
+	);
+};

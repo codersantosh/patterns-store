@@ -110,7 +110,7 @@ class Patterns_Store_Public {
 
 		$version = PATTERNS_STORE_VERSION;
 
-		// wp_enqueue_style( PATTERNS_STORE_PLUGIN_NAME, PATTERNS_STORE_URL . 'build/public/public.css', array( 'wp-components' ), $version );
+		wp_enqueue_style( PATTERNS_STORE_PLUGIN_NAME, PATTERNS_STORE_URL . 'build/public/public.css', array( 'wp-components' ), $version );
 
 		/*Scripts dependency files*/
 		$deps_file = PATTERNS_STORE_PATH . 'build/public/public.asset.php';
