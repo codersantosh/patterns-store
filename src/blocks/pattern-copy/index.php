@@ -103,7 +103,7 @@ function patterns_store_gutenberg_blocks_pattern_copy( $attributes, $content, $b
 	}
 
 	$block_instance = $block->parsed_block;
-	if ( ! isset( $block_instance['innerBlocks'][0]['innerHTML'] ) ) {
+	if ( ! isset( $block_instance['innerBlocks'][0]['innerHTML'] ) || ! $block_instance['innerBlocks'][0]['innerHTML'] ) {
 		return $content;
 	}
 

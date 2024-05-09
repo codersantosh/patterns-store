@@ -112,6 +112,9 @@ class Patterns_Store {
 		/* hass access */
 		require_once PATTERNS_STORE_PATH . 'includes/class-has-access.php';
 
+		/* block binding */
+		require_once PATTERNS_STORE_PATH . 'includes/block-bindings/index.php';
+
 		/**
 		 * The class responsible for orchestrating the actions and filters of the
 		 * core plugin.
