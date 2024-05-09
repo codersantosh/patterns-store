@@ -4,12 +4,11 @@ import { InnerBlocks } from '@wordpress/block-editor';
 const { addFilter } = wp.hooks;
 
 /* Internal */
-
-function setBlockParent(settings, name) {
-	// Modify this condition to include your desired parent blocks
+function patternsStoreAddCoreButtonParents(settings, name) {
 	if (name === 'core/button') {
 		const clonedParent = settings.parent ? [...settings.parent] : [];
 		clonedParent.push('patterns-store/pattern-copy');
+		clonedParent.push('patterns-store/pattern-preview');
 		return {
 			...settings,
 			parent: clonedParent,
@@ -18,8 +17,13 @@ function setBlockParent(settings, name) {
 	return settings;
 }
 
-addFilter('blocks.registerBlockType', 'your/set-block-parent', setBlockParent);
+addFilter(
+	'blocks.registerBlockType',
+	'patterns-store/add-core-button-parents',
+	patternsStoreAddCoreButtonParents
+);
 
+/* Block */
 import Edit from './edit';
 import metadata from './block.json';
 import './style.scss';

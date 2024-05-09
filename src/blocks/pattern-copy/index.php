@@ -4,7 +4,41 @@
  *
  * @package Patterns Store
  */
-function patterns_store_modify_html_button( $html_button, $new_text, $extra_class = '' ) {
+
+/**
+ * Modify html of pattern copy.
+ *
+ * @param string  $html_button Button HTML.
+ * @param integer $post_id    Post id.
+ *
+ * @return string HTML of block.
+ */
+function patterns_store_copy_modify_html_button( $html_button, $post_id ) {
+	$label         = '';
+	$label_success = '';
+
+	$classes        = array( 'pattern-store-button' );
+	$button_classes = 'pattern-store-button';
+
+	$item = get_post( $post_id );
+
+	$access       = patterns_store_has_pattern_access( $post_id );
+	$product_type = $item->post_parent ? 'pattern' : 'pattern-kit';
+	if ( 'pattern-kit' === $product_type ) {
+		$label           = __( 'View Patterns', 'patterns-store' );
+		$button_classes .= ' pattern-store-button-pattern-kit';
+	} elseif ( ! $access['has_access'] ) {
+		$label           = __( 'Access Denied ! ', 'patterns-store' );
+		$button_classes .= ' pattern-store-button-no-access';
+	} elseif ( 'pattern' === $product_type ) {
+		$label           = __( 'Copy', 'patterns-store' );
+		$label_success   = __( 'Copied', 'patterns-store' );
+		$button_classes .= ' pattern-store-button-pattern';
+	}
+
+	if ( ! $label ) {
+		return '';
+	}
 
 	// Create a DOMDocument object.
 	$dom = new DOMDocument();
@@ -22,15 +56,28 @@ function patterns_store_modify_html_button( $html_button, $new_text, $extra_clas
 
 	if ( $button ) {
 		// Set the new text for the button.
-		$button->nodeValue = $new_text;//phpcs:ignore
+		$button->nodeValue = $label;//phpcs:ignore
 
 		// Add extra class to the button.
-		if ( $extra_class ) {
+		if ( $button_classes ) {
 			$existing_class = $button->getAttribute( 'class' );
-			$button->setAttribute( 'class', $existing_class . ' ' . $extra_class );
+			$button->setAttribute( 'class', $existing_class . ' ' . $button_classes );
 		}
 		$button->setAttribute( 'disabled', 'disabled' );
-		$button->setAttribute( 'data-label', esc_attr( $new_text ) );
+		$button->setAttribute( 'data-label', esc_attr( $label ) );
+		$button->setAttribute( 'data-id', esc_attr( $item->ID ) );
+		if ( $label_success ) {
+			$button->setAttribute( 'data-label-success', esc_attr( $label_success ) );
+		}
+
+		if ( $access['has_access'] && 'pattern' === $product_type ) {
+			// Create input field as sibling of the button.
+			$input = $dom->createElement( 'input' );
+			$input->setAttribute( 'class', 'wp-block-patterns-store-copy-button__content' );
+			$input->setAttribute( 'type', 'hidden' );
+			$input->setAttribute( 'value', rawurlencode( wp_json_encode( $item->post_content ) ) );
+			$button->parentNode->insertBefore( $input, $button->nextSibling );//phpcs:ignore
+		}
 	}
 
 	// Save the modified HTML.
@@ -38,7 +85,6 @@ function patterns_store_modify_html_button( $html_button, $new_text, $extra_clas
 
 	return $new_html_button;
 }
-
 
 /**
  * Renders the `pattern-copy` block on the server.
@@ -51,16 +97,23 @@ function patterns_store_modify_html_button( $html_button, $new_text, $extra_clas
  */
 function patterns_store_gutenberg_blocks_pattern_copy( $attributes, $content, $block ) {
 
+	$current_post_id = $block->context['postId'];
+	if ( ! $current_post_id ) {
+		return $content;
+	}
+
 	$block_instance = $block->parsed_block;
-	$wrap_instance  = $block_instance;
+	if ( ! isset( $block_instance['innerBlocks'][0]['innerHTML'] ) ) {
+		return $content;
+	}
 
-	$inner_content                    = patterns_store_modify_html_button( $wrap_instance['innerBlocks'][0]['innerHTML'], 'Changed' );
-	$wrap_instance['innerBlocks']     = array();
-	$wrap_instance['innerHTML']       = $inner_content;
-	$wrap_instance['innerContent']    = array();
-	$wrap_instance['innerContent'][0] = $inner_content;
+	$inner_content                     = patterns_store_copy_modify_html_button( $block_instance['innerBlocks'][0]['innerHTML'], $current_post_id );
+	$block_instance['innerBlocks']     = array();
+	$block_instance['innerHTML']       = $inner_content;
+	$block_instance['innerContent']    = array();
+	$block_instance['innerContent'][0] = $inner_content;
 
-	$content = ( new WP_Block( $wrap_instance ) )->render( array( 'dynamic' => false ) );
+	$content = ( new WP_Block( $block_instance ) )->render( array( 'dynamic' => false ) );
 
 	return $content;
 }

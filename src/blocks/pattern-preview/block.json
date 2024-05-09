@@ -5,7 +5,7 @@
 	"version": "1.0.0",
 	"title": "Pattern Preview",
 	"category": "design",
-	"description": "A button which will show preview the current pattern.",
+	"description": "A button which will show preview the current pattern on click.",
 	"textdomain": "patterns-store",
 	"attributes": {},
 	"supports": {
@@ -14,6 +14,5 @@
 	"usesContext": ["postId", "postType"],
 	"editorScript": "file:./index.js",
 	"style": "file:./style-index.css",
-	"viewScript": "file:./view.js",
-	"render": "file:./render.php"
+	"viewScript": "file:./view.js"
 }

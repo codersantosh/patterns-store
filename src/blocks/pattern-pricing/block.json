@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 2,
+	"name": "patterns-store/pattern-pricing",
+	"version": "1.0.0",
+	"title": "Pattern Pricing",
+	"category": "design",
+	"description": "A button which will show pricing of the current pattern on click.",
+	"textdomain": "patterns-store",
+	"attributes": {},
+	"supports": {
+		"html": false
+	},
+	"usesContext": ["postId", "postType"],
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js"
+}
