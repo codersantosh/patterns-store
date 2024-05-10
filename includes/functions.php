@@ -599,6 +599,24 @@ if ( ! function_exists( 'patterns_store_api_get_ip_address' ) ) {
 }
 
 
+if ( ! function_exists( 'patterns_store_is_pattern_tax' ) ) {
+	/**
+	 * Check if pattern tax page
+	 *
+	 * @since    1.0.0
+	 *
+	 * @return boolean true if is pattern tax page.
+	 */
+	function patterns_store_archive() {
+		$download_taxonomies = array( 'download_category', 'download_tag', 'patterns_store_pattern_plugin' );
+
+		if ( is_tax( $download_taxonomies ) ) {
+			return true;
+		}
+		return false;
+	}
+}
+
 if ( ! function_exists( 'patterns_store_archive' ) ) {
 	/**
 	 * Archive page details for pattern ReactJS.
@@ -608,9 +626,7 @@ if ( ! function_exists( 'patterns_store_archive' ) ) {
 	 * @return array some general archive page details.
 	 */
 	function patterns_store_archive() {
-		$download_taxonomies = array( 'download_category', 'download_tag', 'patterns_store_pattern_plugin' );
-
-		if ( is_tax( $download_taxonomies ) ) {
+		if ( patterns_store_is_pattern_tax() ) {
 			global $wp_query;
 			$term_object = $wp_query->queried_object;
 			$taxonomy    = get_taxonomy( $term_object->taxonomy );
@@ -682,6 +698,7 @@ if ( ! function_exists( 'patterns_store_get_theme_json_style' ) ) {
 		return ( new WP_Theme_JSON( $theme_json, 'patterns_store' ) )->get_stylesheet();
 	}
 }
+
 /* testing */
 
 // add_filter( 'query_loop_block_query_vars', 'modify_query_loop_block_query_vars', 10, 3 );
