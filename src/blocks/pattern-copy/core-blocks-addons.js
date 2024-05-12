@@ -74,3 +74,113 @@ registerBlockVariation('core/paragraph', {
 		'patterns_store_pattern_relation' ===
 		blockAttributes?.metadata?.bindings?.content?.args?.key,
 });
+
+/* Add variation for pattern type link */
+registerBlockVariation('core/button', {
+	name: 'patterns-store/all-pattern-link',
+	title: __('All pattern link', 'patterns-store'),
+	description: __(
+		'Displays a button with the all pattern link.',
+		'patterns-store'
+	),
+	category: 'widgets',
+	keywords: ['pattern', 'type', 'all'],
+	scope: ['inserter'],
+	attributes: {
+		text: __('All', 'patterns-store'),
+		metadata: {
+			bindings: {
+				url: {
+					source: 'patterns-store/pattern-type-link',
+					args: {
+						key: 'all',
+					},
+				},
+			},
+		},
+	},
+	example: {},
+	isActive: (blockAttributes) =>
+		'all' === blockAttributes?.metadata?.bindings?.url?.args?.key,
+});
+
+registerBlockVariation('core/button', {
+	name: 'patterns-store/all-access-pattern-link',
+	title: __('All access pattern link', 'patterns-store'),
+	description: __(
+		'Displays a button with the all access pattern link.',
+		'patterns-store'
+	),
+	category: 'widgets',
+	keywords: ['pattern', 'all access'],
+	scope: ['inserter'],
+	attributes: {
+		text: __('All access', 'patterns-store'),
+		metadata: {
+			bindings: {
+				url: {
+					source: 'patterns-store/pattern-type-link',
+					args: {
+						key: 'all-access',
+					},
+				},
+			},
+		},
+	},
+	example: {},
+	isActive: (blockAttributes) =>
+		'all-access' === blockAttributes?.metadata?.bindings?.url?.args?.key,
+});
+
+registerBlockVariation('core/button', {
+	name: 'patterns-store/pattern-kits-link',
+	title: __('Pattern kits link', 'patterns-store'),
+	description: __(
+		'Displays a button with the pattern kits link.',
+		'patterns-store'
+	),
+	category: 'widgets',
+	keywords: ['pattern', 'pattern kits'],
+	scope: ['inserter'],
+	attributes: {
+		text: __('Pattern kits', 'patterns-store'),
+		metadata: {
+			bindings: {
+				url: {
+					source: 'patterns-store/pattern-type-link',
+					args: {
+						key: 'pattern-kits',
+					},
+				},
+			},
+		},
+	},
+	example: {},
+	isActive: (blockAttributes) =>
+		'pattern-kits' === blockAttributes?.metadata?.bindings?.url?.args?.key,
+});
+
+registerBlockVariation('core/button', {
+	name: 'patterns-store/patterns-link',
+	title: __('Patterns link', 'patterns-store'),
+	description: __('Displays a button with the pattern link.', 'patterns-store'),
+	category: 'widgets',
+	keywords: ['patterns'],
+	scope: ['inserter'],
+	attributes: {
+		text: __('Patterns', 'patterns-store'),
+		metadata: {
+			bindings: {
+				url: {
+					source: 'patterns-store/pattern-type-link',
+					args: {
+						key: 'patterns',
+					},
+				},
+			},
+		},
+	},
+	example: {},
+	isActive: (blockAttributes) =>
+		'patterns' === blockAttributes?.metadata?.bindings?.url?.args?.key,
+});

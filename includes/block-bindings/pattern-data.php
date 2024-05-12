@@ -107,38 +107,35 @@ function patterns_store_binding_get_data( array $source_args, $block_instance ) 
  * @param WP_Block $block_instance The block instance.
  * @return mixed The value computed for the source.
  */
-function patterns_store_binding_get_pattern_type_link( array $source_args, $block_instance ) {
+function patterns_store_binding_get_pattern_type_link( array $source_args, $block_instance ) {//phpcs:ignore
 	if ( empty( $source_args['key'] ) ) {
 		return null;
 	}
 
-	if ( 'all' === $source_args['key'] ) {
-		
+	if ( ! in_array( $source_args['key'], array( 'all', 'all-access', 'pattern-kits', 'patterns' ), true ) ) {
+		return null;
 	}
 
-	if ( 'patterns_store_pattern_relation' === $source_args['key'] ) {
+	if ( ! ( isset( $_SERVER['REQUEST_URI'] ) && ! empty( $_SERVER['REQUEST_URI'] ) ) ) {
+		return null;
+	}
+	$request_uri = sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) );
+	$current_url = strtok( $request_uri, '?' );
 
-		if ( $post->post_parent ) {
-			$pattern_kit = get_post( $post->post_parent );
-			if ( $pattern_kit ) {
-				$post_title = get_the_title( $pattern_kit );
-				$post_link  = get_the_permalink( $pattern_kit );
-				$html       = esc_html__( 'in', 'patterns-store' ) . ' <a href="' . esc_url( $post_link ) . '" data-type="link">' . esc_html( $post_title ) . '</a>';
-				return $html;
-			}
-			return '';
-		} else {
-			$args = array(
-				'posts_per_page' => -1,
-				'fields'         => 'ids',
-				'post_parent'    => $post_id,
-				'post_status'    => 'publish',
-			);
+	if ( 'all' === $source_args['key'] ) {
+		return esc_url( $current_url );
+	}
 
-			$patterns = get_children( $args );
-
-			return count( $patterns ) . ' ' . esc_html__( 'Patterns', 'patterns-store' );
+	$query_args = array();
+	if ( isset( $_GET ) && ! empty( $_GET ) ) {//phpcs:ignore
+		foreach ( $_GET as $key => $value ) {//phpcs:ignore
+			$sanitized_key                = sanitize_text_field( $key );
+			$sanitized_value              = sanitize_text_field( $value );
+			$query_args[ $sanitized_key ] = $sanitized_value;
 		}
 	}
-	return get_post_meta( $post_id, $source_args['key'], true );
+
+	$query_args['product-type'] = $source_args['key'];
+
+	return esc_url( add_query_arg( $query_args, $current_url ) );
 }

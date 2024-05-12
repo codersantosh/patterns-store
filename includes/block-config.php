@@ -92,12 +92,10 @@ add_filter( 'pre_get_posts', 'patterns_store_modify_patterns_query', 10 );
  */
 function patterns_store_modify_patterns_query( $query ) {
 	if ( is_admin()
-	|| ! $query->is_main_query()
-	|| ! ( patterns_store_is_pattern_tax() && is_post_type_archive( patterns_store_include()->post_type ) )
+	|| ! ( $query->is_main_query() && ( patterns_store_is_pattern_tax() || is_post_type_archive( patterns_store_include()->post_type ) ) )
 	) {
 		return;
 	}
-
 	/* Get settings */
 	$setting_data = patterns_store_include()->get_settings();
 	$product_data = $setting_data['products'];
@@ -114,15 +112,17 @@ function patterns_store_modify_patterns_query( $query ) {
 	}
 
 	/* Filter patterns kits and patterns */
-	$product_type = $query->get( 'product-type' );
-	if ( 'all-access' !== $product_type && $all_access ) {
-		/* Exclude all access product */
-		$post_not_in[] = $all_access;
-	}
+	$product_type = isset( $_GET['product-type'] ) && $_GET['product-type'] ? sanitize_text_field( $_GET['product-type'] ) : '';//phpcs:ignore
+
+	/* All access is special product */
 	if ( 'all-access' === $product_type ) {
 		$query->set( 'post__in', array( $all_access ) );
 	}
 	if ( ! $off_kits && $product_type && in_array( $product_type, array( 'patterns', 'pattern-kits' ), true ) ) {
+		if ( $all_access ) {
+			$post_not_in[] = $all_access;
+		}
+
 		if ( 'pattern-kits' === $product_type ) {
 			$query->set( 'post_parent__in', array( 0 ) );
 		} else {
@@ -134,7 +134,7 @@ function patterns_store_modify_patterns_query( $query ) {
 	Free and Pro filter
 	edd_price meta has single price for all prices, edd_variable_prices has multiple prices.
 	*/
-	$type = $query->get( 'type' );
+	$type = isset( $_GET['type'] ) && $_GET['type'] ? sanitize_text_field( $_GET['type'] ) : '';//phpcs:ignore;
 
 	if ( $type && in_array( $type, array( 'free', 'pro' ), true ) ) {
 		if ( 'free' === $type ) {
@@ -199,9 +199,10 @@ function patterns_store_modify_patterns_query( $query ) {
     if ( isset( $_GET['pattern-categories'] ) && $_GET['pattern-categories'] ) {/* phpcs:ignore */
 		$taxquery = array(
 			array(
-				'taxonomy' => 'your_taxonomy_name',
-				'field'    => 'slug',
-				'terms'    => esc_attr( $_GET['pattern-categories'] ),/* phpcs:ignore */
+				'taxonomy'         => patterns_store_include()->post_type_category,
+				'field'            => 'slug',
+				'terms'            => esc_attr( $_GET['pattern-categories'] ),/* phpcs:ignore */
+				'include_children' => false,
 			),
 		);
 
@@ -246,4 +247,91 @@ function patterns_store_add_additional_field_search_block( $block_content ) {
 	}
 
 	return str_replace( '</form>', $category_inputs . '</form>', $block_content );
+}
+
+
+/* Modify archive title */
+add_filter( 'render_block_core/query-title', 'patterns_store_update_archive_title', 10, 3 );
+
+
+/**
+ * Get a list of the categories.
+ *
+ * @return array
+ */
+function get_applied_filter_list() {
+	global $wp_query;
+	$terms = array();
+	$taxes = array(
+		'pattern-categories' => patterns_store_include()->post_type_category,
+	);
+	foreach ( $taxes as $query_var => $taxonomy ) {
+		if ( ! isset( $wp_query->query[ $query_var ] ) ) {
+			continue;
+		}
+		$values = (array) $wp_query->query[ $query_var ];
+		foreach ( $values as $value ) {
+			$key  = ( 'cat' === $query_var ) ? 'id' : 'slug';
+			$term = get_term_by( $key, $value, $taxonomy );
+			if ( $term ) {
+				$terms[] = $term;
+			}
+		}
+	}
+	return $terms;
+}
+/**
+ * Callback of render_block_core/query-title.
+ * Update the archive title for all filter views.
+ *
+ * @param string   $block_content The block content.
+ * @param array    $block         The full block, including name and attributes.
+ * @param WP_Block $instance      The block instance.
+ */
+function patterns_store_update_archive_title( $block_content, $block, $instance ) {//phpcs:ignore
+	global $wp_query;
+
+	if ( patterns_store_is_pattern_tax() || is_post_type_archive( patterns_store_include()->post_type ) ) {
+		// Skip output if there are no results. The `query-no-results` has an h1.
+		if ( ! $wp_query->found_posts ) {
+			return '';
+		}
+		$attributes = $block['attrs'];
+
+		$term_names = get_applied_filter_list();
+		if ( ! empty( $term_names ) ) {
+			$term_names = wp_list_pluck( $term_names, 'name' );
+			// translators: %s list of terms used for filtering.
+			$title = sprintf( __( 'Patterns: %s', 'patterns-store' ), implode( ', ', $term_names ) );
+		} else {
+			$author = isset( $wp_query->query['author_name'] ) ? get_user_by( 'slug', $wp_query->query['author_name'] ) : false;
+			if ( $author ) {
+				// Translators: %s is the display name of the author.
+				$title = sprintf( __( 'Author: %s', 'patterns-store' ), $author->display_name );
+			} else {
+				$title = __( 'All patterns', 'patterns-store' );
+			}
+		}
+
+		if ( isset( $_GET['search'] ) && $_GET['search'] ) {
+			$title = __( 'Search results', 'patterns-store' );
+		}
+
+		$tag_name         = isset( $attributes['level'] ) ? 'h' . (int) $attributes['level'] : 'h1';
+		$align_class_name = empty( $attributes['textAlign'] ) ? '' : "has-text-align-{$attributes['textAlign']}";
+
+		// Required to prevent `block_to_render` from being null in `get_block_wrapper_attributes`.
+		$parent                             = WP_Block_Supports::$block_to_render;
+		WP_Block_Supports::$block_to_render = $block;
+		$wrapper_attributes                 = get_block_wrapper_attributes( array( 'class' => $align_class_name ) );
+		WP_Block_Supports::$block_to_render = $parent;
+
+		return sprintf(
+			'<%1$s %2$s>%3$s</%1$s>',
+			$tag_name,
+			$wrapper_attributes,
+			$title
+		);
+	}
+	return $block_content;
 }
