@@ -8,6 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_filter( 'patterns_store_query_total_label', 'patterns_store_update_query_total_label', 10, 4 );
 
 /**
+ * Callback of patterns_store_query_total_label
  * Update the query total label to reflect "patterns" found.
  *
  * @param string   $label       The maybe-pluralized label to use, a result of `_n()`.
@@ -42,7 +43,7 @@ function patterns_store_update_query_total_label( $label, $found_posts, $block, 
 add_filter( 'patterns_store_query_filter_options_type', 'patterns_store_query_filter_get_type_options', 10 );
 
 /**
- * Update the query total label to reflect "patterns" found.
+ * Call back of patterns_store_query_filter_options_type
  *
  * @return array Type options.
  */
@@ -77,4 +78,172 @@ function patterns_store_query_filter_get_type_options() {
 		),
 		'selected' => array( $current ),
 	);
+}
+
+/* Modify many query for  patterns_store_include()->post_type*/
+add_filter( 'pre_get_posts', 'patterns_store_modify_patterns_query', 10 );
+
+/**
+ * Callback function pre_get_posts
+ * Update the query to show patters according to the "curation" &
+ * sort order filters.
+ *
+ * @param WP_Query $query The WP_Query instance (passed by reference).
+ */
+function patterns_store_modify_patterns_query( $query ) {
+	if ( is_admin()
+	|| ! $query->is_main_query()
+	|| ! ( patterns_store_is_pattern_tax() && is_post_type_archive( patterns_store_include()->post_type ) )
+	) {
+		return;
+	}
+
+	/* Get settings */
+	$setting_data = patterns_store_include()->get_settings();
+	$product_data = $setting_data['products'];
+	$all_access   = absint( $product_data['allAccess'] );
+	$off_kits     = rest_sanitize_boolean( $product_data['offKits'] );
+	$excluded     = $product_data['excluded'];
+
+	/* Modify post not in */
+	$post_not_in = $query->get( 'post__not_in' );
+
+	/* Exclude items */
+	if ( $excluded && is_array( $excluded ) ) {
+		$post_not_in = array_unique( array_merge( $post_not_in, array_map( 'absint', $excluded ) ) );
+	}
+
+	/* Filter patterns kits and patterns */
+	$product_type = $query->get( 'product-type' );
+	if ( 'all-access' !== $product_type && $all_access ) {
+		/* Exclude all access product */
+		$post_not_in[] = $all_access;
+	}
+	if ( 'all-access' === $product_type ) {
+		$query->set( 'post__in', array( $all_access ) );
+	}
+	if ( ! $off_kits && $product_type && in_array( $product_type, array( 'patterns', 'pattern-kits' ), true ) ) {
+		if ( 'pattern-kits' === $product_type ) {
+			$query->set( 'post_parent__in', array( 0 ) );
+		} else {
+			$query->set( 'post_parent__not_in', array( 0 ) );
+		}
+	}
+
+	/*
+	Free and Pro filter
+	edd_price meta has single price for all prices, edd_variable_prices has multiple prices.
+	*/
+	$type = $query->get( 'type' );
+
+	if ( $type && in_array( $type, array( 'free', 'pro' ), true ) ) {
+		if ( 'free' === $type ) {
+			$meta_query = array(
+				'relation' => 'OR',
+				array(
+					'key'     => 'edd_price',
+					'compare' => 'NOT EXISTS',
+				),
+				array(
+					'key'     => 'edd_price',
+					'value'   => 0,
+					'compare' => '=',
+					'type'    => 'NUMERIC',
+				),
+			);
+		} else {
+			$meta_query = array(
+				array(
+					'key'     => 'edd_price',
+					'value'   => 0,
+					'compare' => '>',
+					'type'    => 'NUMERIC',
+				),
+			);
+		}
+
+		$existing_meta_query = $query->get( 'meta_query' );
+
+		if ( empty( $existing_meta_query ) ) {
+			$query->set(
+				'meta_query',
+				$meta_query
+			);
+		} else {
+			$query->set(
+				'meta_query',
+				array(
+					'relation' => 'AND',
+					$args['meta_query'],
+					$meta_query,
+				)
+			);
+		}
+	}
+
+	/* Assigned post__not_in */
+	$query->set( 'post__not_in', $post_not_in );
+
+	/*
+	Add search: since we are replacing s from search
+	Check if $_GET['search'] is set and has a value.
+	*/
+    if ( isset( $_GET['search'] ) && $_GET['search'] ) {/* phpcs:ignore */
+		$query->set( 's', esc_attr( $_GET['search'] ) );//phpcs:ignore
+	}
+
+	/*
+	Add categories filter
+	Check if $_GET['pattern-categories'] is set and has a value.
+	*/
+    if ( isset( $_GET['pattern-categories'] ) && $_GET['pattern-categories'] ) {/* phpcs:ignore */
+		$taxquery = array(
+			array(
+				'taxonomy' => 'your_taxonomy_name',
+				'field'    => 'slug',
+				'terms'    => esc_attr( $_GET['pattern-categories'] ),/* phpcs:ignore */
+			),
+		);
+
+		$query->set( 'tax_query', $taxquery );
+	}
+}
+
+/* Modify search block */
+add_filter( 'render_block_core/search', 'patterns_store_add_additional_field_search_block' );
+
+/**
+ * Inject the current category into the search form.
+ *
+ * @param string $block_content block content.
+ *
+ * @return string
+ */
+function patterns_store_add_additional_field_search_block( $block_content ) {
+	global $wp_query;
+	if ( patterns_store_include()->post_type !== $wp_query->get( 'post_type' ) ) {
+		return $block_content;
+	}
+
+	/* Replace action to post type archive page */
+	$block_content = preg_replace( '/action="([^"]*)"/', 'action="' . get_post_type_archive_link( patterns_store_include()->post_type ) . '"', $block_content );
+
+	// Replace inputy name s to input name search.
+	$block_content = preg_replace( '/name="s"/', 'name="search"', $block_content );
+	// Check if $_GET['search'] is set and has a value.
+	if ( isset( $_GET['search'] ) && $_GET['search'] ) {/* phpcs:ignore */
+		// Replace the value in the input field.
+		$block_content = preg_replace( '/<input.*?value=""/', '<input value="' . esc_attr( $_GET['search'] ) . '"', $block_content );/* phpcs:ignore */
+	}
+
+	$category_inputs = '';
+	$query_var       = 'pattern-categories';
+	if ( isset( $wp_query->query[ $query_var ] ) ) {
+		$values = (array) $wp_query->query[ $query_var ];
+		foreach ( $values as $value ) {
+			$category_inputs .= sprintf( '<input type="hidden" name="%s" value="%s" />', esc_attr( $query_var ), esc_attr( $value ) );
+		}
+	}
+
+	return str_replace( '</form>', $category_inputs . '</form>', $block_content );
 }

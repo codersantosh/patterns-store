@@ -1,6 +1,8 @@
 <?php
 /**
  * Render the query filter.
+ *
+ * @package Patterns Store
  */
 
 /**
@@ -25,6 +27,8 @@
  *                            the array keys in $options.
  * }
  * @param WP_Block $block   The current block being rendered.
+ *
+ * source: wporg
  */
 $settings = apply_filters( "patterns_store_query_filter_options_{$attributes['key']}", array(), $block );
 

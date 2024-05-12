@@ -1,16 +1,18 @@
 /* WordPress */
 import { registerBlockType } from '@wordpress/blocks';
-import { InnerBlocks } from '@wordpress/block-editor';
+
+/* Atrc  */
 
 /* Core blocks addons/modifications */
 import './core-blocks-addons';
 
 /* Internal */
-import Edit from './edit';
 import metadata from './block.json';
+import Edit from './edit';
+import Save from './save';
 import './style.scss';
 
 registerBlockType(metadata.name, {
 	edit: Edit,
-	save: () => <InnerBlocks.Content />,
+	save: Save,
 });

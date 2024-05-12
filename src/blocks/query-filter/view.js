@@ -1,9 +1,7 @@
-/**
- * WordPress dependencies
- */
+/* WordPress */
 import { getContext, getElement, store } from '@wordpress/interactivity';
 
-// See https://github.com/WordPress/gutenberg/blob/37f52ae884a40f7cb77ac2484648b4e4ad973b59/packages/block-library/src/navigation/view-interactivity.js
+/* Local */
 const focusableSelectors = [
 	'a[href]',
 	'input:not([disabled]):not([type="hidden"]):not([aria-hidden])',

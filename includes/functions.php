@@ -607,7 +607,7 @@ if ( ! function_exists( 'patterns_store_is_pattern_tax' ) ) {
 	 *
 	 * @return boolean true if is pattern tax page.
 	 */
-	function patterns_store_archive() {
+	function patterns_store_is_pattern_tax() {
 		$download_taxonomies = array( 'download_category', 'download_tag', 'patterns_store_pattern_plugin' );
 
 		if ( is_tax( $download_taxonomies ) ) {
@@ -697,120 +697,4 @@ if ( ! function_exists( 'patterns_store_get_theme_json_style' ) ) {
 
 		return ( new WP_Theme_JSON( $theme_json, 'patterns_store' ) )->get_stylesheet();
 	}
-}
-
-/* testing */
-
-// add_filter( 'query_loop_block_query_vars', 'modify_query_loop_block_query_vars', 10, 3 );
-// add_filter( 'pre_get_posts', 'modify_query_loop_block_query_vars', 10, 3 );
-
-/**
- * Set up query customizations for the Query Loop block.
- *
- * @param array    $query Array containing parameters for `WP_Query` as parsed by the block context.
- * @param WP_Block $block Block instance.
- * @param int      $page  Current query's page.
- *
- * @return array
- */
-function modify_query_loop_block_query_vars( $query, $block, $page ) {
-	if ( ! is_post_type_archive( 'download' ) ) {
-		return $query;
-	}
-	global $wp_query;
-	$query = $wp_query->query;
-	if ( ! isset( $query['posts_per_page'] ) ) {
-		$query['posts_per_page'] = 10;
-	}
-	exit;
-	return $query;
-
-	if ( isset( $block->context['query']['curation'] ) ) {
-		if ( 'core' === $block->context['query']['curation'] ) {
-			// Patterns with the core keyword.
-			$query['tax_query']['core_keyword'] = array(
-				'taxonomy' => 'wporg-pattern-keyword',
-				'field'    => 'slug',
-				'terms'    => 'core',
-				'operator' => 'IN',
-			);
-		} elseif ( 'community' === $block->context['query']['curation'] ) {
-			// Patterns without the core keyword.
-			$query['tax_query']['core_keyword'] = array(
-				'taxonomy' => 'wporg-pattern-keyword',
-				'field'    => 'slug',
-				'terms'    => array( 'core' ),
-				'operator' => 'NOT IN',
-			);
-		}
-	}
-
-	if ( isset( $block->context['query']['orderBy'] ) && 'favorite_count' === $block->context['query']['orderBy'] ) {
-		$query['orderby']  = 'meta_value_num';
-		$query['meta_key'] = 'wporg-pattern-favorites';
-	}
-
-	// Query Loops on My Patterns & Favorites pages
-	if ( is_page( array( 'my-patterns', 'favorites' ) ) ) {
-		// Get these values from the global wp_query, they're passed via the URL.
-		if ( isset( $wp_query->query['pattern-categories'] ) ) {
-			if ( ! isset( $query['tax_query'] ) || ! is_array( $query['tax_query'] ) ) {
-				$query['tax_query'] = array();
-			}
-			$query['tax_query'][] = array(
-				'taxonomy'         => 'wporg-pattern-category',
-				'field'            => 'slug',
-				'terms'            => $wp_query->query['pattern-categories'],
-				'include_children' => false,
-			);
-		}
-
-		if ( isset( $wp_query->query['orderby'] ) ) {
-			if ( str_ends_with( $wp_query->query['orderby'], '_desc' ) ) {
-				$orderby          = str_replace( '_desc', '', $wp_query->query['orderby'] );
-				$query['orderby'] = $orderby;
-				$query['order']   = 'desc';
-			} elseif ( str_ends_with( $wp_query->query['orderby'], '_asc' ) ) {
-				$orderby          = str_replace( '_asc', '', $wp_query->query['orderby'] );
-				$query['orderby'] = $orderby;
-				$query['order']   = 'asc';
-			}
-		}
-
-		if ( is_page( 'my-patterns' ) ) {
-			$user_id = get_current_user_id();
-			if ( $user_id ) {
-				$query['post_type']   = 'wporg-pattern';
-				$query['post_status'] = 'any';
-				$query['author']      = get_current_user_id();
-			} else {
-				$query['post__in'] = array( -1 );
-			}
-
-			if ( isset( $wp_query->query['status'] ) ) {
-				$query['post_status'] = $wp_query->query['status'];
-			}
-		}
-
-		if ( is_page( 'favorites' ) ) {
-			$favorites = get_favorites();
-			if ( ! empty( $favorites ) ) {
-				$query['post__in'] = get_favorites();
-			} else {
-				$query['post__in'] = array( -1 );
-			}
-		}
-	}
-
-	// The `orderby_locale` meta_query will be transformed into a query orderby by Pattern_Post_Type\filter_orderby_locale().
-	$query['meta_query'] = array(
-		'orderby_locale' => array(
-			'key'     => 'wpop_locale',
-			'compare' => 'IN',
-			// Order in value determines result order
-			'value'   => array( get_locale(), 'en_US' ),
-		),
-	);
-
-	return $query;
 }

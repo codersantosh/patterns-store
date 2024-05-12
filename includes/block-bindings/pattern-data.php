@@ -23,6 +23,14 @@ function patterns_store_register_block_bindings() {
 			'uses_context'       => array( 'postId', 'postType' ),
 		)
 	);
+
+	register_block_bindings_source(
+		'patterns-store/pattern-type-link',
+		array(
+			'label'              => __( 'Pattern type link', 'patterns-store' ),
+			'get_value_callback' => 'patterns_store_binding_get_pattern_type_link',
+		)
+	);
 }
 
 /**
@@ -57,6 +65,55 @@ function patterns_store_binding_get_data( array $source_args, $block_instance ) 
 			$price = esc_html__( 'Free', 'patterns-store' );
 		}
 		return $price;
+	}
+
+	if ( 'patterns_store_pattern_relation' === $source_args['key'] ) {
+
+		if ( $post->post_parent ) {
+			$pattern_kit = get_post( $post->post_parent );
+			if ( $pattern_kit ) {
+				$post_title = get_the_title( $pattern_kit );
+				$post_link  = get_the_permalink( $pattern_kit );
+				$html       = esc_html__( 'in', 'patterns-store' ) . ' <a href="' . esc_url( $post_link ) . '" data-type="link">' . esc_html( $post_title ) . '</a>';
+				return $html;
+			}
+			return '';
+		} else {
+			$args = array(
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+				'post_parent'    => $post_id,
+				'post_status'    => 'publish',
+			);
+
+			$patterns = get_children( $args );
+
+			return count( $patterns ) . ' ' . esc_html__( 'Patterns', 'patterns-store' );
+		}
+	}
+	return get_post_meta( $post_id, $source_args['key'], true );
+}
+
+
+
+
+/**
+ * Gets value of pattern data.
+ *
+ * @since 1.0.0
+ *
+ * @param array    $source_args    Array containing source arguments used to look up the override value.
+ *                                 Example: array( "key" => "foo" ).
+ * @param WP_Block $block_instance The block instance.
+ * @return mixed The value computed for the source.
+ */
+function patterns_store_binding_get_pattern_type_link( array $source_args, $block_instance ) {
+	if ( empty( $source_args['key'] ) ) {
+		return null;
+	}
+
+	if ( 'all' === $source_args['key'] ) {
+		
 	}
 
 	if ( 'patterns_store_pattern_relation' === $source_args['key'] ) {

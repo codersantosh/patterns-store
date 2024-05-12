@@ -6,7 +6,9 @@ import { AtrcWrap } from 'atrc';
 
 /*Local*/
 function Edit({ attributes, clientId }) {
-	const blockProps = useBlockProps();
+	const blockProps = useBlockProps({
+		className: 'wp-block-buttons',
+	});
 
 	/* Inner blocks template and props */
 	const TEMPLATE = [
@@ -27,7 +29,11 @@ function Edit({ attributes, clientId }) {
 
 	const InnerBlocksProps = useInnerBlocksProps(blockProps, innerProps);
 
-	return <AtrcWrap {...InnerBlocksProps} />;
+	return (
+		<AtrcWrap {...blockProps}>
+			<AtrcWrap {...InnerBlocksProps} />
+		</AtrcWrap>
+	);
 }
 
 export default Edit;
