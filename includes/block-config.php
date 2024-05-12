@@ -313,7 +313,7 @@ function patterns_store_update_archive_title( $block_content, $block, $instance 
 			}
 		}
 
-		if ( isset( $_GET['search'] ) && $_GET['search'] ) {
+		if ( isset( $_GET['search'] ) && $_GET['search'] ) {//phpcs:ignore
 			$title = __( 'Search results', 'patterns-store' );
 		}
 
