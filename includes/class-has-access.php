@@ -172,8 +172,8 @@ class Patterns_Store_Has_Access {
 
 		/* need all access too */
 		$setting_data = patterns_store_include()->get_settings();
-		$product_data = $setting_data['products'];
-		$all_access   = absint( $product_data['allAccess'] );
+		$pricing_data = $setting_data['pricing'];
+		$all_access   = absint( $pricing_data['allAccess'] );
 
 		if ( $payments ) {
 			foreach ( $payments as $payment ) {

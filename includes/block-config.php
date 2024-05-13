@@ -99,7 +99,8 @@ function patterns_store_modify_patterns_query( $query ) {
 	/* Get settings */
 	$setting_data = patterns_store_include()->get_settings();
 	$product_data = $setting_data['products'];
-	$all_access   = absint( $product_data['allAccess'] );
+	$pricing_data = $setting_data['pricing'];
+	$all_access   = absint( $pricing_data['allAccess'] );
 	$off_kits     = rest_sanitize_boolean( $product_data['offKits'] );
 	$excluded     = $product_data['excluded'];
 

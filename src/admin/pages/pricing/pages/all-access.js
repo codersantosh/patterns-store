@@ -22,6 +22,7 @@ import {
 	AtrcLi,
 	AtrcText,
 	AtrcControlSelectPost,
+	AtrcNestedObjUpdateByKey1,
 } from 'atrc';
 
 /* Inbuilt */
@@ -34,8 +35,8 @@ const MainContent = () => {
 
 	const { dbSettings, dbUpdateSetting } = data;
 
-	const { products = {} } = dbSettings;
-	const { allAccess = 0 } = products;
+	const { pricing = {} } = dbSettings;
+	const { allAccess = 0 } = pricing;
 
 	return (
 		<>
@@ -50,7 +51,14 @@ const MainContent = () => {
 						className: 'at-flx-grw-1',
 					}}
 					value={allAccess}
-					onChange={(newVal) => updateSettingKey('allAccess', newVal)}
+					onChange={(newVal) => {
+						const updatedSettings = AtrcNestedObjUpdateByKey1({
+							settings: pricing,
+							key1: 'allAccess',
+							val1: newVal,
+						});
+						dbUpdateSetting('pricing', updatedSettings);
+					}}
 					postType={PatternsStoreLocalize.postType}
 				/>
 			</AtrcPanelRow>

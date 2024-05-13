@@ -23,7 +23,6 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 				'postType'    => 'patterns-store-pattern',
 				'offKits'     => false, /* disable pattern kits and sell only patterns */
 				'offRename'   => false, /* disable renaming downloads to pattern */
-				'allAccess'   => 0, /* All access product id, will be excluded from the rest api too */
 				'excluded'    => array(), /*  Exclude from rest api */
 				'patternSlug' => 'patterns',
 				'offDirect'   => false, /* Disable direct checkput */
@@ -88,6 +87,7 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 						__( 'Great for users who want a consistent and professionally designed website.', 'patterns-store' ),
 					),
 				),
+				'allAccess'      => 0, /* All access product id, will be excluded from the rest api too */
 				'allAccessPlan'  => array(
 					'filterLabel' => __( 'All access', 'patterns-store' ),
 					'filterDesc'  => '',

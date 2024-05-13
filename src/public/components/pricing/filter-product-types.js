@@ -25,8 +25,8 @@ export const getCurrentPlanInfo = (type) => {
 };
 
 const FilterProductTypes = ({ availableValues, setFilteValue, value }) => {
-	const { pricingData, allAccess, currentPattternId } =
-		window.patternsStoreData;
+	const { pricingData, currentPattternId } = window.patternsStoreData;
+	const { allAccess } = pricingData;
 
 	/* if current product is all-access */
 	useEffect(() => {

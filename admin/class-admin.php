@@ -143,6 +143,9 @@ class Patterns_Store_Admin {
 
 		wp_set_script_translations( PATTERNS_STORE_PLUGIN_NAME, PATTERNS_STORE_PLUGIN_NAME );
 		wp_localize_script( PATTERNS_STORE_PLUGIN_NAME, 'PatternsStoreLocalize', $localize );
+
+		/* Add action */
+		do_action( 'patterns_store_admin_enqueue_resources' );
 	}
 
 	/**
@@ -168,31 +171,28 @@ class Patterns_Store_Admin {
 				'products'  => array(
 					'type'       => 'object',
 					'properties' => array(
-						'postType'  => array(
+						'postType'    => array(
 							'type' => 'string',
 						),
-						'offRename' => array(
+						'offRename'   => array(
 							'type' => 'boolean',
 						),
-						'offKits'   => array(
+						'offKits'     => array(
 							'type' => 'boolean',
 						),
-						'allAccess' => array(
-							'type' => 'integer',
-						),
-						'excluded'  => array(
+						'excluded'    => array(
 							'type'  => 'array',
 							'items' => array(
 								'type' => 'integer',
 							),
 						),
-						'patternSlug'   => array(
+						'patternSlug' => array(
 							'type' => 'string',
 						),
-						'offDirect' => array(
+						'offDirect'   => array(
 							'type' => 'boolean',
 						),
-						'offEddApi' => array(
+						'offEddApi'   => array(
 							'type' => 'boolean',
 						),
 					),
@@ -308,6 +308,9 @@ class Patterns_Store_Admin {
 									'items' => array( 'type' => 'string' ),
 								),
 							),
+						),
+						'allAccess'      => array(
+							'type' => 'integer',
 						),
 						'allAccessPlan'  => array(
 							'type'       => 'object',

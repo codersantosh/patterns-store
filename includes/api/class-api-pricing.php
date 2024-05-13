@@ -170,7 +170,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pricing' ) ) {
 			$product_data = $setting_data['products'];
 			$pricing_data = $setting_data['pricing'];
 
-			$all_access = absint( $product_data['allAccess'] );
+			$all_access = absint( $pricing_data['allAccess'] );
 			if ( $all_access === $item->ID ) {
 				$is_all_access_product = true;
 			}

@@ -8,22 +8,22 @@ import { cloneDeep, map } from 'lodash';
 
 /*Atrc*/
 import {
-	AtrcText,
-	AtrcVideo,
-	AtrcWireFrameContentSidebar,
-	AtrcWireFrameHeaderContentFooter,
-	AtrcPrefix,
-	AtrcPanelBody,
-	AtrcPanelRow,
-	AtrcControlText,
-	AtrcRepeater,
-	AtrcRepeaterGroup,
-	AtrcRepeaterGroupAdd,
-	AtrcTitleTemplate1,
-	AtrcNestedObjAddByKey2,
-	AtrcNestedObjDeleteByKey3,
-	AtrcNestedObjUpdateByKey2,
-	AtrcNestedObjUpdateByKey3,
+    AtrcText,
+    AtrcVideo,
+    AtrcWireFrameContentSidebar,
+    AtrcWireFrameHeaderContentFooter,
+    AtrcPrefix,
+    AtrcPanelBody,
+    AtrcPanelRow,
+    AtrcControlText,
+    AtrcRepeater,
+    AtrcRepeaterGroup,
+    AtrcRepeaterGroupAdd,
+    AtrcTitleTemplate1,
+    AtrcNestedObjAddByKey2,
+    AtrcNestedObjDeleteByKey3,
+    AtrcNestedObjUpdateByKey2,
+    AtrcNestedObjUpdateByKey3,
 } from 'atrc/packages';
 
 /* Inbuilt */
@@ -38,8 +38,13 @@ const MainContent = () => {
 
 	const { pricing = {}, products = {} } = dbSettings;
 
-	const { patternPlan = {}, patternKitPlan = {}, allAccessPlan = {} } = pricing;
-	const { offKits = false, allAccess = 0 } = products;
+	const {
+		patternPlan = {},
+		patternKitPlan = {},
+		allAccess = 0,
+		allAccessPlan = {},
+	} = pricing;
+	const { offKits = false } = products;
 
 	return (
 		<>

@@ -524,7 +524,8 @@ class Patterns_Store_Post_Type_Manager {
 
 		$setting_data = patterns_store_include()->get_settings();
 		$product_data = $setting_data['products'];
-		$all_access   = absint( $product_data['allAccess'] );
+		$pricing_data = $setting_data['pricing'];
+		$all_access   = absint( $pricing_data['allAccess'] );
 		$off_kits     = rest_sanitize_boolean( $product_data['offKits'] );
 		$excluded     = $product_data['excluded'];
 
