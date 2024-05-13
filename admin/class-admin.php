@@ -168,6 +168,9 @@ class Patterns_Store_Admin {
 				'products'  => array(
 					'type'       => 'object',
 					'properties' => array(
+						'postType'  => array(
+							'type' => 'string',
+						),
 						'offRename' => array(
 							'type' => 'boolean',
 						),
@@ -183,7 +186,7 @@ class Patterns_Store_Admin {
 								'type' => 'integer',
 							),
 						),
-						'eddSlug'   => array(
+						'patternSlug'   => array(
 							'type' => 'string',
 						),
 						'offDirect' => array(

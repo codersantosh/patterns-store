@@ -175,7 +175,7 @@ class Patterns_Store {
 	private function define_include_hooks() {
 
 		/* Set EDD slug, after including edd includes php */
-		$edd_slug = patterns_store_include()->get_settings()['products']['eddSlug'];
+		$edd_slug = patterns_store_include()->get_settings()['products']['patternSlug'];
 
 		if ( $edd_slug && ! defined( 'EDD_SLUG' ) ) {
 			define( 'EDD_SLUG', $edd_slug );

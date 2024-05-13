@@ -199,7 +199,7 @@ function patterns_store_modify_patterns_query( $query ) {
     if ( isset( $_GET['pattern-categories'] ) && $_GET['pattern-categories'] ) {/* phpcs:ignore */
 		$taxquery = array(
 			array(
-				'taxonomy'         => patterns_store_include()->post_type_category,
+				'taxonomy'         => patterns_store_include()->category,
 				'field'            => 'slug',
 				'terms'            => esc_attr( $_GET['pattern-categories'] ),/* phpcs:ignore */
 				'include_children' => false,
@@ -263,7 +263,7 @@ function get_applied_filter_list() {
 	global $wp_query;
 	$terms = array();
 	$taxes = array(
-		'pattern-categories' => patterns_store_include()->post_type_category,
+		'pattern-categories' => patterns_store_include()->category,
 	);
 	foreach ( $taxes as $query_var => $taxonomy ) {
 		if ( ! isset( $wp_query->query[ $query_var ] ) ) {

@@ -16,7 +16,7 @@ import {
 } from 'atrc';
 
 /*Inbuilt*/
-import { General, Advanced } from './pages';
+import { General, EDD, Advanced } from './pages';
 import { AtrcReduxContextData } from '../../routes';
 
 /*Local*/
@@ -31,6 +31,11 @@ const IconRouters = () => {
 					exact
 					path='general/*'
 					element={<General />}
+				/>
+				<AtrcRoute
+					exact
+					path='edd/*'
+					element={<EDD />}
 				/>
 				<AtrcRoute
 					exact
@@ -79,6 +84,10 @@ const Settings = () => {
 						{
 							to: 'general',
 							children: __('General', 'patterns-store'),
+						},
+						{
+							to: 'edd',
+							children: __('EDD', 'patterns-store'),
 						},
 						{
 							to: 'advanced',

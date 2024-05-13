@@ -14,7 +14,7 @@ import {
 } from 'atrc';
 
 /*Inbuilt*/
-import { Template, Plan, License, Recurring } from './pages';
+import { AllAccess, Template, Plan, License, Recurring } from './pages';
 import { AtrcReduxContextData } from '../../routes';
 
 /*Local*/
@@ -26,6 +26,11 @@ const ItemRouters = () => {
 			<AtrcRoutes>
 				<AtrcRoute
 					index
+					exact
+					path='all-access/*'
+					element={<AllAccess />}
+				/>
+				<AtrcRoute
 					exact
 					path='template/*'
 					element={<Template />}
@@ -77,6 +82,10 @@ const ItemRouters = () => {
 
 const InitPricing = () => {
 	const pricingNavs = [
+		{
+			to: 'all-access',
+			children: __('All access', 'patterns-store'),
+		},
 		{
 			to: 'template',
 			children: __('Template', 'patterns-store'),

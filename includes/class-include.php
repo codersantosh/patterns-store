@@ -53,9 +53,9 @@ class Patterns_Store_Include {
 	 *
 	 * @since    1.0.0
 	 * @access   public
-	 * @var      string    $post_type_category    Post type category.
+	 * @var      string    $category    Post type category.
 	 */
-	public $post_type_category = 'download_category';
+	public $category = 'download_category';
 
 
 	/**
@@ -63,9 +63,9 @@ class Patterns_Store_Include {
 	 *
 	 * @since    1.0.0
 	 * @access   public
-	 * @var      string    $post_type_keyword    Post type category.
+	 * @var      string    $tag    Post type tag.
 	 */
-	public $post_type_keyword = 'download_tag';
+	public $tag = 'download_tag';
 
 	/**
 	 * Static property to store Options Settings
@@ -259,7 +259,7 @@ class Patterns_Store_Include {
 			'category_slugs',
 			array(
 				'get_callback' => function () {
-					$slugs = wp_list_pluck( wp_get_object_terms( get_the_ID(), $this->post_type_category ), 'slug' );
+					$slugs = wp_list_pluck( wp_get_object_terms( get_the_ID(), $this->category ), 'slug' );
 
 					return array_map( 'sanitize_title', $slugs );
 				},
@@ -279,7 +279,7 @@ class Patterns_Store_Include {
 			'keyword_slugs',
 			array(
 				'get_callback' => function () {
-					$slugs = wp_list_pluck( wp_get_object_terms( get_the_ID(), $this->post_type_keyword ), 'slug' );
+					$slugs = wp_list_pluck( wp_get_object_terms( get_the_ID(), $this->tag ), 'slug' );
 
 					return array_map( 'sanitize_title', $slugs );
 				},

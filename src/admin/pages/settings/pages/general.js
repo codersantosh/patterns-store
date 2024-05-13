@@ -18,11 +18,13 @@ import {
 	AtrcPrefix,
 	AtrcPanelBody,
 	AtrcPanelRow,
+	AtrcControlSelect,
 	AtrcControlSelectPost,
 	AtrcControlToggle,
 	AtrcList,
 	AtrcLi,
 	AtrcText,
+	AtrcControlText,
 } from 'atrc';
 
 /* Inbuilt */
@@ -37,9 +39,9 @@ const MainContent = () => {
 
 	const { products = {} } = dbSettings;
 	const {
-		offRename = false,
+		postType = '',
+		patternSlug = '',
 		offKits = false,
-		allAccess = 0,
 		excluded = [],
 	} = products;
 
@@ -52,14 +54,50 @@ const MainContent = () => {
 	return (
 		<>
 			<AtrcPanelRow className={classNames('at-m')}>
-				<AtrcControlToggle
-					label={__('Disable "Download/s" Renaming', 'patterns-store')}
+				<AtrcControlSelect
+					label={__('Select post type for Pattern', 'patterns-store')}
+					options={[
+						{
+							value: '',
+							label: __('Default', 'patterns-store'),
+						},
+						{
+							value: 'download',
+							label: __('Easy Digital Downloads(EDD)', 'patterns-store'),
+						},
+					]}
+					help={
+						<>
+							{__('It is recommended to use ', 'patterns-store')}
+							<a
+								href='https://wordpress.org/plugins/easy-digital-downloads/'
+								target='_blank'
+								rel='noopener noreferrer'>
+								{__('Easy Digital Downloads (EDD)', 'patterns-store')}
+							</a>
+							{__(
+								' if you have plan to sell Patterns, or choose Default for distributing Free patterns.',
+								'patterns-store'
+							)}
+						</>
+					}
+					wrapProps={{
+						className: 'at-flx-grw-1',
+					}}
+					value={postType}
+					onChange={(newVal) => updateSettingKey('postType', newVal)}
+					postType={PatternsStoreLocalize.postType}
+				/>
+			</AtrcPanelRow>
+			<AtrcPanelRow className={classNames('at-m')}>
+				<AtrcControlText
+					label={__('Customize patterns slug', 'patterns-store')}
 					help={__(
-						'Disabling this option will keep the default labels for "Pattern" and "Patterns" as "Download" and "Downloads" throughout your website.',
+						'Modify the slug of post type for pattern. This change will take effect if not explicitly set by other themes/plugins. Note: You may need to resave permalinks settings after changing it.',
 						'patterns-store'
 					)}
-					checked={offRename}
-					onChange={() => updateSettingKey('offRename', !offRename)}
+					value={patternSlug}
+					onChange={(newVal) => updateSettingKey('patternSlug', newVal)}
 				/>
 			</AtrcPanelRow>
 			<AtrcPanelRow className={classNames('at-m')}>
@@ -74,21 +112,6 @@ const MainContent = () => {
 				/>
 			</AtrcPanelRow>
 
-			<AtrcPanelRow className={classNames('at-m')}>
-				<AtrcControlSelectPost
-					label={__('Select "all access" product', 'patterns-store')}
-					help={__(
-						'Any product selected as an "All Access" product is considered special. When a user purchases this product, they gain access to all patterns and pattern kits. Additionally, these special products will not be visible in the lists of patterns and pattern kits.',
-						'patterns-store'
-					)}
-					wrapProps={{
-						className: 'at-flx-grw-1',
-					}}
-					value={allAccess}
-					onChange={(newVal) => updateSettingKey('allAccess', newVal)}
-					postType={PatternsStoreLocalize.postType}
-				/>
-			</AtrcPanelRow>
 			<AtrcPanelRow className={classNames('at-m')}>
 				<AtrcControlSelectPost
 					label={__(

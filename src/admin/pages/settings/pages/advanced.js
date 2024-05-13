@@ -21,7 +21,6 @@ import {
 	AtrcList,
 	AtrcLi,
 	AtrcText,
-	AtrcControlText,
 	AtrcControlToggle,
 } from 'atrc';
 
@@ -35,8 +34,7 @@ const MainContent = () => {
 
 	const { dbSettings, dbUpdateSetting } = data;
 
-	const { products = {}, deleteAll = false } = dbSettings;
-	const { eddSlug = '', offDirect = false, offEddApi = false } = products;
+	const { deleteAll = false } = dbSettings;
 
 	const updateSettingKey = (key, val) => {
 		const settingCloned = cloneDeep(products);
@@ -46,43 +44,6 @@ const MainContent = () => {
 
 	return (
 		<>
-			<AtrcPanelRow className={classNames('at-m')}>
-				<AtrcControlText
-					label={__('Customize EDD_SLUG', 'patterns-store')}
-					help={__(
-						'Modify the default EDD slug "downloads" to a custom value. This change will take effect if not explicitly set by other themes/plugins. Note: You may need to resave permalinks settings after changing it.',
-						'patterns-store'
-					)}
-					value={eddSlug}
-					onChange={(newVal) => updateSettingKey('eddSlug', newVal)}
-				/>
-			</AtrcPanelRow>
-			<AtrcPanelRow className={classNames('at-m')}>
-				<AtrcControlToggle
-					label={__(
-						'Disable default "Buy Now(direct)" behavior for cart buttons',
-						'patterns-store'
-					)}
-					help={__(
-						'By default, all items\' cart buttons act as "Buy Now" or "direct". If you disable this option, they will function as normal Easy Digital Downloads (EDD) purchase buttons.',
-						'patterns-store'
-					)}
-					checked={offDirect}
-					onChange={() => updateSettingKey('offDirect', !offDirect)}
-				/>
-			</AtrcPanelRow>
-
-			<AtrcPanelRow className={classNames('at-m')}>
-				<AtrcControlToggle
-					label={__('Disable Default EDD API', 'patterns-store')}
-					help={__(
-						'Prevent exposure of EDD product content from the default EDD API to the public.',
-						'patterns-store'
-					)}
-					checked={offEddApi}
-					onChange={() => updateSettingKey('offEddApi', !offEddApi)}
-				/>
-			</AtrcPanelRow>
 			<AtrcPanelRow>
 				<AtrcControlToggle
 					label={__(

@@ -20,13 +20,14 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 	function patterns_store_default_options() {
 		$default_options = array(
 			'products'  => array(
-				'offKits'   => false, /* disable pattern kits and sell only patterns */
-				'offRename' => false, /* disable renaming downloads to pattern */
-				'allAccess' => 0, /* All access product id, will be excluded from the rest api too */
-				'excluded'  => array(), /*  Exclude from rest api */
-				'eddSlug'   => defined( 'EDD_SLUG' ) ? EDD_SLUG : 'downloads',
-				'offDirect' => false, /* Disable direct checkput */
-				'offEddApi' => true, /* Disable edd api bu default */
+				'postType'    => 'patterns-store-pattern',
+				'offKits'     => false, /* disable pattern kits and sell only patterns */
+				'offRename'   => false, /* disable renaming downloads to pattern */
+				'allAccess'   => 0, /* All access product id, will be excluded from the rest api too */
+				'excluded'    => array(), /*  Exclude from rest api */
+				'patternSlug' => 'patterns',
+				'offDirect'   => false, /* Disable direct checkput */
+				'offEddApi'   => true, /* Disable edd api bu default */
 			),
 			'pricing'   => array(
 				'template'       => 0,
