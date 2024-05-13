@@ -54,7 +54,7 @@ $selected_count = count( array_filter( $settings['selected'] ) );
 $button_classes = array_keys(
 	array_filter(
 		array(
-			'patterns-store-query-filter__toggle' => true,
+			'ps-query-filter__toggle' => true,
 			'has-no-filter-applied'               => ! $selected_count,
 			'is-single-select'                    => ! $has_multiple,
 		)
@@ -64,7 +64,7 @@ $button_classes = array_keys(
 $modal_classes = array_keys(
 	array_filter(
 		array(
-			'patterns-store-query-filter__modal' => true,
+			'ps-query-filter__modal' => true,
 			'is-single-select'                   => ! $has_multiple,
 		)
 	)
@@ -94,7 +94,7 @@ if ( $selected_count && $has_multiple ) {
 	><?php echo wp_kses_post( $settings['label'] ); ?></button>
 
 	<div
-		class="patterns-store-query-filter__modal-backdrop"
+		class="ps-query-filter__modal-backdrop"
 		data-wp-bind--hidden="!context.isOpen"
 		data-wp-on--click="actions.toggle"
 	></div>
@@ -110,19 +110,19 @@ if ( $selected_count && $has_multiple ) {
 			action="<?php echo esc_attr( $settings['action'] ); ?>"
 			data-wp-on--change="actions.handleFormChange"
 		>
-			<div class="patterns-store-query-filter__modal-header">
+			<div class="ps-query-filter__modal-header">
 				<h2><?php echo wp_kses_post( $settings['title'] ); ?></h2>
 				<input
 					type="button"
-					class="patterns-store-query-filter__modal-close"
+					class="ps-query-filter__modal-close"
 					data-wp-on--click="actions.toggle"
 					aria-label="<?php esc_attr_e( 'Close', 'patterns-store' ); ?>"
 				/>
 			</div> <!-- /.patterns-store-query-filter__modal-header -->
-			<fieldset class="patterns-store-query-filter__modal-content">
+			<fieldset class="ps-query-filter__modal-content">
 				<legend class="screen-reader-text"><?php echo wp_kses_post( $settings['title'] ); ?></legend>
 				<?php foreach ( $settings['options'] as $value => $label ) : ?>
-				<div class="patterns-store-query-filter__option">
+				<div class="ps-query-filter__option">
 					<?php if ( ! $has_multiple ) : ?>
 					<input
 						type="radio"
@@ -158,11 +158,11 @@ if ( $selected_count && $has_multiple ) {
 			$label_count = __( 'Apply (%s)', 'patterns-store' );
 			?>
 
-			<div class="patterns-store-query-filter__modal-actions">
+			<div class="ps-query-filter__modal-actions">
 				<?php if ( $has_multiple ) : ?>
 				<input
 					type="button"
-					class="patterns-store-query-filter__modal-action-clear"
+					class="ps-query-filter__modal-action-clear"
 					value="<?php esc_attr_e( 'Clear', 'patterns-store' ); ?>"
 					data-wp-on--click="actions.clearSelection"
 					aria-disabled="<?php echo $selected_count ? 'false' : 'true'; ?>"
@@ -170,7 +170,7 @@ if ( $selected_count && $has_multiple ) {
 				<?php endif; ?>
 				<input
 					type="submit"
-					class="patterns-store-query-filter__modal-action-submit"
+					class="ps-query-filter__modal-action-submit"
 					data-label-with-count="<?php echo esc_attr( $label_count ); ?>"
 					data-label=<?php esc_attr_e( 'Apply', 'patterns-store' ); ?>
 					value="<?php echo esc_html( $apply_label ); ?>"
