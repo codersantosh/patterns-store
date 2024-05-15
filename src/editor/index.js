@@ -17,12 +17,10 @@ import { AtrcApis } from 'atrc/packages/data';
 
 import {
 	AtrcButton,
-	AtrcButtonGroup,
 	AtrcControlText,
 	AtrcControlTextarea,
 	AtrcNotice,
 	AtrcPanelRow,
-	AtrcText,
 	AtrcSpinner,
 } from 'atrc';
 
@@ -30,11 +28,10 @@ import {
 import ModelThemeJson from './theme-json';
 
 /* Local */
-const PluginDocumentSettingPanelDemo = () => {
+const PatternsStoreAddPatternsMeta = () => {
 	const [metaData, setMetaData] = useState();
 	const [timeoutId, setTimeoutId] = useState(null);
 	const [notice, setNotice] = useState();
-	const [defaultPricingLoading, setDefaultPricingLoading] = useState(false);
 	const [isSaving, setIsSaving] = useState(false);
 	const [isOpenThemeJson, setIsOpenThemeJson] = useState(false);
 
@@ -75,30 +72,6 @@ const PluginDocumentSettingPanelDemo = () => {
 		}
 		setIsSaving(false);
 	};
-
-	const addVariablePricing = async (itemType) => {
-		setDefaultPricingLoading(true);
-		const response = await AtrcApis.doApi({
-			key: 'patternMeta',
-			type: 'updateItem',
-			rowId: postId,
-			data: {
-				'product-type': itemType,
-				'is-pricing-data': true,
-				pattern_id: postId,
-			},
-		});
-		setDefaultPricingLoading(false);
-
-		if (response.code) {
-			setNotice(
-				__('Error saving pricing:', 'patterns-store') + response.message
-			);
-		} else {
-			setNotice(__('Saved pricing, Refresh for changes.', 'patterns-store'));
-		}
-	};
-
 	const debouncedSave = (updatedData) => {
 		if (timeoutId) {
 			clearTimeout(timeoutId);
@@ -143,37 +116,6 @@ const PluginDocumentSettingPanelDemo = () => {
 						{notice}
 					</AtrcNotice>
 				) : null}
-				<AtrcText>{__('Insert default data', 'patterns-store')}</AtrcText>
-				{defaultPricingLoading ? (
-					<AtrcSpinner />
-				) : (
-					<AtrcButtonGroup>
-						<AtrcButton
-							onClick={() => {
-								addVariablePricing('section');
-							}}>
-							{__('Section', 'patterns-store')}
-						</AtrcButton>
-						<AtrcButton
-							onClick={() => {
-								addVariablePricing('pattern');
-							}}>
-							{__('Pattern', 'patterns-store')}
-						</AtrcButton>
-						<AtrcButton
-							onClick={() => {
-								addVariablePricing('pattern-kits');
-							}}>
-							{__('Pattern kits', 'patterns-store')}
-						</AtrcButton>
-						<AtrcButton
-							onClick={() => {
-								addVariablePricing('all-access');
-							}}>
-							{__('All access', 'patterns-store')}
-						</AtrcButton>
-					</AtrcButtonGroup>
-				)}
 			</AtrcPanelRow>
 			<AtrcPanelRow className={classNames('at-m')}>
 				<AtrcButton
@@ -255,5 +197,5 @@ const PluginDocumentSettingPanelDemo = () => {
 };
 
 registerPlugin('patterns-store-pattern-meta', {
-	render: PluginDocumentSettingPanelDemo,
+	render: PatternsStoreAddPatternsMeta,
 });

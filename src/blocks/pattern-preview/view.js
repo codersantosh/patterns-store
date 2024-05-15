@@ -19,9 +19,7 @@ async function PatternsStoreGetCurrentPageItems({ currentPattern, postIds }) {
 			return null;
 		}
 		if (!PatternsStoreGlobalRelatedItems.hasOwnProperty(cacheKey)) {
-			const urlObject = new URL(
-				`${patternsStoreData.rest_url}wp/v2/edd-downloads`
-			);
+			const urlObject = new URL(`${patternsStoreData.post_type_rest_url}`);
 			urlObject.searchParams.append('include', postIds.join(','));
 			const response = await fetch(urlObject.toString());
 			if (!response.ok) {
@@ -60,7 +58,7 @@ async function PatternsStoreGetPatterData({ id }) {
 				PatternsStoreGlobalPatternsPreview[id] = cacheFound;
 			} else {
 				const urlObject = new URL(
-					`${patternsStoreData.rest_url}wp/v2/edd-downloads/${id}`
+					`${patternsStoreData.post_type_rest_url}${id}`
 				);
 
 				const response = await fetch(urlObject.toString());

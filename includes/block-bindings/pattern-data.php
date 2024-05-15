@@ -56,16 +56,7 @@ function patterns_store_binding_get_data( array $source_args, $block_instance ) 
 	// If a post isn't public, we need to prevent unauthorized users from accessing the post meta.
 	$post = get_post( $post_id );
 
-	if ( 'edd_price' === $source_args['key'] ) {
-		$price = get_post_meta( $post_id, $source_args['key'], true );
-
-		if ( $price ) {
-			$price = esc_html( html_entity_decode( edd_currency_filter( '' ) ) . edd_format_amount( $price ) );
-		} else {
-			$price = esc_html__( 'Free', 'patterns-store' );
-		}
-		return $price;
-	}
+	$binding_data = null;
 
 	if ( 'patterns_store_pattern_relation' === $source_args['key'] ) {
 
@@ -77,7 +68,7 @@ function patterns_store_binding_get_data( array $source_args, $block_instance ) 
 				$html       = esc_html__( 'in', 'patterns-store' ) . ' <a href="' . esc_url( $post_link ) . '" data-type="link">' . esc_html( $post_title ) . '</a>';
 				return $html;
 			}
-			return '';
+			$binding_data = '';
 		} else {
 			$args = array(
 				'posts_per_page' => -1,
@@ -88,10 +79,10 @@ function patterns_store_binding_get_data( array $source_args, $block_instance ) 
 
 			$patterns = get_children( $args );
 
-			return count( $patterns ) . ' ' . esc_html__( 'Patterns', 'patterns-store' );
+			$binding_data = count( $patterns ) . ' ' . esc_html__( 'Patterns', 'patterns-store' );
 		}
 	}
-	return get_post_meta( $post_id, $source_args['key'], true );
+	return apply_filters( 'patterns_store_binding_get_data', $binding_data, $source_args, $block_instance );
 }
 
 

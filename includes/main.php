@@ -78,6 +78,8 @@ class Patterns_Store {
 		$this->define_include_hooks();
 		$this->define_admin_hooks();
 		$this->define_public_hooks();
+
+		do_action( 'patterns_store_loaded' );
 	}
 
 	/**

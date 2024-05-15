@@ -1,8 +1,6 @@
 /* WordPress */
 import { registerBlockType } from '@wordpress/blocks';
 
-/* Atrc  */
-
 /* Core blocks addons/modifications */
 import './core-blocks-addons';
 

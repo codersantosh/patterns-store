@@ -29,12 +29,10 @@ import Initlanding from './pages/landing';
 import InitSettings from './pages/settings/routes';
 import InitPricing from './pages/pricing/routes';
 import InitSites from './pages/sites/routes';
-
 /* Local */
 
 /* ==============Create Local Storage and Database Settings Context================== */
 export const AtrcReduxContextData = createContext();
-
 const AdminRoutes = () => {
 	const data = useContext(AtrcReduxContextData);
 	const { dbNotices, dbRemoveNotice } = data;

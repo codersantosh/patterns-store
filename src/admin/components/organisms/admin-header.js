@@ -18,25 +18,21 @@ const AdminHeader = () => {
 
 	const { lsSettings, lsSaveSettings } = data;
 
-	const primaryNav = [
-		{
-			to: '/',
-			children: __('Getting started', 'patterns-store'),
-			end: true,
-		},
-		{
-			to: '/settings',
-			children: __('Settings', 'patterns-store'),
-		},
-		{
-			to: '/pricing',
-			children: __('Pricing', 'patterns-store'),
-		},
-		{
-			to: '/sites',
-			children: __('Sites', 'patterns-store'),
-		},
-	];
+	const primaryNav = wp.hooks.applyFilters(
+		'patterns_store_admin_menu',
+		[
+			{
+				to: '/',
+				children: __('Getting started', 'patterns-store'),
+				end: true,
+			},
+			{
+				to: '/settings',
+				children: __('Settings', 'patterns-store'),
+			},
+		],
+		data
+	);
 
 	const whiteLabel = {
 		logo:

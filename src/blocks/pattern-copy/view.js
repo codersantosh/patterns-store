@@ -18,7 +18,7 @@ async function PatternsStorePatternsKitPatterns({ id }) {
 	try {
 		if (!PatternsStoreGlobalPatternsKitPatterns.hasOwnProperty(id)) {
 			const urlObject = new URL(
-				`${patternsStoreData.rest_url}wp/v2/edd-downloads`
+				`${patternsStoreData.post_type_rest_url}`
 			);
 			const searchParams = urlObject.searchParams;
 			searchParams.set('parent', id);
