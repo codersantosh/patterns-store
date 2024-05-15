@@ -43,7 +43,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 		 * set @var rest_base
 		 *
 		 * @since 1.0.0
-		 * @access public
+		 * @access private
 		 * @see Patterns_Store_Api construct
 		 * @return void.
 		 */
@@ -148,10 +148,6 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 		 * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
 		 */
 		public function update_item( $request ) {
-			/* Update pricing data */
-			if ( $request->get_param( 'is-pricing-data' ) ) {
-				return $this->update_pricing( $request );
-			}
 
 			/* Update theme json css */
 			if ( $request->get_param( 'is-theme-json-css' ) ) {
@@ -203,169 +199,6 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 			return rest_ensure_response( $response );
 		}
 
-		/**
-		 * Updates a single pattern meta.
-		 *
-		 * @since 1.0.0
-		 * @access public
-		 * @param WP_REST_Request $request Full details about the request.
-		 * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
-		 */
-		public function update_pricing( $request ) {
-			$pattern_id   = absint( $request->get_param( 'pattern_id' ) );
-			$product_type = sanitize_key( $request->get_param( 'product-type' ) );
-
-			if ( ! $pattern_id || ! $product_type || ! in_array( $product_type, array( 'section', 'pattern', 'pattern-kits', 'all-access' ), true ) ) {
-				return new WP_Error(
-					'rest_user_cannot_update_pattern_price',
-					__( 'Sorry, you are not allowed to update the price of the pattern.', 'patterns-store' ),
-					array( 'status' => rest_authorization_required_code() )
-				);
-			}
-
-			$plans = array(
-				array(
-					'index'                                => 1,
-					'name'                                 => __( 'Personal Plan', 'patterns-store' ),
-					'patterns_store_item_activation_limit' => 1,
-					'recurring'                            => 'yes',
-					'trial-quantity'                       => '',
-					'trial-unit'                           => 'day',
-					'period'                               => 'year',
-					'times'                                => 0,
-					'signup_fee'                           => 0,
-				),
-				array(
-					'index'                                => 2,
-					'name'                                 => __( 'Professional Plan', 'patterns-store' ),
-					'patterns_store_item_activation_limit' => 5,
-					'recurring'                            => 'yes',
-					'trial-quantity'                       => '',
-					'period'                               => 'year',
-					'times'                                => '',
-					'signup_fee'                           => '',
-				),
-				array(
-					'index'                                => 3,
-					'name'                                 => __( 'Business Plan', 'patterns-store' ),
-					'patterns_store_item_activation_limit' => 25,
-					'recurring'                            => 'yes',
-					'trial-quantity'                       => '',
-					'period'                               => 'year',
-					'times'                                => '',
-					'signup_fee'                           => '',
-				),
-				array(
-					'index'                                => 4,
-					'name'                                 => __( 'Agency Plan', 'patterns-store' ),
-					'patterns_store_item_activation_limit' => 0,
-					'recurring'                            => 'yes',
-					'trial-quantity'                       => '',
-					'period'                               => 'year',
-					'times'                                => '',
-					'signup_fee'                           => '',
-				),
-				array(
-					'index'                                => 5,
-					'name'                                 => __( 'Personal Plan', 'patterns-store' ),
-					'patterns_store_item_activation_limit' => 1,
-					'recurring'                            => 'no',
-				),
-				array(
-					'index'                                => 6,
-					'name'                                 => __( 'Professional Plan', 'patterns-store' ),
-					'patterns_store_item_activation_limit' => 5,
-					'recurring'                            => 'no',
-				),
-				array(
-					'index'                                => 7,
-					'name'                                 => __( 'Business Plan', 'patterns-store' ),
-					'patterns_store_item_activation_limit' => 25,
-					'recurring'                            => 'no',
-				),
-				array(
-					'index'                                => 8,
-					'name'                                 => __( 'Agency Plan', 'patterns-store' ),
-					'patterns_store_item_activation_limit' => 0,
-					'recurring'                            => 'no',
-				),
-			);
-
-			if ( 'pattern-kits' === $product_type ) {
-				$plans[0]['amount'] = 24.99;
-				$plans[1]['amount'] = 59.99;
-				$plans[2]['amount'] = 119.99;
-				$plans[3]['amount'] = 179.99;
-				$plans[4]['amount'] = 34.99;
-				$plans[5]['amount'] = 89.99;
-				$plans[6]['amount'] = 169.99;
-				$plans[7]['amount'] = 259.99;
-			} elseif ( 'pattern' === $product_type ) {
-				$plans[0]['amount'] = 9.99;
-				$plans[1]['amount'] = 19.99;
-				$plans[2]['amount'] = 39.99;
-				$plans[3]['amount'] = 89.99;
-				$plans[4]['amount'] = 24.99;
-				$plans[5]['amount'] = 49.99;
-				$plans[6]['amount'] = 89.99;
-				$plans[7]['amount'] = 199.99;
-			} elseif ( 'section' === $product_type ) {
-				$plans[0]['amount'] = 5.99;
-				$plans[1]['amount'] = 9.99;
-				$plans[2]['amount'] = 17.99;
-				$plans[3]['amount'] = 37.99;
-				$plans[4]['amount'] = 14.99;
-				$plans[5]['amount'] = 18.99;
-				$plans[6]['amount'] = 34.99;
-				$plans[7]['amount'] = 74.99;
-			} elseif ( 'all-access' === $product_type ) {/* no other plans except annual and lifetime */
-				$plans = array(
-					array(
-						'index'          => 1,
-						'name'           => __( 'Annual Plan', 'patterns-store' ),
-						'amount'         => 599.99,
-						'patterns_store_item_activation_limit' => 0,
-						'recurring'      => 'yes',
-						'trial-quantity' => '',
-						'period'         => 'year',
-						'times'          => '',
-						'signup_fee'     => '',
-					),
-					array(
-						'index'     => 2,
-						'name'      => __( 'Lifetime Plan', 'patterns-store' ),
-						'amount'    => 1199.99,
-						'patterns_store_item_activation_limit' => 0,
-						'recurring' => 'no',
-					),
-				);
-			}
-
-			$new_plans = array();
-			$i         = 1;
-			foreach ( $plans as $plan ) {
-				$new_plans[ $i ] = $plan;
-				++$i;
-			}
-
-			$plans = apply_filters( 'patterns_store_default_edd_variable_prices', $new_plans, $request );
-
-			update_post_meta( $pattern_id, '_edd_product_type', 'service' );
-			update_post_meta( $pattern_id, '_variable_pricing', true );
-			update_post_meta( $pattern_id, 'edd_variable_prices', $plans );
-
-			$pattern_prices = get_post_meta( $pattern_id, 'edd_variable_prices', true );
-			if ( ! $pattern_prices ) {
-				return new WP_Error(
-					'rest_user_cannot_update_pattern_meta',
-					__( 'Sorry, you are not allowed to update this pattern meta.', 'patterns-store' ),
-					array( 'status' => rest_authorization_required_code() )
-				);
-
-			}
-
-			return rest_ensure_response( $pattern_prices );
-		}
 
 		/**
 		 * Get CSS without empty selector

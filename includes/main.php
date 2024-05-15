@@ -103,20 +103,14 @@ class Patterns_Store {
 		/* API */
 		require_once PATTERNS_STORE_PATH . 'includes/api/index.php';
 
-		/* Sites */
+		/* Table */
 		require_once PATTERNS_STORE_PATH . 'includes/db/index.php';
 
-		/**Plugin Core Functions*/
+		/**Post type manager*/
 		require_once PATTERNS_STORE_PATH . 'includes/functions.php';
-
-		/* hass access */
-		require_once PATTERNS_STORE_PATH . 'includes/class-has-access.php';
 
 		/* block binding */
 		require_once PATTERNS_STORE_PATH . 'includes/block-bindings/index.php';
-
-		/* block config */
-		require_once PATTERNS_STORE_PATH . 'includes/block-config.php';
 
 		/**
 		 * The class responsible for orchestrating the actions and filters of the
@@ -134,6 +128,9 @@ class Patterns_Store {
 		 * The class responsible for defining all actions that occur in both admin and public area.
 		 */
 		require_once PATTERNS_STORE_PATH . 'includes/class-include.php';
+
+		/**Plugin Core Functions*/
+		require_once PATTERNS_STORE_PATH . 'includes/class-post-type-manager.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the admin area.
@@ -174,49 +171,13 @@ class Patterns_Store {
 	 */
 	private function define_include_hooks() {
 
-		/* Set EDD slug, after including edd includes php */
-		$edd_slug = patterns_store_include()->get_settings()['products']['patternSlug'];
-
-		if ( $edd_slug && ! defined( 'EDD_SLUG' ) ) {
-			define( 'EDD_SLUG', $edd_slug );
-		}
-
 		$plugin_include = patterns_store_include();
 
 		/** Register blocks.*/
 		$plugin_include->register_blocks();
 
-		/* Register required data like categories, post meta etc */
-		$this->loader->add_action( 'init', $plugin_include, 'register_data' );
-
 		/* Register scripts and styles */
 		$this->loader->add_action( 'init', $plugin_include, 'register_scripts_and_styles' );
-
-		/* Adds required extra fields to REST API responses of posts type 'download'. */
-		$this->loader->add_action( 'rest_api_init', $plugin_include, 'register_rest_fields' );
-
-		/* Adding shortcode */
-		add_shortcode( 'patterns-store-patterns', array( $plugin_include, 'add_patterns_html' ) );
-		add_shortcode( 'patterns-store-pattern', array( $plugin_include, 'add_pattern_html' ) );
-
-		/* Related to EDD */
-		$this->loader->add_filter( 'edd_download_post_type_args', $plugin_include, 'update_edd_download_post_type_args' );
-		$this->loader->add_filter( 'edd_download_supports', $plugin_include, 'update_edd_download_supports' );
-		$this->loader->add_filter( 'edd_default_downloads_name', $plugin_include, 'update_edd_default_downloads_name' );
-		$this->loader->add_filter( 'edd_get_download_button_behavior', $plugin_include, 'update_to_direct' );
-		$this->loader->add_action( 'edd_download_price_option_row', $plugin_include, 'add_activation_limit', 800, 3 );
-
-		/* Removed blocks that are not allowed for creating patterns */
-		$this->loader->add_filter( 'allowed_block_types_all', $plugin_include, 'remove_disallowed_blocks', 10, 3 );
-
-		/* Rest filter for this post type */
-		$this->loader->add_filter( 'rest_' . $plugin_include->post_type . '_collection_params', $plugin_include, 'filter_patterns_collection_params' );
-		$this->loader->add_filter( 'rest_' . $plugin_include->post_type . '_query', $plugin_include, 'filter_patterns_query_args', 10, 2 );
-		$this->loader->add_action( "rest_prepare_{$plugin_include->post_type}", $plugin_include, 'filter_response_fields', 10, 3 );
-
-		/* Dont expose EDD products via api */
-		$this->loader->add_filter( 'edd_api_products', $plugin_include, 'filter_edd_api_products' );
-		$this->loader->add_filter( 'edd_api_public_query_modes', $plugin_include, 'filter_edd_api_products' );
 	}
 
 	/**
@@ -238,7 +199,7 @@ class Patterns_Store {
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'register_settings' );
 
 		/* Add meta 'pwp_contains_block_types' on post update for the post type only*/
-		$this->loader->add_action( 'save_post_' . patterns_store_include()->post_type, $plugin_admin, 'update_contains_block_types_meta' );
+		$this->loader->add_action( 'save_post_' . patterns_store_post_type_manager()->post_type, $plugin_admin, 'update_contains_block_types_meta' );
 
 		/* Add block editor assets */
 		$this->loader->add_action( 'enqueue_block_editor_assets', $plugin_admin, 'block_editor_assets' );
@@ -257,6 +218,10 @@ class Patterns_Store {
 
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_public_resources' );
 		$this->loader->add_filter( 'template_include', $plugin_public, 'single_pattern_preview' );
+		$this->loader->add_filter( 'patterns_store_query_total_label', $plugin_public, 'update_query_total_label', 10, 4 );
+		$this->loader->add_action( 'pre_get_posts', $plugin_public, 'modify_patterns_query' );
+		$this->loader->add_filter( 'render_block_core/search', $plugin_public, 'add_additional_field_search_block' );
+		$this->loader->add_filter( 'render_block_core/query-title', $plugin_public, 'update_archive_title', 10, 3 );
 	}
 
 	/**

@@ -28,142 +28,6 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 				'offDirect'   => false, /* Disable direct checkput */
 				'offEddApi'   => true, /* Disable edd api bu default */
 			),
-			'pricing'   => array(
-				'template'       => 0,
-				'title'          => __( 'Plans & pricing', 'patterns-store' ),
-				'subtitle'       => __( 'Launch your website today. Choose a plan and get started!', 'patterns-store' ),
-				'planView'       => array(
-					'column' => 'variation',
-					'view'   => 'button',
-				),
-				'planContent'    => array(
-					'title'           => true,
-					'subTitle'        => true,
-					'price'           => true,
-					'purchaseButton'  => true,
-					'planDesc'        => true,
-					'activationInfo'  => false,
-					'licenseDesc'     => true,
-					'recurringInfo'   => false,
-					'recurringDesc'   => false,
-					'productTypeInfo' => false,
-					'sort'            => array(
-						'title',
-						'subTitle',
-						'price',
-						'purchaseButton',
-						'planDesc',
-						'licenseDesc',
-						'activationInfo',
-						'recurringInfo',
-						'recurringDesc',
-						'productTypeInfo',
-					),
-					'sepEl'           => 'planDesc',
-				),
-				'patternPlan'    => array(
-					'filterLabel' => __( 'Pattern', 'patterns-store' ),
-					'filterDesc'  => '',
-					'title'       => __( 'Pattern plan', 'patterns-store' ),
-					'subtitle'    => __( 'Get started!', 'patterns-store' ),
-					'desc'        => array(
-						__( 'Individual design sections or layouts.', 'patterns-store' ),
-						__( 'Standalone design components.', 'patterns-store' ),
-						__( 'Provides specific styling and structure.', 'patterns-store' ),
-						__( 'Offers flexibility to mix and match with other patterns.', 'patterns-store' ),
-						__( 'Ideal for users who need specific design elements for their website.', 'patterns-store' ),
-					),
-				),
-				'patternKitPlan' => array(
-					'filterLabel' => __( 'Pattern kit', 'patterns-store' ),
-					'filterDesc'  => '',
-					'title'       => __( 'Pattern kit plan', 'patterns-store' ),
-					'subtitle'    => __( 'Save up to 40%', 'patterns-store' ),
-					'desc'        => array(
-						__( 'Collection of related patterns bundled together.', 'patterns-store' ),
-						__( 'Offers a cohesive set of design elements for a specific purpose or theme.', 'patterns-store' ),
-						__( 'Simplifies the design process by providing a unified look and feel.', 'patterns-store' ),
-						__( 'Saves time by avoiding the need to select and style individual patterns.', 'patterns-store' ),
-						__( 'Great for users who want a consistent and professionally designed website.', 'patterns-store' ),
-					),
-				),
-				'allAccess'      => 0, /* All access product id, will be excluded from the rest api too */
-				'allAccessPlan'  => array(
-					'filterLabel' => __( 'All access', 'patterns-store' ),
-					'filterDesc'  => '',
-					'title'       => __( 'All access plan', 'patterns-store' ),
-					'subtitle'    => __( 'Save up to 90%', 'patterns-store' ),
-					'desc'        => array(
-						__( 'Get access to all available patterns and kits.', 'patterns-store' ),
-						__( 'Unlocks a wide variety of design options.', 'patterns-store' ),
-						__( 'Cost-effective for those who need a diverse range of design elements.', 'patterns-store' ),
-						__( "Simplifies decision-making as you don't have to choose individual items.", 'patterns-store' ),
-						__( 'Ideal for users who want flexibility and access to the entire library of design resources.', 'patterns-store' ),
-					),
-				),
-				'onLicense'      => true,
-				'licView'        => '',
-				'license'        => array(
-					array(
-						'filterLabel' => __( '1 site license', 'patterns-store' ),
-						'filterDesc'  => '',
-						'limit'       => 1,
-						'desc'        => array(
-							__( '1 site license', 'patterns-store' ),
-						),
-					),
-					array(
-						'filterLabel' => __( '5 sites license', 'patterns-store' ),
-						'filterDesc'  => '',
-						'limit'       => 5,
-						'desc'        => array(
-							__( '5 sites license', 'patterns-store' ),
-						),
-					),
-					array(
-						'filterLabel' => __( '25 sites license', 'patterns-store' ),
-						'filterDesc'  => '',
-						'limit'       => 25,
-						'desc'        => array(
-							__( '25 sites license', 'patterns-store' ),
-						),
-					),
-					array(
-						'filterLabel' => __( 'Unlimited site license', 'patterns-store' ),
-						'filterDesc'  => '',
-						'limit'       => 0,
-						'desc'        => array(
-							__( 'Unlimited site license', 'patterns-store' ),
-						),
-					),
-				),
-				'recView'        => 'button',
-				'recurring'      => array(
-					'tabs'    => array( 'year', 'lifetime' ),
-					'details' => array(
-						array(
-							'filterLabel' => __( 'Annually', 'patterns-store' ),
-							'filterDesc'  => '',
-							'id'          => 'year',
-							'desc'        => array(
-								__( 'Recurring billing on a yearly basis.', 'patterns-store' ),
-								__( 'Priority support for a year.', 'patterns-store' ),
-								__( 'Access to 1 year updates.', 'patterns-store' ),
-							),
-						),
-						array(
-							'filterLabel' => __( 'Lifetime', 'patterns-store' ),
-							'filterDesc'  => '',
-							'id'          => 'lifetime',
-							'desc'        => array(
-								__( 'One-time payment for lifetime access.', 'patterns-store' ),
-								__( 'Priority support for a lifetime.', 'patterns-store' ),
-								__( 'Access to lifetime updates.', 'patterns-store' ),
-							),
-						),
-					),
-				),
-			),
 			'deleteAll' => false,
 		);
 
@@ -530,6 +394,22 @@ if ( ! function_exists( 'patterns_store_get_white_label' ) ) :
 	}
 endif;
 
+
+if ( ! function_exists( 'patterns_store_get_allowed_product_types' ) ) {
+
+	/**
+	 * Return get allowed product types.
+	 *
+	 * @return array
+	 */
+	function patterns_store_get_allowed_product_types() {
+		return apply_filters(
+			'patterns_store_allowed_product_types',
+			array( 'all', 'pattern-kits', 'patterns' )
+		);
+	}
+}
+
 if ( ! function_exists( 'patterns_store_decode_pattern_content' ) ) {
 
 	/**
@@ -609,9 +489,9 @@ if ( ! function_exists( 'patterns_store_is_pattern_tax' ) ) {
 	 * @return boolean true if is pattern tax page.
 	 */
 	function patterns_store_is_pattern_tax() {
-		$download_taxonomies = array( 'download_category', 'download_tag', 'patterns_store_pattern_plugin' );
+		$pattern_taxs = patterns_store_post_type_manager()->get_pattern_taxs();
 
-		if ( is_tax( $download_taxonomies ) ) {
+		if ( is_tax( $pattern_taxs ) ) {
 			return true;
 		}
 		return false;
@@ -697,5 +577,28 @@ if ( ! function_exists( 'patterns_store_get_theme_json_style' ) ) {
 		}
 
 		return ( new WP_Theme_JSON( $theme_json, 'patterns_store' ) )->get_stylesheet();
+	}
+}
+
+
+
+if ( ! function_exists( 'patterns_store_is_modify_patterns_query' ) ) {
+
+	/**
+	 * Check if modification on patterns query needed.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param WP_Query $query The WP_Query instance.
+	 *
+	 * @return boolean modify pattern query.
+	 */
+	function patterns_store_is_modify_patterns_query( $query ) {
+		if ( is_admin()
+		|| ! ( $query->is_main_query() && ( patterns_store_is_pattern_tax() || is_post_type_archive( patterns_store_post_type_manager()->post_type ) ) )
+		) {
+			return false;
+		}
+		return true;
 	}
 }

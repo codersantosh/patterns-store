@@ -22,7 +22,15 @@ function patterns_store_copy_modify_html_button( $html_button, $post_id ) {
 
 	$item = get_post( $post_id );
 
-	$access       = patterns_store_has_pattern_access( $post_id );
+	/* Filter if user has pattern access */
+	$access       = apply_filters(
+		'patterns_store_has_pattern_access',
+		array(
+			'has_access' => true,
+		),
+		$post_id,
+		array(),
+	);
 	$product_type = $item->post_parent ? 'pattern' : 'pattern-kit';
 	if ( 'pattern-kit' === $product_type ) {
 		$label           = __( 'View Patterns', 'patterns-store' );

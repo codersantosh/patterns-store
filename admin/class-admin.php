@@ -135,7 +135,7 @@ class Patterns_Store_Admin {
 				'PATTERNS_STORE_URL' => PATTERNS_STORE_URL,
 				'has_pro'            => function_exists( 'patterns_store_pro_run' ),
 				'has_edd_recurring'  => class_exists( 'EDD_Recurring' ),
-				'postType'           => patterns_store_include()->post_type,
+				'postType'           => patterns_store_post_type_manager()->post_type,
 				'white_label'        => patterns_store_include()->get_white_label(),
 				'wp_block_link'      => admin_url( 'edit.php?post_type=wp_block' ),
 			)
@@ -197,193 +197,6 @@ class Patterns_Store_Admin {
 						),
 					),
 				),
-
-				/* Pricing */
-				'pricing'   => array(
-					'type'       => 'object',
-					'properties' => array(
-						'template'       => array(
-							'type' => 'integer',
-						),
-						'title'          => array( 'type' => 'string' ),
-						'subtitle'       => array( 'type' => 'string' ),
-						'planView'       => array(
-							'type'       => 'object',
-							'properties' => array(
-								'column' => array(
-									'type' => 'string',
-									'enum' => array(
-										'',
-										'variation',
-									),
-								),
-								'view'   => array(
-									'type' => 'string',
-									'enum' => array(
-										'',
-										'select',
-										'button',
-									),
-								),
-							),
-						),
-						'planContent'    => array(
-							'type'       => 'object',
-							'properties' => array(
-								'title'           => array(
-									'type' => 'boolean',
-								),
-								'subTitle'        => array(
-									'type' => 'boolean',
-								),
-								'price'           => array(
-									'type' => 'boolean',
-								),
-								'purchaseButton'  => array(
-									'type' => 'boolean',
-								),
-								'planDesc'        => array(
-									'type' => 'boolean',
-								),
-								'activationInfo'  => array(
-									'type' => 'boolean',
-								),
-								'licenseDesc'     => array(
-									'type' => 'boolean',
-								),
-								'recurringInfo'   => array(
-									'type' => 'boolean',
-								),
-								'recurringDesc'   => array(
-									'type' => 'boolean',
-								),
-								'productTypeInfo' => array(
-									'type' => 'boolean',
-								),
-								'sort'            => array(
-									'type'  => 'array',
-									'items' => array(
-										'type' => 'string',
-										'enum' => array(
-											'price',
-											'title',
-											'subTitle',
-											'activationInfo',
-											'purchaseButton',
-											'planDesc',
-											'licenseDesc',
-											'recurringInfo',
-											'recurringDesc',
-											'productTypeInfo',
-										),
-									),
-								),
-								'sepEl'           => array(
-									'type' => 'string',
-								),
-							),
-						),
-						'patternPlan'    => array(
-							'type'       => 'object',
-							'properties' => array(
-								'filterLabel' => array( 'type' => 'string' ),
-								'filterDesc'  => array( 'type' => 'string' ),
-								'title'       => array( 'type' => 'string' ),
-								'subtitle'    => array( 'type' => 'string' ),
-								'desc'        => array(
-									'type'  => 'array',
-									'items' => array( 'type' => 'string' ),
-								),
-							),
-						),
-						'patternKitPlan' => array(
-							'type'       => 'object',
-							'properties' => array(
-								'filterLabel' => array( 'type' => 'string' ),
-								'filterDesc'  => array( 'type' => 'string' ),
-								'title'       => array( 'type' => 'string' ),
-								'subtitle'    => array( 'type' => 'string' ),
-								'desc'        => array(
-									'type'  => 'array',
-									'items' => array( 'type' => 'string' ),
-								),
-							),
-						),
-						'allAccess'      => array(
-							'type' => 'integer',
-						),
-						'allAccessPlan'  => array(
-							'type'       => 'object',
-							'properties' => array(
-								'filterLabel' => array( 'type' => 'string' ),
-								'filterDesc'  => array( 'type' => 'string' ),
-								'title'       => array( 'type' => 'string' ),
-								'subtitle'    => array( 'type' => 'string' ),
-								'desc'        => array(
-									'type'  => 'array',
-									'items' => array( 'type' => 'string' ),
-								),
-							),
-						),
-						'onLicense'      => array( 'type' => 'boolean' ),
-						'licView'        => array(
-							'type' => 'string',
-							'enum' => array(
-								'',
-								'select',
-								'button',
-							),
-						),
-						'license'        => array(
-							'type'  => 'array',
-							'items' => array(
-								'type'       => 'object',
-								'properties' => array(
-									'filterLabel' => array( 'type' => 'string' ),
-									'filterDesc'  => array( 'type' => 'string' ),
-									'limit'       => array( 'type' => 'integer' ),
-									'desc'        => array(
-										'type'  => 'array',
-										'items' => array( 'type' => 'string' ),
-									),
-								),
-							),
-						),
-						'recView'        => array(
-							'type' => 'string',
-							'enum' => array(
-								'',
-								'select',
-								'button',
-							),
-						),
-						'recurring'      => array(
-							'type'       => 'object',
-							'properties' => array(
-								'tabs'    => array(
-									'type'  => 'array',
-									'items' => array( 'type' => 'string' ),
-								),
-								'details' => array(
-									'type'  => 'array',
-									'items' => array(
-										'type'       => 'object',
-										'properties' => array(
-											'filterLabel' => array( 'type' => 'string' ),
-											'filterDesc'  => array( 'type' => 'string' ),
-											'id'          => array( 'type' => 'string' ),
-											'desc'        => array(
-												'type'  => 'array',
-												'items' => array( 'type' => 'string' ),
-											),
-										),
-									),
-								),
-							),
-						),
-					),
-				),
-
 				/* Reset */
 				'deleteAll' => array(
 					'type' => 'boolean',
@@ -469,7 +282,7 @@ class Patterns_Store_Admin {
 	 * @throws Error If the build files don't exist.
 	 */
 	public function block_editor_assets() {
-		if ( get_post_type() === patterns_store_include()->post_type ) {
+		if ( get_post_type() === patterns_store_post_type_manager()->post_type ) {
 
 			wp_enqueue_code_editor( array( 'type' => 'application/json' ) );
 			wp_enqueue_script( 'wp-theme-plugin-editor' );
@@ -505,7 +318,7 @@ class Patterns_Store_Admin {
 					'PATTERNS_STORE_URL' => PATTERNS_STORE_URL,
 					'has_pro'            => function_exists( 'patterns_store_pro_run' ),
 					'has_edd_recurring'  => class_exists( 'EDD_Recurring' ),
-					'postType'           => patterns_store_include()->post_type,
+					'postType'           => patterns_store_post_type_manager()->post_type,
 					'white_label'        => patterns_store_include()->get_white_label(),
 				)
 			);

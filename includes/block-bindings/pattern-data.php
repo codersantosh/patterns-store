@@ -112,7 +112,7 @@ function patterns_store_binding_get_pattern_type_link( array $source_args, $bloc
 		return null;
 	}
 
-	if ( ! in_array( $source_args['key'], array( 'all', 'all-access', 'pattern-kits', 'patterns' ), true ) ) {
+	if ( ! in_array( $source_args['key'], patterns_store_get_allowed_product_types(), true ) ) {
 		return null;
 	}
 

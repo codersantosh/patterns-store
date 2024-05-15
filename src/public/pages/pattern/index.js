@@ -276,8 +276,8 @@ const PatternDetails = ({
 							</AtrcLink>
 						</AtrcWrap>
 					) : null}
-					{pattern.patterns_tax_terms &&
-					pattern.patterns_tax_terms.download_category ? (
+					{pattern.patterns_store_pattern_tax_terms &&
+					pattern.patterns_store_pattern_tax_terms.download_category ? (
 						<AtrcWrap
 							className={classNames(
 								'ps-card',
@@ -293,20 +293,22 @@ const PatternDetails = ({
 							</AtrcText>
 							<AtrcHr />
 							<AtrcWrap className={classNames('at-flx', 'at-gap')}>
-								{pattern.patterns_tax_terms.download_category.map((term) => (
-									<AtrcButton
-										isLink
-										variant='outline-primary'
-										href={term.link}
-										key={term.id}>
-										{term.name}
-									</AtrcButton>
-								))}
+								{pattern.patterns_store_pattern_tax_terms.download_category.map(
+									(term) => (
+										<AtrcButton
+											isLink
+											variant='outline-primary'
+											href={term.link}
+											key={term.id}>
+											{term.name}
+										</AtrcButton>
+									)
+								)}
 							</AtrcWrap>
 						</AtrcWrap>
 					) : null}
-					{pattern.patterns_tax_terms &&
-					pattern.patterns_tax_terms.download_tag ? (
+					{pattern.patterns_store_pattern_tax_terms &&
+					pattern.patterns_store_pattern_tax_terms.download_tag ? (
 						<AtrcWrap
 							className={classNames(
 								'ps-card',
@@ -322,21 +324,24 @@ const PatternDetails = ({
 							</AtrcText>
 							<AtrcHr />
 							<AtrcWrap className={classNames('at-flx', 'at-gap')}>
-								{pattern.patterns_tax_terms.download_tag.map((term) => (
-									<AtrcButton
-										isLink
-										variant='outline-light'
-										href={term.link}
-										key={term.id}>
-										{term.name}
-									</AtrcButton>
-								))}
+								{pattern.patterns_store_pattern_tax_terms.download_tag.map(
+									(term) => (
+										<AtrcButton
+											isLink
+											variant='outline-light'
+											href={term.link}
+											key={term.id}>
+											{term.name}
+										</AtrcButton>
+									)
+								)}
 							</AtrcWrap>
 						</AtrcWrap>
 					) : null}
 
-					{pattern.patterns_tax_terms &&
-					pattern.patterns_tax_terms.patterns_store_pattern_plugin ? (
+					{pattern.patterns_store_pattern_tax_terms &&
+					pattern.patterns_store_pattern_tax_terms
+						.patterns_store_pattern_plugin ? (
 						<AtrcWrap
 							className={classNames(
 								'ps-card',
@@ -354,7 +359,7 @@ const PatternDetails = ({
 
 							<AtrcList
 								className={classNames('at-flx', 'at-flx-col', 'at-gap')}>
-								{pattern.patterns_tax_terms.patterns_store_pattern_plugin.map(
+								{pattern.patterns_store_pattern_tax_terms.patterns_store_pattern_plugin.map(
 									(term) => (
 										<AtrcLi
 											hasIcon
