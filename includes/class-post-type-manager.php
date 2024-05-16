@@ -133,6 +133,7 @@ class Patterns_Store_Post_Type_Manager {
 			$this->tag       = 'download_tag';
 			/* Set EDD slug*/
 			if ( $this->post_type_slug && ! defined( 'EDD_SLUG' ) ) {
+				$edd_slug = $this->post_type_slug ? $this->post_type_slug : 'pattern';
 				define( 'EDD_SLUG', $edd_slug );
 			}
 		} else {
@@ -186,7 +187,7 @@ class Patterns_Store_Post_Type_Manager {
 
 		if ( $this->is_download() ) {
 			/* Related to EDD */
-			add_filter( 'rest_api_init', array( $this, 'update_edd_download_post_type_args' ) );
+			add_filter( 'edd_download_post_type_args', array( $this, 'update_edd_download_post_type_args' ) );
 			add_filter( 'edd_download_supports', array( $this, 'update_edd_download_supports' ) );
 			add_filter( 'edd_default_downloads_name', array( $this, 'update_edd_default_downloads_name' ) );
 
@@ -203,8 +204,7 @@ class Patterns_Store_Post_Type_Manager {
 	 * @since 1.0.0
 	 */
 	public function register_data() {
-		if ( 'patterns-store-pattern' === $this->post_type ) {
-
+		if ( 'pattern' === $this->post_type ) {
 			/* Post type */
 			$slug     = $this->post_type_slug ? $this->post_type_slug : 'pattern';
 			$off_kits = rest_sanitize_boolean( patterns_store_include()->get_settings()['products']['offKits'] );
@@ -245,13 +245,12 @@ class Patterns_Store_Post_Type_Manager {
 				'show_ui'            => true,
 				'show_in_menu'       => true,
 				'query_var'          => true,
-				'menu_icon'          => 'dashicons-download',
+				'menu_icon'          => 'dashicons-layout',
 				'rewrite'            => array( 'slug' => $slug ),
 				'hierarchical'       => ! $off_kits,
 				'show_in_rest'       => true,
 				'rest_base'          => 'patterns-store-patterns',
 				'supports'           => array( 'title', 'editor', 'author', 'thumbnail', 'excerpt', 'revisions' ),
-				'capability_type'    => array( 'pattern', 'patterns' ),
 			);
 			if ( ! $off_kits ) {
 				$pattern_args['supports'][] = 'page-attributes';
@@ -305,12 +304,6 @@ class Patterns_Store_Post_Type_Manager {
 					),
 					'show_in_rest' => true,
 					'rest_base'    => 'patterns-store-categories',
-					'capabilities' => array(
-						'manage_terms' => 'manage_patterns_terms',
-						'edit_terms'   => 'edit_patterns_terms',
-						'assign_terms' => 'assign_patterns_terms',
-						'delete_terms' => 'delete_patterns_terms',
-					),
 				)
 			);
 
@@ -360,12 +353,6 @@ class Patterns_Store_Post_Type_Manager {
 					),
 					'show_in_rest' => true,
 					'rest_base'    => 'patterns-store-tags',
-					'capabilities' => array(
-						'manage_terms' => 'manage_patterns_terms',
-						'edit_terms'   => 'edit_patterns_terms',
-						'assign_terms' => 'assign_patterns_terms',
-						'delete_terms' => 'delete_patterns_terms',
-					),
 				)
 			);
 
@@ -428,12 +415,6 @@ class Patterns_Store_Post_Type_Manager {
 				),
 				'show_in_rest' => true,
 				'rest_base'    => 'patterns-store-plugins',
-				'capabilities' => array(
-					'manage_terms' => 'manage_patterns_terms',
-					'edit_terms'   => 'edit_patterns_terms',
-					'assign_terms' => 'assign_patterns_terms',
-					'delete_terms' => 'delete_patterns_terms',
-				),
 			)
 		);
 
@@ -791,7 +772,8 @@ class Patterns_Store_Post_Type_Manager {
 	 * @param array $download_args Download args.
 	 */
 	public function update_edd_download_post_type_args( $download_args ) {
-		if ( $this->get_settings()['products']['offKits'] ) {
+		$download_args['menu_icon'] = 'dashicons-layout';
+		if ( patterns_store_include()->get_settings()['products']['offKits'] ) {
 			return $download_args;
 		}
 		$download_args['hierarchical'] = true;
@@ -804,7 +786,7 @@ class Patterns_Store_Post_Type_Manager {
 	 * @param array $download_supports Download args.
 	 */
 	public function update_edd_download_supports( $download_supports ) {
-		if ( $this->get_settings()['products']['offKits'] ) {
+		if ( patterns_store_include()->get_settings()['products']['offKits'] ) {
 			return $download_supports;
 		}
 
@@ -818,7 +800,7 @@ class Patterns_Store_Post_Type_Manager {
 	 * @param array $labels Download args.
 	 */
 	public function update_edd_default_downloads_name( $labels ) {
-		if ( $this->get_settings()['products']['offRename'] ) {
+		if ( patterns_store_include()->get_settings()['products']['offRename'] ) {
 			return $labels;
 		}
 		$labels['singular'] = __( 'Pattern', 'patterns-store' );

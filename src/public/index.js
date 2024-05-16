@@ -13,6 +13,7 @@ import Patterns from './pages/patterns';
 
 window.patternsStoreData = patternsStoreData;
 
+console.log(patternsStoreData);
 /* Local */
 /* Store Setup */
 /* Base url */
@@ -25,14 +26,14 @@ AtrcApis.baseUrl({
 /* Patterns categories*/
 AtrcApis.register({
 	key: 'pwpGbpCategory',
-	path: '/wp/v2/edd-categories',
+	path: window.patternsStoreData.category_rest_url,
 	allowedParams: [],
 });
 
 /* Patterns */
 AtrcApis.register({
 	key: 'pwpGbp',
-	path: '/wp/v2/edd-downloads',
+	path: window.patternsStoreData.post_type_rest_url,
 	allowedParams: ['categories', 'search', 'product-type', 'type', 'page'],
 	queryParams: {
 		page: {
