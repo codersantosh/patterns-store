@@ -398,7 +398,7 @@ const SinglePattern = () => {
 
 	async function fetchApi(params) {
 		const item = await AtrcApis.doApi({
-			key: 'pwpGbp',
+			key: 'patterns',
 			type: 'getItem',
 			rowId: PatternsStoreLocalize.currentPattternId,
 		});

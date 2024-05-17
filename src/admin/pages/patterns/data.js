@@ -32,16 +32,15 @@ AtrcApis.register({
 
 /* Patterns */
 AtrcApis.register({
-	key: 'pwpGbp',
+	key: 'patterns',
 	path: patternRestUrl,
 	allowedParams: ['categories', 'search', 'product-type', 'type', 'page'],
 	queryParams: {
 		page: {
-			type: 'url' /* url or arg */,
+			type: 'arg' /* url or arg */,
 		},
 	},
 	queryArgs: {
-		'product-type': 'pattern-kits',
 		page: 1,
 		'pattern-store': true,
 	},

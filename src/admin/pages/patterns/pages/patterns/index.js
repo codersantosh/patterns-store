@@ -43,7 +43,7 @@ const InitPatternsLists = ({ categories, isArchive = false }) => {
 	return (
 		<PatternsListsWithHoc
 			atrcStore='patterns-store-patterns'
-			atrcStoreKey='pwpGbp'
+			atrcStoreKey='patterns'
 			hiddenQueryArgsData={{
 				categories: categories,
 			}}

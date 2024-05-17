@@ -21,7 +21,6 @@ import {
 import withPreviewPattern from '../../components/pattern-preview/hoc-preview-pattern';
 
 /* Hooks */
-import useFocusOnNavigation from '../../hooks/use-focus-on-navigation';
 
 /* Components */
 import PatternsGrid from '../../components/patterns-grid';
@@ -46,8 +45,6 @@ const PattersHeaderContentFooter = (props) => {
 		isArchive,
 	} = props;
 
-	const [ref, onNavigation] = useFocusOnNavigation();
-
 	return (
 		<AtrcWireFrameHeaderContentFooter
 			renderHeader={
@@ -64,7 +61,29 @@ const PattersHeaderContentFooter = (props) => {
 						<AtrcButtonGroup>
 							<AtrcButton
 								variant='light'
-								isActive={'patterns' !== queryArgs['product-type']}
+								isActive={
+									!queryArgs['product-type'] || '' === queryArgs['product-type']
+								}
+								onClick={() =>
+									setQueryArgs({
+										'product-type': '',
+									})
+								}>
+								{__('All', 'patterns-store')}
+							</AtrcButton>
+							<AtrcButton
+								variant='light'
+								isActive={'all-access' === queryArgs['product-type']}
+								onClick={() =>
+									setQueryArgs({
+										'product-type': 'all-access',
+									})
+								}>
+								{__('Pattern Kits', 'patterns-store')}
+							</AtrcButton>
+							<AtrcButton
+								variant='light'
+								isActive={'pattern-kits' === queryArgs['product-type']}
 								onClick={() =>
 									setQueryArgs({
 										'product-type': 'pattern-kits',
@@ -141,7 +160,6 @@ const PattersHeaderContentFooter = (props) => {
 					<Pagination
 						totalPages={parseInt(totalPages)}
 						currentPage={parseInt(queryArgs.page) || 1}
-						onNavigation={onNavigation}
 						setQueryArgs={setQueryArgs}
 						param='page'
 					/>
