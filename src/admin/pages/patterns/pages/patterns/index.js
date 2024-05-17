@@ -1,5 +1,5 @@
 /* Atrc */
-import { AtrcApplyWithItems } from 'atrc/build/data';
+import { AtrcApplyWithItems } from 'atrc/packages/data';
 import { AtrcSpinner } from 'atrc';
 
 /* Inbuilt */
@@ -42,7 +42,7 @@ const PatternsListsWithHoc = AtrcApplyWithItems(PatternsListsWrap);
 const InitPatternsLists = ({ categories, isArchive = false }) => {
 	return (
 		<PatternsListsWithHoc
-			atrcStore='patterns-store'
+			atrcStore='patterns-store-patterns'
 			atrcStoreKey='pwpGbp'
 			hiddenQueryArgsData={{
 				categories: categories,
@@ -67,24 +67,10 @@ const PatternsWithCategoriesWithHoc = AtrcApplyWithItems(
 );
 
 const InitPatternsWithCategoriesWithHoc = () => {
-	/* For  archive page no need of filter of categories*/
-
-	if (
-		window.patternsStoreData.patterns_store_archive &&
-		window.patternsStoreData.patterns_store_archive.archive_type
-	) {
-		return (
-			<InitPatternsLists
-				categories={[]}
-				isArchive={true}
-			/>
-		);
-	}
-
 	return (
 		<PatternsWithCategoriesWithHoc
-			atrcStore='patterns-store'
-			atrcStoreKey='pwpGbpCategory'
+			atrcStore='patterns-store-patterns'
+			atrcStoreKey='categories'
 		/>
 	);
 };

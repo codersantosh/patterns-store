@@ -1,5 +1,5 @@
 /* WordPress */
-import { useMemo } from '@wordpress/element';
+import { useMemo, useEffect } from '@wordpress/element';
 
 /* Atrc */
 import {
@@ -10,19 +10,30 @@ import {
 } from 'atrc';
 
 /* Local */
-export const getCurrentLicenseInfo = (limit) => {
-	const { pricingData } = window.patternsStoreData;
-	const { license } = pricingData;
-
-	// Find the license object with the specified limit
-	const foundLicense = license.find((item) => item.limit === limit);
-
-	// If a license with the given limit is found, return it; otherwise, return null
-	return foundLicense || null;
+export const getCurrentPlanInfo = (type) => {
+	const { pricingData } = PatternsStoreLocalize;
+	if ('pattern' === type) {
+		return pricingData.patternPlan;
+	}
+	if ('pattern-kit' === type) {
+		return pricingData.patternKitPlan;
+	}
+	if ('all-access' === type) {
+		return pricingData.allAccessPlan;
+	}
+	return null;
 };
 
-const FilterLicense = ({ availableValues, setFilteValue, value }) => {
-	const { pricingData } = window.patternsStoreData;
+const FilterProductTypes = ({ availableValues, setFilteValue, value }) => {
+	const { pricingData, currentPattternId } = PatternsStoreLocalize;
+	const { allAccess } = pricingData;
+
+	/* if current product is all-access */
+	useEffect(() => {
+		if (allAccess === currentPattternId) {
+			setFilteValue('all-access');
+		}
+	}, [allAccess, currentPattternId]);
 
 	/**
 	 * Memoized options for a dropdown based on available values and their current plans.
@@ -31,7 +42,7 @@ const FilterLicense = ({ availableValues, setFilteValue, value }) => {
 	const options = useMemo(() => {
 		const newOptions = [];
 		availableValues.forEach((item) => {
-			const currentItem = getCurrentLicenseInfo(item);
+			const currentItem = getCurrentPlanInfo(item);
 			const label =
 				currentItem && currentItem.filterLabel ? currentItem.filterLabel : item;
 			const desc =
@@ -42,13 +53,14 @@ const FilterLicense = ({ availableValues, setFilteValue, value }) => {
 		return newOptions;
 	}, [availableValues]);
 
-	if (!options) {
+	const { planView } = pricingData;
+
+	/* if current product is all-access */
+	if (allAccess === currentPattternId) {
 		return null;
 	}
 
-	const { licView } = pricingData;
-
-	if ('button' === licView) {
+	if ('button' === planView.view) {
 		return (
 			<AtrcButtonGroup className='ps-plan__btn-grp at-jfy-cont-ctr'>
 				{options.map((item) => (
@@ -73,9 +85,6 @@ const FilterLicense = ({ availableValues, setFilteValue, value }) => {
 	}
 	return (
 		<AtrcControlSelect
-			wrapProps={{
-				className: '',
-			}}
 			allowReset={false}
 			options={options}
 			onChange={(newVal) => {
@@ -85,4 +94,4 @@ const FilterLicense = ({ availableValues, setFilteValue, value }) => {
 	);
 };
 
-export default FilterLicense;
+export default FilterProductTypes;

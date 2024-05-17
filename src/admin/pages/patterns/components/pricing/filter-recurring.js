@@ -1,5 +1,5 @@
 /* WordPress */
-import { useMemo, useEffect } from '@wordpress/element';
+import { useMemo } from '@wordpress/element';
 
 /* Atrc */
 import {
@@ -10,30 +10,18 @@ import {
 } from 'atrc';
 
 /* Local */
-export const getCurrentPlanInfo = (type) => {
-	const { pricingData } = window.patternsStoreData;
-	if ('pattern' === type) {
-		return pricingData.patternPlan;
-	}
-	if ('pattern-kit' === type) {
-		return pricingData.patternKitPlan;
-	}
-	if ('all-access' === type) {
-		return pricingData.allAccessPlan;
-	}
-	return null;
+export const getCurrentRecurringInfo = (id) => {
+	const recurring = PatternsStoreLocalize.pricingData.recurring.details;
+
+	// Find the recurring object with the specified id
+	const foundItem = recurring.find((item) => item.id === id);
+
+	// If a recurring with the given id is found, return it; otherwise, return null
+	return foundItem || null;
 };
 
-const FilterProductTypes = ({ availableValues, setFilteValue, value }) => {
-	const { pricingData, currentPattternId } = window.patternsStoreData;
-	const { allAccess } = pricingData;
-
-	/* if current product is all-access */
-	useEffect(() => {
-		if (allAccess === currentPattternId) {
-			setFilteValue('all-access');
-		}
-	}, [allAccess, currentPattternId]);
+const FilterRecurring = ({ availableValues, setFilteValue, value }) => {
+	const { pricingData } = PatternsStoreLocalize;
 
 	/**
 	 * Memoized options for a dropdown based on available values and their current plans.
@@ -42,9 +30,11 @@ const FilterProductTypes = ({ availableValues, setFilteValue, value }) => {
 	const options = useMemo(() => {
 		const newOptions = [];
 		availableValues.forEach((item) => {
-			const currentItem = getCurrentPlanInfo(item);
+			const currentItem = getCurrentRecurringInfo(item);
+
 			const label =
 				currentItem && currentItem.filterLabel ? currentItem.filterLabel : item;
+
 			const desc =
 				currentItem && currentItem.filterDesc ? currentItem.filterDesc : '';
 
@@ -53,21 +43,20 @@ const FilterProductTypes = ({ availableValues, setFilteValue, value }) => {
 		return newOptions;
 	}, [availableValues]);
 
-	const { planView } = pricingData;
+	const { recView } = pricingData;
 
-	/* if current product is all-access */
-	if (allAccess === currentPattternId) {
+	if (!options) {
 		return null;
 	}
 
-	if ('button' === planView.view) {
+	if ('button' === recView) {
 		return (
 			<AtrcButtonGroup className='ps-plan__btn-grp at-jfy-cont-ctr'>
 				{options.map((item) => (
 					<AtrcButton
 						isActive={value === item.value}
-						variant='light'
-						onClick={() => setFilteValue(item.value)}>
+						onClick={() => setFilteValue(item.value)}
+						variant='light'>
 						{item.desc ? (
 							<AtrcTooltip
 								placement='top'
@@ -94,4 +83,4 @@ const FilterProductTypes = ({ availableValues, setFilteValue, value }) => {
 	);
 };
 
-export default FilterProductTypes;
+export default FilterRecurring;

@@ -4,7 +4,7 @@ export const PatternsStoreFilterPricingIsShow = ({
 	filterLicense,
 	filterRecurring,
 }) => {
-	const { pricingData } = window.patternsStoreData;
+	const { pricingData } = PatternsStoreLocalize;
 
 	if (!item) {
 		return false;

@@ -10,18 +10,19 @@ import {
 } from 'atrc';
 
 /* Local */
-export const getCurrentRecurringInfo = (id) => {
-	const recurring = window.patternsStoreData.pricingData.recurring.details;
+export const getCurrentLicenseInfo = (limit) => {
+	const { pricingData } = PatternsStoreLocalize;
+	const { license } = pricingData;
 
-	// Find the recurring object with the specified id
-	const foundItem = recurring.find((item) => item.id === id);
+	// Find the license object with the specified limit
+	const foundLicense = license.find((item) => item.limit === limit);
 
-	// If a recurring with the given id is found, return it; otherwise, return null
-	return foundItem || null;
+	// If a license with the given limit is found, return it; otherwise, return null
+	return foundLicense || null;
 };
 
-const FilterRecurring = ({ availableValues, setFilteValue, value }) => {
-	const { pricingData } = window.patternsStoreData;
+const FilterLicense = ({ availableValues, setFilteValue, value }) => {
+	const { pricingData } = PatternsStoreLocalize;
 
 	/**
 	 * Memoized options for a dropdown based on available values and their current plans.
@@ -30,11 +31,9 @@ const FilterRecurring = ({ availableValues, setFilteValue, value }) => {
 	const options = useMemo(() => {
 		const newOptions = [];
 		availableValues.forEach((item) => {
-			const currentItem = getCurrentRecurringInfo(item);
-
+			const currentItem = getCurrentLicenseInfo(item);
 			const label =
 				currentItem && currentItem.filterLabel ? currentItem.filterLabel : item;
-
 			const desc =
 				currentItem && currentItem.filterDesc ? currentItem.filterDesc : '';
 
@@ -43,20 +42,20 @@ const FilterRecurring = ({ availableValues, setFilteValue, value }) => {
 		return newOptions;
 	}, [availableValues]);
 
-	const { recView } = pricingData;
-
 	if (!options) {
 		return null;
 	}
 
-	if ('button' === recView) {
+	const { licView } = pricingData;
+
+	if ('button' === licView) {
 		return (
 			<AtrcButtonGroup className='ps-plan__btn-grp at-jfy-cont-ctr'>
 				{options.map((item) => (
 					<AtrcButton
 						isActive={value === item.value}
-						onClick={() => setFilteValue(item.value)}
-						variant='light'>
+						variant='light'
+						onClick={() => setFilteValue(item.value)}>
 						{item.desc ? (
 							<AtrcTooltip
 								placement='top'
@@ -74,6 +73,9 @@ const FilterRecurring = ({ availableValues, setFilteValue, value }) => {
 	}
 	return (
 		<AtrcControlSelect
+			wrapProps={{
+				className: '',
+			}}
 			allowReset={false}
 			options={options}
 			onChange={(newVal) => {
@@ -83,4 +85,4 @@ const FilterRecurring = ({ availableValues, setFilteValue, value }) => {
 	);
 };
 
-export default FilterRecurring;
+export default FilterLicense;

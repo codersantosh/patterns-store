@@ -60,7 +60,7 @@ const PattersHeaderContentFooter = (props) => {
 						'at-flx-col',
 						'at-jfy-cont-btw'
 					)}>
-					{!window.patternsStoreData.offKits ? (
+					{!PatternsStoreLocalize.offKits ? (
 						<AtrcButtonGroup>
 							<AtrcButton
 								variant='light'

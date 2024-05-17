@@ -20,7 +20,7 @@ import {
 	AtrcLi,
 } from 'atrc';
 
-import { AtrcApis } from 'atrc/build/data';
+import { AtrcApis } from 'atrc/packages/data';
 
 /* Internal */
 import withPreviewPattern from '../../components/pattern-preview/hoc-preview-pattern';
@@ -400,13 +400,13 @@ const SinglePattern = () => {
 		const item = await AtrcApis.doApi({
 			key: 'pwpGbp',
 			type: 'getItem',
-			rowId: window.patternsStoreData.currentPattternId,
+			rowId: PatternsStoreLocalize.currentPattternId,
 		});
 		setPattern(item);
 	}
 
 	useEffect(() => {
-		if (!window.patternsStoreData.currentPattternId) {
+		if (!PatternsStoreLocalize.currentPattternId) {
 			return;
 		}
 		fetchApi();

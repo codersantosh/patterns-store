@@ -49,7 +49,7 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
 		filter_recurring && filter_recurring.length ? filter_recurring[0] : 0
 	);
 
-	const { pricingData } = window.patternsStoreData;
+	const { pricingData } = PatternsStoreLocalize;
 
 	const filteredItems = useMemo(() => {
 		return filter.filter((item) => {
@@ -277,7 +277,7 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
 const GlobalPricingData = {};
 
 const ModalPricing = ({ id, setShowModal }) => {
-	const { pricingData } = window.patternsStoreData;
+	const { pricingData } = PatternsStoreLocalize;
 
 	const [checkoutData, setCheckoutData] = useState(null);
 	const [loading, setLoading] = useState(true);
@@ -285,7 +285,7 @@ const ModalPricing = ({ id, setShowModal }) => {
 	const fetchPricing = async (productId) => {
 		try {
 			const response = await fetch(
-				`${window.patternsStoreData.rest_url}patterns-store/v1/pricing/${productId}`
+				`${PatternsStoreLocalize.rest_url}patterns-store/v1/pricing/${productId}`
 			);
 			const responseJson = await response.json();
 			GlobalPricingData[id] = responseJson;

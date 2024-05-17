@@ -7,7 +7,7 @@ import { AtrcButton } from 'atrc';
 
 /* Inbuilt */
 import ModalPricing from './modal-pricing';
-import ModalGuideCopy from './../pattern-copy-or-message/modal-guide-copy';
+import ModalGuideCopy from '../pattern-copy-or-message/modal-guide-copy';
 
 /* Local */
 const Pricing = ({ pattern }) => {
@@ -35,10 +35,7 @@ const Pricing = ({ pattern }) => {
 			{showModal && (
 				<ModalGuideCopy
 					setGuideType={() => setShowModal(false)}
-					title={__(
-						'Just copy and paste the Patterns',
-						'patterns-store'
-					)}
+					title={__('Just copy and paste the Patterns', 'patterns-store')}
 				/>
 			)}
 		</>
