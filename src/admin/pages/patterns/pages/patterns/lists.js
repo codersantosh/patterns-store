@@ -20,8 +20,6 @@ import {
 /* HOC */
 import withPreviewPattern from '../../components/pattern-preview/hoc-preview-pattern';
 
-/* Hooks */
-
 /* Components */
 import PatternsGrid from '../../components/patterns-grid';
 
@@ -71,16 +69,19 @@ const PattersHeaderContentFooter = (props) => {
 								}>
 								{__('All', 'patterns-store')}
 							</AtrcButton>
-							<AtrcButton
-								variant='light'
-								isActive={'all-access' === queryArgs['product-type']}
-								onClick={() =>
-									setQueryArgs({
-										'product-type': 'all-access',
-									})
-								}>
-								{__('Pattern Kits', 'patterns-store')}
-							</AtrcButton>
+							{PatternsStoreLocalize.has_pro ? (
+								<AtrcButton
+									variant='light'
+									isActive={'all-access' === queryArgs['product-type']}
+									onClick={() =>
+										setQueryArgs({
+											'product-type': 'all-access',
+										})
+									}>
+									{__('All Access', 'patterns-store')}
+								</AtrcButton>
+							) : null}
+
 							<AtrcButton
 								variant='light'
 								isActive={'pattern-kits' === queryArgs['product-type']}
@@ -112,27 +113,30 @@ const PattersHeaderContentFooter = (props) => {
 							'at-flx-md-row',
 							'at-flx-col'
 						)}>
-						<PatternSelectControl
-							label={__('Filter by', 'patterns-store')}
-							param='type'
-							defaultValue=''
-							options={[
-								{
-									label: __('All', 'patterns-store'),
-									value: '',
-								},
-								{
-									label: __('Pro', 'patterns-store'),
-									value: 'pro',
-								},
-								{
-									label: __('Free', 'patterns-store'),
-									value: 'free',
-								},
-							]}
-							setQueryArgs={setQueryArgs}
-							value={queryArgs && queryArgs.type}
-						/>
+						{PatternsStoreLocalize.has_pro ? (
+							<PatternSelectControl
+								label={__('Filter by', 'patterns-store')}
+								param='type'
+								defaultValue=''
+								options={[
+									{
+										label: __('All', 'patterns-store'),
+										value: '',
+									},
+									{
+										label: __('Pro', 'patterns-store'),
+										value: 'pro',
+									},
+									{
+										label: __('Free', 'patterns-store'),
+										value: 'free',
+									},
+								]}
+								setQueryArgs={setQueryArgs}
+								value={queryArgs && queryArgs.type}
+							/>
+						) : null}
+
 						<PatternSearch
 							label={__('Search patterns', 'patterns-store')}
 							param='search'
@@ -188,9 +192,6 @@ const Lists = (props) => {
 		setQueryArgs,
 	} = props;
 
-	if (countQueryItems === undefined) {
-		return '';
-	}
 	const [catOpts, setCatOpt] = useState(false);
 
 	useEffect(() => {

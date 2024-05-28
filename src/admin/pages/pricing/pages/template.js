@@ -11,15 +11,12 @@ import { cloneDeep } from 'lodash';
 /*Atrc*/
 import {
 	AtrcSpinner,
-	AtrcWrap,
 	AtrcTitleTemplate2,
 	AtrcWireFrameContentSidebar,
 	AtrcWireFrameHeaderContentFooter,
 	AtrcPrefix,
 	AtrcPanelBody,
 	AtrcPanelRow,
-	AtrcList,
-	AtrcLi,
 	AtrcText,
 	AtrcControlSelect,
 	AtrcControlText,
@@ -167,7 +164,7 @@ const MainContent = () => {
 						<AtrcControlSortable
 							label={__(
 								'Enable, disable and arrange pricing plan column content',
-								'brand-master'
+								'patterns-store'
 							)}
 							onChange={(newVal) => {
 								const updatedSettings = AtrcNestedObjUpdateByKey2({
@@ -184,7 +181,7 @@ const MainContent = () => {
 									value: 'price',
 									children: (
 										<AtrcControlCheckbox
-											label={__('Price', 'brand-master')}
+											label={__('Price', 'patterns-store')}
 											checked={planContent.price}
 											onChange={(newVal) => {
 												const updatedSettings = AtrcNestedObjUpdateByKey2({
@@ -202,7 +199,7 @@ const MainContent = () => {
 									value: 'title',
 									children: (
 										<AtrcControlCheckbox
-											label={__('Plan title', 'brand-master')}
+											label={__('Plan title', 'patterns-store')}
 											checked={planContent.title}
 											onChange={(newVal) => {
 												const updatedSettings = AtrcNestedObjUpdateByKey2({
@@ -220,7 +217,7 @@ const MainContent = () => {
 									value: 'subTitle',
 									children: (
 										<AtrcControlCheckbox
-											label={__('Plan subtitle', 'brand-master')}
+											label={__('Plan subtitle', 'patterns-store')}
 											checked={planContent.subTitle}
 											onChange={(newVal) => {
 												const updatedSettings = AtrcNestedObjUpdateByKey2({
@@ -238,7 +235,7 @@ const MainContent = () => {
 									value: 'activationInfo',
 									children: (
 										<AtrcControlCheckbox
-											label={__('Activation info', 'brand-master')}
+											label={__('Activation info', 'patterns-store')}
 											checked={planContent.activationInfo}
 											onChange={(newVal) => {
 												const updatedSettings = AtrcNestedObjUpdateByKey2({
@@ -256,7 +253,7 @@ const MainContent = () => {
 									value: 'purchaseButton',
 									children: (
 										<AtrcControlCheckbox
-											label={__('Purchase button', 'brand-master')}
+											label={__('Purchase button', 'patterns-store')}
 											checked={planContent.purchaseButton}
 											onChange={(newVal) => {
 												const updatedSettings = AtrcNestedObjUpdateByKey2({
@@ -274,7 +271,7 @@ const MainContent = () => {
 									value: 'planDesc',
 									children: (
 										<AtrcControlCheckbox
-											label={__('Plan description', 'brand-master')}
+											label={__('Plan description', 'patterns-store')}
 											checked={planContent.planDesc}
 											onChange={(newVal) => {
 												const updatedSettings = AtrcNestedObjUpdateByKey2({
@@ -292,7 +289,7 @@ const MainContent = () => {
 									value: 'licenseDesc',
 									children: (
 										<AtrcControlCheckbox
-											label={__('License description', 'brand-master')}
+											label={__('License description', 'patterns-store')}
 											checked={planContent.licenseDesc}
 											onChange={(newVal) => {
 												const updatedSettings = AtrcNestedObjUpdateByKey2({
@@ -310,7 +307,7 @@ const MainContent = () => {
 									value: 'recurringInfo',
 									children: (
 										<AtrcControlCheckbox
-											label={__('Recurring information', 'brand-master')}
+											label={__('Recurring information', 'patterns-store')}
 											checked={planContent.recurringInfo}
 											onChange={(newVal) => {
 												const updatedSettings = AtrcNestedObjUpdateByKey2({
@@ -328,7 +325,7 @@ const MainContent = () => {
 									value: 'recurringDesc',
 									children: (
 										<AtrcControlCheckbox
-											label={__('Recurring description', 'brand-master')}
+											label={__('Recurring description', 'patterns-store')}
 											checked={planContent.recurringDesc}
 											onChange={(newVal) => {
 												const updatedSettings = AtrcNestedObjUpdateByKey2({
@@ -346,7 +343,7 @@ const MainContent = () => {
 									value: 'productTypeInfo',
 									children: (
 										<AtrcControlCheckbox
-											label={__('Product type info', 'brand-master')}
+											label={__('Product type info', 'patterns-store')}
 											checked={planContent.productTypeInfo}
 											onChange={(newVal) => {
 												const updatedSettings = AtrcNestedObjUpdateByKey2({
@@ -456,7 +453,7 @@ const Documentation = () => {
 				<DocsTitle
 					onClick={() => {
 						const localStorageClone = cloneDeep(lsSettings);
-						localStorageClone.bmLlDocs1 = !localStorageClone.bmLlDocs1;
+						localStorageClone.tplDocs1 = !localStorageClone.tplDocs1;
 						lsSaveSettings(localStorageClone);
 					}}
 				/>
@@ -465,125 +462,16 @@ const Documentation = () => {
 				<>
 					<AtrcPanelBody
 						className={classNames(AtrcPrefix('m-0'))}
-						title={__('What are Patterns?', 'patterns-store')}
+						title={__('What do Pricing Popup settings do?', 'patterns-store')}
 						initialOpen={true}>
-						<AtrcList>
-							<AtrcLi>
-								{__(
-									'A pattern, in the context of WordPress, is a pre-designed block that users can easily insert into their posts and pages.',
-									'patterns-store'
-								)}
-							</AtrcLi>
-							<AtrcLi>
-								{__(
-									'These pre-designed blocks serve as reusable components and can include a variety of elements such as headers, footers, about us sections, accordions, progress bars, service sections, galleries, call-to-actions, and hero sections etc',
-									'patterns-store'
-								)}
-							</AtrcLi>
-							<AtrcLi>
-								{__(
-									'The purpose of patterns is to simplify the website-building process by providing users with professionally designed and easily customizable elements.',
-									'patterns-store'
-								)}
-							</AtrcLi>
-						</AtrcList>
-					</AtrcPanelBody>
-					<AtrcPanelBody
-						title={__('What are Pattern Kits?', 'patterns-store')}
-						initialOpen={false}>
-						<AtrcList>
-							<AtrcLi>
-								{__(
-									'Pattern kits are collections of similar patterns bundled together.',
-									'patterns-store'
-								)}
-							</AtrcLi>
-							<AtrcLi>
-								{__(
-									'These kits act as a set of related or cohesive design elements that users can apply to their websites collectively.',
-									'patterns-store'
-								)}
-							</AtrcLi>
-							<AtrcLi>
-								{__(
-									'The idea is to offer users a curated collection of patterns that work well together, providing a consistent and aesthetically pleasing design across various sections and pages of a website.',
-									'patterns-store'
-								)}
-							</AtrcLi>
-						</AtrcList>
-					</AtrcPanelBody>
-					<AtrcPanelBody
-						title={__(
-							'How to setup Pattern Kits and Patterns technically?',
-							'patterns-store'
-						)}
-						initialOpen={false}>
-						<AtrcText tag='h4'>
-							{__('Establish Parent-Child Relationship', 'patterns-store')}
-						</AtrcText>
-						<AtrcText tag='p'>
+						<AtrcText
+							tag='p'
+							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
 							{__(
-								'In the context of your Patterns and Pattern Kits setup, creating a parent-child relationship is crucial for organizing your design elements effectively. Follow these steps to establish this hierarchy:',
+								'Pricing Popup settings control the display of pricing plan options in a popup. These settings allow you to manage the overall configuration of the pricing popup, including the title, subtitle, pricing filter, content, and the overall pricing of the pattern. This ensures that users have a clear and organized view of the available pricing plans.',
 								'patterns-store'
 							)}
 						</AtrcText>
-						<AtrcWrap tag='ol'>
-							<AtrcLi>
-								<AtrcText tag='h4'>
-									{__('Creating a New Pattern Kit', 'patterns-store')}
-								</AtrcText>
-								<AtrcText tag='p'>
-									{__(
-										'By default, any top-level parent post acts as a "Pattern Kit." When you create a new post without selecting a parent, it is considered a top-level parent and automatically functions as a "Pattern Kit."',
-										'patterns-store'
-									)}
-								</AtrcText>
-							</AtrcLi>
-							<AtrcLi>
-								<AtrcText tag='h4'>
-									{__('Adding Patterns to a Kit:', 'patterns-store')}
-								</AtrcText>
-								<AtrcText tag='p'>
-									{__(
-										'Once your "Pattern Kit" is created (or any top-level parent post), you can now add individual "Patterns" to it. When creating or editing a "Pattern," locate the "Parent Pattern Kit" dropdown in the editor.',
-										'patterns-store'
-									)}
-								</AtrcText>
-							</AtrcLi>
-							<AtrcLi>
-								<AtrcText tag='h4'>
-									{__('Selecting Parent Pattern Kit:', 'patterns-store')}
-								</AtrcText>
-								<AtrcText tag='p'>
-									{__(
-										'In the "Parent Pattern Kit" dropdown, choose the appropriate "Pattern Kit" to associate the current "Pattern" with. This establishes a parent-child relationship between the "Pattern Kit" and the individual "Pattern."',
-										'patterns-store'
-									)}
-								</AtrcText>
-							</AtrcLi>
-							<AtrcLi>
-								<AtrcText tag='h4'>
-									{__('Direct Children of Pattern Kits:', 'patterns-store')}
-								</AtrcText>
-								<AtrcText tag='p'>
-									{__(
-										'All direct children of "Pattern Kits" are considered "Patterns" within the hierarchy. This default behavior allows you to easily distinguish between top-level "Pattern Kits" and their associated "Patterns."',
-										'patterns-store'
-									)}
-								</AtrcText>
-							</AtrcLi>
-							<AtrcLi>
-								<AtrcText tag='h4'>
-									{__('Visual Representation:', 'patterns-store')}
-								</AtrcText>
-								<AtrcText tag='p'>
-									{__(
-										'In the WordPress admin interface, the hierarchical relationship will be visually represented, showing the nested structure of your "Pattern Kits" and their associated "Patterns."',
-										'patterns-store'
-									)}
-								</AtrcText>
-							</AtrcLi>
-						</AtrcWrap>
 					</AtrcPanelBody>
 				</>
 			}
@@ -604,7 +492,7 @@ const Settings = () => {
 		return null;
 	}
 
-	const { gDocs1 } = lsSettings;
+	const { tplDocs1 } = lsSettings;
 
 	return (
 		<AtrcWireFrameHeaderContentFooter
@@ -613,7 +501,7 @@ const Settings = () => {
 			}}
 			renderHeader={
 				<AtrcTitleTemplate2
-					title={__('General settings', 'patterns-store')}
+					title={__('Pricing popup settings', 'patterns-store')}
 					btnProps={{
 						className: classNames(
 							AtrcPrefix('btn-spin'),
@@ -644,9 +532,9 @@ const Settings = () => {
 						className: 'at-p',
 					}}
 					renderContent={<MainContent />}
-					renderSidebar={!gDocs1 ? <Documentation /> : null}
+					renderSidebar={!tplDocs1 ? <Documentation /> : null}
 					contentProps={{
-						contentCol: gDocs1 ? 'at-col-12' : 'at-col-7',
+						contentCol: tplDocs1 ? 'at-col-12' : 'at-col-7',
 					}}
 					sidebarProps={{
 						sidebarCol: 'at-col-5',

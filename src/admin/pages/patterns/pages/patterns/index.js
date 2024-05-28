@@ -1,5 +1,4 @@
 /* Atrc */
-import { AtrcApplyWithItems } from 'atrc/packages/data';
 import { AtrcSpinner } from 'atrc';
 
 /* Inbuilt */
@@ -37,41 +36,5 @@ const PatternsListsWrap = (props) => {
 		/>
 	);
 };
-const PatternsListsWithHoc = AtrcApplyWithItems(PatternsListsWrap);
 
-const InitPatternsLists = ({ categories, isArchive = false }) => {
-	return (
-		<PatternsListsWithHoc
-			atrcStore='patterns-store-patterns'
-			atrcStoreKey='patterns'
-			hiddenQueryArgsData={{
-				categories: categories,
-			}}
-			categories={categories}
-			isArchive={isArchive}
-		/>
-	);
-};
-
-const PatternsWithCategories = (props) => {
-	const { items, isLoading } = props;
-	if (isLoading) {
-		return <AtrcSpinner />;
-	}
-
-	return <InitPatternsLists categories={items} />;
-};
-
-const PatternsWithCategoriesWithHoc = AtrcApplyWithItems(
-	PatternsWithCategories
-);
-
-const InitPatternsWithCategoriesWithHoc = () => {
-	return (
-		<PatternsWithCategoriesWithHoc
-			atrcStore='patterns-store-patterns'
-			atrcStoreKey='categories'
-		/>
-	);
-};
-export default InitPatternsWithCategoriesWithHoc;
+export default PatternsListsWrap;

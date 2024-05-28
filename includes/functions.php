@@ -185,7 +185,7 @@ if ( ! function_exists( 'patterns_store_get_white_label' ) ) :
 					'notice' => sprintf(
 						/* translators: %s is the plugin name */
 						esc_html__(
-							"Congratulations on choosing the %s for your website development. This plugin is designed to help you quickly and efficiently build your patters store ie patterns and patterns kits. To ensure a smooth process, we recommend taking a few minutes to read the following information on how the plugin works. This page is not just another 'getting started' page, but rather a comprehensive resource that will help you save hundreds of hours in the long run.Please read it carefully to fully understand the plugin's capabilities and how to use them effectively.",
+							"Congratulations on choosing the %s for your website development. This plugin is designed to help you quickly and efficiently build your patterns store ie patterns and patterns kits. To ensure a smooth process, we recommend taking a few minutes to read the following information on how the plugin works. This page is not just another 'getting started' page, but rather a comprehensive resource that will help you save hundreds of hours in the long run. Please read it carefully to fully understand the plugin's capabilities and how to use them effectively.",
 							'patterns-store'
 						),
 						$plugin_name
@@ -205,7 +205,7 @@ if ( ! function_exists( 'patterns_store_get_white_label' ) ) :
 						'normalText' => sprintf(
 							/* translators: %s is the plugin name */
 							esc_html__(
-								'If you have any questions or need assistance, please do not hesitate to contact us for support. The %1$s plugin caters to WordPress developers and designers seeking to create and display patterns and pattern kits for their users or clients. It is specifically crafted to facilitate the development and showcasing of various design elements within the WordPress platform. It seamlessly integrates with the Easy Digital Download Plugin (EDD). If you decide to sell patterns, you can upgrade to the premium version of %2$s. We hope you enjoy using %3$s and we cannot wait to see the amazing designs you offer with it.',
+								'If you have any questions or need assistance, please do not hesitate to contact us for support. The %1$s plugin caters to WordPress developers and designers seeking to create and display patterns and pattern kits for their users or clients. It is specifically crafted to facilitate the development and showcasing of various design elements within the WordPress platform. If you decide to sell patterns, you can upgrade to the premium version of %2$s. The premium version seamlessly integrates with the Easy Digital Download Plugin (EDD). We hope you enjoy using %3$s and we cannot wait to see the amazing designs you offer with it.',
 								'patterns-store'
 							),
 							$plugin_name,

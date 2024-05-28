@@ -11,15 +11,12 @@ import { cloneDeep } from 'lodash';
 /*Atrc*/
 import {
 	AtrcSpinner,
-	AtrcWrap,
 	AtrcTitleTemplate2,
 	AtrcWireFrameContentSidebar,
 	AtrcWireFrameHeaderContentFooter,
 	AtrcPrefix,
 	AtrcPanelBody,
 	AtrcPanelRow,
-	AtrcList,
-	AtrcLi,
 	AtrcText,
 	AtrcControlToggle,
 } from 'atrc';
@@ -72,7 +69,7 @@ const Documentation = () => {
 				<DocsTitle
 					onClick={() => {
 						const localStorageClone = cloneDeep(lsSettings);
-						localStorageClone.bmLlDocs1 = !localStorageClone.bmLlDocs1;
+						localStorageClone.aDocs1 = !localStorageClone.aDocs1;
 						lsSaveSettings(localStorageClone);
 					}}
 				/>
@@ -81,125 +78,19 @@ const Documentation = () => {
 				<>
 					<AtrcPanelBody
 						className={classNames(AtrcPrefix('m-0'))}
-						title={__('What are Patterns?', 'patterns-store')}
-						initialOpen={true}>
-						<AtrcList>
-							<AtrcLi>
-								{__(
-									'A pattern, in the context of WordPress, is a pre-designed block that users can easily insert into their posts and pages.',
-									'patterns-store'
-								)}
-							</AtrcLi>
-							<AtrcLi>
-								{__(
-									'These pre-designed blocks serve as reusable components and can include a variety of elements such as headers, footers, about us sections, accordions, progress bars, service sections, galleries, call-to-actions, and hero sections etc',
-									'patterns-store'
-								)}
-							</AtrcLi>
-							<AtrcLi>
-								{__(
-									'The purpose of patterns is to simplify the website-building process by providing users with professionally designed and easily customizable elements.',
-									'patterns-store'
-								)}
-							</AtrcLi>
-						</AtrcList>
-					</AtrcPanelBody>
-					<AtrcPanelBody
-						title={__('What are Pattern Kits?', 'patterns-store')}
-						initialOpen={false}>
-						<AtrcList>
-							<AtrcLi>
-								{__(
-									'Pattern kits are collections of similar patterns bundled together.',
-									'patterns-store'
-								)}
-							</AtrcLi>
-							<AtrcLi>
-								{__(
-									'These kits act as a set of related or cohesive design elements that users can apply to their websites collectively.',
-									'patterns-store'
-								)}
-							</AtrcLi>
-							<AtrcLi>
-								{__(
-									'The idea is to offer users a curated collection of patterns that work well together, providing a consistent and aesthetically pleasing design across various sections and pages of a website.',
-									'patterns-store'
-								)}
-							</AtrcLi>
-						</AtrcList>
-					</AtrcPanelBody>
-					<AtrcPanelBody
 						title={__(
-							'How to setup Pattern Kits and Patterns technically?',
+							'What does "Remove all plugin settings when deactivating" do?',
 							'patterns-store'
 						)}
-						initialOpen={false}>
-						<AtrcText tag='h4'>
-							{__('Establish Parent-Child Relationship', 'patterns-store')}
-						</AtrcText>
-						<AtrcText tag='p'>
+						initialOpen={true}>
+						<AtrcText
+							tag='p'
+							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
 							{__(
-								'In the context of your Patterns and Pattern Kits setup, creating a parent-child relationship is crucial for organizing your design elements effectively. Follow these steps to establish this hierarchy:',
+								'Enabling this option will erase all settings associated with the plugin from the WordPress options table. However, please note that the selected pages and post types will not be deleted.',
 								'patterns-store'
 							)}
 						</AtrcText>
-						<AtrcWrap tag='ol'>
-							<AtrcLi>
-								<AtrcText tag='h4'>
-									{__('Creating a New Pattern Kit', 'patterns-store')}
-								</AtrcText>
-								<AtrcText tag='p'>
-									{__(
-										'By default, any top-level parent post acts as a "Pattern Kit." When you create a new post without selecting a parent, it is considered a top-level parent and automatically functions as a "Pattern Kit."',
-										'patterns-store'
-									)}
-								</AtrcText>
-							</AtrcLi>
-							<AtrcLi>
-								<AtrcText tag='h4'>
-									{__('Adding Patterns to a Kit:', 'patterns-store')}
-								</AtrcText>
-								<AtrcText tag='p'>
-									{__(
-										'Once your "Pattern Kit" is created (or any top-level parent post), you can now add individual "Patterns" to it. When creating or editing a "Pattern," locate the "Parent Pattern Kit" dropdown in the editor.',
-										'patterns-store'
-									)}
-								</AtrcText>
-							</AtrcLi>
-							<AtrcLi>
-								<AtrcText tag='h4'>
-									{__('Selecting Parent Pattern Kit:', 'patterns-store')}
-								</AtrcText>
-								<AtrcText tag='p'>
-									{__(
-										'In the "Parent Pattern Kit" dropdown, choose the appropriate "Pattern Kit" to associate the current "Pattern" with. This establishes a parent-child relationship between the "Pattern Kit" and the individual "Pattern."',
-										'patterns-store'
-									)}
-								</AtrcText>
-							</AtrcLi>
-							<AtrcLi>
-								<AtrcText tag='h4'>
-									{__('Direct Children of Pattern Kits:', 'patterns-store')}
-								</AtrcText>
-								<AtrcText tag='p'>
-									{__(
-										'All direct children of "Pattern Kits" are considered "Patterns" within the hierarchy. This default behavior allows you to easily distinguish between top-level "Pattern Kits" and their associated "Patterns."',
-										'patterns-store'
-									)}
-								</AtrcText>
-							</AtrcLi>
-							<AtrcLi>
-								<AtrcText tag='h4'>
-									{__('Visual Representation:', 'patterns-store')}
-								</AtrcText>
-								<AtrcText tag='p'>
-									{__(
-										'In the WordPress admin interface, the hierarchical relationship will be visually represented, showing the nested structure of your "Pattern Kits" and their associated "Patterns."',
-										'patterns-store'
-									)}
-								</AtrcText>
-							</AtrcLi>
-						</AtrcWrap>
 					</AtrcPanelBody>
 				</>
 			}

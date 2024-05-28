@@ -1,10 +1,11 @@
 /* WordPress */
 import { decodeEntities } from '@wordpress/html-entities';
 import { __ } from '@wordpress/i18n';
-import { useEffect, useState } from '@wordpress/element';
+import { useEffect } from '@wordpress/element';
 
 /* Library */
 import classNames from 'classnames';
+import { isEmpty, find } from 'lodash';
 
 /* Atrc */
 import {
@@ -18,9 +19,9 @@ import {
 	AtrcIcon,
 	AtrcList,
 	AtrcLi,
+	AtrcSpinner,
+	AtrcUseParams,
 } from 'atrc';
-
-import { AtrcApis } from 'atrc/packages/data';
 
 /* Internal */
 import withPreviewPattern from '../../components/pattern-preview/hoc-preview-pattern';
@@ -99,7 +100,7 @@ const PatternDetails = ({
 									'at-gap',
 									'ps-social-icon'
 								)}>
-								<AtrcLink href='#'>
+								<AtrcLink target='_blank' href='#'>
 									<AtrcIcon
 										type='svg'
 										svg=' <svg xmlns="http://www.w3.org/2000/svg" class="at-svg" viewBox="0 0 320 512"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"/></svg>'
@@ -217,7 +218,9 @@ const PatternDetails = ({
 											'ps__single--ttl-sub'
 										)}>
 										{__('in', 'patterns-store')}
-										<AtrcLink href={pattern['pattern-kit'].link}>
+										<AtrcLink
+											target='_blank'
+											href={pattern['pattern-kit'].link}>
 											{pattern['pattern-kit'].title.rendered}
 										</AtrcLink>
 									</AtrcWrap>
@@ -250,6 +253,7 @@ const PatternDetails = ({
 							<AtrcHr />
 
 							<AtrcLink
+								target='_blank'
 								href={pattern.author_data.url}
 								className={classNames(
 									'ps-auth-avatar',
@@ -369,6 +373,7 @@ const PatternDetails = ({
 												svg='<svg class="at-svg" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" ><path d="M6 0a.5.5 0 0 1 .5.5V3h3V.5a.5.5 0 0 1 1 0V3h1a.5.5 0 0 1 .5.5v3A3.5 3.5 0 0 1 8.5 10c-.002.434-.01.845-.04 1.22-.041.514-.126 1.003-.317 1.424a2.08 2.08 0 0 1-.97 1.028C6.725 13.9 6.169 14 5.5 14c-.998 0-1.61.33-1.974.718A1.92 1.92 0 0 0 3 16H2c0-.616.232-1.367.797-1.968C3.374 13.42 4.261 13 5.5 13c.581 0 .962-.088 1.218-.219.241-.123.4-.3.514-.55.121-.266.193-.621.23-1.09.027-.34.035-.718.037-1.141A3.5 3.5 0 0 1 4 6.5v-3a.5.5 0 0 1 .5-.5h1V.5A.5.5 0 0 1 6 0M5 4v2.5A2.5 2.5 0 0 0 7.5 9h1A2.5 2.5 0 0 0 11 6.5V4z"/></svg>'
 											/>
 											<AtrcLink
+												target='_blank'
 												href={term.link}
 												key={term.id}>
 												{term.name}
@@ -393,32 +398,36 @@ const PatternDetails = ({
 
 const PatternWithPreviewPattern = withPreviewPattern(PatternDetails);
 
-const SinglePattern = () => {
-	const [pattern, setPattern] = useState(null);
+const SinglePattern = (props) => {
+	console.log(props);
+	const { items, item, getItem, setItem } = props;
 
-	async function fetchApi(params) {
-		const item = await AtrcApis.doApi({
-			key: 'patterns',
-			type: 'getItem',
-			rowId: PatternsStoreLocalize.currentPattternId,
-		});
-		setPattern(item);
-	}
+	const { id } = AtrcUseParams(),
+		itemId = parseInt(id);
 
 	useEffect(() => {
-		if (!PatternsStoreLocalize.currentPattternId) {
-			return;
+		if (items && (!item || isEmpty(item) || item.id !== itemId)) {
+			const singleItem = find(items, (itm) => itm.id === parseInt(id));
+			if (!singleItem) {
+				getItem(itemId);
+			} else {
+				setItem(singleItem);
+			}
 		}
-		fetchApi();
-	}, []);
-	if (null === pattern) {
-		return null;
+	}, [items]);
+
+	if (!item || !item.id) {
+		return <AtrcSpinner />;
+	}
+
+	if (item.id !== itemId) {
+		return <AtrcWrap>{__('Something went wrong!')}</AtrcWrap>;
 	}
 
 	return (
 		<PatternWithPreviewPattern
 			patterns={[]}
-			pattern={pattern}
+			pattern={item}
 		/>
 	);
 };

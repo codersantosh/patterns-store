@@ -35,7 +35,7 @@ const Edit = (props) => {
 	}
 
 	if (item.id !== itemId) {
-		return 'from here';
+		return <AtrcWrap>{__('Something went wrong!')}</AtrcWrap>;
 	}
 
 	return (

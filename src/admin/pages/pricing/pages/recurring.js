@@ -11,7 +11,6 @@ import { cloneDeep, map } from 'lodash';
 import {
 	AtrcText,
 	AtrcSpinner,
-	AtrcVideo,
 	AtrcTitleTemplate2,
 	AtrcWireFrameContentSidebar,
 	AtrcWireFrameHeaderContentFooter,
@@ -279,60 +278,22 @@ const Documentation = () => {
 				<DocsTitle
 					onClick={() => {
 						const localStorageClone = cloneDeep(lsSettings);
-						localStorageClone.bmLlDocs1 = !localStorageClone.bmLlDocs1;
+						localStorageClone.rcDocs1 = !localStorageClone.rcDocs1;
 						lsSaveSettings(localStorageClone);
 					}}
 				/>
 			}
 			renderContent={
 				<>
-					<AtrcVideo
-						url='https://www.youtube.com/watch?v=bGMi7L78hVk'
-						width='100%'
-						className={classNames('at-m')}
-					/>
 					<AtrcPanelBody
 						className={classNames(AtrcPrefix('m-0'))}
-						title={__(
-							'What is the "Coming Soon (Maintenance) mode"?',
-							'patterns-store'
-						)}
+						title={__('What do recurring options do?', 'patterns-store')}
 						initialOpen={true}>
 						<AtrcText
 							tag='p'
 							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
 							{__(
-								'"Coming Soon (Maintenance) mode" is a feature that allows you to create a temporary maintenance page for your website while you work on updates or changes. This page is displayed to visitors when they try to access your website, letting them know that your website is temporarily unavailable.',
-								'patterns-store'
-							)}
-						</AtrcText>
-					</AtrcPanelBody>
-					<AtrcPanelBody
-						title={__(
-							'Who can access the site during maintenance mode?',
-							'patterns-store'
-						)}
-						initialOpen={false}>
-						<AtrcText
-							tag='p'
-							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
-							{__(
-								"By default, only logged-in users with administrative privileges can access the site during maintenance mode. This is to ensure that visitors to your website don't see an unfinished or broken version of your site. However, you can customize this behaviour and allow all logged-in users.",
-								'patterns-store'
-							)}
-						</AtrcText>
-					</AtrcPanelBody>
-					<AtrcPanelBody
-						title={__(
-							'What content is displayed during maintenance mode?',
-							'patterns-store'
-						)}
-						initialOpen={false}>
-						<AtrcText
-							tag='p'
-							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
-							{__(
-								'During maintenance mode, the content displayed on your website is determined by the maintenance page that you have selected. You can choose to display a simple message informing visitors that your website is currently undergoing maintenance, or you can add more detailed information about the updates or changes that you are making. You can also add your logo, branding, and other design elements to the maintenance page to make it more visually appealing.',
+								'Recurring options allow user to filter pricing using recurring payment plans. They also display the corresponding recurring description based on the selected filter, helping users understand the details and benefits of the recurring payment option they choose. Note that the EDD Recurring plugin is needed for these options to work.',
 								'patterns-store'
 							)}
 						</AtrcText>
@@ -356,7 +317,7 @@ const Settings = () => {
 		return null;
 	}
 
-	const { mnDocs1 } = lsSettings;
+	const { rcDocs1 } = lsSettings;
 
 	return (
 		<AtrcWireFrameHeaderContentFooter
@@ -365,7 +326,7 @@ const Settings = () => {
 			}}
 			renderHeader={
 				<AtrcTitleTemplate2
-					title={__('General settings', 'patterns-store')}
+					title={__('Recurring settings', 'patterns-store')}
 					btnProps={{
 						className: classNames(
 							AtrcPrefix('btn-spin'),
@@ -396,9 +357,9 @@ const Settings = () => {
 						className: 'at-p',
 					}}
 					renderContent={<MainContent />}
-					renderSidebar={!mnDocs1 ? <Documentation /> : null}
+					renderSidebar={!rcDocs1 ? <Documentation /> : null}
 					contentProps={{
-						contentCol: mnDocs1 ? 'at-col-12' : 'at-col-7',
+						contentCol: rcDocs1 ? 'at-col-12' : 'at-col-7',
 					}}
 					sidebarProps={{
 						sidebarCol: 'at-col-5',

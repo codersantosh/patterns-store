@@ -14,13 +14,14 @@ import {
 	AtrcWrap,
 	AtrcImg,
 	AtrcContent,
+	AtrcButtonGroup,
 } from 'atrc';
 
 /* Inbuilt */
 import PatternThumbnail from '../pattern-thumbnail';
 import Pricing from '../pricing';
-import { AtrcButtonGroup } from 'atrc/build';
 
+/* Local */
 const SubTitle = ({ pattern }) => {
 	if ('pattern-kit' === pattern['product-type']) {
 		return (
@@ -52,8 +53,9 @@ const SubTitle = ({ pattern }) => {
 					'at-txt'
 				)}>
 				{__('in', 'patterns-store')}
-
-				<AtrcLink href={pattern['pattern-kit'].link}>
+				<AtrcLink
+					target='_blank'
+					href={pattern['pattern-kit'].link}>
 					{pattern['pattern-kit'].title.rendered}
 				</AtrcLink>
 			</AtrcWrap>
@@ -105,6 +107,7 @@ function Pattern({
 									tag='h4'
 									className={classNames('ps-ls-itm-ttl', 'at-m')}>
 									<AtrcLink
+										target='_blank'
 										className={classNames('ps-ls-itm-ttl-lnk')}
 										href={pattern.link}
 										target={target}>
@@ -138,6 +141,7 @@ function Pattern({
 							<AtrcWrap className={classNames('at-flx')}>
 								{showAuthor && pattern.author_data ? (
 									<AtrcLink
+										target='_blank'
 										href={pattern.author_data.url}
 										className={classNames(
 											'ps-auth-avatar',

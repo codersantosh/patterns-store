@@ -3,10 +3,14 @@ import { __ } from '@wordpress/i18n';
 import { render } from '@wordpress/element';
 
 /* Internal */
-import PatternPreview from '../../public/components/pattern-preview';
 import PatternsStoreDynamicElement from '../../utils/dynamic-div';
+import PatternPreview from './../../admin/pages/patterns/components/pattern-preview';
+import { AtrcRemoveDoubleSlashesFromUrl } from '../../admin/pages/patterns/utils';
 
 /* Local */
+const patternRestUrl = AtrcRemoveDoubleSlashesFromUrl(
+	patternsStoreData.rest_url + patternsStoreData.post_type_rest_url
+);
 const PatternsStoreGlobalRelatedItems = {};
 async function PatternsStoreGetCurrentPageItems({ currentPattern, postIds }) {
 	if ('pattern-kit' === currentPattern['product-type']) {
@@ -19,7 +23,7 @@ async function PatternsStoreGetCurrentPageItems({ currentPattern, postIds }) {
 			return null;
 		}
 		if (!PatternsStoreGlobalRelatedItems.hasOwnProperty(cacheKey)) {
-			const urlObject = new URL(`${patternsStoreData.post_type_rest_url}`);
+			const urlObject = new URL(patternRestUrl);
 			urlObject.searchParams.append('include', postIds.join(','));
 			const response = await fetch(urlObject.toString());
 			if (!response.ok) {
@@ -57,9 +61,7 @@ async function PatternsStoreGetPatterData({ id }) {
 			if (cacheFound) {
 				PatternsStoreGlobalPatternsPreview[id] = cacheFound;
 			} else {
-				const urlObject = new URL(
-					`${patternsStoreData.post_type_rest_url}${id}`
-				);
+				const urlObject = new URL(`${patternRestUrl}/${id}`);
 
 				const response = await fetch(urlObject.toString());
 				if (!response.ok) {

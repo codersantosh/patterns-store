@@ -7,12 +7,9 @@ import './index.scss';
 import { AtrcApis, AtrcRegisterStore } from 'atrc/packages/data';
 
 /* Internal */
+import { AtrcRemoveDoubleSlashesFromUrl } from './utils';
 
 /* Local */
-const AtrcRemoveDoubleSlashesFromUrl = (url) => {
-	// Replace double slashes after the protocol part
-	return url.replace(/([^:]\/)\/+/g, '$1');
-};
 
 const patternCatsRestUrl = AtrcRemoveDoubleSlashesFromUrl(
 	PatternsStoreLocalize.rest_url + PatternsStoreLocalize.category_rest_url

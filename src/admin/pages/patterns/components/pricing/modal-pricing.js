@@ -25,9 +25,6 @@ import PatternsStoreGetColClasses, {
 } from '../../utils';
 
 /* Local */
-
-/* return boolean */
-
 const PricingContent = ({ checkoutData, setShowModal }) => {
 	const {
 		initial,

@@ -3,10 +3,12 @@ import { __ } from '@wordpress/i18n';
 import { speak } from '@wordpress/a11y';
 import { render } from '@wordpress/element';
 
-/* Internal */
-import { BlocksPatternCopyOrMessage } from '../../public/components/pattern-copy-or-message';
+/* Atrc */
 import { AtrcCopyToClipboard } from 'atrc';
+
+/* Internal */
 import PatternsStoreDynamicElement from '../../utils/dynamic-div';
+import { BlocksPatternCopyOrMessage } from '../../admin/pages/patterns/components/pattern-copy-or-message';
 
 /* Local */
 /* Caching in global Variables*/
@@ -17,9 +19,7 @@ if (!window.PatternsStoreGlobalPatternsKitPatterns) {
 async function PatternsStorePatternsKitPatterns({ id }) {
 	try {
 		if (!PatternsStoreGlobalPatternsKitPatterns.hasOwnProperty(id)) {
-			const urlObject = new URL(
-				`${patternsStoreData.post_type_rest_url}`
-			);
+			const urlObject = new URL(`${patternsStoreData.post_type_rest_url}`);
 			const searchParams = urlObject.searchParams;
 			searchParams.set('parent', id);
 

@@ -146,7 +146,7 @@ const Documentation = () => {
 				<DocsTitle
 					onClick={() => {
 						const localStorageClone = cloneDeep(lsSettings);
-						localStorageClone.bmLlDocs1 = !localStorageClone.bmLlDocs1;
+						localStorageClone.gDocs1 = !localStorageClone.gDocs1;
 						lsSaveSettings(localStorageClone);
 					}}
 				/>
@@ -160,7 +160,7 @@ const Documentation = () => {
 						<AtrcList>
 							<AtrcLi>
 								{__(
-									'A pattern, in the context of WordPress, is a pre-designed block that users can easily insert into their posts and pages.',
+									'WordPress patterns are reusable groups of blocks that let you quickly add pre-designed layouts to your pages and posts.',
 									'patterns-store'
 								)}
 							</AtrcLi>

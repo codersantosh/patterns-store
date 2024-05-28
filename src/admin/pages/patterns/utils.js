@@ -1,3 +1,8 @@
+export const AtrcRemoveDoubleSlashesFromUrl = (url) => {
+	// Replace double slashes after the protocol part
+	return url.replace(/([^:]\/)\/+/g, '$1');
+};
+
 export const PatternsStoreFilterPricingIsShow = ({
 	item,
 	filterProductType,

@@ -1,6 +1,6 @@
 /* WordPress */
 import { __ } from '@wordpress/i18n';
-import { useContext } from '@wordpress/element';
+import { useContext, useMemo } from '@wordpress/element';
 
 /*Library*/
 
@@ -69,6 +69,42 @@ const IconRouters = () => {
 };
 
 const Settings = () => {
+	const data = useContext(AtrcReduxContextData);
+	const { dbSettings } = data;
+	const { products = {} } = dbSettings;
+
+	const { postType = '' } = products;
+
+	console.log(dbSettings);
+	const navs = useMemo(() => {
+		if ('download' === postType) {
+			return [
+				{
+					to: 'general',
+					children: __('General', 'patterns-store'),
+				},
+				{
+					to: 'edd',
+					children: __('EDD', 'patterns-store'),
+				},
+				{
+					to: 'advanced',
+					children: __('Advanced', 'patterns-store'),
+				},
+			];
+		}
+		return [
+			{
+				to: 'general',
+				children: __('General', 'patterns-store'),
+			},
+			{
+				to: 'advanced',
+				children: __('Advanced', 'patterns-store'),
+			},
+		];
+	}, [postType]);
+
 	return (
 		<AtrcWireFrameSidebarContent
 			wrapProps={{
@@ -80,20 +116,7 @@ const Settings = () => {
 			renderSidebar={
 				<AtrcNav
 					variant='vertical'
-					navs={[
-						{
-							to: 'general',
-							children: __('General', 'patterns-store'),
-						},
-						{
-							to: 'edd',
-							children: __('EDD', 'patterns-store'),
-						},
-						{
-							to: 'advanced',
-							children: __('Advanced', 'patterns-store'),
-						},
-					]}
+					navs={navs}
 				/>
 			}
 			renderContent={<IconRouters />}

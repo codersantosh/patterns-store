@@ -182,7 +182,7 @@ class Patterns_Store_Post_Type_Manager {
 
 		/* Rest filter for this post type */
 		add_filter( 'rest_' . $this->post_type . '_collection_params', array( $this, 'filter_patterns_collection_params' ) );
-		add_filter( 'rest_' . $this->post_type . '_query', array( $this, 'filter_patterns_query_args' ), 10, 2 );
+		add_filter( 'rest_' . $this->post_type . '_query', array( $this, 'filter_patterns_query_rest_args' ), 10, 2 );
 		add_filter( 'rest_prepare_' . $this->post_type, array( $this, 'filter_response_fields' ), 10, 3 );
 
 		if ( $this->is_download() ) {
@@ -589,7 +589,7 @@ class Patterns_Store_Post_Type_Manager {
 	 * @param object $request object.
 	 * @return array Filtered args.
 	 */
-	public function filter_patterns_query_args( $args, $request ) {
+	public function filter_patterns_query_rest_args( $args, $request ) {
 		if ( ! $request->get_param( 'pattern-store' ) ) {
 			return $args;
 		}
@@ -618,7 +618,11 @@ class Patterns_Store_Post_Type_Manager {
 		/* Assigned post__not_in */
 		$args['post__not_in'] = $post_not_in;
 
-		return $args;
+		return apply_filters(
+			'patterns_store_patterns_query_rest_args',
+			$args,
+			$request,
+		);
 	}
 
 	/**
@@ -699,7 +703,6 @@ class Patterns_Store_Post_Type_Manager {
 		/* Get meta data from pattern_meta table and add it to response data*/
 		$pattern_meta = patterns_store_table_pattern_meta()->get_by( 'pattern_id', $post->ID );
 		if ( ! is_wp_error( $pattern_meta ) && $pattern_meta && isset( $pattern_meta->id ) ) {
-
 			$response->data['patterns_meta'] = array(
 				'viewport_width'       => esc_html( $pattern_meta->viewport_width ),
 				'block_types'          => esc_html( $pattern_meta->block_types ),

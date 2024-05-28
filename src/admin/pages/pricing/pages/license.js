@@ -10,7 +10,6 @@ import { cloneDeep, map } from 'lodash';
 /*Atrc*/
 import {
 	AtrcText,
-	AtrcVideo,
 	AtrcWireFrameContentSidebar,
 	AtrcWireFrameHeaderContentFooter,
 	AtrcPrefix,
@@ -243,37 +242,41 @@ const Documentation = () => {
 				<DocsTitle
 					onClick={() => {
 						const localStorageClone = cloneDeep(lsSettings);
-						localStorageClone.bmLlDocs1 = !localStorageClone.bmLlDocs1;
+						localStorageClone.lsDocs1 = !localStorageClone.lsDocs1;
 						lsSaveSettings(localStorageClone);
 					}}
 				/>
 			}
 			renderContent={
 				<>
-					<AtrcVideo
-						url='https://www.youtube.com/watch?v=bGMi7L78hVk'
-						width='100%'
-						className={classNames('at-m')}
-					/>
 					<AtrcPanelBody
 						className={classNames(AtrcPrefix('m-0'))}
-						title={__(
-							'What is the "Coming Soon (Maintenance) mode"?',
-							'patterns-store'
-						)}
+						title={__('What do license options do?', 'patterns-store')}
 						initialOpen={true}>
 						<AtrcText
 							tag='p'
 							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
 							{__(
-								'"Coming Soon (Maintenance) mode" is a feature that allows you to create a temporary maintenance page for your website while you work on updates or changes. This page is displayed to visitors when they try to access your website, letting them know that your website is temporarily unavailable.',
+								'License options allow you to set a limit on the number of activations for variable pricing in EDD. Additionally, you can filter pricing using licenses and display the corresponding license description based on the selected filter.',
+								'patterns-store'
+							)}
+						</AtrcText>
+					</AtrcPanelBody>
+					<AtrcPanelBody
+						title={__('What is a licensed group?', 'patterns-store')}
+						initialOpen={false}>
+						<AtrcText
+							tag='p'
+							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
+							{__(
+								'A license group allows you to categorize licenses by types, such as limits of 1, 5, 25, and multiple sites. The label and description of the filter will be displayed in the pricing popup based on the selected license. The activation limit will restrict users according to their license, and the license description will be shown in the respective pricing column.',
 								'patterns-store'
 							)}
 						</AtrcText>
 					</AtrcPanelBody>
 					<AtrcPanelBody
 						title={__(
-							'Who can access the site during maintenance mode?',
+							'How does the plugin handle licenses for patterns, pattern kits, and the all-access plan?',
 							'patterns-store'
 						)}
 						initialOpen={false}>
@@ -281,22 +284,7 @@ const Documentation = () => {
 							tag='p'
 							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
 							{__(
-								"By default, only logged-in users with administrative privileges can access the site during maintenance mode. This is to ensure that visitors to your website don't see an unfinished or broken version of your site. However, you can customize this behaviour and allow all logged-in users.",
-								'patterns-store'
-							)}
-						</AtrcText>
-					</AtrcPanelBody>
-					<AtrcPanelBody
-						title={__(
-							'What content is displayed during maintenance mode?',
-							'patterns-store'
-						)}
-						initialOpen={false}>
-						<AtrcText
-							tag='p'
-							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
-							{__(
-								'During maintenance mode, the content displayed on your website is determined by the maintenance page that you have selected. You can choose to display a simple message informing visitors that your website is currently undergoing maintenance, or you can add more detailed information about the updates or changes that you are making. You can also add your logo, branding, and other design elements to the maintenance page to make it more visually appealing.',
+								'The plugin will assign the total number of licenses or the maximum license limit if the same user purchases multiple product types that include the same item.',
 								'patterns-store'
 							)}
 						</AtrcText>
@@ -320,7 +308,7 @@ const Settings = () => {
 		return null;
 	}
 
-	const { mnDocs1 } = lsSettings;
+	const { lsDocs1 } = lsSettings;
 
 	return (
 		<AtrcWireFrameHeaderContentFooter
@@ -339,9 +327,9 @@ const Settings = () => {
 						className: 'at-p',
 					}}
 					renderContent={<MainContent />}
-					renderSidebar={!mnDocs1 ? <Documentation /> : null}
+					renderSidebar={!lsDocs1 ? <Documentation /> : null}
 					contentProps={{
-						contentCol: mnDocs1 ? 'at-col-12' : 'at-col-7',
+						contentCol: lsDocs1 ? 'at-col-12' : 'at-col-7',
 					}}
 					sidebarProps={{
 						sidebarCol: 'at-col-5',

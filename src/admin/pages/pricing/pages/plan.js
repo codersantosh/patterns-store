@@ -8,22 +8,23 @@ import { cloneDeep, map } from 'lodash';
 
 /*Atrc*/
 import {
-    AtrcText,
-    AtrcVideo,
-    AtrcWireFrameContentSidebar,
-    AtrcWireFrameHeaderContentFooter,
-    AtrcPrefix,
-    AtrcPanelBody,
-    AtrcPanelRow,
-    AtrcControlText,
-    AtrcRepeater,
-    AtrcRepeaterGroup,
-    AtrcRepeaterGroupAdd,
-    AtrcTitleTemplate1,
-    AtrcNestedObjAddByKey2,
-    AtrcNestedObjDeleteByKey3,
-    AtrcNestedObjUpdateByKey2,
-    AtrcNestedObjUpdateByKey3,
+	AtrcText,
+	AtrcWireFrameContentSidebar,
+	AtrcWireFrameHeaderContentFooter,
+	AtrcPrefix,
+	AtrcPanelBody,
+	AtrcPanelRow,
+	AtrcControlText,
+	AtrcRepeater,
+	AtrcRepeaterGroup,
+	AtrcRepeaterGroupAdd,
+	AtrcTitleTemplate1,
+	AtrcNestedObjAddByKey2,
+	AtrcNestedObjDeleteByKey3,
+	AtrcNestedObjUpdateByKey2,
+	AtrcNestedObjUpdateByKey3,
+	AtrcWrap,
+	AtrcLi,
 } from 'atrc/packages';
 
 /* Inbuilt */
@@ -441,63 +442,58 @@ const Documentation = () => {
 				<DocsTitle
 					onClick={() => {
 						const localStorageClone = cloneDeep(lsSettings);
-						localStorageClone.bmLlDocs1 = !localStorageClone.bmLlDocs1;
+						localStorageClone.plDocs1 = !localStorageClone.plDocs1;
 						lsSaveSettings(localStorageClone);
 					}}
 				/>
 			}
 			renderContent={
 				<>
-					<AtrcVideo
-						url='https://www.youtube.com/watch?v=bGMi7L78hVk'
-						width='100%'
-						className={classNames('at-m')}
-					/>
 					<AtrcPanelBody
-						className={classNames(AtrcPrefix('m-0'))}
-						title={__(
-							'What is the "Coming Soon (Maintenance) mode"?',
-							'patterns-store'
-						)}
-						initialOpen={true}>
-						<AtrcText
-							tag='p'
-							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
-							{__(
-								'"Coming Soon (Maintenance) mode" is a feature that allows you to create a temporary maintenance page for your website while you work on updates or changes. This page is displayed to visitors when they try to access your website, letting them know that your website is temporarily unavailable.',
-								'patterns-store'
-							)}
-						</AtrcText>
-					</AtrcPanelBody>
-					<AtrcPanelBody
-						title={__(
-							'Who can access the site during maintenance mode?',
-							'patterns-store'
-						)}
+						title={__('What are the pricing plans?', 'patterns-store')}
 						initialOpen={false}>
-						<AtrcText
-							tag='p'
-							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
+						<AtrcText tag='p'>
 							{__(
-								"By default, only logged-in users with administrative privileges can access the site during maintenance mode. This is to ensure that visitors to your website don't see an unfinished or broken version of your site. However, you can customize this behaviour and allow all logged-in users.",
+								'Pricing plans refer to the various options available for purchasing patterns, pattern kits, and the all-access plan.',
 								'patterns-store'
 							)}
 						</AtrcText>
-					</AtrcPanelBody>
-					<AtrcPanelBody
-						title={__(
-							'What content is displayed during maintenance mode?',
-							'patterns-store'
-						)}
-						initialOpen={false}>
-						<AtrcText
-							tag='p'
-							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
-							{__(
-								'During maintenance mode, the content displayed on your website is determined by the maintenance page that you have selected. You can choose to display a simple message informing visitors that your website is currently undergoing maintenance, or you can add more detailed information about the updates or changes that you are making. You can also add your logo, branding, and other design elements to the maintenance page to make it more visually appealing.',
-								'patterns-store'
-							)}
-						</AtrcText>
+
+						<AtrcWrap tag='ol'>
+							<AtrcLi>
+								<AtrcText tag='h4'>
+									{__('Individual Patterns:', 'patterns-store')}
+								</AtrcText>
+								<AtrcText tag='p'>
+									{__(
+										'You can purchase individual patterns, which are reusable groups of blocks designed for specific sections like headers, footers, galleries, and more. These patterns simplify the website-building process by providing pre-designed, customizable elements.',
+										'patterns-store'
+									)}
+								</AtrcText>
+							</AtrcLi>
+							<AtrcLi>
+								<AtrcText tag='h4'>
+									{__('Pattern Kits:', 'patterns-store')}
+								</AtrcText>
+								<AtrcText tag='p'>
+									{__(
+										'These are collections of related patterns bundled together. Pattern kits offer a cohesive set of design elements that can be applied collectively to ensure a consistent and aesthetically pleasing design across different sections and pages of your website.',
+										'patterns-store'
+									)}
+								</AtrcText>
+							</AtrcLi>
+							<AtrcLi>
+								<AtrcText tag='h4'>
+									{__('All Access Plan:', 'patterns-store')}
+								</AtrcText>
+								<AtrcText tag='p'>
+									{__(
+										'This special plan provides complete access to all available patterns and pattern kits. When a user purchases the all-access plan, they can utilize any pattern or pattern kit without additional purchases. This plan is ideal for users who want a comprehensive set of design tools for their websites.',
+										'patterns-store'
+									)}
+								</AtrcText>
+							</AtrcLi>
+						</AtrcWrap>
 					</AtrcPanelBody>
 				</>
 			}
@@ -518,7 +514,7 @@ const Settings = () => {
 		return null;
 	}
 
-	const { mnDocs1 } = lsSettings;
+	const { plDocs1 } = lsSettings;
 
 	return (
 		<AtrcWireFrameHeaderContentFooter
@@ -537,9 +533,9 @@ const Settings = () => {
 						className: 'at-p',
 					}}
 					renderContent={<MainContent />}
-					renderSidebar={!mnDocs1 ? <Documentation /> : null}
+					renderSidebar={!plDocs1 ? <Documentation /> : null}
 					contentProps={{
-						contentCol: mnDocs1 ? 'at-col-12' : 'at-col-7',
+						contentCol: plDocs1 ? 'at-col-12' : 'at-col-7',
 					}}
 					sidebarProps={{
 						sidebarCol: 'at-col-5',

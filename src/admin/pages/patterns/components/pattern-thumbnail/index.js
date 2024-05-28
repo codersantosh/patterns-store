@@ -17,7 +17,7 @@ function PatternThumbnail(props) {
 		showThumbnail = true,
 		showGuide = true,
 		showCopyOrMessage = true,
-		target = null,
+		target = '_blank',
 	} = props;
 
 	const style = {
@@ -28,10 +28,9 @@ function PatternThumbnail(props) {
 		<AtrcWrap className='ps-ls-itm-preview at-pos at-z-idx'>
 			{showThumbnail && (
 				<AtrcLink
-					href={pattern.link}
-					rel='bookmark'
-					style={style}
-					target={target}>
+					type='router-link'
+					to={`pattern/${pattern.id}`}
+					style={style}>
 					<AtrcText
 						tag='span'
 						className='screen-reader-text'>

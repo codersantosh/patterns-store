@@ -53,12 +53,11 @@ const ItemRouters = () => {
 						element={<Recurring />}
 					/>
 				)}
-
 				<AtrcRoute
 					path='/'
 					element={
 						<AtrcNavigate
-							to='template'
+							to='all-access'
 							replace
 						/>
 					}
