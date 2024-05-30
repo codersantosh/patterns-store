@@ -51,6 +51,7 @@ function patterns_store_binding_get_data( array $source_args, $block_instance ) 
 	if ( empty( $block_instance->context['postId'] ) ) {
 		return null;
 	}
+
 	$post_id = $block_instance->context['postId'];
 
 	// If a post isn't public, we need to prevent unauthorized users from accessing the post meta.
@@ -84,9 +85,6 @@ function patterns_store_binding_get_data( array $source_args, $block_instance ) 
 	}
 	return apply_filters( 'patterns_store_binding_get_data', $binding_data, $source_args, $block_instance );
 }
-
-
-
 
 /**
  * Gets value of pattern data.
