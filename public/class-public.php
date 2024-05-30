@@ -133,7 +133,7 @@ class Patterns_Store_Public {
 		wp_add_inline_script(
 			PATTERNS_STORE_PLUGIN_NAME,
 			sprintf(
-				"var patternsStoreData = JSON.parse( decodeURIComponent( '%s' ) );",
+				"var PatternsStoreLocalize = JSON.parse( decodeURIComponent( '%s' ) );",
 				rawurlencode(
 					wp_json_encode(
 						array(

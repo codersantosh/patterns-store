@@ -9,7 +9,7 @@ import { AtrcRemoveDoubleSlashesFromUrl } from '../../admin/pages/patterns/utils
 
 /* Local */
 const patternRestUrl = AtrcRemoveDoubleSlashesFromUrl(
-	patternsStoreData.rest_url + patternsStoreData.post_type_rest_url
+	PatternsStoreLocalize.rest_url + PatternsStoreLocalize.post_type_rest_url
 );
 const PatternsStoreGlobalRelatedItems = {};
 async function PatternsStoreGetCurrentPageItems({ currentPattern, postIds }) {

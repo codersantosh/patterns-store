@@ -44,11 +44,11 @@ AtrcApis.register({
 	filterQueryArgs: ({ data, api, hiddenQueryArgsData }) => {
 		/* Handling archive, there will be no taaxonomies terms filter */
 		// if (
-		// 	window.patternsStoreData.patterns_store_archive &&
-		// 	window.patternsStoreData.patterns_store_archive.archive_type
+		// 	window.PatternsStoreLocalize.patterns_store_archive &&
+		// 	window.PatternsStoreLocalize.patterns_store_archive.archive_type
 		// ) {
 		// 	const { archive_type, id, name, slug, rest_base } =
-		// 		window.patternsStoreData.patterns_store_archive;
+		// 		window.PatternsStoreLocalize.patterns_store_archive;
 
 		// 	data[rest_base] = id;
 		// 	return data;

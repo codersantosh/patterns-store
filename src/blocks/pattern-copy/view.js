@@ -19,7 +19,7 @@ if (!window.PatternsStoreGlobalPatternsKitPatterns) {
 async function PatternsStorePatternsKitPatterns({ id }) {
 	try {
 		if (!PatternsStoreGlobalPatternsKitPatterns.hasOwnProperty(id)) {
-			const urlObject = new URL(`${patternsStoreData.post_type_rest_url}`);
+			const urlObject = new URL(`${PatternsStoreLocalize.post_type_rest_url}`);
 			const searchParams = urlObject.searchParams;
 			searchParams.set('parent', id);
 
