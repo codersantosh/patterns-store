@@ -6,7 +6,7 @@ import { useCallback } from '@wordpress/element';
 /*Atrc*/
 import { AtrcRoute, AtrcRoutes, AtrcSpinner, AtrcUseDelayFunction } from 'atrc';
 
-import { AtrcApplyWithItems } from 'atrc/packages/data';
+import { AtrcApplyWithItems } from 'atrc/build/data';
 
 /*Inbuilt*/
 import { Lists, Single } from './pages';

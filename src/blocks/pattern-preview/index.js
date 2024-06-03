@@ -7,7 +7,6 @@ import Edit from '../pattern-copy/edit';
 import Save from '../pattern-copy/save';
 
 import metadata from './block.json';
-import './style.scss';
 
 registerBlockType(metadata.name, {
 	edit: Edit,

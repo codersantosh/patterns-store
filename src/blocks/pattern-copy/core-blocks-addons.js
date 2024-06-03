@@ -26,7 +26,7 @@ addFilter(
 /* Add variation of price and number of patter or template kit  */
 registerBlockVariation('core/paragraph', {
 	name: 'patterns-store/pattern-relation',
-	title: __('Pattern Relation', 'patterns-store'),
+	title: __('Pattern relation', 'patterns-store'),
 	description: __('Displays the pattern relation.', 'patterns-store'),
 	category: 'text',
 	keywords: ['pattern', 'relation', 'parent', 'child'],
@@ -78,7 +78,6 @@ registerBlockVariation('core/button', {
 	isActive: (blockAttributes) =>
 		'all' === blockAttributes?.metadata?.bindings?.url?.args?.key,
 });
-
 
 registerBlockVariation('core/button', {
 	name: 'patterns-store/pattern-kits-link',

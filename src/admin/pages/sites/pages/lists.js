@@ -16,7 +16,7 @@ import {
 	AtrcListFilterTemplate1,
 	AtrcTable,
 	AtrcPrefix,
-} from 'atrc/packages';
+} from 'atrc';
 
 /*Inbuilt*/
 import { Card } from '../organisms';

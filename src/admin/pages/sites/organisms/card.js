@@ -22,7 +22,7 @@ import {
 	AtrcMenuGroup,
 	AtrcMenuItemsChoice,
 	AtrcBadge,
-} from 'atrc/packages';
+} from 'atrc';
 
 /*Local*/
 const SiteCard = ({

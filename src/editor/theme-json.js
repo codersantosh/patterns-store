@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { useMemo, useState } from '@wordpress/element';
 
 /* Atrc */
-import { AtrcApis } from 'atrc/packages/data';
+import { AtrcApis } from 'atrc/build/data';
 
 import {
 	AtrcModal,

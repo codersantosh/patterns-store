@@ -13,7 +13,7 @@ import { useEffect, useState } from '@wordpress/element';
 import classNames from 'classnames';
 
 /*Atrc*/
-import { AtrcApis } from 'atrc/packages/data';
+import { AtrcApis } from 'atrc/build/data';
 
 import {
 	AtrcButton,
@@ -47,6 +47,7 @@ const PatternsStoreAddPatternsMeta = () => {
 		});
 		setMetaData(getData);
 	};
+
 	useEffect(() => {
 		if (postId) {
 			getMetaData();
@@ -72,6 +73,7 @@ const PatternsStoreAddPatternsMeta = () => {
 		}
 		setIsSaving(false);
 	};
+
 	const debouncedSave = (updatedData) => {
 		if (timeoutId) {
 			clearTimeout(timeoutId);

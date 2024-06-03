@@ -1,3 +1,5 @@
+import './public';
+
 /* Fixing edd buy now on model */
 jQuery(document).ajaxComplete(function (event, xhr, options) {
 	if (jQuery('.ps-pricing__modal').length > 0) {

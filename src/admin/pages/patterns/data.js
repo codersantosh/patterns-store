@@ -4,13 +4,12 @@ import './index.scss';
 /* WordPress */
 
 /* Atrc */
-import { AtrcApis, AtrcRegisterStore } from 'atrc/packages/data';
+import { AtrcApis, AtrcRegisterStore } from 'atrc/build/data';
 
 /* Internal */
 import { AtrcRemoveDoubleSlashesFromUrl } from './utils';
 
 /* Local */
-
 const patternCatsRestUrl = AtrcRemoveDoubleSlashesFromUrl(
 	PatternsStoreLocalize.rest_url + PatternsStoreLocalize.category_rest_url
 );

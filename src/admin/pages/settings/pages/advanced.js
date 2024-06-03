@@ -40,18 +40,16 @@ const MainContent = () => {
 	};
 
 	return (
-		<>
-			<AtrcPanelRow>
-				<AtrcControlToggle
-					label={__(
-						'Remove all plugin settings when deactivating.',
-						'patterns-store'
-					)}
-					checked={deleteAll}
-					onChange={() => dbUpdateSetting('deleteAll', !deleteAll)}
-				/>
-			</AtrcPanelRow>
-		</>
+		<AtrcPanelRow>
+			<AtrcControlToggle
+				label={__(
+					'Remove all plugin settings when deactivating.',
+					'patterns-store'
+				)}
+				checked={deleteAll}
+				onChange={() => dbUpdateSetting('deleteAll', !deleteAll)}
+			/>
+		</AtrcPanelRow>
 	);
 };
 
@@ -75,24 +73,22 @@ const Documentation = () => {
 				/>
 			}
 			renderContent={
-				<>
-					<AtrcPanelBody
-						className={classNames(AtrcPrefix('m-0'))}
-						title={__(
-							'What does "Remove all plugin settings when deactivating" do?',
+				<AtrcPanelBody
+					className={classNames(AtrcPrefix('m-0'))}
+					title={__(
+						'What does "Remove all plugin settings when deactivating" do?',
+						'patterns-store'
+					)}
+					initialOpen={true}>
+					<AtrcText
+						tag='p'
+						className={classNames(AtrcPrefix('m-0'), 'at-m')}>
+						{__(
+							'Enabling this option will erase all settings associated with the plugin from the WordPress options table. However, please note that the selected pages and post types will not be deleted.',
 							'patterns-store'
 						)}
-						initialOpen={true}>
-						<AtrcText
-							tag='p'
-							className={classNames(AtrcPrefix('m-0'), 'at-m')}>
-							{__(
-								'Enabling this option will erase all settings associated with the plugin from the WordPress options table. However, please note that the selected pages and post types will not be deleted.',
-								'patterns-store'
-							)}
-						</AtrcText>
-					</AtrcPanelBody>
-				</>
+					</AtrcText>
+				</AtrcPanelBody>
 			}
 			allowHeaderRow={false}
 			allowHeaderCol={false}

@@ -18,6 +18,7 @@ const Landing = () => {
 	const { dashboard, landingPage } = dynamicWhitelabel;
 
 	const whiteLabel = {};
+
 	/* Notice */
 	if (dashboard.notice) {
 		whiteLabel.notice = {

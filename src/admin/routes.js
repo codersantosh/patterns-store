@@ -19,9 +19,9 @@ import {
 	AtrcWrapFloating,
 	AtrcUseDelayFunction,
 	AtrcMain,
-} from 'atrc/packages';
+} from 'atrc';
 
-import { AtrcApplyWithSettings } from 'atrc/packages/data';
+import { AtrcApplyWithSettings } from 'atrc/build/data';
 
 /*Inbuilt*/
 import AdminHeader from './components/organisms/admin-header';

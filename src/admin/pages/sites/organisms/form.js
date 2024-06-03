@@ -27,14 +27,13 @@ import {
 	AtrcButton,
 	AtrcWrapLib,
 	AtrcWrap,
-} from 'atrc/packages';
+} from 'atrc';
 
 /*Inbuilt*/
 import { AtrcReduxContextData } from '../../../routes';
 
 /*Local*/
 const MainContent = ({ updateItemData, formInput }) => {
-	console.log(formInput);
 	return (
 		<AtrcWireFrameContentSidebar
 			wrapProps={{

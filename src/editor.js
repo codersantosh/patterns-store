@@ -1,5 +1,5 @@
 /* *********===================== Setup store ======================********* */
-import { AtrcApis, AtrcRegisterStore } from 'atrc/packages/data';
+import { AtrcApis, AtrcRegisterStore } from 'atrc/build/data';
 
 AtrcApis.baseUrl({
 	key: 'atrc-global-api-base-url',

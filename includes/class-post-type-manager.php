@@ -679,13 +679,17 @@ class Patterns_Store_Post_Type_Manager {
 		}
 
 		/* if user has access can copy or use pattern content*/
+		$account = array();
+		if ( $request->has_param( 'account' ) ) {
+			$account = $request->get_param( 'account' );
+		}
 		$access = apply_filters(
 			'patterns_store_has_pattern_access',
 			array(
 				'has_access' => true,
 			),
 			$post->ID,
-			$request,
+			$account,
 		);
 
 		$response->data['access'] = $access;

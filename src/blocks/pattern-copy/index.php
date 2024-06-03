@@ -94,7 +94,6 @@ function patterns_store_copy_modify_html_button( $html_button, $post_id ) {
 	return $new_html_button;
 }
 
-
 /**
  * Modify html of pattern preview.
  *

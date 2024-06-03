@@ -25,7 +25,7 @@ import {
 	AtrcNestedObjUpdateByKey3,
 	AtrcWrap,
 	AtrcLi,
-} from 'atrc/packages';
+} from 'atrc';
 
 /* Inbuilt */
 import { AtrcReduxContextData } from '../../../routes';
@@ -448,54 +448,52 @@ const Documentation = () => {
 				/>
 			}
 			renderContent={
-				<>
-					<AtrcPanelBody
-						title={__('What are the pricing plans?', 'patterns-store')}
-						initialOpen={false}>
-						<AtrcText tag='p'>
-							{__(
-								'Pricing plans refer to the various options available for purchasing patterns, pattern kits, and the all-access plan.',
-								'patterns-store'
-							)}
-						</AtrcText>
+				<AtrcPanelBody
+					title={__('What are the pricing plans?', 'patterns-store')}
+					initialOpen={false}>
+					<AtrcText tag='p'>
+						{__(
+							'Pricing plans refer to the various options available for purchasing patterns, pattern kits, and the all-access plan.',
+							'patterns-store'
+						)}
+					</AtrcText>
 
-						<AtrcWrap tag='ol'>
-							<AtrcLi>
-								<AtrcText tag='h4'>
-									{__('Individual Patterns:', 'patterns-store')}
-								</AtrcText>
-								<AtrcText tag='p'>
-									{__(
-										'You can purchase individual patterns, which are reusable groups of blocks designed for specific sections like headers, footers, galleries, and more. These patterns simplify the website-building process by providing pre-designed, customizable elements.',
-										'patterns-store'
-									)}
-								</AtrcText>
-							</AtrcLi>
-							<AtrcLi>
-								<AtrcText tag='h4'>
-									{__('Pattern Kits:', 'patterns-store')}
-								</AtrcText>
-								<AtrcText tag='p'>
-									{__(
-										'These are collections of related patterns bundled together. Pattern kits offer a cohesive set of design elements that can be applied collectively to ensure a consistent and aesthetically pleasing design across different sections and pages of your website.',
-										'patterns-store'
-									)}
-								</AtrcText>
-							</AtrcLi>
-							<AtrcLi>
-								<AtrcText tag='h4'>
-									{__('All Access Plan:', 'patterns-store')}
-								</AtrcText>
-								<AtrcText tag='p'>
-									{__(
-										'This special plan provides complete access to all available patterns and pattern kits. When a user purchases the all-access plan, they can utilize any pattern or pattern kit without additional purchases. This plan is ideal for users who want a comprehensive set of design tools for their websites.',
-										'patterns-store'
-									)}
-								</AtrcText>
-							</AtrcLi>
-						</AtrcWrap>
-					</AtrcPanelBody>
-				</>
+					<AtrcWrap tag='ol'>
+						<AtrcLi>
+							<AtrcText tag='h4'>
+								{__('Individual Patterns:', 'patterns-store')}
+							</AtrcText>
+							<AtrcText tag='p'>
+								{__(
+									'You can purchase individual patterns, which are reusable groups of blocks designed for specific sections like headers, footers, galleries, and more. These patterns simplify the website-building process by providing pre-designed, customizable elements.',
+									'patterns-store'
+								)}
+							</AtrcText>
+						</AtrcLi>
+						<AtrcLi>
+							<AtrcText tag='h4'>
+								{__('Pattern Kits:', 'patterns-store')}
+							</AtrcText>
+							<AtrcText tag='p'>
+								{__(
+									'These are collections of related patterns bundled together. Pattern kits offer a cohesive set of design elements that can be applied collectively to ensure a consistent and aesthetically pleasing design across different sections and pages of your website.',
+									'patterns-store'
+								)}
+							</AtrcText>
+						</AtrcLi>
+						<AtrcLi>
+							<AtrcText tag='h4'>
+								{__('All Access Plan:', 'patterns-store')}
+							</AtrcText>
+							<AtrcText tag='p'>
+								{__(
+									'This special plan provides complete access to all available patterns and pattern kits. When a user purchases the all-access plan, they can utilize any pattern or pattern kit without additional purchases. This plan is ideal for users who want a comprehensive set of design tools for their websites.',
+									'patterns-store'
+								)}
+							</AtrcText>
+						</AtrcLi>
+					</AtrcWrap>
+				</AtrcPanelBody>
 			}
 			allowHeaderRow={false}
 			allowHeaderCol={false}

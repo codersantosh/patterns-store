@@ -19,9 +19,11 @@ async function PatternsStoreGetCurrentPageItems({ currentPattern, postIds }) {
 	try {
 		const cacheKey =
 			postIds && postIds.length ? 'ps-' + postIds.join('-') : null;
+
 		if (!cacheKey) {
 			return null;
 		}
+
 		if (!PatternsStoreGlobalRelatedItems.hasOwnProperty(cacheKey)) {
 			const urlObject = new URL(patternRestUrl);
 			urlObject.searchParams.append('include', postIds.join(','));
@@ -81,6 +83,7 @@ async function PatternsStoreGetPatterData({ id }) {
 
 	return null;
 }
+
 function PatternsStoreGetPostIdsFromPreviewButtons(element) {
 	const postIds = [];
 	const postTemplates = element.closest('.wp-block-post-template');

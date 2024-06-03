@@ -2,6 +2,7 @@ export default function PatternsStoreDynamicElement() {
 	const existingEl = document.getElementById(
 		'pattern-store-dynamic-div-react-js'
 	);
+
 	if (existingEl) {
 		// If the div exists, remove it
 		existingEl.parentNode.removeChild(existingEl);

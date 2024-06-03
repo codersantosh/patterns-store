@@ -103,22 +103,20 @@ const Documentation = () => {
 				/>
 			}
 			renderContent={
-				<>
-					<AtrcPanelBody
-						className={classNames(AtrcPrefix('m-0'))}
-						title={__(
-							'What is the purpose of using EDD in patterns?',
+				<AtrcPanelBody
+					className={classNames(AtrcPrefix('m-0'))}
+					title={__(
+						'What is the purpose of using EDD in patterns?',
+						'patterns-store'
+					)}
+					initialOpen={true}>
+					<AtrcText tag='p'>
+						{__(
+							'The primary purpose of using EDD is to facilitate the sale of patterns and pattern kits, although you can also offer them for free. By leveraging all the features of EDD, and with the patterns store plugin, you gain the ability to sell patterns. You can add pattern designs to each download post type.',
 							'patterns-store'
 						)}
-						initialOpen={true}>
-						<AtrcText tag='p'>
-							{__(
-								'The primary purpose of using EDD is to facilitate the sale of patterns and pattern kits, although you can also offer them for free. By leveraging all the features of EDD, and with the patterns store plugin, you gain the ability to sell patterns. You can add pattern designs to each download post type.',
-								'patterns-store'
-							)}
-						</AtrcText>
-					</AtrcPanelBody>
-				</>
+					</AtrcText>
+				</AtrcPanelBody>
 			}
 			allowHeaderRow={false}
 			allowHeaderCol={false}

@@ -36,30 +36,28 @@ const MainContent = () => {
 	const { allAccess = 0 } = pricing;
 
 	return (
-		<>
-			<AtrcPanelRow className={classNames('at-m')}>
-				<AtrcControlSelectPost
-					label={__('Select "all access" product', 'patterns-store')}
-					help={__(
-						'Any product selected as an "All Access" product is considered special. When a user purchases this product, they gain access to all patterns and pattern kits.',
-						'patterns-store'
-					)}
-					wrapProps={{
-						className: 'at-flx-grw-1',
-					}}
-					value={allAccess}
-					onChange={(newVal) => {
-						const updatedSettings = AtrcNestedObjUpdateByKey1({
-							settings: pricing,
-							key1: 'allAccess',
-							val1: newVal,
-						});
-						dbUpdateSetting('pricing', updatedSettings);
-					}}
-					postType={PatternsStoreLocalize.postType}
-				/>
-			</AtrcPanelRow>
-		</>
+		<AtrcPanelRow className={classNames('at-m')}>
+			<AtrcControlSelectPost
+				label={__('Select "all access" product', 'patterns-store')}
+				help={__(
+					'Any product selected as an "All Access" product is considered special. When a user purchases this product, they gain access to all patterns and pattern kits.',
+					'patterns-store'
+				)}
+				wrapProps={{
+					className: 'at-flx-grw-1',
+				}}
+				value={allAccess}
+				onChange={(newVal) => {
+					const updatedSettings = AtrcNestedObjUpdateByKey1({
+						settings: pricing,
+						key1: 'allAccess',
+						val1: newVal,
+					});
+					dbUpdateSetting('pricing', updatedSettings);
+				}}
+				postType={PatternsStoreLocalize.postType}
+			/>
+		</AtrcPanelRow>
 	);
 };
 

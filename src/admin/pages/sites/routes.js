@@ -12,7 +12,7 @@ import {
 	AtrcRoutes,
 } from 'atrc';
 
-import { AtrcApplyWithItems } from 'atrc/packages/data';
+import { AtrcApplyWithItems } from 'atrc/build/data';
 
 /*Inbuilt*/
 import { Create, Edit, Lists } from './pages';

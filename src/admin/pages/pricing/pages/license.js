@@ -28,7 +28,7 @@ import {
 	AtrcNestedObjUpdateByKey1,
 	AtrcNestedObjUpdateByKey3,
 	AtrcNestedObjUpdateByKey4,
-} from 'atrc/packages';
+} from 'atrc';
 
 /* Inbuilt */
 import { AtrcReduxContextData } from '../../../routes';

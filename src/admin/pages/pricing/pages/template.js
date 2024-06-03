@@ -37,6 +37,7 @@ const MainContent = () => {
 	const { dbSettings, dbUpdateSetting } = data;
 
 	const { pricing = {} } = dbSettings;
+
 	const {
 		template = 0,
 		title = '',

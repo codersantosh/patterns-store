@@ -7,7 +7,7 @@ import { useContext, useMemo } from '@wordpress/element';
 import classNames from 'classnames';
 
 /*Atrc*/
-import { AtrcButton, AtrcWrap, AtrcHeaderTemplate1 } from 'atrc/packages';
+import { AtrcButton, AtrcWrap, AtrcHeaderTemplate1 } from 'atrc';
 
 /* Inbuilt */
 import { AtrcReduxContextData } from '../../routes';
