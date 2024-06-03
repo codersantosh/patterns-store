@@ -1,5 +1,8 @@
-<?php
-
+<?php // phpcs:ignore Class file names should be based on the class name with "class-" prepended.
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 /**
  * The public-facing functionality of the plugin.
  *
@@ -130,26 +133,27 @@ class Patterns_Store_Public {
 		wp_enqueue_script( PATTERNS_STORE_PLUGIN_NAME, PATTERNS_STORE_URL . 'build/public/public.js', $dependency, $version, true );
 		wp_set_script_translations( PATTERNS_STORE_PLUGIN_NAME, PATTERNS_STORE_PLUGIN_NAME );
 
+		$localize = apply_filters(
+			'patterns_store_public_localize',
+			array(
+				'PATTERNS_STORE_URL' => PATTERNS_STORE_URL,
+				'site_url'           => esc_url( home_url() ),
+				'currentPattternId'  => is_singular( patterns_store_post_type_manager()->post_type ) ? intval( get_the_ID() ) : null,
+				'rest_url'           => get_rest_url(),
+				'category_rest_url'  => rest_get_route_for_taxonomy_items( patterns_store_post_type_manager()->category ),
+				'post_type_rest_url' => rest_get_route_for_post_type_items( patterns_store_post_type_manager()->post_type ),
+				'offKits'            => patterns_store_include()->get_settings()['products']['offKits'],
+				'nonce'              => wp_create_nonce( 'wp_rest' ),
+			)
+		);
+
 		wp_add_inline_script(
 			PATTERNS_STORE_PLUGIN_NAME,
 			sprintf(
 				"var PatternsStoreLocalize = JSON.parse( decodeURIComponent( '%s' ) );",
 				rawurlencode(
 					wp_json_encode(
-						array(
-							'thumbnailVersion'       => 1, // cachebuster for the generated thumbnail image.
-							'PATTERNS_STORE_URL'     => PATTERNS_STORE_URL,
-							'site_url'               => esc_url( home_url() ),
-							'currentPattternId'      => is_singular( patterns_store_post_type_manager()->post_type ) ? intval( get_the_ID() ) : null,
-							'rest_url'               => get_rest_url(),
-							'category_rest_url'      => rest_get_route_for_taxonomy_items( patterns_store_post_type_manager()->category ),
-							'post_type_rest_url'     => rest_get_route_for_post_type_items( patterns_store_post_type_manager()->post_type ),
-							'pricingData'            => patterns_store_include()->get_settings()['pricing'],
-							'offKits'                => patterns_store_include()->get_settings()['products']['offKits'],
-							'hasEddRecurring'        => function_exists( 'EDD_Recurring' ),
-							'patterns_store_archive' => patterns_store_archive(),
-							'nonce'                  => wp_create_nonce( 'wp_rest' ),
-						)
+						$localize
 					)
 				),
 			),
@@ -220,7 +224,6 @@ class Patterns_Store_Public {
 
 		return $label;
 	}
-
 
 	/**
 	 * Callback function pre_get_posts
@@ -358,7 +361,7 @@ class Patterns_Store_Public {
 	 * @param array    $block         The full block, including name and attributes.
 	 * @param WP_Block $instance      The block instance.
 	 */
-	public function update_archive_title( $block_content, $block, $instance ) {
+	public function update_archive_title( $block_content, $block, $instance ) { //phpcs:ignore
 		global $wp_query;
 
 		if ( patterns_store_is_pattern_tax() || is_post_type_archive( patterns_store_post_type_manager()->post_type ) ) {

@@ -54,7 +54,6 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 			$this->rest_base = 'pattern-meta';
 		}
 
-
 		/**
 		 * Register REST API route
 		 *
@@ -312,11 +311,11 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 			$pattern_id = absint( $request->get_param( 'pattern_id' ) );
 
 			if ( ! $pattern_id ) {
-					return new WP_Error(
-						'rest_user_cannot_update_pattern_price',
-						__( 'Sorry, you are not allowed to edit this pattern.', 'patterns-store' ),
-						array( 'status' => rest_authorization_required_code() )
-					);
+				return new WP_Error(
+					'rest_user_cannot_update_pattern_price',
+					__( 'Sorry, you are not allowed to edit this pattern.', 'patterns-store' ),
+					array( 'status' => rest_authorization_required_code() )
+				);
 			}
 
 			$message       = array();

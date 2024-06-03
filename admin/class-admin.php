@@ -48,7 +48,6 @@ class Patterns_Store_Admin {
 
 		// Only run these methods if they haven't been ran previously.
 		if ( null === $instance ) {
-
 			$instance = new self();
 		}
 
@@ -131,7 +130,6 @@ class Patterns_Store_Admin {
 				'nonce'              => wp_create_nonce( 'wp_rest' ),
 				'store'              => 'patterns-store',
 				'rest_url'           => get_rest_url(),
-				'post_type'          => patterns_store_post_type_manager()->post_type,
 				'category_rest_url'  => rest_get_route_for_taxonomy_items( patterns_store_post_type_manager()->category ),
 				'post_type_rest_url' => rest_get_route_for_post_type_items( patterns_store_post_type_manager()->post_type ),
 				'base_url'           => menu_page_url( $this->menu_info['menu_slug'], false ),
@@ -189,12 +187,6 @@ class Patterns_Store_Admin {
 						),
 						'patternSlug' => array(
 							'type' => 'string',
-						),
-						'offDirect'   => array(
-							'type' => 'boolean',
-						),
-						'offEddApi'   => array(
-							'type' => 'boolean',
 						),
 					),
 				),
@@ -317,8 +309,6 @@ class Patterns_Store_Admin {
 					'rest_url'           => get_rest_url(),
 					'base_url'           => menu_page_url( $this->menu_info['menu_slug'], false ),
 					'PATTERNS_STORE_URL' => PATTERNS_STORE_URL,
-					'has_pro'            => function_exists( 'patterns_store_pro_run' ),
-					'has_edd_recurring'  => class_exists( 'EDD_Recurring' ),
 					'postType'           => patterns_store_post_type_manager()->post_type,
 					'white_label'        => patterns_store_include()->get_white_label(),
 				)

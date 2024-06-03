@@ -25,8 +25,6 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 				'offRename'   => false, /* disable renaming downloads to pattern */
 				'excluded'    => array(), /*  Exclude from rest api */
 				'patternSlug' => 'patterns',
-				'offDirect'   => false, /* Disable direct checkput */
-				'offEddApi'   => true, /* Disable edd api bu default */
 			),
 			'deleteAll' => false,
 		);
@@ -153,7 +151,6 @@ if ( ! function_exists( 'patterns_store_parse_changelog' ) ) {
 		return wp_kses_post( $changelog );
 	}
 }
-
 
 if ( ! function_exists( 'patterns_store_get_white_label' ) ) :
 	/**
@@ -498,44 +495,6 @@ if ( ! function_exists( 'patterns_store_is_pattern_tax' ) ) {
 	}
 }
 
-if ( ! function_exists( 'patterns_store_archive' ) ) {
-	/**
-	 * Archive page details for pattern ReactJS.
-	 *
-	 * @since    1.0.0
-	 *
-	 * @return array some general archive page details.
-	 */
-	function patterns_store_archive() {
-		if ( patterns_store_is_pattern_tax() ) {
-			global $wp_query;
-			$term_object = $wp_query->queried_object;
-			$taxonomy    = get_taxonomy( $term_object->taxonomy );
-
-			return array(
-				'archive_type' => $term_object->taxonomy,
-				'id'           => $term_object->term_id,
-				'name'         => $term_object->name,
-				'slug'         => $term_object->slug,
-				'rest_base'    => $taxonomy->rest_base,
-			);
-		}
-		if ( is_author() ) {
-			global $wp_query;
-			$author_object = $wp_query->queried_object->data;
-			return array(
-				'archive_type' => 'author',
-				'rest_base'    => 'author',
-				'id'           => $author_object->ID,
-				'name'         => $author_object->display_name,
-				'slug'         => $author_object->user_login,
-			);
-		}
-		return array();
-	}
-}
-
-
 if ( ! function_exists( 'patterns_store_sanitize_theme_json' ) ) {
 	/**
 	 * Sanitize theme.json
@@ -579,8 +538,6 @@ if ( ! function_exists( 'patterns_store_get_theme_json_style' ) ) {
 		return ( new WP_Theme_JSON( $theme_json, 'patterns_store' ) )->get_stylesheet();
 	}
 }
-
-
 
 if ( ! function_exists( 'patterns_store_is_modify_patterns_query' ) ) {
 

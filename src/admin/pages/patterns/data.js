@@ -42,18 +42,6 @@ AtrcApis.register({
 		'pattern-store': true,
 	},
 	filterQueryArgs: ({ data, api, hiddenQueryArgsData }) => {
-		/* Handling archive, there will be no taaxonomies terms filter */
-		// if (
-		// 	window.PatternsStoreLocalize.patterns_store_archive &&
-		// 	window.PatternsStoreLocalize.patterns_store_archive.archive_type
-		// ) {
-		// 	const { archive_type, id, name, slug, rest_base } =
-		// 		window.PatternsStoreLocalize.patterns_store_archive;
-
-		// 	data[rest_base] = id;
-		// 	return data;
-		// }
-
 		/* Mapping slugs too real query */
 		if (
 			data &&

@@ -1,6 +1,6 @@
 <?php
 /**
- * Post Meta source for the block bindings.
+ * Block bindings.
  *
  * @since 1.0.0
  * @package Pattern Store
@@ -18,7 +18,7 @@ function patterns_store_register_block_bindings() {
 	register_block_bindings_source(
 		'patterns-store/pattern-data',
 		array(
-			'label'              => __( 'Pattern data', 'patterns-store' ),
+			'label'              => __( 'Pattern meta data', 'patterns-store' ),
 			'get_value_callback' => 'patterns_store_binding_get_data',
 			'uses_context'       => array( 'postId', 'postType' ),
 		)
@@ -39,7 +39,7 @@ function patterns_store_register_block_bindings() {
  * @since 1.0.0
  *
  * @param array    $source_args    Array containing source arguments used to look up the override value.
- *                                 Example: array( "key" => "foo" ).
+ *                                 Example: array( "key" => "patterns_store_pattern_relation" ).
  * @param WP_Block $block_instance The block instance.
  * @return mixed The value computed for the source.
  */
@@ -92,7 +92,7 @@ function patterns_store_binding_get_data( array $source_args, $block_instance ) 
  * @since 1.0.0
  *
  * @param array    $source_args    Array containing source arguments used to look up the override value.
- *                                 Example: array( "key" => "foo" ).
+ *                                 Example: array( "key" => "all" ).
  * @param WP_Block $block_instance The block instance.
  * @return mixed The value computed for the source.
  */

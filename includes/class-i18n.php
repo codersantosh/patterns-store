@@ -28,8 +28,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @author     codersantosh <codersantosh@gmail.com>
  */
 class Patterns_Store_I18n {
-
-
 	/**
 	 * Load the plugin text domain for translation.
 	 *

@@ -1,6 +1,7 @@
 /* *********===================== Setup store ======================********* */
 import { AtrcApis, AtrcStore, AtrcRegisterStore } from 'atrc/packages/data';
 
+console.log(PatternsStoreLocalize);
 AtrcApis.baseUrl({
 	key: 'atrc-global-api-base-url',
 	// eslint-disable-next-line no-undef

@@ -77,7 +77,6 @@ class Patterns_Store_Post_Type_Manager {
 	 */
 	public $plugin;
 
-
 	/**
 	 * Product Data.
 	 *
@@ -102,7 +101,7 @@ class Patterns_Store_Post_Type_Manager {
 	}
 
 	/**
-	 * Check if settings is download post type from EDD
+	 * Get array of pattern tags
 	 *
 	 * @access public
 	 * @return array
@@ -207,7 +206,7 @@ class Patterns_Store_Post_Type_Manager {
 		if ( 'pattern' === $this->post_type ) {
 			/* Post type */
 			$slug     = $this->post_type_slug ? $this->post_type_slug : 'pattern';
-			$off_kits = rest_sanitize_boolean( patterns_store_include()->get_settings()['products']['offKits'] );
+			$off_kits = rest_sanitize_boolean( $this->product_data['offKits'] );
 
 			$patterns_labels = apply_filters(
 				'patterns_store_post_type_labels',
@@ -238,7 +237,8 @@ class Patterns_Store_Post_Type_Manager {
 					'item_updated'             => __( 'Block pattern updated.', 'patterns-store' ),
 				)
 			);
-			$pattern_args    = array(
+
+			$pattern_args = array(
 				'labels'             => $patterns_labels,
 				'public'             => true,
 				'publicly_queryable' => true,
@@ -252,6 +252,7 @@ class Patterns_Store_Post_Type_Manager {
 				'rest_base'          => 'patterns-store-patterns',
 				'supports'           => array( 'title', 'editor', 'author', 'thumbnail', 'excerpt', 'revisions' ),
 			);
+
 			if ( ! $off_kits ) {
 				$pattern_args['supports'][] = 'page-attributes';
 			}
@@ -678,17 +679,13 @@ class Patterns_Store_Post_Type_Manager {
 		}
 
 		/* if user has access can copy or use pattern content*/
-		$account = array();
-		if ( $request->has_param( 'account' ) ) {
-			$account = $request->get_param( 'account' );
-		}
 		$access = apply_filters(
 			'patterns_store_has_pattern_access',
 			array(
 				'has_access' => true,
 			),
 			$post->ID,
-			$account,
+			$request,
 		);
 
 		$response->data['access'] = $access;
@@ -713,7 +710,7 @@ class Patterns_Store_Post_Type_Manager {
 			);
 		}
 
-		/* Add product type  'pattern', or 'pattern-kit', need to break infinite loop by calling WP_REST_Posts_Controller*/
+		/* Add product type  'pattern', or 'pattern-kit', need to break infinite loop caused by calling WP_REST_Posts_Controller*/
 		if ( ! $post->patterns_store_filter_response_fields_break ) {
 			$product_type = $post->post_parent ? 'pattern' : 'pattern-kit';
 
@@ -776,7 +773,7 @@ class Patterns_Store_Post_Type_Manager {
 	 */
 	public function update_edd_download_post_type_args( $download_args ) {
 		$download_args['menu_icon'] = 'dashicons-layout';
-		if ( patterns_store_include()->get_settings()['products']['offKits'] ) {
+		if ( $this->product_data['offKits'] ) {
 			return $download_args;
 		}
 		$download_args['hierarchical'] = true;
@@ -789,7 +786,7 @@ class Patterns_Store_Post_Type_Manager {
 	 * @param array $download_supports Download args.
 	 */
 	public function update_edd_download_supports( $download_supports ) {
-		if ( patterns_store_include()->get_settings()['products']['offKits'] ) {
+		if ( $this->product_data['offKits'] ) {
 			return $download_supports;
 		}
 
@@ -803,7 +800,7 @@ class Patterns_Store_Post_Type_Manager {
 	 * @param array $labels Download args.
 	 */
 	public function update_edd_default_downloads_name( $labels ) {
-		if ( patterns_store_include()->get_settings()['products']['offRename'] ) {
+		if ( $this->product_data['offRename'] ) {
 			return $labels;
 		}
 		$labels['singular'] = __( 'Pattern', 'patterns-store' );
@@ -819,9 +816,7 @@ class Patterns_Store_Post_Type_Manager {
 	 * @return array if user is editor or admin return product or empty.
 	 */
 	public function filter_edd_api_products( $products ) {
-		$setting_data = patterns_store_include()->get_settings();
-		$product_data = $setting_data['products'];
-		$off_edd_api  = rest_sanitize_boolean( $product_data['offEddApi'] );
+		$off_edd_api = rest_sanitize_boolean( $this->product_data['offEddApi'] );
 		if ( $off_edd_api ) {
 			return array();
 		}

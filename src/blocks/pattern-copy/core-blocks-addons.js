@@ -79,33 +79,6 @@ registerBlockVariation('core/button', {
 		'all' === blockAttributes?.metadata?.bindings?.url?.args?.key,
 });
 
-registerBlockVariation('core/button', {
-	name: 'patterns-store/all-access-pattern-link',
-	title: __('All access pattern link', 'patterns-store'),
-	description: __(
-		'Displays a button with the all access pattern link.',
-		'patterns-store'
-	),
-	category: 'widgets',
-	keywords: ['pattern', 'all access'],
-	scope: ['inserter'],
-	attributes: {
-		text: __('All access', 'patterns-store'),
-		metadata: {
-			bindings: {
-				url: {
-					source: 'patterns-store/pattern-type-link',
-					args: {
-						key: 'all-access',
-					},
-				},
-			},
-		},
-	},
-	example: {},
-	isActive: (blockAttributes) =>
-		'all-access' === blockAttributes?.metadata?.bindings?.url?.args?.key,
-});
 
 registerBlockVariation('core/button', {
 	name: 'patterns-store/pattern-kits-link',

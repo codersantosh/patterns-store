@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Class used to manage a plugin's settings via the REST API.
  *
- * @link       https://addonspress.com/
+ * @link       https://patternswp.com/
  * @since      1.0.0
  *
  * @package    Patterns_Store

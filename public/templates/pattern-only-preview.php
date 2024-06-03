@@ -1,4 +1,4 @@
-<?php
+<?php //phpcs:ignore
 /**
  * Single pattern live preview.
  */
@@ -21,8 +21,6 @@
 		the_content();
 
 	endwhile; // End of the loop.
-
-
 
 	/* Wp footer */
 	wp_footer();

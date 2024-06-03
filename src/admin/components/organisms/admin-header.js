@@ -1,7 +1,7 @@
 /* WordPress */
 import { __ } from '@wordpress/i18n';
 
-import { useContext } from '@wordpress/element';
+import { useContext, useMemo } from '@wordpress/element';
 
 /* Library */
 import classNames from 'classnames';
@@ -18,9 +18,8 @@ const AdminHeader = () => {
 
 	const { lsSettings, lsSaveSettings } = data;
 
-	const primaryNav = wp.hooks.applyFilters(
-		'patterns_store_admin_menu',
-		[
+	const primaryNav = useMemo(() => {
+		const adminNav = [
 			{
 				to: '/',
 				children: __('Getting started', 'patterns-store'),
@@ -34,9 +33,22 @@ const AdminHeader = () => {
 				to: '/patterns',
 				children: __('Patterns', 'patterns-store'),
 			},
-		],
-		data
-	);
+		];
+		if (!PatternsStoreLocalize.has_pro) {
+			return adminNav;
+		}
+		return [
+			...adminNav,
+			{
+				to: '/pricing',
+				children: __('Pricing', 'patterns-store'),
+			},
+			{
+				to: '/sites',
+				children: __('Sites', 'patterns-store'),
+			},
+		];
+	}, [PatternsStoreLocalize.has_pro]);
 
 	const whiteLabel = {
 		logo:

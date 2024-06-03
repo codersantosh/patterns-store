@@ -127,7 +127,6 @@ class Patterns_Store_Include {
 	}
 }
 
-
 if ( ! function_exists( 'patterns_store_include' ) ) {
 	/**
 	 * Return instance of  Patterns_Store_Table_Fonts class
