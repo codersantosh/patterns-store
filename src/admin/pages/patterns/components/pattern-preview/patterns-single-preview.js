@@ -191,7 +191,7 @@ const PatternSinglePreview = ({
 							</AtrcButton>
 						</AtrcButtonGroup>
 					</AtrcWrap>
-					<AtrcWrap className='ps-preview__modal--cont at-p at-z-idx at-pos at-w at-h at-p at-ovf at-d-non at-lg-blk'>
+					<AtrcWrap className='ps-preview__modal--cont at-p at-z-idx at-pos at-w at-h at-ovf at-d-non at-lg-blk'>
 						<>
 							{mainProduct ? (
 								<AtrcWrap className='ps-preview__modal--cont-itm'>
@@ -208,7 +208,7 @@ const PatternSinglePreview = ({
 											showGuide={false}
 										/>
 									</AtrcWrap>
-									<AtrcHr />
+									<AtrcHr className='at-m' />
 								</AtrcWrap>
 							) : null}
 

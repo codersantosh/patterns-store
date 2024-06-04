@@ -1,4 +1,5 @@
-@import '../prefix-vars.scss';
-@import '../mixins';
+@import '../scss/prefix-vars';
+@import '../scss/_mixins';
+
 @import '../../node_modules/atrc/build/index.css';
 @import '../../node_modules/atrc/build/wp-admin.css';

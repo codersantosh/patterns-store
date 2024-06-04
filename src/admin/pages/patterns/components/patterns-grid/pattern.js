@@ -32,7 +32,8 @@ const SubTitle = ({ pattern }) => {
 					'at-flx',
 					'at-gap',
 					'at-al-itm-ctr',
-					'at-txt'
+					'at-txt',
+					'at-m'
 				)}>
 				{sprintf(
 					__('%d patterns', 'patterns-store'),
@@ -50,7 +51,8 @@ const SubTitle = ({ pattern }) => {
 					'at-flx',
 					'at-gap',
 					'at-al-itm-ctr',
-					'at-txt'
+					'at-txt',
+					'at-m'
 				)}>
 				{__('in', 'patterns-store')}
 				<AtrcLink
@@ -65,7 +67,7 @@ const SubTitle = ({ pattern }) => {
 };
 
 function Pattern({
-	className = 'at-col-md-6 at-col-lg-4',
+	className = 'at-col-md-6 at-col-lg-3',
 	pattern,
 	onPreviewPatternChange,
 	showThumbnail = true,
@@ -136,7 +138,7 @@ function Pattern({
 					(showPreview && onPreviewPatternChange) ||
 					showPurchase ? (
 						<>
-							<AtrcHr />
+							<AtrcHr className={classNames('at-m')} />
 
 							<AtrcWrap className={classNames('at-flx')}>
 								{showAuthor && pattern.author_data ? (

@@ -1,4 +1,4 @@
-import './public';
+import './public/index';
 
 /* Fixing edd buy now on model */
 jQuery(document).ajaxComplete(function (event, xhr, options) {

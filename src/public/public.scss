@@ -1,1 +1,7 @@
+@import '../scss/prefix-vars';
+@import '../scss/_mixins';
+
 /* public CSS goes here */
+@import '../scss/modal';
+@import '../scss/preview-modal.scss';
+@import '../scss/preview-list-item.scss';

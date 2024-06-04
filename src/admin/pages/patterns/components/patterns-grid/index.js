@@ -21,7 +21,7 @@ function PatternsGrid(props) {
 				patterns.map((post) => (
 					<Pattern
 						className={
-							isArchive ? 'at-col-md-4 at-col-lg-3' : 'at-col-md-6 at-col-lg-4'
+							isArchive ? 'at-col-md-4 at-col-lg-3' : 'at-col-md-6 at-col-lg-3'
 						}
 						key={post.id}
 						pattern={post}

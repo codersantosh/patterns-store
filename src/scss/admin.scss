@@ -1,0 +1,95 @@
+// Atomic Style Reset
+#{$appPrefix} {
+	&-row {
+		#{$varPrefix}-gap: 15px;
+
+		@include respond-above(sm) {
+			#{$varPrefix}-gap: 30px 0;
+		}
+	}
+}
+
+//Project Style
+#{$prjPrefix} {
+	&-card {
+		#{$varPrefix}-p: 15px;
+		#{$varPrefix}-bdr-w: 1px;
+		#{$varPrefix}-bdr-sty: solid;
+		#{$varPrefix}-bdr-cl: var(#{$varPrefix}-border-color);
+
+		#{$appPrefix} {
+			&-hr {
+				#{$varPrefix}-m: 15px 0 30px 0;
+			}
+
+			&-li {
+				&-has-icon {
+					#{$varPrefix}-gap: 0 5px;
+
+					#{$appPrefix} {
+						&-svg {
+							#{$varPrefix}-cl: var(#{$varPrefix}-primary);
+							#{$varPrefix}-w: 18px;
+							#{$varPrefix}-h: 18px;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	&-cat {
+		#{$varPrefix}-m: 25px 0 0 0;
+	}
+
+	&-hdr {
+		&-fl {
+			#{$varPrefix}-m: 25px 0;
+
+			@include respond-above(sm) {
+				#{$varPrefix}-m: 0 0 25px 0;
+			}
+
+			#{$appPrefix} {
+				&-wrp-lib {
+					.components-base-control__field {
+						#{$varPrefix}-m: 0;
+						margin: var(#{$varPrefix}-m) !important;
+					}
+				}
+
+				&-search {
+					.components-input-control__input {
+						#{$varPrefix}-h: 34px;
+						#{$varPrefix}-min-h: 34px;
+						height: var(#{$varPrefix}-h) !important;
+						min-height: var(#{$varPrefix}-min-h) !important;
+					}
+				}
+			}
+		}
+	}
+
+	&-auth {
+		&-avatar {
+			#{$varPrefix}-gap: 10px;
+			#{$varPrefix}fnt-sz: 12px;
+		}
+	}
+	//Preview Modal Style Reset
+	&-preview {
+		&__modal {
+			&--cont {
+				&-ls {
+					&-itm {
+						#{$prjPrefix} {
+							&-ls-itm-ttl {
+								#{$varPrefix}-fnt-sz: 14px;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

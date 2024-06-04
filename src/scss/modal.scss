@@ -1,0 +1,33 @@
+:root {
+	#{$varPrefix}-box-szg: border-box;
+
+	@include respond-above(md) {
+		--ps-sidebar-w: 270px;
+	}
+}
+
+#{$prjPrefix} {
+	&-modal {
+		&__open {
+			#{$varPrefix}-ovf: hidden;
+			overflow: var(#{$varPrefix}-ovf);
+		}
+
+		&__close {
+			#{$varPrefix}-pos: absolute;
+			#{$varPrefix}-t: -15px;
+			#{$varPrefix}-r: -15px;
+
+			#{$appPrefix} {
+				&-svg {
+					#{$varPrefix}-w: 18px;
+					#{$varPrefix}-h: 18px;
+				}
+			}
+		}
+
+		&--cont {
+			#{$varPrefix}-pos: relative;
+		}
+	}
+}
