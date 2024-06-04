@@ -499,6 +499,9 @@ if ( ! function_exists( 'patterns_store_sanitize_theme_json' ) ) {
 	/**
 	 * Sanitize theme.json
 	 *
+	 * @see WP_Theme_JSON
+	 * It is responsible for sanitization of theme json.
+	 *
 	 * @since    1.0.0
 	 * @param string|array $theme_json if string it should be json encoded string.
 	 * @return string sanitized theme.json.
@@ -510,7 +513,10 @@ if ( ! function_exists( 'patterns_store_sanitize_theme_json' ) ) {
 		}
 
 		if ( $theme_json && is_array( $theme_json ) ) {
-			$theme_json = WP_Theme_JSON::remove_insecure_properties( $theme_json );
+			$theme_json_obj = new WP_Theme_JSON( $theme_json, 'custom' );
+
+			$theme_json = $theme_json_obj->get_raw_data();
+
 			if ( $theme_json ) {
 				$sanized_json_string = wp_json_encode( $theme_json );
 			}
