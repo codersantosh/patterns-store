@@ -24,6 +24,7 @@ async function PatternsStoreGetCurrentPageItems({ currentPattern, postIds }) {
 		if (!PatternsStoreGlobalRelatedItems.hasOwnProperty(cacheKey)) {
 			const urlObject = new URL(patternRestUrl);
 			urlObject.searchParams.append('include', postIds.join(','));
+			urlObject.searchParams.append('orderby', 'include');
 			const response = await fetch(urlObject.toString());
 			if (!response.ok) {
 				throw new Error(`Error fetching posts: ${response.statusText}`);
@@ -89,7 +90,12 @@ function PatternsStoreGetPostIdsFromPreviewButtons(element) {
 			'.pattern-store-button-preview'
 		);
 		if (previewButtons) {
-			previewButtons.forEach((postData) => {
+			// Convert NodeList to an array and sort by DOM position
+			const orderedPreviewButtons = Array.from(previewButtons).sort((a, b) =>
+				a.compareDocumentPosition(b)
+			);
+
+			orderedPreviewButtons.forEach((postData) => {
 				postIds.push(parseInt(postData.getAttribute('data-id')));
 			});
 		}
