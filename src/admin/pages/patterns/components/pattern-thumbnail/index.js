@@ -28,8 +28,8 @@ function PatternThumbnail(props) {
 		<AtrcWrap className='ps-ls-itm-preview at-pos at-z-idx'>
 			{showThumbnail && (
 				<AtrcLink
-					type='router-link'
-					to={`pattern/${pattern.id}`}
+					href={pattern.link}
+					target={target}
 					style={style}>
 					<AtrcText
 						tag='span'

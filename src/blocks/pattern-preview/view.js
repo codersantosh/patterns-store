@@ -13,9 +13,6 @@ const patternRestUrl = AtrcRemoveDoubleSlashesFromUrl(
 );
 const PatternsStoreGlobalRelatedItems = {};
 async function PatternsStoreGetCurrentPageItems({ currentPattern, postIds }) {
-	if ('pattern-kit' === currentPattern['product-type']) {
-		return null;
-	}
 	try {
 		const cacheKey =
 			postIds && postIds.length ? 'ps-' + postIds.join('-') : null;
