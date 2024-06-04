@@ -25,10 +25,10 @@ if ( ! defined( 'WPINC' ) ) {
 
 /**
  * Current plugin path.
- * Current plugin blocks path.
  * Current plugin url.
  * Current plugin version.
  * Current plugin name.
+ * Current plugin options name.
  */
 define( 'PATTERNS_STORE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'PATTERNS_STORE_URL', plugin_dir_url( __FILE__ ) );
