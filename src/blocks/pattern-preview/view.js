@@ -41,10 +41,10 @@ async function PatternsStoreGetCurrentPageItems({ currentPattern, postIds }) {
 	return null;
 }
 
-const PatternsStoreGlobalPatternsPreview = {};
-async function PatternsStoreGetPatterData({ id }) {
+const PatternsStoreGlobalPatterns = {};
+export async function PatternsStoreGetPatterData({ id }) {
 	try {
-		if (!PatternsStoreGlobalPatternsPreview.hasOwnProperty(id)) {
+		if (!PatternsStoreGlobalPatterns.hasOwnProperty(id)) {
 			/* check if  PatternsStoreGlobalRelatedItems has id */
 			let cacheFound = null;
 			if (Object.keys(PatternsStoreGlobalRelatedItems).length > 0) {
@@ -59,7 +59,7 @@ async function PatternsStoreGetPatterData({ id }) {
 				}
 			}
 			if (cacheFound) {
-				PatternsStoreGlobalPatternsPreview[id] = cacheFound;
+				PatternsStoreGlobalPatterns[id] = cacheFound;
 			} else {
 				const urlObject = new URL(`${patternRestUrl}/${id}`);
 
@@ -70,11 +70,11 @@ async function PatternsStoreGetPatterData({ id }) {
 				const data = await response.json();
 
 				/* Caching */
-				PatternsStoreGlobalPatternsPreview[id] = data;
+				PatternsStoreGlobalPatterns[id] = data;
 			}
 		}
 
-		return PatternsStoreGlobalPatternsPreview[id];
+		return PatternsStoreGlobalPatterns[id];
 	} catch (error) {
 		console.error(__('Error fetching posts:', 'patterns-store'), error);
 	}
@@ -110,13 +110,17 @@ const PatternsStorePatternPreviewInit = () => {
 			element.disabled = false;
 			element.onclick = async () => {
 				const postIds = PatternsStoreGetPostIdsFromPreviewButtons(element);
-				const currentPattern = await PatternsStoreGetPatterData({
-					id: element.getAttribute('data-id'),
-				});
+
 				const posts = await PatternsStoreGetCurrentPageItems({
-					currentPattern,
 					postIds,
 				});
+
+				const currentPattern = posts.find(
+					(obj) => obj.id === parseInt(element.getAttribute('data-id'))
+				);
+
+				console.log(currentPattern);
+				console.log(posts);
 
 				// Add element to dom/body
 				const patternStoreDynamicDiv = PatternsStoreDynamicElement();

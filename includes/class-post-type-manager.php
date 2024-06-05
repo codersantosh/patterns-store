@@ -728,6 +728,7 @@ class Patterns_Store_Post_Type_Manager {
 				$get_adding_query_args = array(
 					'post_parent' => $parent_id,
 					'post_type'   => $this->post_type,
+					'numberposts' => -1,
 				);
 			} else {
 

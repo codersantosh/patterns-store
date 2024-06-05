@@ -9,37 +9,9 @@ import { AtrcCopyToClipboard } from 'atrc';
 /* Internal */
 import PatternsStoreDynamicElement from '../../utils/dynamic-div';
 import { BlocksPatternCopyOrMessage } from '../../admin/pages/patterns/components/pattern-copy-or-message';
+import { PatternsStoreGetPatterData } from '../pattern-preview/view';
 
 /* Local */
-/* Caching in global Variables*/
-if (!window.PatternsStoreGlobalPatternsKitPatterns) {
-	window.PatternsStoreGlobalPatternsKitPatterns = {};
-}
-
-async function PatternsStorePatternsKitPatterns({ id }) {
-	try {
-		if (!PatternsStoreGlobalPatternsKitPatterns.hasOwnProperty(id)) {
-			const urlObject = new URL(`${PatternsStoreLocalize.post_type_rest_url}`);
-			const searchParams = urlObject.searchParams;
-			searchParams.set('parent', id);
-
-			const response = await fetch(urlObject.toString());
-			if (!response.ok) {
-				throw new Error(`Error fetching posts: ${response.statusText}`);
-			}
-			const data = await response.json();
-
-			/* Caching */
-			window.PatternsStoreGlobalPatternsKitPatterns[id] = data;
-		}
-
-		return window.PatternsStoreGlobalPatternsKitPatterns[id];
-	} catch (error) {
-		console.error(__('Error fetching posts:', 'patterns-store'), error);
-	}
-	return null;
-}
-
 const PatternsStorePatternCopyInit = () => {
 	const containers = document.querySelectorAll(
 		'.wp-block-patterns-store-pattern-copy'
@@ -76,11 +48,11 @@ const PatternsStorePatternCopyInit = () => {
 					button.classList.contains('pattern-store-button-pattern-kit')
 				) {
 					popupType = 'patterns';
-					const getPatternKit = await PatternsStorePatternsKitPatterns({
+					const getPatternKit = await PatternsStoreGetPatterData({
 						id: patternInfo.id,
 					});
-					if (getPatternKit) {
-						patternInfo.patterns = getPatternKit;
+					if (getPatternKit && getPatternKit.patterns) {
+						patternInfo.patterns = getPatternKit.patterns;
 					}
 				} else if (
 					button.classList.contains('pattern-store-button-no-access')
