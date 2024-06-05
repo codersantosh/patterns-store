@@ -2,6 +2,9 @@
 import { __ } from '@wordpress/i18n';
 import { useState, useEffect } from '@wordpress/element';
 
+/* Library */
+import classNames from 'classnames';
+
 /* Atrc */
 import {
 	AtrcWrapFloating,
@@ -76,9 +79,15 @@ const ActionMsg = ({ type, setMessageType, setGuideType }) => {
 				onAutoRemove={() => {
 					setMessageType('');
 				}}>
-				<AtrcWrap>
-					<AtrcText tag='strong'>{msgContent.title}</AtrcText>
-					<AtrcText>{msgContent.subTitle}</AtrcText>
+				<AtrcWrap className={classNames('ps-action-msg')}>
+					<AtrcText
+						tag='h4'
+						className={classNames('at-m', 'ps-action-msg-ttl')}>
+						{msgContent.title}
+					</AtrcText>
+					<AtrcText className={classNames('at-m', 'ps-action-msg-ttl-sub')}>
+						{msgContent.subTitle}
+					</AtrcText>
 					<AtrcButton
 						isPrimary
 						onClick={() => setGuideType(type)}>

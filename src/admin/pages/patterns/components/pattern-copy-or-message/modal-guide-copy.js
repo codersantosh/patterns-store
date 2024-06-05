@@ -48,9 +48,15 @@ const ModalGuideCopy = ({
 					/>
 				</AtrcButton>
 
-				<AtrcText tag='h4'>{title}</AtrcText>
+				<AtrcText
+					tag='h4'
+					className={classnames('ps-guide__modal--ttl', 'at-m')}>
+					{title}
+				</AtrcText>
 				<CopyPasteImage />
-				<AtrcText tag='p'>
+				<AtrcText
+					tag='p'
+					className={classnames('ps-guide__modal--desc')}>
 					{__(
 						'Patterns are really just text. And, just like you can copy and paste text, you can copy and paste patterns. It’s really easy!',
 						'patterns-store'
@@ -60,7 +66,9 @@ const ModalGuideCopy = ({
 					type='ol'
 					className={classnames('at-m', 'at-flx', 'at-flx-col', 'at-gap')}>
 					<AtrcLi>
-						<AtrcText tag='p'>
+						<AtrcText
+							tag='p'
+							className={classnames('at-m')}>
 							{__(
 								'Open any post or page in the WordPress block editor.',
 								'patterns-store'
@@ -68,7 +76,9 @@ const ModalGuideCopy = ({
 						</AtrcText>
 					</AtrcLi>
 					<AtrcLi>
-						<AtrcText tag='p'>
+						<AtrcText
+							tag='p'
+							className={classnames('at-m')}>
 							{__(
 								'Place your cursor where you want to add the pattern.',
 								'patterns-store'
@@ -76,7 +86,9 @@ const ModalGuideCopy = ({
 						</AtrcText>
 					</AtrcLi>
 					<AtrcLi>
-						<AtrcText tag='p'>
+						<AtrcText
+							tag='p'
+							className={classnames('at-m')}>
 							{createInterpolateElement(
 								__(
 									'Paste the contents of your clipboard by holding down <kbd>ctrl</kbd> control (Windows) or <kbd>⌘</kbd> command (Mac) and pressing the <kbd>v</kbd> key, or right-clicking and choose “Paste” from the menu.',

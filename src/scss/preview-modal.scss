@@ -1,3 +1,6 @@
+:root {
+	--ps-sidebar-w: 270px;
+}
 #{$prjPrefix} {
 	&-preview {
 		&__modal {
@@ -18,7 +21,7 @@
 				&-hr {
 					#{$varPrefix}-bdr-w: 1px 0 0 0;
 					#{$varPrefix}bdr-sty: solid;
-					#{$varPrefix}-bdr-cl: var(#{$varPrefix}-border-color, #d3d9de);
+					#{$varPrefix}-bdr-cl: var(--wp--preset--color--quinary, #d3d9de);
 					border-width: var(#{$varPrefix}-bdr-w);
 					border-style: var(#{$varPrefix}-bdr-sty);
 					border-color: var(#{$varPrefix}-bdr-cl);
@@ -55,6 +58,26 @@
 									#{$varPrefix}-l: calc(-1 * var(--ps-sidebar-w));
 								}
 							}
+						}
+					}
+				}
+
+				#{$appPrefix} {
+					&-spinner {
+						&:not(#{$appPrefix}-spinner-inline) {
+							#{$varPrefix}-w: 30px;
+							#{$varPrefix}-h: 30px;
+							#{$varPrefix}-pos: absolute;
+							#{$varPrefix}-l: 50%;
+							#{$varPrefix}-t: 50%;
+							#{$varPrefix}-tf: translate(-50%, -50%);
+
+							left: var(#{$varPrefix}-l);
+							top: var(#{$varPrefix}-t);
+							position: var(#{$varPrefix}-pos) !important;
+							height: var(#{$varPrefix}-h) !important;
+							width: var(#{$varPrefix}-w) !important;
+							transform: var(#{$varPrefix}-tf);
 						}
 					}
 				}
@@ -145,7 +168,12 @@
 						&-txt-h4 {
 							#{$varPrefix}-fnt-sz: 24px;
 							#{$varPrefix}-fnt-wt: 500;
-							#{$varPrefix}-fnt-fam: Arial, Helvetica, sans-serif;
+							#{$varPrefix}-fnt-fam: var(
+								--wp--preset--font-family--body,
+								Arial,
+								Helvetica,
+								sans-serif
+							);
 							#{$varPrefix}-ln-h: 1.5;
 							#{$varPrefix}-m: 0 0 20px 0;
 							margin: var(#{$varPrefix}-m);
@@ -180,12 +208,17 @@
 								#{$varPrefix}-bdr-w: initial;
 								#{$varPrefix}-bdr-sty: initial;
 								#{$varPrefix}-bdr-cl: initial;
-								#{$varPrefix}-fnt-fam: Arial, Helvetica, sans-serif;
-								#{$varPrefix}-fnt-sz: 14px;
+								#{$varPrefix}-fnt-fam: var(
+									--wp--preset--font-family--body,
+									Arial,
+									Helvetica,
+									sans-serif
+								);
+								#{$varPrefix}-fnt-sz: 13px;
 								#{$varPrefix}-p: 6px 12px;
 
 								&:focus {
-									#{$varPrefix}-cl: var(#{$varPrefix}-primary, #48b44f);
+									#{$varPrefix}-cl: var(--wp--preset--color--primary, #48b44f);
 								}
 							}
 
@@ -219,6 +252,7 @@
 				#{$varPrefix}-z-idx: 99;
 				#{$varPrefix}-h: 100%;
 				#{$varPrefix}-trs: all 0.2s ease;
+				#{$varPrefix}-bg-cl: var(--wp--preset--color--white, #fff);
 			}
 
 			&--prev {
@@ -239,8 +273,8 @@
 						#{$varPrefix}-ln-h: normal;
 
 						&-active {
-							#{$varPrefix}-bg-cl: var(#{$varPrefix}-primary, #48b44f);
-							#{$varPrefix}-cl: var(#{$varPrefix}-white, #fff);
+							#{$varPrefix}-bg-cl: var(--wp--preset--color--primary, #48b44f);
+							#{$varPrefix}-cl: var(--wp--preset--color--white, #fff);
 						}
 					}
 					&-svg {
@@ -259,6 +293,23 @@
 									#{$varPrefix}-w: 768px;
 									#{$varPrefix}-h: 1024px;
 									#{$varPrefix}-m: auto;
+									#{$varPrefix}-l: inherit;
+									#{$varPrefix}-tf: inherit;
+								}
+							}
+						}
+					}
+					&:not(#{$prjPrefix}-preview__modal--hide-ctrl) {
+						#{$prjPrefix} {
+							&-preview {
+								&__modal {
+									&--main {
+										#{$varPrefix}-p: 0 !important;
+										#{$varPrefix}-tf: translate(
+											calc(50% - var(--ps-sidebar-w) + 30px),
+											0
+										);
+									}
 								}
 							}
 						}
@@ -273,6 +324,23 @@
 									#{$varPrefix}-w: 320px;
 									#{$varPrefix}-h: 480px;
 									#{$varPrefix}-m: auto;
+									#{$varPrefix}-l: inherit;
+									#{$varPrefix}-tf: inherit;
+								}
+							}
+						}
+					}
+					&:not(#{$prjPrefix}-preview__modal--hide-ctrl) {
+						#{$prjPrefix} {
+							&-preview {
+								&__modal {
+									&--main {
+										#{$varPrefix}-p: 0 !important;
+										#{$varPrefix}-tf: translate(
+											calc(50% - var(--ps-sidebar-w) + 220px),
+											0
+										);
+									}
 								}
 							}
 						}

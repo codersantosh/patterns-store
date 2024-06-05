@@ -333,6 +333,8 @@ const PatternSinglePreview = ({
 						'at-h',
 						'at-w',
 						'ps-preview__modal--main',
+						'at-bg-cl',
+						'at-tf',
 						deviceControl ? 'at-m' : ''
 					)}>
 					<Canvas

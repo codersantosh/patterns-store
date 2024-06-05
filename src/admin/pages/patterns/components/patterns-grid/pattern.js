@@ -84,13 +84,7 @@ function Pattern({
 	return (
 		<AtrcWrap className={className}>
 			<AtrcWrap
-				className={classNames(
-					'ps-ls-itm',
-					'at-bg-cl',
-					'at-bg-white',
-					'ps-card',
-					'at-bdr'
-				)}>
+				className={classNames('ps-ls-itm', 'at-bg-cl', 'ps-card', 'at-bdr')}>
 				<PatternThumbnail
 					pattern={pattern}
 					showPrice={showPrice}

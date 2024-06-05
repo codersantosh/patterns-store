@@ -4,6 +4,8 @@
 @import '../../../scss/modal';
 @import '../../../scss/preview-modal';
 @import '../../../scss/preview-list-item.scss';
+@import '../../../scss/copy-modal.scss';
+@import '../../../scss/guide-modal.scss';
 @import '../../../scss/admin.scss';
 
 /* for the message: pattern copied */
@@ -95,57 +97,6 @@
 					#{$varPrefix}-m: 0;
 				}
 			}
-		}
-	}
-
-	&-guide {
-		&__modal {
-			#{$varPrefix}-max-w: 400px;
-
-			#{$prjPrefix} {
-				&-modal {
-					&__close {
-						#{$varPrefix}-t: -20px;
-						#{$varPrefix}-r: -25px;
-					}
-				}
-			}
-
-			#{$appPrefix} {
-				&-fig {
-					#{$varPrefix}-m: 0 0 15px 0;
-				}
-
-				&-txt {
-					#{$varPrefix}-cl: var(#{$varPrefix}-base-color, #2e312f);
-				}
-
-				&-ls {
-					#{$varPrefix}-ls-typ: decimal;
-					#{$varPrefix}-m: 0 0 0 15px;
-
-					li {
-						&:not(:last-child) {
-							#{$varPrefix}-m: 0 0 15px 0;
-						}
-
-						&::marker {
-							#{$varPrefix}-mkr-sz: 14px;
-							#{$varPrefix}-mkr-cl: var(#{$varPrefix}-base-color, #2e312f);
-						}
-					}
-				}
-			}
-		}
-
-		&__shortcut {
-			#{$varPrefix}-bg-cl: var(#{$varPrefix}-secondary, #e8f3eb);
-			#{$varPrefix}-bdr-cl: var(#{$varPrefix}-secondary--hover, #c7e6cf);
-			#{$varPrefix}-bdr-sty: solid;
-			#{$varPrefix}-bdr-w: 1px;
-			#{$varPrefix}-p: 2px 5px;
-			#{$varPrefix}-fnt-wt: 600;
-			font-weight: var(#{$varPrefix}-fnt-wt);
 		}
 	}
 }

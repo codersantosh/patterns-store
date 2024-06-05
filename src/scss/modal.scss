@@ -1,9 +1,5 @@
 :root {
 	#{$varPrefix}-box-szg: border-box;
-
-	@include respond-above(md) {
-		--ps-sidebar-w: 270px;
-	}
 }
 
 #{$prjPrefix} {

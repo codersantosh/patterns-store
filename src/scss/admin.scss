@@ -11,33 +11,6 @@
 
 //Project Style
 #{$prjPrefix} {
-	&-card {
-		#{$varPrefix}-p: 15px;
-		#{$varPrefix}-bdr-w: 1px;
-		#{$varPrefix}-bdr-sty: solid;
-		#{$varPrefix}-bdr-cl: var(#{$varPrefix}-border-color);
-
-		#{$appPrefix} {
-			&-hr {
-				#{$varPrefix}-m: 15px 0 30px 0;
-			}
-
-			&-li {
-				&-has-icon {
-					#{$varPrefix}-gap: 0 5px;
-
-					#{$appPrefix} {
-						&-svg {
-							#{$varPrefix}-cl: var(#{$varPrefix}-primary);
-							#{$varPrefix}-w: 18px;
-							#{$varPrefix}-h: 18px;
-						}
-					}
-				}
-			}
-		}
-	}
-
 	&-cat {
 		#{$varPrefix}-m: 25px 0 0 0;
 	}
@@ -70,12 +43,6 @@
 		}
 	}
 
-	&-auth {
-		&-avatar {
-			#{$varPrefix}-gap: 10px;
-			#{$varPrefix}fnt-sz: 12px;
-		}
-	}
 	//Preview Modal Style Reset
 	&-preview {
 		&__modal {

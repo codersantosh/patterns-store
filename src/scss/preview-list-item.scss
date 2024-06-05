@@ -1,4 +1,38 @@
 #{$prjPrefix} {
+	&-card {
+		#{$varPrefix}-p: 15px;
+		#{$varPrefix}-bdr-w: 1px;
+		#{$varPrefix}-bdr-sty: solid;
+		#{$varPrefix}-bdr-cl: var(--wp--preset--color--quinary, #d3d9de);
+		#{$varPrefix}-bg-cl: #fff;
+
+		#{$appPrefix} {
+			&-hr {
+				#{$varPrefix}-m: 15px 0;
+			}
+
+			&-li {
+				&-has-icon {
+					#{$varPrefix}-gap: 0 5px;
+
+					#{$appPrefix} {
+						&-svg {
+							#{$varPrefix}-cl: var(--wp--preset--color--primary, #48b44f);
+							#{$varPrefix}-w: 18px;
+							#{$varPrefix}-h: 18px;
+						}
+					}
+				}
+			}
+		}
+	}
+	&-auth {
+		&-avatar {
+			#{$varPrefix}-gap: 10px;
+			#{$varPrefix}-fnt-sz: 12px;
+		}
+	}
+
 	&-ls {
 		&-itm {
 			&-ttl {
@@ -8,8 +42,8 @@
 				#{$varPrefix}-ln-h: 1;
 
 				&-lnk {
-					#{$varPrefix}-fnt-sz: inherit;
-					#{$varPrefix}-cl: var(#{$varPrefix}-base-color, #2e312f);
+					#{$varPrefix}-fnt-sz: 14px;
+					#{$varPrefix}-cl: var(--wp--preset--color--base, #2e312f);
 				}
 
 				&-sub {
@@ -34,7 +68,7 @@
 				#{$varPrefix}-fnt-sz: 14px;
 				#{$varPrefix}-fnt-w: 600;
 				#{$varPrefix}-ln-h: normal;
-				#{$varPrefix}-cl: var(#{$varPrefix}-base-color, #2e312f);
+				#{$varPrefix}-cl: var(--wp--preset--color--base, #2e312f);
 			}
 
 			&-actions {
@@ -57,8 +91,8 @@
 						#{$varPrefix}-fnt-sz: 14px;
 						#{$varPrefix}-ln-h: normal;
 
-						#{$varPrefix}-bg-cl: var(#{$varPrefix}-primary, #48b44f);
-						#{$varPrefix}-cl: var(#{$varPrefix}-white, #fff);
+						#{$varPrefix}-bg-cl: var(--wp--preset--color--primary, #48b44f);
+						#{$varPrefix}-cl: var(--wp--preset--color--white, #fff);
 					}
 				}
 			}
@@ -98,6 +132,8 @@
 			#{$appPrefix} {
 				&-btn {
 					#{$varPrefix}-fnt-sz: 13px;
+					#{$varPrefix}-p: 6px 12px;
+					font-family: var(#{$varPrefix}-fnt-fam);
 
 					@include respond-between(md, lg) {
 						#{$varPrefix}-p: 6px;
@@ -121,6 +157,7 @@
 		&__modal {
 			&--cont {
 				&-ls {
+					#{$varPrefix}-gap: 15px;
 					&-itm {
 						#{$varPrefix}-opa: 0.5;
 						#{$varPrefix}-trs: all 0.2s ease;
@@ -135,7 +172,10 @@
 
 								#{$prjPrefix} {
 									&-ls-itm {
-										#{$varPrefix}-bdr-cl: var(#{$varPrefix}-primary, #48b44f);
+										#{$varPrefix}-bdr-cl: var(
+											--wp--preset--color--primary,
+											#48b44f
+										);
 									}
 								}
 							}
