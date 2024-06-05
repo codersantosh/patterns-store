@@ -2,11 +2,11 @@
 @import '../scss/_mixins';
 
 /* public CSS goes here */
-@import '../scss/modal';
-@import '../scss/preview-modal.scss';
-@import '../scss/preview-list-item.scss';
-@import '../scss/copy-modal.scss';
-@import '../scss/guide-modal.scss';
+@import '../scss/patterns/modal';
+@import '../scss/patterns/preview-modal.scss';
+@import '../scss/patterns/preview-list-item.scss';
+@import '../scss/patterns/copy-modal.scss';
+@import '../scss/patterns/guide-modal.scss';
 
 //Atrc Wrap float Style Reset
 #{$appPrefix} {

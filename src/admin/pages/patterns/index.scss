@@ -1,12 +1,12 @@
 @import '../../../scss/prefix-vars';
 @import '../../../scss/_mixins';
 
-@import '../../../scss/modal';
-@import '../../../scss/preview-modal';
-@import '../../../scss/preview-list-item.scss';
-@import '../../../scss/copy-modal.scss';
-@import '../../../scss/guide-modal.scss';
-@import '../../../scss/admin.scss';
+@import '../../../scss/patterns/modal';
+@import '../../../scss/patterns/preview-modal';
+@import '../../../scss/patterns/preview-list-item.scss';
+@import '../../../scss/patterns/copy-modal.scss';
+@import '../../../scss/patterns/guide-modal.scss';
+@import '../../../scss/patterns/admin.scss';
 
 /* for the message: pattern copied */
 // .components-modal__screen-overlay {
