@@ -10,7 +10,7 @@ import EmptyResult from '../../pages/patterns/organisms/not-found';
 /* Local */
 function PatternsGrid(props) {
 	const { patterns, isArchive, ...defaultProps } = props;
-
+	console.log(props);
 	if (!patterns || !patterns.length) {
 		return <EmptyResult />;
 	}
@@ -21,7 +21,7 @@ function PatternsGrid(props) {
 				patterns.map((post) => (
 					<Pattern
 						className={
-							isArchive ? 'at-col-md-4 at-col-lg-3' : 'at-col-md-6 at-col-lg-3'
+							isArchive ? 'at-col-md-4 at-col-lg-3' : 'at-col-md-6 at-col-lg-4'
 						}
 						key={post.id}
 						pattern={post}

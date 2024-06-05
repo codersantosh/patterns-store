@@ -41,7 +41,7 @@ const PatternRouters = (props) => {
 };
 const PatternsListsWithHoc = AtrcApplyWithItems(PatternRouters);
 
-const InitPatternsLists = ({ categories, isArchive = false }) => {
+const InitPatternsLists = ({ categories, isArchive = true }) => {
 	return (
 		<PatternsListsWithHoc
 			atrcStore='patterns-store-patterns'

@@ -40,7 +40,7 @@ const PattersHeaderContentFooter = (props) => {
 		countQueryItems,
 		queryArgs,
 		setQueryArgs,
-		isArchive,
+		isArchive = true,
 	} = props;
 
 	return (

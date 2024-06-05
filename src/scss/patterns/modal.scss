@@ -26,4 +26,49 @@
 			#{$varPrefix}-pos: relative;
 		}
 	}
+	&-404__modal {
+		#{$appPrefix} {
+			&-404 {
+				#{$appPrefix} {
+					&-txt {
+						#{$varPrefix}-fnt-sz: 32px;
+						#{$varPrefix}-fnt-wt: 600;
+						#{$varPrefix}-cl: var(--wp--preset--color--base, #2e312f);
+						#{$varPrefix}-fnt-fam: var(
+							--wp--preset--font-family--heading,
+							Arial,
+							Helvetica,
+							sans-serif
+						);
+					}
+					&-404-cont-desc {
+						#{$varPrefix}-fnt-sz: 14px;
+						#{$varPrefix}-fnt-wt: 400;
+						#{$varPrefix}-m: 0;
+						#{$varPrefix}-cl: var(--wp--preset--color--accent, #9da29f);
+						#{$varPrefix}-fnt-fam: var(
+							--wp--preset--font-family--body,
+							Arial,
+							Helvetica,
+							sans-serif
+						);
+						margin: var(#{$varPrefix}-m);
+					}
+					&-btn {
+						#{$varPrefix}-bdr-w: initial;
+						#{$varPrefix}-bdr-sty: initial;
+						#{$varPrefix}-bdr-cl: initial;
+						#{$varPrefix}-p: 6px 12px;
+						#{$varPrefix}-fnt-sz: 14px;
+						#{$varPrefix}-ln-h: normal;
+						#{$varPrefix}-bg-cl: var(--wp--preset--color--primary, #48b44f);
+						#{$varPrefix}-cl: var(--wp--preset--color--white, #fff);
+						&-grp {
+							#{$varPrefix}-m: 30px 0 0 0;
+						}
+					}
+				}
+			}
+		}
+	}
 }
