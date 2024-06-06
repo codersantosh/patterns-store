@@ -128,12 +128,8 @@ const PatternsStoreAddPatternsMeta = () => {
 				</AtrcButton>
 				{isOpenThemeJson ? (
 					<ModelThemeJson
-						isSaving={isSaving}
 						setIsOpenThemeJson={setIsOpenThemeJson}
-						value={metaData.theme_json}
-						generated_css={metaData.generated_css}
 						postId={postId}
-						onChange={(newVal) => handleInputChange(newVal, 'theme_json')}
 					/>
 				) : null}
 			</AtrcPanelRow>

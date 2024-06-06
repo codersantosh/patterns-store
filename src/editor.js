@@ -13,6 +13,12 @@ AtrcApis.register({
 	path: 'patterns-store/v1/pattern-meta',
 });
 
+/* Custom theme json */
+AtrcApis.register({
+	key: 'patternCustomThemeJson',
+	path: 'patterns-store/v1/theme-json',
+});
+
 // eslint-disable-next-line no-undef
 AtrcApis.xWpNonce(PatternsStoreLocalize.nonce);
 window.atrcStore = AtrcRegisterStore(PatternsStoreLocalize.store);

@@ -1,11 +1,13 @@
 /* WordPress */
 import { __ } from '@wordpress/i18n';
-import { useMemo, useState } from '@wordpress/element';
+import { useState, useEffect } from '@wordpress/element';
+import { FormFileUpload } from '@wordpress/components';
 
-/* Atrc */
+/*Atrc*/
 import { AtrcApis } from 'atrc/build/data';
 
 import {
+	AtrcText,
 	AtrcModal,
 	AtrcControlCodeTextarea,
 	AtrcSpinner,
@@ -17,70 +19,62 @@ import {
 } from 'atrc';
 
 /* Local */
-const ModelThemeJson = ({
-	setIsOpenThemeJson,
-	value,
-	generated_css,
-	onChange,
-	isSaving,
-	postId,
-}) => {
+const ModelThemeJson = ({ setIsOpenThemeJson, postId }) => {
+	console.log(postId);
+	const [isLoading, setIsLoading] = useState(true);
+
 	const [notice, setNotice] = useState();
-	const [themeJsonCSS, setThemeJsonCss] = useState(generated_css);
+	const [themeJsonData, setThemeJsonData] = useState();
 	const [isCssSaving, setIsCssSaving] = useState(false);
 
-	const formattedJson = useMemo(() => {
-		if (value) {
-			try {
-				return JSON.stringify(JSON.parse(value), null, 2);
-			} catch (error) {
-				return value;
-			}
-		}
-		return '';
-	}, [value]);
-
-	const generateCss = async () => {
-		setIsCssSaving(true);
-		try {
-			const response = await AtrcApis.doApi({
-				key: 'patternMeta',
-				type: 'updateItem',
-				rowId: postId,
-				data: {
-					'is-theme-json-css': true,
-					'theme-json': value,
-					pattern_id: postId,
-				},
-			});
-			setIsCssSaving(false);
-
-			if (response.code) {
-				setNotice(__('Error saving CSS.', 'patterns-store') + response.message);
-			} else {
-				setNotice(__('Saved CSS.', 'patterns-store'));
-				if (response.generated_css) {
-					setThemeJsonCss(response.generated_css);
-				}
-			}
-		} catch (error) {
-			console.log(error);
-		}
+	const getThemeJsonPackage = async () => {
+		const getData = await AtrcApis.doApi({
+			key: 'patternCustomThemeJson',
+			type: 'getItem',
+			rowId: postId,
+		});
+		console.log(getData);
+		setThemeJsonData(getData);
+		setIsLoading(false);
 	};
+
+	useEffect(() => {
+		if (postId) {
+			getThemeJsonPackage();
+		}
+	}, [postId]);
 
 	return (
 		<AtrcModal
 			bodyOpenClassName='ps-modal__open'
 			onRequestClose={() => setIsOpenThemeJson(false)}
-			title={__('Custom theme.json', 'patterns-store')}
+			title={__('Theme.json package', 'patterns-store')}
 			isFullScreen={true}>
-			{isSaving ? <AtrcSpinner /> : null}
+			{isLoading ? (
+				<AtrcSpinner />
+			) : (
+				<>
+					{themeJsonData && themeJsonData.themeJsonPackage
+						? themeJsonData.themeJsonPackage.map((file) => (
+								<>
+									<AtrcText>{file.name}</AtrcText>
+								</>
+						  ))
+						: null}
+					<FormFileUpload
+						accept='.zip'
+						onChange={(event) => console.log(event.currentTarget.files)}>
+						Upload
+					</FormFileUpload>
+				</>
+			)}
+
 			<AtrcTabPanel
 				className='my-tab-panel'
 				activeClass='active-tab'
 				tabs={[
 					{
-						name: 'themeJson',
+						name: 'themeJsonData',
 						title: __('Custom theme.json', 'patterns-store'),
 					},
 					{
@@ -89,23 +83,25 @@ const ModelThemeJson = ({
 					},
 				]}>
 				{(tab) => {
-					if ('themeJson' === tab.name) {
+					if ('themeJsonData' === tab.name) {
 						return (
-							<AtrcControlCodeTextarea
-								allowReset={false}
-								label={__('Custom theme.json', 'patterns-store')}
-								label={__(
-									'Patterns will automatically use pattern kits theme json',
-									'patterns-store'
-								)}
-								value={formattedJson}
-								onChange={(newVal) => onChange(newVal)}
-								editorSettings={{
-									indentUnit: 2,
-									tabSize: 2,
-									mode: 'json',
-								}}
-							/>
+							<>
+								<AtrcControlCodeTextarea
+									allowReset={false}
+									label={__('Custom theme.json', 'patterns-store')}
+									label={__(
+										'Patterns will automatically use pattern kits theme json',
+										'patterns-store'
+									)}
+									value={''}
+									onChange={(newVal) => onChange(newVal)}
+									editorSettings={{
+										indentUnit: 2,
+										tabSize: 2,
+										mode: 'json',
+									}}
+								/>
+							</>
 						);
 					}
 					return (

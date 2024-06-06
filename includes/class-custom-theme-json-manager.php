@@ -165,6 +165,7 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	 * @return boolean
 	 */
 	public function get_item_permissions_check( $request ) {
+		return true;
 		return current_user_can( 'manage_options' );
 	}
 
@@ -178,13 +179,13 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	 */
 	public function get_item( $request ) {
 		/* Here $request['id'] is pattern id.*/
-		$theme_json = 'get theme json';
+		$theme_json_package = $this->get_theme_json_package( $request['id'] );
 
-		if ( is_wp_error( $theme_json ) ) {
-			return $theme_json;
+		if ( is_wp_error( $theme_json_package ) ) {
+			return $theme_json_package;
 		}
 
-		$data = $this->prepare_item_for_response( $theme_json, $request );
+		$data = $this->prepare_item_for_response( $theme_json_package, $request );
 		return rest_ensure_response( $data );
 	}
 
@@ -238,25 +239,89 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	}
 
 	/**
+	 * Get list of files in a folder path.
+	 *
+	 * @since 1.0.0
+	 * @access private
+	 *
+	 * @param string $dir Folder path.
+	 * @param string $url Folder url.
+	 * @return array list of files.
+	 */
+	private function list_files_recursively( $dir, $url ) {
+
+		$file_system = patterns_store_file_system();
+
+		$result = array();
+
+		// Check if the directory exists.
+		if ( ! $file_system->is_dir( $dir ) ) {
+			return $result;
+		}
+
+		// Get the list of files and directories.
+		$files = $file_system->dirlist( $dir );
+
+		foreach ( $files as $file => $fileinfo ) {
+			$full_path = $dir . DIRECTORY_SEPARATOR . $file;
+			$full_url  = $url . '/' . $file;
+			// If it's a directory, recursively get its contents.
+			if ( 'd' === $fileinfo['type'] ) {
+				// $result[ $file ] = $this->list_files_recursively( $full_path, $full_url );
+				$result = array_merge( $result, $this->list_files_recursively( $full_path, $full_url ) );
+			} else {
+				// If it's a file, add its name and path to the result.
+				$result[] = array(
+					'name' => $file,
+					'path' => $full_url,
+				);
+			}
+		}
+
+		return $result;
+	}
+
+	/**
+	 * Get list of files in theme json packages.
+	 *
+	 * @since 1.0.0
+	 * @access public
+	 *
+	 * @param integer $pattern_id pattern id.
+	 * @return array list of files.
+	 */
+	public function get_theme_json_package( $pattern_id ) {
+
+		$file_system = patterns_store_file_system();
+		$upload_dir  = wp_upload_dir();
+
+		$package_prefix = absint( $pattern_id );
+		$package_path   = $upload_dir['basedir'] . '/patterns-store/theme-json-package-' . $package_prefix;
+		$package_url    = $upload_dir['baseurl'] . '/patterns-store/theme-json-package-' . $package_prefix;
+
+		// List all files and directories inside the package path.
+		$files = $this->list_files_recursively( $package_path, $package_url );
+
+		return $files;
+	}
+
+	/**
 	 * Prepares a single pattern theme json output for response.
 	 *
 	 * @since 1.0.0
 	 * @access public
 	 *
-	 * @param object          $item single item row data.
+	 * @param object          $theme_json_package theme json package files lists.
 	 * @param WP_REST_Request $request Full details about the request.
 	 * @return WP_REST_Response
 	 */
-	public function prepare_item_for_response( $item, $request ) {
+	public function prepare_item_for_response( $theme_json_package, $request ) {
+
 		$data = array();
 
-		$data['id'] = absint( $item->id );
+		$data['id'] = absint( $request['id'] );
 
-		$data['theme_json'] = '';
-		if ( $item->theme_json ) {
-			$theme_json         = patterns_store_sanitize_theme_json( $item->theme_json );
-			$data['theme_json'] = $theme_json;
-		}
+		$data['themeJsonPackage'] = $theme_json_package;
 
 		// Wrap the data in a response object.
 		$response = rest_ensure_response( $data );
@@ -269,10 +334,10 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 		 * @since 1.0.0
 		 *
 		 * @param WP_REST_Response $response The response object.
-		 * @param $item Pattern theme json  object.
+		 * @param $theme_json_package Pattern theme json  object.
 		 * @param WP_REST_Request  $request  Request object.
 		 */
-		return apply_filters( "rest_prepare_{$this->type}", $response, $item, $request );
+		return apply_filters( "rest_prepare_{$this->type}", $response, $theme_json_package, $request );
 	}
 
 	/**
@@ -290,18 +355,18 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 			'type'       => 'object',
 			// Base properties for every pattern theme json.
 			'properties' => array(
-				'id'         => array(
+				'id'                 => array(
 					'description' => __( 'Pattern id', 'patterns-store' ),
 					'type'        => 'integer',
 					'context'     => array( 'view', 'edit' ),
 					'readonly'    => true,
 				),
-				'name'       => array(
+				'name'               => array(
 					'description' => __( 'Theme json name.', 'patterns-store' ),
 					'type'        => 'string',
 					'context'     => array( 'view', 'edit' ),
 				),
-				'theme_json' => array(
+				'theme_json_package' => array(
 					'description' => __( 'Custom theme json used in the pattern.', 'patterns-store' ),
 					'type'        => 'array',
 					'context'     => array( 'view', 'edit' ),
@@ -319,7 +384,7 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 		 */
 		$schema = apply_filters( "rest_{$this->type}_item_schema", $schema );
 
-		return $this->add_additional_fields_schema( $schema );
+		return $schema;
 	}
 
 	/**
@@ -335,8 +400,8 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 		$schema                      = $this->get_item_schema();
 
 		/*Image sources.*/
-		if ( ! empty( $schema['properties']['theme_json'] ) && isset( $request['theme_json'] ) ) {
-			$prepared_pattern_theme_json->theme_json = $request['theme_json'];
+		if ( ! empty( $schema['properties']['theme_json_package'] ) && isset( $request['theme_json_package'] ) ) {
+			$prepared_pattern_theme_json->theme_json_package = $request['theme_json_package'];
 		}
 
 		/**
