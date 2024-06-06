@@ -2,6 +2,10 @@
 /**
  * Single pattern live preview.
  */
+global $post;
+
+$pattern_content           = patterns_store_decode_pattern_content( $post->post_content );
+$do_blocks_pattern_content = do_blocks( $pattern_content );
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -11,17 +15,10 @@
 	<?php wp_head(); ?>
 </head>
 
-<body>
+<body <?php body_class(); ?>>
 	<?php
-
-	/* Main loop */
-	while ( have_posts() ) :
-		the_post();
-
-		the_content();
-
-	endwhile; // End of the loop.
-
+	wp_body_open();
+	echo $do_blocks_pattern_content;//phpcs:ignore
 	/* Wp footer */
 	wp_footer();
 	?>
