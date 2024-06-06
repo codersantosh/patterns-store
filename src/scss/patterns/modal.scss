@@ -1,9 +1,23 @@
 :root {
 	#{$varPrefix}-box-szg: border-box;
 }
-
+#{$appPrefix} {
+	&-modal {
+		&:not(#{$prjPrefix}-guide__modal) {
+			#{$varPrefix}-w: 900px;
+			width: var(#{$varPrefix}-w);
+		}
+		.components-modal__header {
+			padding: 24px 32px 24px;
+		}
+	}
+}
 #{$prjPrefix} {
 	&-modal {
+		&:not(#{$prjPrefix}-guide__modal) {
+			#{$varPrefix}-w: 900px;
+			width: var(#{$varPrefix}-w);
+		}
 		&__open {
 			#{$varPrefix}-ovf: hidden;
 			overflow: var(#{$varPrefix}-ovf);

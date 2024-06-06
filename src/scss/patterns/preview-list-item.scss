@@ -5,6 +5,12 @@
 		#{$varPrefix}-bdr-sty: solid;
 		#{$varPrefix}-bdr-cl: var(--wp--preset--color--quinary, #d3d9de);
 		#{$varPrefix}-bg-cl: #fff;
+		#{$varPrefix}-fnt-fam: var(
+			--wp--preset--font-family--body,
+			Arial,
+			Helvetica,
+			sans-serif
+		);
 
 		#{$appPrefix} {
 			&-hr {
