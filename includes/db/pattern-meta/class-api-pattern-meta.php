@@ -388,9 +388,8 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 
 			$data['theme_json'] = '';
 			if ( $item->theme_json ) {
-				$theme_json         = json_decode( stripslashes( $item->theme_json ), true );
-				$theme_json         = WP_Theme_JSON::remove_insecure_properties( $theme_json );
-				$data['theme_json'] = wp_json_encode( $theme_json );
+				$theme_json         = patterns_store_sanitize_theme_json( $item->theme_json );
+				$data['theme_json'] = $theme_json;
 			}
 
 			$data['generated_css'] = '';
@@ -476,7 +475,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 					),
 					'theme_json'           => array(
 						'description' => __( 'Custom theme json used in the pattern.', 'patterns-store' ),
-						'type'        => 'string',
+						'type'        => 'array',
 						'context'     => array( 'view', 'edit' ),
 						'arg_options' => array(
 							'sanitize_callback' => 'patterns_store_sanitize_theme_json',

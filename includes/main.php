@@ -131,8 +131,11 @@ class Patterns_Store {
 		 */
 		require_once PATTERNS_STORE_PATH . 'includes/class-include.php';
 
-		/**Plugin Core Functions*/
+		/**Pattern post type manager*/
 		require_once PATTERNS_STORE_PATH . 'includes/class-post-type-manager.php';
+
+		/**Pattern custom theme json manager*/
+		require_once PATTERNS_STORE_PATH . 'includes/class-custom-theme-json-manager.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the admin area.
