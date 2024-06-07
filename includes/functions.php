@@ -526,25 +526,6 @@ if ( ! function_exists( 'patterns_store_sanitize_theme_json' ) ) {
 	}
 }
 
-if ( ! function_exists( 'patterns_store_get_theme_json_style' ) ) {
-
-	/**
-	 * Return stylesheet from theme.json
-	 *
-	 * @since 1.0.0
-	 * @param string|array $theme_json if string it should be json encoded string.
-	 *
-	 * @return string Return stylesheet from theme.json.
-	 */
-	function patterns_store_get_theme_json_style( $theme_json ) {
-		if ( is_string( $theme_json ) ) {
-			$theme_json = json_decode( stripslashes( $theme_json ), true );
-		}
-
-		return ( new WP_Theme_JSON( $theme_json, 'patterns_store' ) )->get_stylesheet();
-	}
-}
-
 if ( ! function_exists( 'patterns_store_is_modify_patterns_query' ) ) {
 
 	/**
