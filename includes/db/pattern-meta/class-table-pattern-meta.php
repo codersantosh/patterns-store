@@ -40,7 +40,6 @@ class Patterns_Store_Table_Pattern_Meta extends ATOMIC_WP_CUSTOM_TABLE {
 
 		$this->table_columns = array(
 			'id'                   => '%d',
-			'theme_json'           => '%s',
 			'image_sources'        => '%s',
 			'viewport_width'       => '%s',
 			'block_types'          => '%s',
@@ -56,7 +55,6 @@ class Patterns_Store_Table_Pattern_Meta extends ATOMIC_WP_CUSTOM_TABLE {
 
 		$this->table_columns_defaults = array(
 			'id'                   => 0,
-			'theme_json'           => '',
 			'image_sources'        => '',
 			'viewport_width'       => '',
 			'block_types'          => '',
@@ -141,10 +139,6 @@ class Patterns_Store_Table_Pattern_Meta extends ATOMIC_WP_CUSTOM_TABLE {
 					case 'contains_block_types':
 					case 'footnotes':
 						$column_defs[] = "$column varchar(255) NOT NULL default '' COMMENT 'Meta $column'";
-						break;
-
-					case 'theme_json':
-						$column_defs[] = "$column longtext NOT NULL default '' COMMENT '$column'";
 						break;
 
 					case 'created_at':
