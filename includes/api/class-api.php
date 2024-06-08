@@ -73,7 +73,6 @@ if ( ! class_exists( 'Patterns_Store_Api' ) ) {
 			add_action( 'rest_api_init', array( $this, 'register_routes' ) );
 		}
 
-
 		/**
 		 * Response data of user.
 		 * Used by the child classes.

@@ -231,7 +231,7 @@ class Patterns_Store_Admin {
 	}
 
 	/**
-	 * Given a post ID, parse out the block types and update the `pwp_contains_block_types` meta field.
+	 * Given a post ID, parse out the block types.
 	 *
 	 * @param int $post_id Pattern ID.
 	 */

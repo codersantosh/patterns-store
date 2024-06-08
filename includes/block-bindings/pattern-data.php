@@ -7,6 +7,12 @@
  * @subpackage Block Bindings
  */
 
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/* Register block bindings*/
 add_action( 'init', 'patterns_store_register_block_bindings' );
 
 /**
@@ -54,13 +60,11 @@ function patterns_store_binding_get_data( array $source_args, $block_instance ) 
 
 	$post_id = $block_instance->context['postId'];
 
-	// If a post isn't public, we need to prevent unauthorized users from accessing the post meta.
 	$post = get_post( $post_id );
 
 	$binding_data = null;
 
 	if ( 'patterns_store_pattern_relation' === $source_args['key'] ) {
-
 		if ( $post->post_parent ) {
 			$pattern_kit = get_post( $post->post_parent );
 			if ( $pattern_kit ) {
@@ -69,7 +73,6 @@ function patterns_store_binding_get_data( array $source_args, $block_instance ) 
 				$html       = esc_html__( 'in', 'patterns-store' ) . ' <a href="' . esc_url( $post_link ) . '" data-type="link">' . esc_html( $post_title ) . '</a>';
 				return $html;
 			}
-			$binding_data = '';
 		} else {
 			$args = array(
 				'posts_per_page' => -1,
@@ -108,6 +111,7 @@ function patterns_store_binding_get_pattern_type_link( array $source_args, $bloc
 	if ( ! ( isset( $_SERVER['REQUEST_URI'] ) && ! empty( $_SERVER['REQUEST_URI'] ) ) ) {
 		return null;
 	}
+
 	$request_uri = sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) );
 	$current_url = strtok( $request_uri, '?' );
 

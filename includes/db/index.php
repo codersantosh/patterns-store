@@ -7,8 +7,8 @@
  */
 
 // Exit if accessed directly.
-if ( ! defined( 'WPINC' ) ) {
-	die;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
 }
 
 require_once trailingslashit( __DIR__ ) . 'pattern-meta/index.php';

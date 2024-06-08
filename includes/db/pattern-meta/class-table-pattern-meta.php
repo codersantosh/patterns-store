@@ -49,8 +49,6 @@ class Patterns_Store_Table_Pattern_Meta extends ATOMIC_WP_CUSTOM_TABLE {
 			'footnotes'            => '%s',
 			'created_at'           => '%s',
 			'updated_at'           => '%s',
-			'ip_address'           => '%s',
-			'pattern_id'           => '%d',
 		);
 
 		$this->table_columns_defaults = array(
@@ -64,8 +62,6 @@ class Patterns_Store_Table_Pattern_Meta extends ATOMIC_WP_CUSTOM_TABLE {
 			'footnotes'            => '',
 			'created_at'           => gmdate( 'Y-m-d H:i:s' ),
 			'updated_at'           => gmdate( 'Y-m-d H:i:s' ),
-			'ip_address'           => '',
-			'pattern_id'           => 0,
 		);
 
 		$this->primary_key = 'id';
@@ -128,7 +124,7 @@ class Patterns_Store_Table_Pattern_Meta extends ATOMIC_WP_CUSTOM_TABLE {
 			foreach ( $this->table_columns as $column => $data_type ) {
 				switch ( $column ) {
 					case 'id':
-						$column_defs[] = "id bigint(20) unsigned NOT NULL auto_increment COMMENT 'Meta id'";
+						$column_defs[] = "id bigint(20) NOT NULL COMMENT 'Pattern id'";
 						break;
 
 					case 'image_sources':
@@ -145,20 +141,11 @@ class Patterns_Store_Table_Pattern_Meta extends ATOMIC_WP_CUSTOM_TABLE {
 					case 'updated_at':
 						$column_defs[] = "$column datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'Date and time when the meta was $column'";
 						break;
-
-					case 'ip_address':
-						$column_defs[] = "$column varchar(255) NOT NULL default '' COMMENT 'Meta ip address'";
-						break;
-
-					case 'pattern_id':
-						$column_defs[] = "$column bigint(20) NOT NULL COMMENT 'Pattern id'";
-						break;
 				}
 			}
 		}
 		$column_defs[] = 'PRIMARY KEY  (id)';
 		$column_defs[] = 'KEY created_at (created_at)';
-		$column_defs[] = 'KEY pattern_id (pattern_id)';
 
 		parent::create_table( $column_defs );
 	}

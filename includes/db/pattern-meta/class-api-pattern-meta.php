@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Everything related to Pattern Meta api.
  *
- * This class is for interacting with the pattern-meta database table with api request
+ * This class is for interacting with the patterns-store-pattern-meta table with api request
  *
  * @since 1.0.0
  *
@@ -103,7 +103,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 		 * @return boolean
 		 */
 		public function get_item_permissions_check( $request ) {
-			return current_user_can( 'manage_options' );
+			return current_user_can( 'edit_post', $request['id'] );
 		}
 
 		/**
@@ -115,8 +115,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 		 * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
 		 */
 		public function get_item( $request ) {
-			/* Here $request['id'] is pattern id not patterns meta id. */
-			$pattern_meta = patterns_store_table_pattern_meta()->get_by( 'pattern_id', absint( $request['id'] ) );
+			$pattern_meta = patterns_store_table_pattern_meta()->get( $request['id'] );
 
 			if ( is_wp_error( $pattern_meta ) ) {
 				return $pattern_meta;
@@ -135,7 +134,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 		 * @return boolean
 		 */
 		public function update_item_permissions_check( $request ) {
-			return current_user_can( 'manage_options' );
+			return current_user_can( 'edit_post', $request['id'] );
 		}
 
 		/**
@@ -149,7 +148,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 		public function update_item( $request ) {
 
 			/* Updating actual meta */
-			$pattern_meta = patterns_store_table_pattern_meta()->get_by( 'pattern_id', absint( $request['pattern_id'] ) );
+			$pattern_meta = patterns_store_table_pattern_meta()->get( $request['id'] );
 
 			if ( ! $pattern_meta ) {
 				return new WP_Error(
@@ -165,7 +164,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 				return new WP_Error(
 					'rest_user_cannot_update_pattern_meta',
 					__( 'Sorry, invalid data.', 'patterns-store' ),
-					array( 'status' => rest_authorization_required_code() )
+					array( 'status' => 400 )
 				);
 			}
 			$prepared_meta = wp_slash( (array) $prepared_pattern_meta );
@@ -183,7 +182,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 				return $pattern_meta_id;
 			}
 
-			$pattern_meta = patterns_store_table_pattern_meta()->get_by( 'id', $pattern_meta_id );
+			$pattern_meta = patterns_store_table_pattern_meta()->get( $pattern_meta_id );
 
 			/** Same hook as insert */
 			do_action( "rest_insert_{$this->type}", $pattern_meta, $request, true );
@@ -206,21 +205,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 		public function prepare_item_for_response( $item, $request ) {
 			$data = array();
 
-			$data['id'] = absint( $item->id );
-
-			$data['generated_css'] = '';
-			if ( $item->pattern_id ) {
-				$file_system = patterns_store_file_system();
-				$upload_dir  = wp_upload_dir();
-
-				$css_prefix = absint( $item->pattern_id );
-				$css_path   = $upload_dir['basedir'] . '/patterns-store/p-' . $css_prefix . '.css';
-
-				if ( file_exists( $css_path ) ) {
-					$data['generated_css'] = wp_strip_all_tags( $file_system->get_contents( $css_path ) );
-				}
-			}
-
+			$data['id']                   = absint( $item->id );
 			$data['image_sources']        = esc_html( $item->image_sources );
 			$data['viewport_width']       = esc_html( $item->viewport_width );
 			$data['block_types']          = esc_html( $item->block_types );
@@ -230,8 +215,6 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 			$data['footnotes']            = esc_html( $item->footnotes );
 			$data['created_at']           = esc_html( $item->created_at );
 			$data['updated_at']           = esc_html( $item->updated_at );
-			$data['ip_address']           = patterns_store_sanitize_ip( $item->ip_address );
-			$data['pattern_id']           = absint( $item->pattern_id );
 
 			/* Extra data fro our app */
 			$data['created_details'] = array(
@@ -284,10 +267,9 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 				// Base properties for every pattern meta.
 				'properties' => array(
 					'id'                   => array(
-						'description' => __( 'Unique identifier for the pattern meta.', 'patterns-store' ),
+						'description' => __( 'Unique identifier for the pattern meta.(Pattern id)', 'patterns-store' ),
 						'type'        => 'integer',
 						'context'     => array( 'view', 'edit' ),
-						'readonly'    => true,
 					),
 					'image_sources'        => array(
 						'description' => __( 'Image sources used in pattern.', 'patterns-store' ),
@@ -324,7 +306,6 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 						'type'        => 'string',
 						'context'     => array( 'view', 'edit' ),
 					),
-
 					'created_at'           => array(
 						'description' => __( "The date the pattern-meta was published, in the site's timezone.", 'patterns-store' ),
 						'type'        => 'string',
@@ -338,20 +319,6 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 						'format'      => 'date-time',
 						'context'     => array( 'view', 'edit' ),
 						'readonly'    => true,
-					),
-					'ip_address'           => array(
-						'description' => __( 'The IP address of the pattern created.', 'patterns-store' ),
-						'type'        => 'string',
-						'context'     => array( 'view', 'edit' ),
-						'arg_options' => array(
-							'sanitize_callback' => 'patterns_store_sanitize_ip',
-						),
-						'readonly'    => true,
-					),
-					'pattern_id'           => array(
-						'description' => __( 'Pattern id', 'patterns-store' ),
-						'type'        => 'integer',
-						'context'     => array( 'view', 'edit' ),
 					),
 				),
 			);
@@ -425,14 +392,6 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 			/*updated_at.*/
 			$prepared_pattern_meta->updated_at = gmdate( 'Y-m-d H:i:s' );
 
-			/*ip address.*/
-			$prepared_pattern_meta->ip_address = patterns_store_api_get_ip_address( $request );
-
-			/*pattern_id.*/
-			if ( isset( $schema['properties']['pattern_id'], $request['pattern_id'] ) ) {
-				$prepared_pattern_meta->pattern_id = $request['pattern_id'];
-			}
-
 			/**
 			 * Filters a pattern meta before it is inserted via the REST API.
 			 *
@@ -468,6 +427,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 		}
 	}
 }
+
 /**
  * Return instance of  Patterns_Store_Api_Pattern_Meta class
  *

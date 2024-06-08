@@ -5,9 +5,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Custom theme JSON manager.
+ * Custom theme JSON package manager.
  *
- * A class definition manage custom theme JSON.
+ * A class definition manage custom theme JSON package.
  *
  * @link       https://patternswp.com/
  * @since      1.0.0
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 
 /**
- * Custom theme JSON manager.
+ * Custom theme JSON package manager.
  * There's potential for loading multiple styles simultaneously, like light and dark modes.
  * Or simply changing theme CSS, like in festivals or any occations.
  *
@@ -314,8 +314,7 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 		$css = trim( $css );
 
 		/*
-		Double call it to fix media query issue
-		get_css_without_empty_selector
+		Double call is intensional : To fix media query issue
 		*/
 		$css = $this->get_css_without_empty_selector_after_minify( $css );
 		$css = $this->get_css_without_empty_selector_after_minify( $css );
@@ -433,8 +432,8 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 
 		$this->package_suffix = absint( $request['id'] );
 
-		/* Update theme JSON css */
-		if ( $request->get_param( 'is-theme-json-css' ) ) {
+		/* Update theme JSON css if request has param generate-theme-json-css*/
+		if ( $request->get_param( 'generate-theme-json-css' ) ) {
 			return $this->update_css( $request );
 		}
 
@@ -455,7 +454,7 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 
 		$file_system = patterns_store_file_system();
 
-		/* Create base directoies, it will create folder if it is already not exist */
+		/* Create base directoies, it will create folder if it is not already exist */
 		$this->create_base_dir();
 		$file_system->rmdir( $package_path, true );
 		$unzipfile = unzip_file( $file['tmp_name'], $package_path );
@@ -465,7 +464,11 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 
 		$dirlist = $file_system->dirlist( $package_path );
 
-		/* Handle if the zip file contains a single directory. When the user zips the folder it contains a single folder inside the unzip package. Move the files to the root folder of the package. */
+		/*
+		Handle if the zip file contains a single directory.
+		When the user zips the folder it contains a single folder inside the unzip package.
+		Move the files to the root folder of the unzip package.
+		*/
 		if ( 1 === count( $dirlist ) ) {
 			foreach ( $dirlist as $dirname => $dirinfo ) {
 				if ( 'd' === $dirinfo['type'] ) {
@@ -638,7 +641,7 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 			if ( 'd' === $fileinfo['type'] ) {
 				$result[ $file ] = $this->list_files_recursively( $full_path, $full_url );
 			} else {
-				// If it's a file, add its name and path to the result.
+				// If it's a file, add its name and file url to the result.
 				$result[] = array(
 					'name' => $file,
 					'url'  => $full_url,
@@ -753,7 +756,7 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	/**
 	 * Generates `@font-face` styles for the given fonts.
 	 *
-	 * @see WP_Font_Face
+	 * @see WP_Font_Face generate_and_print
 	 * @since 1.0.0
 	 *
 	 * @param array[][] $fonts Optional. The font-families and their font variations.

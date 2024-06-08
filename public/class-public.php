@@ -40,7 +40,6 @@ class Patterns_Store_Public {
 
 		// Only run these methods if they haven't been ran previously.
 		if ( null === $instance ) {
-
 			$instance = new self();
 		}
 
@@ -63,7 +62,6 @@ class Patterns_Store_Public {
 		return false;
 	}
 
-
 	/**
 	 * Load pattern style.
 	 *
@@ -85,7 +83,6 @@ class Patterns_Store_Public {
 		} else {
 			$pattern_kit = get_post_parent();
 			if ( $pattern_kit ) {
-
 				$css_prefix = absint( $pattern_kit->ID );
 				$css_path   = patterns_store_custom_theme_json_manager()->get_theme_json_package_css_path( $css_prefix );
 				if ( file_exists( $css_path ) ) {
@@ -93,11 +90,11 @@ class Patterns_Store_Public {
 				}
 			}
 		}
+
 		if ( $css_url ) {
 			/* remove default global styles */
 			wp_dequeue_style( 'global-styles' );
 
-			$css_url = patterns_store_custom_theme_json_manager()->get_theme_json_package_css_url( $css_prefix );
 			wp_enqueue_style( 'patterns-store-custom-theme-json-style-' . $css_prefix, esc_url( $css_url ), array(), filemtime( $css_path ) );
 		}
 	}
@@ -173,9 +170,11 @@ class Patterns_Store_Public {
 	public function single_pattern_preview( $template ) {
 		if ( $this->is_pattern_preview() ) {
 
-			remove_action( 'edd_after_download_content', 'edd_append_purchase_link' );
-			$template = PATTERNS_STORE_PATH . 'public/templates/pattern-only-preview.php';
+			if ( patterns_store_post_type_manager()->is_download() ) {
+				remove_action( 'edd_after_download_content', 'edd_append_purchase_link' );
+			}
 
+			$template = PATTERNS_STORE_PATH . 'public/templates/pattern-only-preview.php';
 		}
 		return $template;
 	}
@@ -288,7 +287,6 @@ class Patterns_Store_Public {
 		}
 	}
 
-
 	/**
 	 * Inject the current category into the search form.
 	 *
@@ -307,6 +305,7 @@ class Patterns_Store_Public {
 
 		// Replace inputy name s to input name search.
 		$block_content = preg_replace( '/name="s"/', 'name="search"', $block_content );
+
 		// Check if $_GET['search'] is set and has a value.
 		if ( isset( $_GET['search'] ) && $_GET['search'] ) {/* phpcs:ignore */
 			// Replace the value in the input field.
@@ -352,6 +351,7 @@ class Patterns_Store_Public {
 		}
 		return $terms;
 	}
+
 	/**
 	 * Callback of render_block_core/query-title.
 	 * Update the archive title for all filter views.

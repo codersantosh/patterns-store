@@ -28,6 +28,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Settings' ) ) {
 	/**
 	 * Patterns_Store_Api_Settings
 	 *
+	 * @see WP_REST_Settings_Controller
 	 * @package Patterns_Store
 	 * @since 1.0.0
 	 */
@@ -176,7 +177,6 @@ if ( ! class_exists( 'Patterns_Store_Api_Settings' ) ) {
 
 			return $schema;
 		}
-
 
 		/**
 		 * Retrieves the site setting schema, conforming to JSON Schema.

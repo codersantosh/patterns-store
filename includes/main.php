@@ -99,6 +99,7 @@ class Patterns_Store {
 	 * @access   private
 	 */
 	private function load_dependencies() {
+
 		/* Library */
 		require_once PATTERNS_STORE_PATH . 'includes/lib/index.php';
 

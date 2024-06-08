@@ -428,55 +428,6 @@ if ( ! function_exists( 'patterns_store_decode_pattern_content' ) ) {
 	}
 }
 
-
-if ( ! function_exists( 'patterns_store_sanitize_ip' ) ) {
-	/**
-	 * Sanitize IP address.
-	 *
-	 * @since    1.0.0
-	 *
-	 * @param string $ip IP address.
-	 *
-	 * @return string Sanitized IP address or empty string if invalid.
-	 */
-	function patterns_store_sanitize_ip( $ip ) {
-		$sanitized_ip = filter_var( $ip, FILTER_VALIDATE_IP );
-
-		if ( false !== $sanitized_ip ) {
-			return $sanitized_ip;
-		} else {
-			return '';
-		}
-	}
-}
-
-if ( ! function_exists( 'patterns_store_api_get_ip_address' ) ) {
-	/**
-	 * Sanitize IP address.
-	 *
-	 * @since    1.0.0
-	 *
-	 * @param WP_REST_Request $request Full details about the request.
-	 *
-	 * @return string Sanitized IP address or empty string if invalid.
-	 */
-	function patterns_store_api_get_ip_address( $request ) {
-
-		$ip_address = $request->get_header( 'X-Forwarded-For' );
-
-		if ( empty( $ip_address ) ) {
-			$ip_address = $request->get_header( 'X-Real-IP' );
-		}
-
-		if ( empty( $ip_address ) ) {
-			$ip_address = $request->get_header( 'REMOTE_ADDR' );
-		}
-
-		return patterns_store_sanitize_ip( $ip_address );
-	}
-}
-
-
 if ( ! function_exists( 'patterns_store_is_pattern_tax' ) ) {
 	/**
 	 * Check if pattern tax page
