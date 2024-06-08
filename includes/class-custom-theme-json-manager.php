@@ -5,9 +5,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Custom theme json manager.
+ * Custom theme JSON manager.
  *
- * A class definition manage custom theme json.
+ * A class definition manage custom theme JSON.
  *
  * @link       https://patternswp.com/
  * @since      1.0.0
@@ -17,19 +17,19 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 
 /**
- * Custom theme json manager.
+ * Custom theme JSON manager.
  * There's potential for loading multiple styles simultaneously, like light and dark modes.
- * Or simply changing theme css, like in festivals or any occations.
+ * Or simply changing theme CSS, like in festivals or any occations.
  *
- * A class definition that includes attributes and functions used to manage custom theme json package.
- * Uploading theme json package zip file
+ * A class definition that includes attributes and functions used to manage custom theme JSON package.
+ * Uploading theme JSON package zip file
  * Zip file extraction
  * Sanitiztion of theme.json and Global CSS creation from theme.json
  * Generating @font-face CSS from theme.json pointing to the assets folder
  * Custom CSS file handling
  * CSS bundling
- * Theme json package selection
- * and finaly loadding CSS files according to the selected theme json package.
+ * Theme JSON package selection
+ * and finaly loadding CSS files according to the selected theme JSON package.
  *
  * @since      1.0.0
  * @package    Patterns_Store
@@ -76,14 +76,14 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	public $type;
 
 	/**
-	 * Allowed extension on theme json package.
+	 * Allowed extension on theme JSON package.
 	 *
 	 * @var array
 	 */
 	public $allowed_extensions;
 
 	/**
-	 * Allowed directories on theme json package.
+	 * Allowed directories on theme JSON package.
 	 *
 	 * @var array
 	 */
@@ -160,7 +160,7 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 			array(
 				'args'        => array(
 					'id' => array(
-						'description' => __( 'Unique pattern id for the theme json package.', 'patterns-store' ),
+						'description' => __( 'Unique pattern id for the theme JSON package.', 'patterns-store' ),
 						'type'        => 'integer',
 					),
 				),
@@ -175,13 +175,12 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 					'permission_callback' => array( $this, 'update_item_permissions_check' ),
 				),
 				'allow_batch' => $this->allow_batch,
-				'schema'      => array( $this, 'get_item_schema' ),
 			)
 		);
 	}
 
 	/**
-	 * Checks if a given request has access to read pattern theme json.
+	 * Checks if a given request has access to read pattern theme JSON.
 	 *
 	 * @since 1.0.0
 	 * @access public
@@ -189,12 +188,11 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	 * @return boolean
 	 */
 	public function get_item_permissions_check( $request ) {
-		return true;
-		return current_user_can( 'manage_options' );
+		return current_user_can( 'edit_post', $request['id'] );
 	}
 
 	/**
-	 * Retrieves a single pattern theme json.
+	 * Retrieves a single pattern theme JSON.
 	 *
 	 * @since 1.0.0
 	 *
@@ -202,6 +200,7 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	 * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
 	 */
 	public function get_item( $request ) {
+
 		/* Here $request['id'] is pattern id.*/
 		$this->package_suffix = absint( $request['id'] );
 		$theme_json_package   = $this->get_theme_json_package( $this->package_suffix );
@@ -215,7 +214,7 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	}
 
 	/**
-	 * Checks if a given request has access to update a pattern theme json.
+	 * Checks if a given request has access to update a pattern theme JSON.
 	 *
 	 * @since 1.0.0
 	 * @access public
@@ -223,10 +222,8 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	 * @return boolean
 	 */
 	public function update_item_permissions_check( $request ) {
-		return true;
-		return current_user_can( 'manage_options' ) && current_user_can( 'upload_files' );
+		return current_user_can( 'edit_post', $request['id'] ) && current_user_can( 'upload_files' );
 	}
-
 
 	/**
 	 * Get CSS without empty selector
@@ -328,7 +325,7 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	}
 
 	/**
-	 * Create CSS file or update css file from theme json.
+	 * Create CSS file or update css file from theme JSON.
 	 *
 	 * @since 1.0.0
 	 * @access public
@@ -342,29 +339,26 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 		if ( ! $package_suffix ) {
 			return new WP_Error(
 				'rest_user_cannot_update_css',
-				__( 'Sorry, you are not allowed to edit this pattern.', 'patterns-store' ),
-				array( 'status' => rest_authorization_required_code() )
+				__( 'The pattern was not found.', 'patterns-store' ),
+				array( 'status' => 404 )
 			);
 		}
 
-		$message       = array();
-		$generated_css = '';
-
 		try {
-			/* Here $request['id'] is pattern id.*/
 			$theme_json_package = $this->get_theme_json_package( $package_suffix );
 
 			if ( is_wp_error( $theme_json_package ) ) {
-				throw new Exception( esc_html__( 'Issue on getting theme json package.', 'patterns-store' ) );
+				throw new Exception( esc_html__( 'The issue on getting the theme JSON package.', 'patterns-store' ) );
 			}
+
 			if ( ! isset( $theme_json_package[0]['url'] ) || basename( $theme_json_package[0]['url'] ) !== 'theme.json' ) {
-				throw new Exception( esc_html__( 'The package doesnot have theme.json file.', 'patterns-store' ) );
+				throw new Exception( esc_html__( 'The theme JSON package does not have a theme.json file.', 'patterns-store' ) );
 			}
 
 			$get_theme_json_file_data = wp_remote_get( $theme_json_package[0]['url'] );
 
 			if ( is_wp_error( $get_theme_json_file_data ) ) {
-				throw new Exception( esc_html__( 'Failed to fetch the theme JSON package.', 'patterns-store' ) );
+				throw new Exception( esc_html__( 'Failed to fetch the theme JSON file.', 'patterns-store' ) );
 			}
 
 			$get_theme_json_file_body = wp_remote_retrieve_body( $get_theme_json_file_data );
@@ -379,18 +373,22 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 				throw new Exception( esc_html__( 'Invalid JSON in the theme JSON package.', 'patterns-store' ) );
 			}
 
+			$theme_json_obj = new WP_Theme_JSON( $theme_json_raw, 'custom' );
 			if ( ! $theme_json_raw ) {
 				throw new Exception( esc_html__( 'Invalid or empty theme.json.', 'patterns-store' ) );
 			}
 
-			$theme_json_obj = new WP_Theme_JSON( $theme_json_raw, 'custom' );
-			$theme_json     = $theme_json_obj->get_raw_data();
+			$theme_json = $theme_json_obj->get_raw_data();
 
+			/* CSS generated from theme JSON */
 			$theme_json_css = $theme_json_obj->get_stylesheet();
 
-			$fonts    = $this->parse_settings( $theme_json['settings'] );
+			$fonts = $this->parse_settings( $theme_json['settings'] );
+
+			/* Font CSS generated from theme JSON */
 			$font_css = $this->generate_font_face_css( $fonts );
 
+			/* Combined CSS */
 			$combined_css = $font_css . $theme_json_css;
 
 			if ( ! $combined_css ) {
@@ -405,9 +403,12 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 			$file_system = patterns_store_file_system();
 			$css_path    = $this->get_theme_json_package_css_path( $package_suffix );
 
+			/* Create base directoies, it will create folder if it is already not exist */
 			$this->create_base_dir();
+
+			/* Create CSS file */
 			if ( ! $file_system->put_contents( $css_path, $minified_css, 0644 ) ) {
-				throw new Exception( __( 'Permission denied to create css file ', 'patterns-store' ) . $css_path );
+				throw new Exception( __( 'Permission denied to create CSS file.', 'patterns-store' ) . $css_path );
 			}
 		} catch ( Exception $e ) {
 			return new WP_Error(
@@ -421,7 +422,7 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	}
 
 	/**
-	 * Updates a single pattern theme json package.
+	 * Updates theme JSON package for a single pattern.
 	 *
 	 * @since 1.0.0
 	 * @access public
@@ -432,27 +433,29 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 
 		$this->package_suffix = absint( $request['id'] );
 
-		/* Update theme json css */
+		/* Update theme JSON css */
 		if ( $request->get_param( 'is-theme-json-css' ) ) {
 			return $this->update_css( $request );
 		}
 
-		/* Upload theme json package */
+		/* Upload theme JSON package */
 		$file = $request->get_file_params()['themeJsonPackage'];
 		if ( empty( $file ) || ! isset( $file['name'] ) || empty( $file['name'] ) ) {
-			return new WP_Error( 'no_file', __( 'No file provided', 'patterns-store' ), array( 'status' => 400 ) );
+			return new WP_Error( 'no_file', __( 'No file provided.', 'patterns-store' ), array( 'status' => 400 ) );
 		}
 
 		$valid_mime_types = array( 'application/zip', 'application/x-zip-compressed', 'multipart/x-zip', 'application/x-compressed' );
 
 		$filetype = wp_check_filetype( $file['name'] );
 		if ( ! in_array( $file['type'], $valid_mime_types, true ) || 'zip' !== $filetype['ext'] ) {
-			return new WP_Error( 'invalid_file_type', __( 'Invalid file type or extension', 'patterns-store' ), array( 'status' => 400 ) );
+			return new WP_Error( 'invalid_file_type', __( 'Invalid file type or extension.', 'patterns-store' ), array( 'status' => 400 ) );
 		}
 
 		$package_path = $this->get_theme_json_package_path( $this->package_suffix );
 
 		$file_system = patterns_store_file_system();
+
+		/* Create base directoies, it will create folder if it is already not exist */
 		$this->create_base_dir();
 		$file_system->rmdir( $package_path, true );
 		$unzipfile = unzip_file( $file['tmp_name'], $package_path );
@@ -462,7 +465,7 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 
 		$dirlist = $file_system->dirlist( $package_path );
 
-		// Handle if the zip file contains a single directory.
+		/* Handle if the zip file contains a single directory. When the user zips the folder it contains a single folder inside the unzip package. Move the files to the root folder of the package. */
 		if ( 1 === count( $dirlist ) ) {
 			foreach ( $dirlist as $dirname => $dirinfo ) {
 				if ( 'd' === $dirinfo['type'] ) {
@@ -485,31 +488,31 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 					continue;
 				} else {
 					$file_system->rmdir( $package_path, true );
-					return new WP_Error( 'invalid_file_type', __( 'Invalid directory zip file.', 'patterns-store' ), array( 'status' => 400 ) );
+					return new WP_Error( 'invalid_file_type', __( 'Invalid directory in zip.', 'patterns-store' ), array( 'status' => 400 ) );
 				}
 			} else {
 				$filetype = wp_check_filetype( $filename );
 
 				if ( empty( $filetype['ext'] ) || ! in_array( $filetype['ext'], $this->allowed_extensions, true ) ) {
 					$file_system->rmdir( $package_path, true );
-					return new WP_Error( 'invalid_file_type', __( 'Invalid files on zip.', 'patterns-store' ), array( 'status' => 400 ) );
+					return new WP_Error( 'invalid_file_type', __( 'Invalid files in zip.', 'patterns-store' ), array( 'status' => 400 ) );
 				}
 			}
 		}
 
+		/* Since the theme JSON package is uploaded, Now generate CSS. */
 		return $this->update_css( $request );
 	}
 
 	/**
 	 * Create base directories.
-	 * Called on plugin activation.
 	 *
 	 * @since 1.0.0
 	 * @access private
 	 *
 	 * @return void.
 	 */
-	public function create_base_dir() {
+	private function create_base_dir() {
 
 		$file_system = patterns_store_file_system();
 		$upload_dir  = wp_upload_dir();
@@ -533,7 +536,7 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	}
 
 	/**
-	 * Get theme json package root path.
+	 * Get theme JSON package root path.
 	 *
 	 * @since 1.0.0
 	 * @access private
@@ -551,7 +554,7 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	}
 
 	/**
-	 * Get theme json package root url.
+	 * Get theme JSON package root url.
 	 *
 	 * @since 1.0.0
 	 * @access private
@@ -564,17 +567,18 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 		$upload_dir = wp_upload_dir();
 
 		$package_url = $upload_dir['baseurl'] . '/patterns-store/theme-json-package/' . $package_suffix;
+
 		return $package_url;
 	}
 
 	/**
-	 * Get theme json package css path.
+	 * Get theme JSON package CSS path.
 	 *
 	 * @since 1.0.0
 	 * @access public
 	 *
 	 * @param string $package_suffix Folder path suffix.
-	 * @return string folder path.
+	 * @return string CSS file path.
 	 */
 	public function get_theme_json_package_css_path( $package_suffix ) {
 
@@ -586,19 +590,20 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	}
 
 	/**
-	 * Get theme json package css url.
+	 * Get theme JSON package CSS url.
 	 *
 	 * @since 1.0.0
 	 * @access public
 	 *
 	 * @param string $package_suffix Folder path suffix.
-	 * @return string folder url.
+	 * @return string CSS file url.
 	 */
 	public function get_theme_json_package_css_url( $package_suffix ) {
 
 		$upload_dir = wp_upload_dir();
 
 		$css_url = $upload_dir['baseurl'] . '/patterns-store/css/p-' . $package_suffix . '.css';
+
 		return $css_url;
 	}
 
@@ -632,7 +637,6 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 			// If it's a directory, recursively get its contents.
 			if ( 'd' === $fileinfo['type'] ) {
 				$result[ $file ] = $this->list_files_recursively( $full_path, $full_url );
-				// $result = array_merge( $result, $this->list_files_recursively( $full_path, $full_url ) );
 			} else {
 				// If it's a file, add its name and path to the result.
 				$result[] = array(
@@ -646,12 +650,12 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	}
 
 	/**
-	 * Get list of files in theme json packages.
+	 * Get list of files in theme JSON packages.
 	 *
 	 * @since 1.0.0
 	 * @access public
 	 *
-	 * @param integer $pattern_id pattern id.
+	 * @param integer $pattern_id pattern id ( package id).
 	 * @return array list of files.
 	 */
 	public function get_theme_json_package( $pattern_id ) {
@@ -662,19 +666,62 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 		$package_path   = $this->get_theme_json_package_path( $package_suffix );
 		$package_url    = $this->get_theme_json_package_url( $package_suffix );
 
-		// List all files and directories inside the package path.
-		$files = $this->list_files_recursively( $package_path, $package_url );
+		// List all files and directories inside the theme JSON package path.
+		$theme_json_package_files = $this->list_files_recursively( $package_path, $package_url );
 
-		return $files;
+		// List all files and directories inside the CSS folder generated by theme JSON package path.
+		$upload_dir = wp_upload_dir();
+		$css_path   = trailingslashit( $upload_dir['basedir'] ) . 'patterns-store' . DIRECTORY_SEPARATOR . 'css' . DIRECTORY_SEPARATOR;
+		$css_url    = trailingslashit( $upload_dir['baseurl'] ) . 'patterns-store/css';
+
+		$css_files = $this->list_files_recursively( $css_path, $css_url );
+
+		/* Generate combined package files */
+		$package_files = array(
+			__( 'THEME JSON PACKAGE', 'patterns-store' ) => $theme_json_package_files,
+			__( 'GENERATED CSS', 'patterns-store' )      => $css_files,
+		);
+
+		return $package_files;
 	}
 
 	/**
-	 * Prepares a single pattern theme json output for response.
+	 * Sanitize the theme JSON package array.
 	 *
 	 * @since 1.0.0
 	 * @access public
 	 *
-	 * @param object          $theme_json_package theme json package files lists.
+	 * @param array $theme_json_package theme JSON package files lists.
+	 * @return array sanitized theme_json_package.
+	 */
+	public function sanitize_theme_json_data( $theme_json_package ) {
+
+		$sanitized_data = array();
+
+		foreach ( $theme_json_package as $key => $value ) {
+			if ( ! is_int( $key ) ) {
+				$key = sanitize_text_field( $key );
+			}
+
+			if ( is_array( $value ) ) {
+				$sanitized_data[ $key ] = $this->sanitize_theme_json_data( $value );
+			} elseif ( 'url' === $key ) {
+					$sanitized_data[ $key ] = esc_url( $value );
+			} else {
+				$sanitized_data[ $key ] = sanitize_text_field( $value );
+			}
+		}
+
+		return $sanitized_data;
+	}
+
+	/**
+	 * Prepares a single pattern theme JSON output for response.
+	 *
+	 * @since 1.0.0
+	 * @access public
+	 *
+	 * @param array           $theme_json_package theme JSON package files lists.
 	 * @param WP_REST_Request $request Full details about the request.
 	 * @return WP_REST_Response
 	 */
@@ -684,99 +731,23 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 
 		$data['id'] = absint( $request['id'] );
 
-		$data['themeJsonPackage'] = $theme_json_package;
+		$data['themeJsonPackage'] = $this->sanitize_theme_json_data( $theme_json_package );
 
 		// Wrap the data in a response object.
 		$response = rest_ensure_response( $data );
 
 		/**
-		 * Filters the pattern theme json data for a REST API response.
+		 * Filters the pattern theme JSON data for a REST API response.
 		 *
 		 * The dynamic portion of the hook name, `$this->type`.
 		 *
 		 * @since 1.0.0
 		 *
 		 * @param WP_REST_Response $response The response object.
-		 * @param $theme_json_package Pattern theme json  object.
+		 * @param $theme_json_package Pattern theme JSON  object.
 		 * @param WP_REST_Request  $request  Request object.
 		 */
 		return apply_filters( "rest_prepare_{$this->type}", $response, $theme_json_package, $request );
-	}
-
-	/**
-	 * Retrieves the pattern theme json's schema, conforming to JSON Schema.
-	 *
-	 * @since 1.0.0
-	 * @access public
-	 * @return array Item schema data.
-	 */
-	public function get_item_schema() {
-
-		$schema = array(
-			'$schema'    => 'http://json-schema.org/draft-04/schema#',
-			'title'      => $this->type,
-			'type'       => 'object',
-			// Base properties for every pattern theme json.
-			'properties' => array(
-				'id'                 => array(
-					'description' => __( 'Pattern id', 'patterns-store' ),
-					'type'        => 'integer',
-					'context'     => array( 'view', 'edit' ),
-					'readonly'    => true,
-				),
-				'name'               => array(
-					'description' => __( 'Theme json name.', 'patterns-store' ),
-					'type'        => 'string',
-					'context'     => array( 'view', 'edit' ),
-				),
-				'theme_json_package' => array(
-					'description' => __( 'Custom theme json used in the pattern.', 'patterns-store' ),
-					'type'        => 'array',
-					'context'     => array( 'view', 'edit' ),
-					'arg_options' => array(
-						'sanitize_callback' => 'patterns_store_sanitize_theme_json',
-					),
-				),
-			),
-		);
-
-		/**
-		 * Filters the pattern theme json's schema.
-		 *
-		 * @param array $schema Item schema data.
-		 */
-		$schema = apply_filters( "rest_{$this->type}_item_schema", $schema );
-
-		return $schema;
-	}
-
-	/**
-	 * Prepares a single pattern-theme-json for create or update.
-	 *
-	 * @since 1.0.0
-	 * @access public
-	 * @param WP_REST_Request $request Request object.
-	 * @return stdClass|WP_Error data object or WP_Error.
-	 */
-	protected function prepare_item_for_database( $request ) {
-		$prepared_pattern_theme_json = new stdClass();
-		$schema                      = $this->get_item_schema();
-
-		/*Image sources.*/
-		if ( ! empty( $schema['properties']['theme_json_package'] ) && isset( $request['theme_json_package'] ) ) {
-			$prepared_pattern_theme_json->theme_json_package = $request['theme_json_package'];
-		}
-
-		/**
-		 * Filters a pattern theme json before it is inserted via the REST API.
-		 *
-		 * @since 1.0.0
-		 *
-		 * @param stdClass        $prepared_pattern_theme_json An object representing a single pattern theme json prepared
-		 *                                       for inserting or updating the database.
-		 * @param WP_REST_Request $request       Request object.
-		 */
-		return apply_filters( "rest_pre_insert_{$this->type}", $prepared_pattern_theme_json, $request );
 	}
 
 	/**
@@ -809,7 +780,8 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	/**
 	 * Parse font-family name from comma-separated lists.
 	 *
-	 * @see WP_Font_Face
+	 * @see WP_Font_Face_Resolver maybe_parse_name_from_comma_separated_list
+	 *
 	 * If the given `fontFamily` is a comma-separated lists (example: "Inter, sans-serif" ),
 	 * parse and return the fist font from the list.
 	 *
@@ -829,7 +801,8 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	/**
 	 * Converts font-face properties from theme.json format.
 	 *
-	 * @see WP_Font_Face
+	 * @see WP_Font_Face_Resolver convert_font_face_properties
+	 *
 	 * @since 1.0.0
 	 *
 	 * @param array  $font_face_definition The font-face definitions to convert.
@@ -858,12 +831,9 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	}
 
 	/**
-	 * Retrieves the URL of a file in the theme json package.
+	 * Retrieves the URL of a file in the theme JSON package.
 	 *
 	 * @see get_theme_file_uri
-	 *
-	 * Searches in the stylesheet directory before the template directory so themes
-	 * which inherit from a parent theme can just override one file.
 	 *
 	 * @since 1.0.0
 	 *
@@ -885,7 +855,8 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	/**
 	 * Converts each 'file:./' placeholder into a URI to the font file in the theme.
 	 *
-	 * @see WP_Font_Face
+	 * @see WP_Font_Face_Resolver to_theme_file_uri
+	 *
 	 * The 'file:./' is specified in the theme's `theme.json` as a placeholder to be
 	 * replaced with the URI to the font file's location in the theme. When a "src"
 	 * beings with this placeholder, it is replaced, converting the src into a URI.
@@ -914,7 +885,7 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	/**
 	 * Converts all first dimension keys into kebab-case.
 	 *
-	 * @see WP_Font_Face
+	 * @see WP_Font_Face_Resolver to_kebab_case
 	 * @since 1.0.0
 	 *
 	 * @param array $data The array to process.
@@ -935,7 +906,7 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	/**
 	 * Parse theme.json settings to extract font definitions with variations grouped by font-family.
 	 *
-	 * @see WP_Font_Face
+	 * @see WP_Font_Face_Resolver parse_settings
 	 * @since 1.0.0
 	 *
 	 * @param array $settings Font settings to parse.
