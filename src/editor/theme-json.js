@@ -3,6 +3,9 @@ import { __ } from '@wordpress/i18n';
 import { useState, useEffect } from '@wordpress/element';
 import { FormFileUpload } from '@wordpress/components';
 
+/* Library */
+import classNames from 'classnames';
+
 /*Atrc*/
 import { AtrcApis } from 'atrc/build/data';
 
@@ -15,6 +18,7 @@ import {
 	AtrcText,
 	AtrcList,
 	AtrcLi,
+	AtrcIconSvg,
 } from 'atrc';
 
 /* Local */
@@ -22,7 +26,11 @@ import {
 const FileTree = ({ data, name }) => {
 	if (typeof data === 'object' && data.name && data.url) {
 		return (
-			<AtrcWrap style={{ paddingLeft: '20px' }}>
+			<AtrcWrap className='ps-files-tree-file at-m at-flx at-al-itm-ctr at-gap'>
+				<AtrcIconSvg
+					svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16">
+                 <path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5zm-3 0A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4.5z"/></svg>'
+				/>
 				<AtrcLink
 					href={data.url}
 					target='_blank'
@@ -34,11 +42,21 @@ const FileTree = ({ data, name }) => {
 	}
 
 	return (
-		<AtrcWrap style={{ paddingLeft: '20px' }}>
-			<AtrcWrap style={{ cursor: 'pointer', fontWeight: 'bold' }}>
-				{name}
-			</AtrcWrap>
-			<AtrcWrap>
+		<AtrcList className='ps-files-tree-folder at-m'>
+			<AtrcLi className='at-flx at-flx-col'>
+				<AtrcWrap className='ps-files-tree-ttl-wrp at-m at-flx at-al-itm-ctr at-gap'>
+					<AtrcIconSvg
+						svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16">
+                <path d="M.54 3.87.5 3a2 2 0 0 1 2-2h3.672a2 2 0 0 1 1.414.586l.828.828A2 2 0 0 0 9.828 3h3.982a2 2 0 0 1 1.992 2.181l-.637 7A2 2 0 0 1 13.174 14H2.826a2 2 0 0 1-1.991-1.819l-.637-7a2 2 0 0 1 .342-1.31zM2.19 4a1 1 0 0 0-.996 1.09l.637 7a1 1 0 0 0 .995.91h10.348a1 1 0 0 0 .995-.91l.637-7A1 1 0 0 0 13.81 4zm4.69-1.707A1 1 0 0 0 6.172 2H2.5a1 1 0 0 0-1 .981l.006.139q.323-.119.684-.12h5.396z" /></svg>'
+					/>
+
+					<AtrcText
+						tag='h6'
+						className='ps-files-tree-ttl at-m'>
+						{name}
+					</AtrcText>
+				</AtrcWrap>
+
 				{Object.keys(data).map((key) => (
 					<FileTree
 						key={key}
@@ -46,8 +64,8 @@ const FileTree = ({ data, name }) => {
 						data={data[key]}
 					/>
 				))}
-			</AtrcWrap>
-		</AtrcWrap>
+			</AtrcLi>
+		</AtrcList>
 	);
 };
 
@@ -147,6 +165,7 @@ const ModelThemeJson = ({ setIsOpenThemeJson, postId }) => {
 
 	return (
 		<AtrcModal
+			className={classNames('ps-theme-json-modal')}
 			bodyOpenClassName='ps-modal__open'
 			onRequestClose={() => setIsOpenThemeJson(false)}
 			title={__('Theme.json package', 'patterns-store')}
@@ -154,27 +173,37 @@ const ModelThemeJson = ({ setIsOpenThemeJson, postId }) => {
 			{isLoading ? (
 				<AtrcSpinner />
 			) : (
-				<AtrcWrap className='at-flx'>
-					{themeJsonData ? (
-						<FileTree
-							name={__('Files', 'patterns-store')}
-							data={themeJsonData}
-						/>
-					) : null}
-					<AtrcWrap>
-						<AtrcNotice
-							autoDismiss={false}
-							isDismissible={false}>
+				<AtrcWrap className='at-row'>
+					<AtrcWrap className={classNames('at-col-3')}>
+						<AtrcWrap
+							className={classNames(
+								'ps-files-sidebar',
+								'at-p',
+								'at-bdr',
+								'at-h'
+							)}>
+							{themeJsonData ? (
+								<FileTree
+									name={__('Files', 'patterns-store')}
+									data={themeJsonData}
+								/>
+							) : null}
+						</AtrcWrap>
+					</AtrcWrap>
+					<AtrcWrap className={classNames('at-col-9')}>
+						<AtrcWrap className={classNames('ps-files-main')}>
 							<AtrcText tag='h4'>
 								{__('Theme JSON package guidelines', 'patterns-store')}
 							</AtrcText>
+
 							<AtrcText>
 								{__(
 									'To ensure smooth processing of your theme JSON package zip file, please follow these guidelines:',
 									'patterns-store'
 								)}
 							</AtrcText>
-							<AtrcList>
+
+							<AtrcList className={classNames('at-m')}>
 								<AtrcLi>
 									<strong>
 										{__('Allowed file extensions:', 'patterns-store')}
@@ -188,20 +217,25 @@ const ModelThemeJson = ({ setIsOpenThemeJson, postId }) => {
 									{themeJsonAllowed.directories.join(', ')}
 								</AtrcLi>
 							</AtrcList>
+
 							<AtrcText>
 								{__('Example folder structure:', 'patterns-store')}
 							</AtrcText>
+
 							<FileTree
 								name={__('Folder', 'patterns-store')}
 								data={exampleFilePaths}
 							/>
-							<AtrcText>
-								{__(
-									'Please make sure that your zip file adheres to these guidelines. Any files or directories outside of these specifications may lead to processing errors.',
-									'patterns-store'
-								)}
-							</AtrcText>
-						</AtrcNotice>
+
+							<AtrcNotice>
+								<AtrcText>
+									{__(
+										'Please make sure that your zip file adheres to these guidelines. Any files or directories outside of these specifications may lead to processing errors.',
+										'patterns-store'
+									)}
+								</AtrcText>
+							</AtrcNotice>
+						</AtrcWrap>
 						<FormFileUpload
 							accept='.zip'
 							onChange={uploadThemeJsonPackage}>

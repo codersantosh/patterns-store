@@ -29,7 +29,7 @@ import ModelThemeJson from './theme-json';
 
 /* Local */
 const PatternsStoreAddPatternsMeta = () => {
-	const [metaData, setMetaData] = useState();
+	const [metaData, setMetaData] = useState({});
 	const [timeoutId, setTimeoutId] = useState(null);
 	const [notice, setNotice] = useState();
 	const [isSaving, setIsSaving] = useState(false);
@@ -93,7 +93,7 @@ const PatternsStoreAddPatternsMeta = () => {
 		debouncedSave(newMetaData);
 	};
 
-	if (!postId || !metaData || !metaData.id) {
+	if (!postId) {
 		return null;
 	}
 

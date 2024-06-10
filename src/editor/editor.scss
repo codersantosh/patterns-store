@@ -4,6 +4,10 @@
 @import '../../node_modules/atrc/build/index.css';
 @import '../../node_modules/atrc/build/wp-admin.css';
 
+.components-modal__header {
+	border-bottom: 1px solid #ddd;
+	padding: 10px 32px;
+}
 #{$prjPrefix} {
 	&-edit-pnl {
 		#{$appPrefix} {
@@ -23,5 +27,67 @@
 
 	&-default-pricing {
 		--at-pos: relative;
+	}
+	// &-files {
+	// 	&-tree {
+	// 		#{$appPrefix} {
+	// 			&-gap {
+	// 				#{$varPrefix}-gap: 5px;
+	// 			}
+	// 			&-svg {
+	// 				#{$varPrefix}-cl: var(--wp--preset--color--primary);
+	// 				#{$varPrefix}-h: 16px;
+	// 			}
+	// 		}
+	// 		#{$prjPrefix} {
+	// 			&-files-tree {
+	// 				#{$varPrefix}-m: 15px 0 0 15px;
+	// 				&-folder {
+	// 					#{$varPrefix}-m: 10px 0 0 0;
+	// 				}
+	// 			}
+	// 		}
+	// 		&-ttl {
+	// 			#{$varPrefix}-m: 0;
+	// 			#{$varPrefix}-fnt-wt: bold;
+	// 			#{$varPrefix}-fnt-sz: 14px;
+	// 		}
+	// 		&-file {
+	// 			#{$varPrefix}-m: 5px 0 0 0;
+	// 		}
+	// 		&-wrp {
+	// 			#{$varPrefix}-m: 0 0 0 15px;
+
+	// 			// > #{$prjPrefix} {
+	// 			// 	&-files-tree {
+	// 			// 		#{$varPrefix}-m: 0;
+	// 			// 	}
+	// 			// }
+	// 		}
+	// 	}
+	// 	&-sidebar {
+	// 		#{$varPrefix}-bdr-w: 0 1px 0 0;
+	// 		#{$varPrefix}-bdr-sty: solid;
+	// 		#{$varPrefix}-bdr-cl: #ddd;
+	// 		#{$varPrefix}-h: 78vh;
+	// 	}
+
+	// 	&-main {
+	// 		#{$appPrefix} {
+	// 			&-txt-p {
+	// 				#{$varPrefix}-fnt-sz: 15px;
+	// 			}
+	// 			&-ls {
+	// 				#{$varPrefix}-m: 15px 0;
+	// 			}
+	// 		}
+	// 	}
+	// }
+}
+ul {
+	li {
+		ul {
+			#{$varPrefix}-m: 0 0 0 20px;
+		}
 	}
 }
