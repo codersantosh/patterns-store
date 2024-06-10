@@ -23,10 +23,10 @@ import {
 
 /* Local */
 // Recursive component to render the file tree
-const FileTree = ({ data, name }) => {
+const FileTree = ({ data, name = '' }) => {
 	if (typeof data === 'object' && data.name && data.url) {
 		return (
-			<AtrcWrap className='ps-files-tree-file at-m at-flx at-al-itm-ctr at-gap'>
+			<AtrcLi className='ps-files-tree-file at-m at-flx at-al-itm-ctr at-gap'>
 				<AtrcIconSvg
 					svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16">
                  <path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5zm-3 0A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4.5z"/></svg>'
@@ -37,26 +37,38 @@ const FileTree = ({ data, name }) => {
 					rel='noopener noreferrer'>
 					{data.name}
 				</AtrcLink>
-			</AtrcWrap>
+			</AtrcLi>
 		);
 	}
 
-	return (
-		<AtrcList className='ps-files-tree-folder at-m'>
-			<AtrcLi className='at-flx at-flx-col'>
-				<AtrcWrap className='ps-files-tree-ttl-wrp at-m at-flx at-al-itm-ctr at-gap'>
-					<AtrcIconSvg
-						svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16">
+	if (name) {
+		return (
+			<>
+				<AtrcLi className='ps-files-tree-ttl-wrp at-m at-flx at-al-itm-ctr at-gap'>
+					<AtrcWrap>
+						<AtrcIconSvg
+							svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16">
                 <path d="M.54 3.87.5 3a2 2 0 0 1 2-2h3.672a2 2 0 0 1 1.414.586l.828.828A2 2 0 0 0 9.828 3h3.982a2 2 0 0 1 1.992 2.181l-.637 7A2 2 0 0 1 13.174 14H2.826a2 2 0 0 1-1.991-1.819l-.637-7a2 2 0 0 1 .342-1.31zM2.19 4a1 1 0 0 0-.996 1.09l.637 7a1 1 0 0 0 .995.91h10.348a1 1 0 0 0 .995-.91l.637-7A1 1 0 0 0 13.81 4zm4.69-1.707A1 1 0 0 0 6.172 2H2.5a1 1 0 0 0-1 .981l.006.139q.323-.119.684-.12h5.396z" /></svg>'
+						/>
+
+						<AtrcText
+							tag='h6'
+							className='ps-files-tree-ttl at-m'>
+							{name}
+						</AtrcText>
+					</AtrcWrap>
+					<FileTree
+						name=''
+						data={data}
 					/>
+				</AtrcLi>
+			</>
+		);
+	}
 
-					<AtrcText
-						tag='h6'
-						className='ps-files-tree-ttl at-m'>
-						{name}
-					</AtrcText>
-				</AtrcWrap>
-
+	if (Object.keys(data)) {
+		return (
+			<AtrcList className='ps-files-tree-folder at-m'>
 				{Object.keys(data).map((key) => (
 					<FileTree
 						key={key}
@@ -64,9 +76,11 @@ const FileTree = ({ data, name }) => {
 						data={data[key]}
 					/>
 				))}
-			</AtrcLi>
-		</AtrcList>
-	);
+			</AtrcList>
+		);
+	}
+
+	return null;
 };
 
 const ModelThemeJson = ({ setIsOpenThemeJson, postId }) => {
@@ -120,7 +134,6 @@ const ModelThemeJson = ({ setIsOpenThemeJson, postId }) => {
 				rowId: postId,
 				data: formData,
 			});
-			console.log(getData);
 			return;
 
 			const result = await response.json();
@@ -143,7 +156,6 @@ const ModelThemeJson = ({ setIsOpenThemeJson, postId }) => {
 		}
 	}, [postId]);
 
-	console.log(themeJsonData);
 	const exampleFilePaths = {
 		0: {
 			name: 'theme.json',
@@ -182,12 +194,7 @@ const ModelThemeJson = ({ setIsOpenThemeJson, postId }) => {
 								'at-bdr',
 								'at-h'
 							)}>
-							{themeJsonData ? (
-								<FileTree
-									name={__('Files', 'patterns-store')}
-									data={themeJsonData}
-								/>
-							) : null}
+							{themeJsonData ? <FileTree data={themeJsonData} /> : null}
 						</AtrcWrap>
 					</AtrcWrap>
 					<AtrcWrap className={classNames('at-col-9')}>
