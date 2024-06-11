@@ -9,10 +9,10 @@ import { AtrcTitleTemplate2 } from 'atrc';
 /* Inbuilt */
 
 /*Local*/
-const DocsTitle = ({ onClick }) => {
+const DocsTitle = ({ onClick, title = '' }) => {
 	return (
 		<AtrcTitleTemplate2
-			title={__('Documentation', 'patterns-store')}
+			title={title || __('Documentation', 'patterns-store')}
 			buttons={[
 				{
 					iconProps: {

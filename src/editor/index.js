@@ -7,13 +7,14 @@ import { __ } from '@wordpress/i18n';
 import { registerPlugin } from '@wordpress/plugins';
 import { PluginDocumentSettingPanel } from '@wordpress/edit-post';
 import { useSelect } from '@wordpress/data';
-import { useEffect, useState } from '@wordpress/element';
+import { useEffect, useState, createContext } from '@wordpress/element';
 
 /* Library */
 import classNames from 'classnames';
 
 /*Atrc*/
 import { AtrcApis } from 'atrc/build/data';
+import { AtrcApplyWithSettings } from 'atrc/build/data';
 
 import {
 	AtrcButton,
@@ -25,10 +26,16 @@ import {
 } from 'atrc';
 
 /* Inbuilt */
+export const AtrcReduxContextEditData = createContext();
+
 import ModelThemeJson from './theme-json';
 
 /* Local */
-const PatternsStoreAddPatternsMeta = () => {
+const PatternsStoreAddPatternsMeta = ({
+	lsSettings,
+	lsUpdateSetting,
+	lsSaveSettings,
+}) => {
 	const [metaData, setMetaData] = useState({});
 	const [timeoutId, setTimeoutId] = useState(null);
 	const [notice, setNotice] = useState();
@@ -97,6 +104,15 @@ const PatternsStoreAddPatternsMeta = () => {
 		return null;
 	}
 
+	const dbProps = {
+		setIsOpenThemeJson: setIsOpenThemeJson,
+		postId: postId,
+		isOpenThemeJson: isOpenThemeJson,
+		lsSettings: lsSettings,
+		lsUpdateSetting: lsUpdateSetting,
+		lsSaveSettings: lsSaveSettings,
+	};
+
 	return (
 		<PluginDocumentSettingPanel
 			className={classNames('ps-edit-pnl')}
@@ -126,12 +142,9 @@ const PatternsStoreAddPatternsMeta = () => {
 					}}>
 					{__('Set theme.json', 'patterns-store')}
 				</AtrcButton>
-				{isOpenThemeJson ? (
-					<ModelThemeJson
-						setIsOpenThemeJson={setIsOpenThemeJson}
-						postId={postId}
-					/>
-				) : null}
+				<AtrcReduxContextEditData.Provider value={{ ...dbProps }}>
+					<ModelThemeJson />
+				</AtrcReduxContextEditData.Provider>
 			</AtrcPanelRow>
 			<AtrcPanelRow className={classNames('at-m')}>
 				<AtrcControlTextarea
@@ -194,6 +207,32 @@ const PatternsStoreAddPatternsMeta = () => {
 	);
 };
 
+const InitLocalStorageSettings = (props) => {
+	const { settings, updateSetting, saveSettings } = props;
+	const defaultSettings = {
+		tjDocs1: true /* theme json 1 */,
+	};
+	const dbProps = {
+		lsSettings: settings,
+		lsUpdateSetting: updateSetting,
+		lsSaveSettings: saveSettings,
+	};
+
+	return <PatternsStoreAddPatternsMeta {...dbProps} />;
+};
+const InitLocalStorageSettingsWithHoc = AtrcApplyWithSettings(
+	InitLocalStorageSettings
+);
+
+const InitLocalStorage = () => {
+	return (
+		<InitLocalStorageSettingsWithHoc
+			atrcStore='patterns-store'
+			atrcStoreKey='patternsStoreLocal'
+		/>
+	);
+};
+
 registerPlugin('patterns-store-pattern-meta', {
-	render: PatternsStoreAddPatternsMeta,
+	render: InitLocalStorage,
 });

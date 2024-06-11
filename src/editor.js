@@ -1,5 +1,5 @@
 /* *********===================== Setup store ======================********* */
-import { AtrcApis, AtrcRegisterStore } from 'atrc/build/data';
+import { AtrcApis, AtrcStore, AtrcRegisterStore } from 'atrc/build/data';
 
 AtrcApis.baseUrl({
 	key: 'atrc-global-api-base-url',
@@ -17,6 +17,12 @@ AtrcApis.register({
 AtrcApis.register({
 	key: 'patternCustomThemeJson',
 	path: 'patterns-store/v1/theme-json',
+});
+
+/* Settings Local for user preferance */
+AtrcStore.register({
+	key: 'patternsStoreLocal',
+	type: 'localStorage',
 });
 
 // eslint-disable-next-line no-undef

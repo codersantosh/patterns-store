@@ -200,7 +200,6 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	 * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
 	 */
 	public function get_item( $request ) {
-
 		/* Here $request['id'] is pattern id.*/
 		$this->package_suffix = absint( $request['id'] );
 		$theme_json_package   = $this->get_theme_json_package( $this->package_suffix );
@@ -420,8 +419,15 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 		return $this->get_item( $request );
 	}
 
-	function check_file_type( $file_name ) {
-		// Define allowed MIME types
+	/**
+	 * Check allowed file type.
+	 *
+	 * @since 1.0.0
+	 * @access public
+	 * @param string $file_name File name.
+	 * @return array Values for the extension and mime type.
+	 */
+	private function check_file_type( $file_name ) {
 		$allowed_mimes = array(
 			'json'  => 'application/json',
 			'css'   => 'text/css',
@@ -431,7 +437,6 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 			'woff2' => 'font/woff2',
 		);
 
-		// Get the file type using wp_check_filetype with custom allowed MIME types
 		return wp_check_filetype( $file_name, $allowed_mimes );
 	}
 
@@ -444,7 +449,6 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	 * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
 	 */
 	public function update_item( $request ) {
-
 		$this->package_suffix = absint( $request['id'] );
 
 		/* Update theme JSON css if request has param generate-theme-json-css*/
