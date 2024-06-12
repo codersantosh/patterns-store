@@ -23,6 +23,7 @@ import {
 	AtrcList,
 	AtrcLi,
 	AtrcHr,
+	AtrcPanelBody,
 } from 'atrc';
 
 /* Inbuilt */
@@ -83,7 +84,7 @@ const Documentation = () => {
 				/>
 			}
 			renderContent={
-				<AtrcWrap className={classNames('ps-theme-json-modal-main', 'at-p')}>
+				<AtrcWrap className={classNames('ps-theme-json-modal-main')}>
 					<AtrcText>
 						{__(
 							'To ensure smooth processing of your theme JSON package zip file, please follow these guidelines:',
@@ -114,15 +115,11 @@ const Documentation = () => {
 						</AtrcLi>
 					</AtrcList>
 
-					<AtrcHr />
-					<AtrcText tag='h6'>
-						{__('Example folder structure : ', 'patterns-store')}
-					</AtrcText>
-
-					<AtrcWrap className={classNames('ps-file-structure', 'at-m')}>
+					<AtrcPanelBody
+						title={__('Example folder structure : ', 'patterns-store')}
+						initialOpen={true}>
 						<AtrcFileTreeTemplate1 value={exampleFilePaths} />
-					</AtrcWrap>
-					<AtrcHr />
+					</AtrcPanelBody>
 				</AtrcWrap>
 			}
 			allowHeaderRow={false}
@@ -254,38 +251,6 @@ const ModelThemeJson = () => {
 					}}
 					renderContent={
 						<>
-							<AtrcNotice
-								status='warning'
-								isDismissible={false}>
-								<AtrcText className={classNames('at-m')}>
-									{__(
-										'Please make sure that your zip file adheres to these guidelines. Any files or directories outside of these specifications may lead to processing errors.',
-										'patterns-store'
-									)}
-								</AtrcText>
-								<AtrcButton
-									variant=''
-									onClick={() => {
-										const localStorageClone = cloneDeep(lsSettings);
-										localStorageClone.tjDocs1 = !localStorageClone.tjDocs1;
-										lsSaveSettings(localStorageClone);
-									}}>
-									{__('Documentation', 'patterns-store')}
-								</AtrcButton>
-							</AtrcNotice>
-							<AtrcWrap className={classNames('at-flx', 'at-al-itm-ctr')}>
-								<FormFileUpload
-									isPrimary
-									accept='.zip'
-									onChange={uploadThemeJsonPackage}>
-									{__('Upload new theme.json package', 'patterns-store')}
-								</FormFileUpload>
-								<AtrcText className={classNames('at-m')}>
-									{__('Maximum upload file size:', 'patterns-store')}
-									{sizeFormat(maxUploadSize)}
-								</AtrcText>
-								{uploading ? <AtrcSpinner variant='inline' /> : null}
-							</AtrcWrap>
 							{notice && notice.status ? (
 								<AtrcNotice
 									status={notice.status}
@@ -295,6 +260,47 @@ const ModelThemeJson = () => {
 									</AtrcText>
 								</AtrcNotice>
 							) : null}
+
+							<AtrcWrap
+								className={classNames(
+									'at-flx',
+									'at-flx-col',
+									'at-al-itm-ctr',
+									'at-jfy-cont-ctr',
+									'ps-file-uploader',
+									'at-bdr',
+									'at-p',
+									'at-m'
+								)}>
+								<FormFileUpload
+									isPrimary
+									accept='.zip'
+									onChange={uploadThemeJsonPackage}>
+									{__('Upload new theme.json package', 'patterns-store')}
+								</FormFileUpload>
+								<AtrcText className={classNames('ps-file-upload-size', 'at-m')}>
+									{__('Maximum upload file size:', 'patterns-store')}
+									{sizeFormat(maxUploadSize)}
+								</AtrcText>
+								{uploading ? <AtrcSpinner variant='inline' /> : null}
+							</AtrcWrap>
+							<AtrcWrap className={classNames('ps-file-upload-info')}>
+								<AtrcText className={classNames('at-m')}>
+									{__(
+										'Please make sure that your zip file adheres to these guidelines. Any files or directories outside of these specifications may lead to processing errors.',
+										'patterns-store'
+									)}
+									<AtrcButton
+										variant=''
+										onClick={() => {
+											const localStorageClone = cloneDeep(lsSettings);
+											localStorageClone.tjDocs1 = !localStorageClone.tjDocs1;
+											lsSaveSettings(localStorageClone);
+										}}>
+										{__('Documentation', 'patterns-store')}
+									</AtrcButton>
+								</AtrcText>
+							</AtrcWrap>
 						</>
 					}
 					renderSidebarLeft={
@@ -321,8 +327,8 @@ const ModelThemeJson = () => {
 					renderSidebarRight={!tjDocs1 ? <Documentation /> : null}
 					columns={{
 						left: 'at-col-3',
-						content: tjDocs1 ? 'at-col-9' : 'at-col-4',
-						right: 'at-col-5',
+						content: tjDocs1 ? 'at-col-9' : 'at-col-6',
+						right: 'at-col-3',
 					}}
 				/>
 			)}
