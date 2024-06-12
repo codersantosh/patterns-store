@@ -23,12 +23,12 @@ import {
 	AtrcList,
 	AtrcLi,
 	AtrcPanelBody,
+	AtrcButton,
 } from 'atrc';
 
 /* Inbuilt */
 import { AtrcReduxContextEditData } from './index.js';
 import DocsTitle from './../admin/components/molecules/docs-title';
-import { AtrcButton } from 'atrc';
 
 /* Local */
 const sizeFormat = (size) => {
@@ -209,6 +209,7 @@ const ModelThemeJson = () => {
 				message: getData.error.response.data.message,
 			});
 		} else {
+			setThemeJsonData(getData.themeJsonPackage);
 			setNotice({
 				status: 'success',
 				message: __(
@@ -218,9 +219,37 @@ const ModelThemeJson = () => {
 			});
 		}
 		setUploading(false);
-		event.target.value = '';
 	};
 
+	const deleteThemeJsonPackage = async () => {
+		setUploading(true);
+
+		const deleteData = await AtrcApis.doApi({
+			key: 'patternCustomThemeJson',
+			type: 'deleteItem',
+			rowId: postId,
+		});
+
+		if (deleteData.error) {
+			setNotice({
+				status: 'error',
+				message: deleteData.error.response.data.message,
+			});
+		} else {
+			setThemeJsonData(null);
+			setNotice({
+				status: 'success',
+				message: __(
+					'Theme JSON package deleted successfully.',
+					'patterns-store'
+				),
+			});
+		}
+
+		setUploading(false);
+	};
+
+	console.log(uploading);
 	useEffect(() => {
 		if (postId) {
 			getThemeJsonPackage();
@@ -259,6 +288,13 @@ const ModelThemeJson = () => {
 									</AtrcText>
 								</AtrcNotice>
 							) : null}
+							{themeJsonData && Object.keys(themeJsonData).length > 0 ? (
+								<AtrcButton
+									variant='danger'
+									onClick={() => deleteThemeJsonPackage()}>
+									{__('Delete', 'patterns-store')}
+								</AtrcButton>
+							) : null}
 
 							<AtrcWrap
 								className={classNames(
@@ -275,10 +311,14 @@ const ModelThemeJson = () => {
 								<DropZone
 									onFilesDrop={(files) => uploadThemeJsonPackage(files)}
 								/>
+
 								<FormFileUpload
 									isPrimary
 									accept='.zip'
-									onChange={(e) => uploadThemeJsonPackage(e.target.files)}>
+									onChange={(e) => {
+										uploadThemeJsonPackage(e.target.files);
+										e.target.value = '';
+									}}>
 									{__('Upload new theme.json package', 'patterns-store')}
 								</FormFileUpload>
 								<AtrcText className={classNames('ps-file-upload-size', 'at-m')}>
@@ -315,9 +355,12 @@ const ModelThemeJson = () => {
 								'at-bdr',
 								'at-h'
 							)}>
+							{console.log(themeJsonData)}
 							<>
-								{themeJsonData ? (
-									<AtrcFileTreeTemplate1 value={themeJsonData} />
+								{themeJsonData && Object.keys(themeJsonData).length > 0 ? (
+									<>
+										<AtrcFileTreeTemplate1 value={themeJsonData} />
+									</>
 								) : (
 									<AtrcText
 										tag='h6'

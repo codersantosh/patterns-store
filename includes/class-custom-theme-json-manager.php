@@ -174,6 +174,11 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 					'callback'            => array( $this, 'update_item' ),
 					'permission_callback' => array( $this, 'update_item_permissions_check' ),
 				),
+				array(
+					'methods'             => WP_REST_Server::DELETABLE,
+					'callback'            => array( $this, 'delete_item' ),
+					'permission_callback' => array( $this, 'update_item_permissions_check' ),
+				),
 				'allow_batch' => $this->allow_batch,
 			)
 		);
@@ -528,6 +533,54 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	}
 
 	/**
+	 * Deletes a single custom theme json manager.
+	 *
+	 * @since 1.0.0
+	 * @access public
+	 * @param WP_REST_Request $request Full details about the request.
+	 * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
+	 */
+	public function delete_item( $request ) {
+		$this->package_suffix = absint( $request['id'] );
+
+		$package_path = $this->get_theme_json_package_path( $this->package_suffix );
+		$css_path     = $this->get_theme_json_package_css_path( $this->package_suffix );
+
+		$file_system = patterns_store_file_system();
+
+		if ( ! ( file_exists( $css_path ) || $file_system->is_dir( $package_path ) ) ) {
+			return new WP_Error(
+				'rest_user_cannot_delete_theme_json_package',
+				__( 'The theme json package does not exist.', 'patterns-store' ),
+				array( 'status' => 404 )
+			);
+		}
+
+		$response = $this->get_item( $request );
+
+		// Delete the CSS file if it exists.
+		if ( file_exists( $css_path ) ) {
+			$file_system->delete( $css_path );
+		}
+
+		// Delete the package directory and its contents if it exists.
+		if ( $file_system->is_dir( $package_path ) ) {
+			$file_system->delete( $package_path, true );
+		}
+
+		/**
+		 * Fires before response.
+		 *
+		 * @param WP_REST_Response $response The response data.
+		 * @param WP_REST_Request  $request  The request sent to the API.
+		 */
+		do_action( "rest_delete_{$this->type}", $response, $request );
+
+		return $response;
+	}
+
+
+	/**
 	 * Create base directories.
 	 *
 	 * @since 1.0.0
@@ -708,10 +761,14 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 		}
 
 		/* Generate combined package files */
-		$package_files = array(
-			__( 'THEME JSON PACKAGE', 'patterns-store' ) => $theme_json_package_files,
-			__( 'GENERATED CSS', 'patterns-store' )      => $css_files,
-		);
+		$package_files = array();
+
+		if ( $theme_json_package_files ) {
+			$package_files[ __( 'THEME JSON PACKAGE', 'patterns-store' ) ] = $theme_json_package_files;
+		}
+		if ( $css_files ) {
+			$package_files[ __( 'GENERATED CSS', 'patterns-store' ) ] = $css_files;
+		}
 
 		return $package_files;
 	}
