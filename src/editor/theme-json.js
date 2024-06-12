@@ -31,6 +31,17 @@ import DocsTitle from './../admin/components/molecules/docs-title';
 import { AtrcButton } from 'atrc';
 
 /* Local */
+const sizeFormat = (size) => {
+	if (size < 1024) {
+		return size + ' B';
+	} else if (size < 1048576) {
+		return (size / 1024).toFixed(2) + ' KB';
+	} else if (size < 1073741824) {
+		return (size / 1048576).toFixed(2) + ' MB';
+	} else {
+		return (size / 1073741824).toFixed(2) + ' GB';
+	}
+};
 
 const Documentation = () => {
 	const { themeJsonAllowed } = PatternsStoreLocalize;
@@ -123,6 +134,8 @@ const Documentation = () => {
 };
 
 const ModelThemeJson = () => {
+	const { maxUploadSize } = PatternsStoreLocalize;
+
 	const data = useContext(AtrcReduxContextEditData);
 	const {
 		postId,
@@ -131,9 +144,8 @@ const ModelThemeJson = () => {
 		lsSettings,
 		lsSaveSettings,
 	} = data;
-	const { tjDocs1 } = lsSettings;
 
-	console.log(data);
+	const { tjDocs1 } = lsSettings;
 
 	const [isLoading, setIsLoading] = useState(true);
 
@@ -222,7 +234,7 @@ const ModelThemeJson = () => {
 	if (!isOpenThemeJson) {
 		return null;
 	}
-	console.log(themeJsonData);
+
 	return (
 		<AtrcModal
 			className={classNames('ps-theme-json-modal')}
@@ -268,6 +280,10 @@ const ModelThemeJson = () => {
 									onChange={uploadThemeJsonPackage}>
 									{__('Upload new theme.json package', 'patterns-store')}
 								</FormFileUpload>
+								<AtrcText className={classNames('at-m')}>
+									{__('Maximum upload file size:', 'patterns-store')}
+									{sizeFormat(maxUploadSize)}
+								</AtrcText>
 								{uploading ? <AtrcSpinner variant='inline' /> : null}
 							</AtrcWrap>
 							{notice && notice.status ? (

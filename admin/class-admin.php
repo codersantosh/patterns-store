@@ -311,6 +311,7 @@ class Patterns_Store_Admin {
 					'PATTERNS_STORE_URL' => PATTERNS_STORE_URL,
 					'postType'           => patterns_store_post_type_manager()->post_type,
 					'white_label'        => patterns_store_include()->get_white_label(),
+					'maxUploadSize'      => wp_max_upload_size(),
 					'themeJsonAllowed'   => array(
 						'extensions'  => patterns_store_custom_theme_json_manager()->allowed_extensions,
 						'directories' => patterns_store_custom_theme_json_manager()->allowed_directories,

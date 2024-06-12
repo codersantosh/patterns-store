@@ -5,135 +5,155 @@
 @import '../../node_modules/atrc/build/wp-admin.css';
 
 #{$prjPrefix} {
-	&-edit-pnl {
-		#{$appPrefix} {
-			&-txt-p {
-				#{$varPrefix}-cl: var(#{$varPrefix}-base-color);
-				#{$varPrefix}-fnt-sz: 13px;
-			}
+    &-edit-pnl {
+        #{$appPrefix} {
+            &-txt-p {
+                #{$varPrefix}-cl: var(#{$varPrefix}-base-color);
+                #{$varPrefix}-fnt-sz: 13px;
+            }
 
-			&-wrp-lib {
-				.components-base-control__label {
-					#{$varPrefix}-fnt-wt: 400;
-					#{$varPrefix}-fnt-sz: 12px;
-				}
-			}
-		}
-	}
+            &-wrp-lib {
+                .components-base-control__label {
+                    #{$varPrefix}-fnt-wt: 400;
+                    #{$varPrefix}-fnt-sz: 12px;
+                }
+            }
+        }
+    }
 
-	&-default-pricing {
-		--at-pos: relative;
-	}
-	&-tree {
-		#{$varPrefix}-gap: 20px 0;
-		#{$appPrefix} {
-			&-gap {
-				#{$varPrefix}-gap: 5px;
-			}
-			&-svg {
-				#{$varPrefix}-cl: var(--wp--preset--color--primary);
-				#{$varPrefix}-h: 16px;
-			}
-		}
+    &-notice {
+        --at-pos: relative;
+    }
 
-		#{$prjPrefix} {
-			&-tree {
-				#{$varPrefix}-m: 10px 0 0 15px;
-				#{$varPrefix}-gap: 10px 0;
-			}
-		}
-		&-folder {
-			#{$prjPrefix} {
-				&-tree {
-					&-folder {
-						#{$varPrefix}-m: 0;
-					}
-				}
-			}
-			&-file {
-				#{$varPrefix}-m: 0;
-			}
-			&-ttl {
-				&-txt {
-					#{$varPrefix}-m: 0;
-					#{$varPrefix}-fnt-wt: bold;
-					#{$varPrefix}-fnt-sz: 14px;
-				}
-			}
-		}
-		&-ttl {
-			#{$varPrefix}-m: 0 0 10px 0;
-			#{$varPrefix}-fnt-wt: bold;
-			#{$varPrefix}-fnt-sz: 14px;
-		}
-	}
-	&-theme-json-modal {
-		.components-modal__header {
-			border-bottom: 1px solid #ddd;
-			padding: 10px 32px;
-		}
-		&-sidebar {
-			#{$varPrefix}-bdr-w: 0 1px 0 0;
-			#{$varPrefix}-bdr-sty: solid;
-			#{$varPrefix}-bdr-cl: #ddd;
-			#{$varPrefix}-h: 78vh;
-			#{$varPrefix}-p: 20px 0 0 0;
+    &-tree {
+        #{$varPrefix}-gap: 20px 0;
 
-			#{$appPrefix} {
-				&-svg {
-					#{$varPrefix}-h: 16px;
-				}
-			}
-		}
-		&-main {
-			#{$varPrefix}-p: 20px;
-			#{$appPrefix} {
-				&-txt {
-					&-p {
-						#{$varPrefix}-fnt-sz: 16px;
-						#{$varPrefix}-cl: var(--wp--preset--color--base, #2e312f);
-					}
-					&-span {
-						#{$varPrefix}-fnt-sz: 15px;
-						#{$varPrefix}-cl: var(--wp--preset--color--base, #2e312f);
-						#{$prjPrefix} {
-							&-allowed-types {
-								#{$varPrefix}-cl: var(--wp--preset--color--primary, #48b44f);
-								#{$varPrefix}-fnt-wt: bold;
-								#{$varPrefix}-fnt-sz: 13px;
-							}
-						}
-					}
-				}
-				&-notice {
-					#{$varPrefix}-m: 40px 0;
-					#{$appPrefix} {
-						&-txt-p {
-							#{$varPrefix}-m: 0;
-							#{$varPrefix}-fnt-sz: 13px;
-						}
-					}
-				}
-			}
-			#{$prjPrefix} {
-				&-file-type-info {
-					#{$varPrefix}-m: 0 0 20px 0;
-				}
-				&-file-structure {
-					#{$varPrefix}-m: 0 0 20px 0;
-				}
-			}
-			&-ttl {
-				#{$varPrefix}-m: 0 0 20px 0;
-			}
-			.components-button {
-				&.is-primary {
-					background: var(--wp--preset--color--primary, #48b44f);
-					&:hover {
-						background: var(--wp--preset--color--primary-hover, #3ea245);
-					}
-				}
-			}
-		}
-	}
+        #{$appPrefix} {
+            &-gap {
+                #{$varPrefix}-gap: 5px;
+            }
+
+            &-svg {
+                #{$varPrefix}-cl: var(--wp--preset--color--primary);
+                #{$varPrefix}-h: 16px;
+            }
+        }
+
+        #{$prjPrefix} {
+            &-tree {
+                #{$varPrefix}-m: 10px 0 0 15px;
+                #{$varPrefix}-gap: 10px 0;
+            }
+        }
+
+        &-folder {
+            #{$prjPrefix} {
+                &-tree {
+                    &-folder {
+                        #{$varPrefix}-m: 0;
+                    }
+                }
+            }
+
+            &-file {
+                #{$varPrefix}-m: 0;
+            }
+
+            &-ttl {
+                &-txt {
+                    #{$varPrefix}-m: 0;
+                    #{$varPrefix}-fnt-wt: bold;
+                    #{$varPrefix}-fnt-sz: 14px;
+                }
+            }
+        }
+
+        &-ttl {
+            #{$varPrefix}-m: 0 0 10px 0;
+            #{$varPrefix}-fnt-wt: bold;
+            #{$varPrefix}-fnt-sz: 14px;
+        }
+    }
+
+    &-theme-json-modal {
+        .components-modal__header {
+            border-bottom: 1px solid #ddd;
+            padding: 10px 32px;
+        }
+
+        &-sidebar {
+            #{$varPrefix}-bdr-w: 0 1px 0 0;
+            #{$varPrefix}-bdr-sty: solid;
+            #{$varPrefix}-bdr-cl: #ddd;
+            #{$varPrefix}-h: 78vh;
+            #{$varPrefix}-p: 20px 0 0 0;
+
+            #{$appPrefix} {
+                &-svg {
+                    #{$varPrefix}-h: 16px;
+                }
+            }
+        }
+
+        &-main {
+            #{$varPrefix}-p: 20px;
+
+            #{$appPrefix} {
+                &-txt {
+                    &-p {
+                        #{$varPrefix}-fnt-sz: 16px;
+                        #{$varPrefix}-cl: var(--wp--preset--color--base, #2e312f);
+                    }
+
+                    &-span {
+                        #{$varPrefix}-fnt-sz: 15px;
+                        #{$varPrefix}-cl: var(--wp--preset--color--base, #2e312f);
+
+                        #{$prjPrefix} {
+                            &-allowed-types {
+                                #{$varPrefix}-cl: var(--wp--preset--color--primary, #48b44f);
+                                #{$varPrefix}-fnt-wt: bold;
+                                #{$varPrefix}-fnt-sz: 13px;
+                            }
+                        }
+                    }
+                }
+
+                &-notice {
+                    #{$varPrefix}-m: 40px 0;
+
+                    #{$appPrefix} {
+                        &-txt-p {
+                            #{$varPrefix}-m: 0;
+                            #{$varPrefix}-fnt-sz: 13px;
+                        }
+                    }
+                }
+            }
+
+            #{$prjPrefix} {
+                &-file-type-info {
+                    #{$varPrefix}-m: 0 0 20px 0;
+                }
+
+                &-file-structure {
+                    #{$varPrefix}-m: 0 0 20px 0;
+                }
+            }
+
+            &-ttl {
+                #{$varPrefix}-m: 0 0 20px 0;
+            }
+
+            .components-button {
+                &.is-primary {
+                    background: var(--wp--preset--color--primary, #48b44f);
+
+                    &:hover {
+                        background: var(--wp--preset--color--primary-hover, #3ea245);
+                    }
+                }
+            }
+        }
+    }
 }

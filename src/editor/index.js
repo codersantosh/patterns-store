@@ -118,23 +118,26 @@ const PatternsStoreAddPatternsMeta = ({
 			className={classNames('ps-edit-pnl')}
 			name='patterns-store-pattern-meta'
 			title={__('Patterns metadata', 'patterns-store')}>
-			<AtrcPanelRow
-				className={classNames(
-					'at-m',
-					'at-flx-col',
-					'at-al-itm-st',
-					'at-pos',
-					'ps-default-pricing'
-				)}>
-				{isSaving ? <AtrcSpinner /> : null}
-				{notice ? (
-					<AtrcNotice
-						onRemove={() => setNotice('')}
-						onAutoRemove={() => setNotice('')}>
-						{notice}
-					</AtrcNotice>
-				) : null}
-			</AtrcPanelRow>
+			{isSaving || notice ? (
+				<AtrcPanelRow
+					className={classNames(
+						'at-m',
+						'at-flx-col',
+						'at-al-itm-st',
+						'at-pos',
+						'ps-notice'
+					)}>
+					{isSaving ? <AtrcSpinner /> : null}
+					{notice ? (
+						<AtrcNotice
+							onRemove={() => setNotice('')}
+							onAutoRemove={() => setNotice('')}>
+							{notice}
+						</AtrcNotice>
+					) : null}
+				</AtrcPanelRow>
+			) : null}
+
 			<AtrcPanelRow className={classNames('at-m')}>
 				<AtrcButton
 					onClick={() => {
