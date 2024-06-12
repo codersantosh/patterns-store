@@ -1,7 +1,7 @@
 /* WordPress */
 import { __ } from '@wordpress/i18n';
 import { useState, useEffect, useContext } from '@wordpress/element';
-import { FormFileUpload } from '@wordpress/components';
+import { FormFileUpload, DropZone } from '@wordpress/components';
 
 /* Library */
 import classNames from 'classnames';
@@ -22,7 +22,6 @@ import {
 	AtrcNotice,
 	AtrcList,
 	AtrcLi,
-	AtrcHr,
 	AtrcPanelBody,
 } from 'atrc';
 
@@ -168,8 +167,8 @@ const ModelThemeJson = () => {
 		setIsLoading(false);
 	};
 
-	const uploadThemeJsonPackage = async (event) => {
-		const file = event.target.files[0];
+	const uploadThemeJsonPackage = async (files) => {
+		const file = files[0];
 
 		if (!file) {
 			setNotice({
@@ -270,12 +269,16 @@ const ModelThemeJson = () => {
 									'ps-file-uploader',
 									'at-bdr',
 									'at-p',
-									'at-m'
+									'at-m',
+									'at-pos'
 								)}>
+								<DropZone
+									onFilesDrop={(files) => uploadThemeJsonPackage(files)}
+								/>
 								<FormFileUpload
 									isPrimary
 									accept='.zip'
-									onChange={uploadThemeJsonPackage}>
+									onChange={(e) => uploadThemeJsonPackage(e.target.files)}>
 									{__('Upload new theme.json package', 'patterns-store')}
 								</FormFileUpload>
 								<AtrcText className={classNames('ps-file-upload-size', 'at-m')}>
@@ -297,6 +300,7 @@ const ModelThemeJson = () => {
 											localStorageClone.tjDocs1 = !localStorageClone.tjDocs1;
 											lsSaveSettings(localStorageClone);
 										}}>
+										&nbsp;
 										{__('Documentation', 'patterns-store')}
 									</AtrcButton>
 								</AtrcText>
