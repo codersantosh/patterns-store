@@ -115,6 +115,9 @@ class Patterns_Store {
 		/* block binding */
 		require_once PATTERNS_STORE_PATH . 'includes/block-bindings/index.php';
 
+		/* pattern realaed query */
+		require_once PATTERNS_STORE_PATH . 'includes/patterns-relation-query.php';
+
 		/**
 		 * The class responsible for orchestrating the actions and filters of the
 		 * core plugin.

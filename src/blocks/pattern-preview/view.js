@@ -7,6 +7,7 @@ import PatternsStoreDynamicElement from '../../utils/dynamic-div';
 import PatternPreview from './../../admin/pages/patterns/components/pattern-preview';
 import { AtrcRemoveDoubleSlashesFromUrl } from '../../admin/pages/patterns/utils';
 
+console.log(PatternsStoreLocalize);
 /* Local */
 const patternRestUrl = AtrcRemoveDoubleSlashesFromUrl(
 	PatternsStoreLocalize.rest_url + PatternsStoreLocalize.post_type_rest_url
@@ -99,6 +100,8 @@ function PatternsStoreGetPostIdsFromPreviewButtons(element) {
 				postIds.push(parseInt(postData.getAttribute('data-id')));
 			});
 		}
+	} else if (PatternsStoreLocalize.currentPattternId) {
+		postIds.push(PatternsStoreLocalize.currentPattternId);
 	}
 	return postIds;
 }

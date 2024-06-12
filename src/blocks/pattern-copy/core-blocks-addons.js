@@ -23,7 +23,7 @@ addFilter(
 	patternsStoreAddCoreButtonParents
 );
 
-/* Add variation of price and number of patter or template kit  */
+/* Show number of patterns in pattern kit or link to patterm kit in pattern  */
 registerBlockVariation('core/paragraph', {
 	name: 'patterns-store/pattern-relation',
 	title: __('Pattern relation', 'patterns-store'),
@@ -47,6 +47,33 @@ registerBlockVariation('core/paragraph', {
 	example: {},
 	isActive: (blockAttributes) =>
 		'patterns_store_pattern_relation' ===
+		blockAttributes?.metadata?.bindings?.content?.args?.key,
+});
+
+/* Show related pattern title*/
+registerBlockVariation('core/heading', {
+	name: 'patterns-store/related-items-title',
+	title: __('Pattern related title', 'patterns-store'),
+	description: __('Displays the related query title.', 'patterns-store'),
+	category: 'text',
+	keywords: ['pattern', 'related', 'title'],
+	scope: ['inserter'],
+	attributes: {
+		metadata: {
+			bindings: {
+				content: {
+					source: 'patterns-store/related-items-title',
+					args: {
+						key: 'patterns_store_pattern_related_title',
+					},
+				},
+			},
+		},
+		placeholder: __('Pattern related title', 'patterns-store'),
+	},
+	example: {},
+	isActive: (blockAttributes) =>
+		'patterns_store_pattern_related_title' ===
 		blockAttributes?.metadata?.bindings?.content?.args?.key,
 });
 

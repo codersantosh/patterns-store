@@ -37,6 +37,14 @@ function patterns_store_register_block_bindings() {
 			'get_value_callback' => 'patterns_store_binding_get_pattern_type_link',
 		)
 	);
+
+	register_block_bindings_source(
+		'patterns-store/related-items-title',
+		array(
+			'label'              => __( 'Pattern related items title', 'patterns-store' ),
+			'get_value_callback' => 'patterns_store_binding_get_related_items_title',
+		)
+	);
 }
 
 /**
@@ -131,4 +139,67 @@ function patterns_store_binding_get_pattern_type_link( array $source_args, $bloc
 	$query_args['product-type'] = $source_args['key'];
 
 	return esc_url( add_query_arg( $query_args, $current_url ) );
+}
+
+
+
+/**
+ * Gets related items title.
+ *
+ * @since 1.0.0
+ *
+ * @param array    $source_args    Array containing source arguments used to look up the override value.
+ *                                 Example: array( "key" => "all" ).
+ * @param WP_Block $block_instance The block instance.
+ * @return mixed The value computed for the source.
+ */
+function patterns_store_binding_get_related_items_title( array $source_args, $block_instance ) {//phpcs:ignore
+	if ( empty( $source_args['key'] ) ) {
+		return null;
+	}
+
+	if ( ! is_singular( patterns_store_post_type_manager()->post_type ) ) {
+		return null;
+	}
+
+	$post_id      = get_the_ID();
+	$post         = get_post( $post_id );
+	$product_type = $post->post_parent ? 'pattern' : 'pattern-kit';
+
+	$post_not_in = array( $post_id );
+
+	$args = array(
+		'post__not_in' => $post_not_in,
+		'post_type'    => patterns_store_post_type_manager()->post_type,
+		'numberposts'  => -1,
+	);
+
+	if ( 'pattern-kit' === $product_type ) {
+		$parent_id = $post->ID;
+	} else {
+		$parent_id = $post->post_parent;
+	}
+	$args['post_parent'] = $parent_id;
+
+	$posts         = get_posts( $args );
+	$related_count = count( $posts );
+	if ( $related_count ) {
+
+		if ( 'pattern-kit' === $product_type ) {
+
+			return sprintf(
+				// Translators: %1$d is the number of patterns, %2$s is the title of the post.
+				__( '%1$d patterns in %2$s', 'patterns-store' ),
+				$related_count,
+				esc_html( $post->post_title )
+			);
+		} else {
+			return sprintf(
+			// Translators: %1$d is the number of patterns.
+				__( '%1$d related patterns', 'patterns-store' ),
+				$related_count,
+			);
+		}
+	}
+	return null;
 }
