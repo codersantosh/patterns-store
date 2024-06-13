@@ -166,10 +166,9 @@ function patterns_store_binding_get_related_items_title( array $source_args, $bl
 	$post         = get_post( $post_id );
 	$product_type = $post->post_parent ? 'pattern' : 'pattern-kit';
 
-	$post_not_in = array( $post_id );
 
 	$args = array(
-		'post__not_in' => $post_not_in,
+		
 		'post_type'    => patterns_store_post_type_manager()->post_type,
 		'numberposts'  => -1,
 	);

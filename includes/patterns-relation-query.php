@@ -40,11 +40,8 @@ function patterns_store_relation_pre_render_block( $pre_render, $parsed_block ) 
 				$post_id = get_the_ID();
 				$post    = get_post( $post_id );
 
-				$post_not_in = array( $post_id );
-
 				$query['posts_per_page'] = -1;
-				$query['post__not_in']   = $post_not_in;
-
+				
 				if ( $post->post_parent ) {
 					$query['post_parent'] = $post->post_parent;
 				} else {
