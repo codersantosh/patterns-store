@@ -118,6 +118,7 @@ function patterns_store_binding_get_pattern_type_link( array $source_args, $bloc
 		if ( $post->post_parent ) {
 			return esc_url( get_permalink( $post->post_parent ) );
 		}
+        return null;
 	}
 
 	if ( ! in_array( $source_args['key'], patterns_store_get_allowed_product_types(), true ) ) {
