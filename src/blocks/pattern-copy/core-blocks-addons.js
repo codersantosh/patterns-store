@@ -135,31 +135,6 @@ registerBlockVariation('core/button', {
 });
 
 registerBlockVariation('core/button', {
-	name: 'patterns-store/patterns-link',
-	title: __('Patterns filter', 'patterns-store'),
-	description: __('Displays a button with the pattern link.', 'patterns-store'),
-	category: 'widgets',
-	keywords: ['patterns'],
-	scope: ['inserter'],
-	attributes: {
-		text: __('Patterns', 'patterns-store'),
-		metadata: {
-			bindings: {
-				url: {
-					source: 'patterns-store/pattern-type-link',
-					args: {
-						key: 'patterns',
-					},
-				},
-			},
-		},
-	},
-	example: {},
-	isActive: (blockAttributes) =>
-		'patterns' === blockAttributes?.metadata?.bindings?.url?.args?.key,
-});
-
-registerBlockVariation('core/button', {
 	name: 'patterns-store/parent-link',
 	title: __('Pattern kits link', 'patterns-store'),
 	description: __('Displays a button with the parent link.', 'patterns-store'),
@@ -183,3 +158,4 @@ registerBlockVariation('core/button', {
 	isActive: (blockAttributes) =>
 		'parent-link' === blockAttributes?.metadata?.bindings?.url?.args?.key,
 });
+console.log('parent-link');

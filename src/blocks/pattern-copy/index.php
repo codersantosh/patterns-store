@@ -133,6 +133,47 @@ function patterns_store_preview_modify_html_button( $html_button, $post_id ) {
 	return $new_html_button;
 }
 
+
+
+/**
+ * Modify html of pattern parent link.
+ *
+ * @param string  $html_button Button HTML.
+ * @param integer $post_id    Post id.
+ *
+ * @return string HTML of block.
+ */
+function patterns_store_parent_link_modify_html_button( $html_button, $post_id, $parent_id ) {
+
+	// Create a DOMDocument object.
+	$dom = new DOMDocument();
+
+	// it loads the content without adding enclosing html/body tags and also the doctype declaration.
+	$dom->loadHTML( $html_button, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD );
+
+	// Find the button wrap div.
+	$button_wrap                = $dom->getElementsByTagName( 'div' )->item( 0 );
+	$button_wrap_existing_class = $button_wrap->getAttribute( 'class' );
+	$button_wrap->setAttribute( 'class', $button_wrap_existing_class . ' wp-block-patterns-store-parent-link' );
+
+	// Find the button element.
+	$button = $dom->getElementsByTagName( 'a' )->item( 0 );
+
+	if ( $button ) {
+		// Add extra class to the button.
+		$existing_class = $button->getAttribute( 'class' );
+		$button->setAttribute( 'class', $existing_class . ' pattern-store-parent-link' );
+
+		$button->setAttribute( 'href', esc_url( get_permalink( $parent_id ) ) );
+	}
+
+	// Save the modified HTML.
+	$new_html_button = $dom->saveHTML();
+
+	return $new_html_button;
+}
+
+
 /**
  * Return the modified button.
  *
@@ -158,6 +199,18 @@ function patterns_store_gutenberg_blocks_get_modified_button( $content, $block )
 		$inner_content = patterns_store_copy_modify_html_button( $block_instance['innerBlocks'][0]['innerHTML'], $current_post_id );
 	} elseif ( 'patterns-store/pattern-preview' === $block_instance ['blockName'] ) {
 		$inner_content = patterns_store_preview_modify_html_button( $block_instance['innerBlocks'][0]['innerHTML'], $current_post_id );
+	} elseif ( 'patterns-store/parent-link' === $block_instance ['blockName'] ) {
+		if ( is_singular( patterns_store_post_type_manager()->post_type ) ) {
+			$post = get_post( $current_post_id );
+			if ( $post->post_parent ) {
+				$inner_content = patterns_store_parent_link_modify_html_button( $block_instance['innerBlocks'][0]['innerHTML'], $current_post_id, $post->post_parent );
+			} else {
+				return null;
+
+			}
+		} else {
+			return null;
+		}
 	}
 
 	/* Filter if user has pattern access */

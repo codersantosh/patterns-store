@@ -5,7 +5,7 @@ import { useBlockProps, useInnerBlocksProps } from '@wordpress/block-editor';
 import { AtrcWrap } from 'atrc';
 
 /*Local*/
-function Edit({ attributes, clientId }) {
+function Edit({ attributes, clientId, tagName = 'button' }) {
 	const blockProps = useBlockProps({
 		className: 'wp-block-buttons',
 	});
@@ -15,7 +15,7 @@ function Edit({ attributes, clientId }) {
 		[
 			'core/button',
 			{
-				tagName: 'button',
+				tagName: tagName,
 			},
 		],
 	];
