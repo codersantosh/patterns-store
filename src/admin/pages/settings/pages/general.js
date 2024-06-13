@@ -41,6 +41,9 @@ const MainContent = () => {
 	const {
 		postType = '',
 		patternSlug = '',
+		categorySlug = '',
+		tagSlug = '',
+		pluginSlug = '',
 		offKits = false,
 		excluded = [],
 	} = products;
@@ -98,6 +101,39 @@ const MainContent = () => {
 					)}
 					value={patternSlug}
 					onChange={(newVal) => updateSettingKey('patternSlug', newVal)}
+				/>
+			</AtrcPanelRow>
+			<AtrcPanelRow className={classNames('at-m')}>
+				<AtrcControlText
+					label={__('Customize pattern category slug', 'patterns-store')}
+					help={__(
+						'Modify the slug of category slug for pattern. This change will take effect if not explicitly set by other themes/plugins. Note: You may need to resave permalinks settings after changing it.',
+						'patterns-store'
+					)}
+					value={categorySlug}
+					onChange={(newVal) => updateSettingKey('categorySlug', newVal)}
+				/>
+			</AtrcPanelRow>
+			<AtrcPanelRow className={classNames('at-m')}>
+				<AtrcControlText
+					label={__('Customize patterns tag slug', 'patterns-store')}
+					help={__(
+						'Modify the slug of tag slug for pattern. This change will take effect if not explicitly set by other themes/plugins. Note: You may need to resave permalinks settings after changing it.',
+						'patterns-store'
+					)}
+					value={tagSlug}
+					onChange={(newVal) => updateSettingKey('tagSlug', newVal)}
+				/>
+			</AtrcPanelRow>
+			<AtrcPanelRow className={classNames('at-m')}>
+				<AtrcControlText
+					label={__('Customize patterns plugin slug', 'patterns-store')}
+					help={__(
+						'Modify the slug of plugin slug for pattern. This change will take effect if not explicitly set by other themes/plugins. Note: You may need to resave permalinks settings after changing it.',
+						'patterns-store'
+					)}
+					value={pluginSlug}
+					onChange={(newVal) => updateSettingKey('pluginSlug', newVal)}
 				/>
 			</AtrcPanelRow>
 			<AtrcPanelRow className={classNames('at-m')}>

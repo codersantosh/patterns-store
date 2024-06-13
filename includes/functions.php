@@ -20,11 +20,14 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 	function patterns_store_default_options() {
 		$default_options = array(
 			'products'  => array(
-				'postType'    => 'patterns-store-pattern',
-				'offKits'     => false, /* disable pattern kits and sell only patterns */
-				'offRename'   => false, /* disable renaming downloads to pattern */
-				'excluded'    => array(), /*  Exclude from rest api */
-				'patternSlug' => 'patterns',
+				'postType'     => 'patterns-store-pattern',
+				'offKits'      => false, /* disable pattern kits and sell only patterns */
+				'offRename'    => false, /* disable renaming downloads to pattern */
+				'excluded'     => array(), /*  Exclude from rest api */
+				'patternSlug'  => '',
+				'categorySlug' => '',
+				'tagSlug'      => '',
+				'pluginSlug'   => '',
 			),
 			'deleteAll' => false,
 		);

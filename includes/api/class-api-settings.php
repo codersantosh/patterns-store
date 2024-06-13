@@ -121,7 +121,18 @@ if ( ! class_exists( 'Patterns_Store_Api_Settings' ) ) {
 		protected function prepare_value( $value, $schema ) {
 
 			$sanitized_value = rest_sanitize_value_from_schema( $value, $schema );
-
+			if ( isset( $sanitized_value['products']['patternSlug'] ) ) {
+				$sanitized_value['products']['patternSlug'] = sanitize_key( $sanitized_value['products']['patternSlug'] );
+			}
+			if ( isset( $sanitized_value['products']['categorySlug'] ) ) {
+				$sanitized_value['products']['categorySlug'] = sanitize_key( $sanitized_value['products']['categorySlug'] );
+			}
+			if ( isset( $sanitized_value['products']['tagSlug'] ) ) {
+				$sanitized_value['products']['tagSlug'] = sanitize_key( $sanitized_value['products']['tagSlug'] );
+			}
+			if ( isset( $sanitized_value['products']['pluginSlug'] ) ) {
+				$sanitized_value['products']['pluginSlug'] = sanitize_key( $sanitized_value['products']['pluginSlug'] );
+			}
 			return $sanitized_value;
 		}
 

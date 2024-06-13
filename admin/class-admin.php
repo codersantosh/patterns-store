@@ -170,22 +170,31 @@ class Patterns_Store_Admin {
 				'products'  => array(
 					'type'       => 'object',
 					'properties' => array(
-						'postType'    => array(
+						'postType'            => array(
 							'type' => 'string',
 						),
-						'offRename'   => array(
+						'offRename'           => array(
 							'type' => 'boolean',
 						),
-						'offKits'     => array(
+						'offKits'             => array(
 							'type' => 'boolean',
 						),
-						'excluded'    => array(
+						'excluded'            => array(
 							'type'  => 'array',
 							'items' => array(
 								'type' => 'integer',
 							),
 						),
-						'patternSlug' => array(
+						'patternSlug'         => array(
+							'type' => 'string',
+						),
+						'categorySlug' => array(
+							'type' => 'string',
+						),
+						'tagSlug'      => array(
+							'type' => 'string',
+						),
+						'pluginSlug'   => array(
 							'type' => 'string',
 						),
 					),
