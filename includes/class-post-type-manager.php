@@ -380,8 +380,8 @@ class Patterns_Store_Post_Type_Manager {
 		$plugin_labels = apply_filters(
 			'patterns_store_plugin_labels',
 			array(
-				'name'                       => _x( 'Plugins', 'taxonomy general name', 'patterns-store' ),
-				'singular_name'              => _x( 'Plugin', 'taxonomy singular name', 'patterns-store' ),
+				'name'                       => _x( 'Patterns Plugins', 'taxonomy general name', 'patterns-store' ),
+				'singular_name'              => _x( 'Patterns Plugin', 'taxonomy singular name', 'patterns-store' ),
 				'search_items'               => __( 'Search Plugins', 'patterns-store' ),
 				'popular_items'              => __( 'Popular Plugins', 'patterns-store' ),
 				'all_items'                  => __( 'All Plugins', 'patterns-store' ),
