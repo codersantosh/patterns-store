@@ -80,7 +80,7 @@ registerBlockVariation('core/heading', {
 /* Add variation for pattern type link */
 registerBlockVariation('core/button', {
 	name: 'patterns-store/all-pattern-link',
-	title: __('All pattern link', 'patterns-store'),
+	title: __('All pattern filter', 'patterns-store'),
 	description: __(
 		'Displays a button with the all pattern link.',
 		'patterns-store'
@@ -108,7 +108,7 @@ registerBlockVariation('core/button', {
 
 registerBlockVariation('core/button', {
 	name: 'patterns-store/pattern-kits-link',
-	title: __('Pattern kits link', 'patterns-store'),
+	title: __('Pattern kits filter', 'patterns-store'),
 	description: __(
 		'Displays a button with the pattern kits link.',
 		'patterns-store'
@@ -136,7 +136,7 @@ registerBlockVariation('core/button', {
 
 registerBlockVariation('core/button', {
 	name: 'patterns-store/patterns-link',
-	title: __('Patterns link', 'patterns-store'),
+	title: __('Patterns filter', 'patterns-store'),
 	description: __('Displays a button with the pattern link.', 'patterns-store'),
 	category: 'widgets',
 	keywords: ['patterns'],
@@ -157,4 +157,29 @@ registerBlockVariation('core/button', {
 	example: {},
 	isActive: (blockAttributes) =>
 		'patterns' === blockAttributes?.metadata?.bindings?.url?.args?.key,
+});
+
+registerBlockVariation('core/button', {
+	name: 'patterns-store/parent-link',
+	title: __('Pattern kits link', 'patterns-store'),
+	description: __('Displays a button with the parent link.', 'patterns-store'),
+	category: 'widgets',
+	keywords: ['pattern', 'pattern kits'],
+	scope: ['inserter'],
+	attributes: {
+		text: __('View pattern kits', 'patterns-store'),
+		metadata: {
+			bindings: {
+				url: {
+					source: 'patterns-store/pattern-type-link',
+					args: {
+						key: 'parent-link',
+					},
+				},
+			},
+		},
+	},
+	example: {},
+	isActive: (blockAttributes) =>
+		'parent-link' === blockAttributes?.metadata?.bindings?.url?.args?.key,
 });
