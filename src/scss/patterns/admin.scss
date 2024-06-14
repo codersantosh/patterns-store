@@ -42,7 +42,46 @@
 			}
 		}
 	}
+	//Infor Modal Styles
+	&-info-modal {
+		#{$appPrefix} {
+			&-txt {
+				#{$varPrefix}-cl: var(#{$varPrefix}-body-color);
+				&-h6 {
+					#{$varPrefix}-cl: var(#{$varPrefix}-base-color);
+					#{$varPrefix}-m: 15px 0;
+				}
+			}
+			&-li {
+				#{$varPrefix}-m: 0;
+			}
+			&-ls {
+				#{$varPrefix}-ls-typ: number;
+				#{$varPrefix}-gap: 20px;
+				#{$appPrefix} {
+					&-txt {
+						&-h6 {
+							#{$varPrefix}-fnt-wt: 600;
+							#{$varPrefix}-fnt-sz: 14px;
+							#{$varPrefix}-m: 0;
+						}
+					}
+				}
 
+				#{$appPrefix} {
+					&-ls {
+						#{$varPrefix}-m: 10px 0 0 20px;
+						#{$varPrefix}-gap: 5px;
+						#{$varPrefix}-ls-typ: disc;
+						#{$varPrefix}-ls-pos: outside;
+					}
+				}
+			}
+		}
+		&-footer {
+			#{$varPrefix}-m: 15px 0 0 0;
+		}
+	}
 	//Preview Modal Style Reset
 	&-preview {
 		&__modal {

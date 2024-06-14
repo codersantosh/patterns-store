@@ -26,6 +26,9 @@ import {
 	AtrcText,
 	AtrcControlText,
 	AtrcModal,
+	AtrcHr,
+	AtrcButtonGroup,
+	AtrcButton,
 } from 'atrc';
 
 /* Inbuilt */
@@ -72,32 +75,180 @@ const MainContent = () => {
 		<>
 			<AtrcPanelRow className={classNames('at-m')}>
 				<AtrcModal
+					className={classNames('ps-info-modal')}
 					bodyOpenClassName='ps-modal__open'
 					onRequestClose={() => setPostTypeChangeNotice('')}
 					title={__(
 						'Important information about changing Post Type',
 						'patterns-store'
 					)}>
-					Please note the following regarding changing post types: No Automatic
-					Conversion: Changing the post type does not automatically convert the
-					existing post data to the new post type. The data associated with the
-					existing post type will remain unchanged. Manual Adjustment Required:
-					If there is already data associated with the current post type, you
-					will need to manually change and adjust this data to fit the new post
-					type. Ensure you review and update all necessary fields to match the
-					requirements of the new post type. Data Integrity: Be mindful of the
-					differences in data structures between post types. Some fields in the
-					original post type may not exist in the new one, and vice versa. Check
-					for any missing or incompatible data and update it accordingly to
-					maintain data integrity. Backup Recommendation: It is highly
-					recommended to back up your data before making any changes to the post
-					type. This will help prevent data loss or corruption during the
-					transition process. Detailed Review: After changing the post type,
-					thoroughly review the content to ensure all necessary information has
-					been correctly transferred and is accurately reflected in the new post
-					type. By following these guidelines, you can effectively manage the
-					transition between different post types while ensuring the consistency
-					and accuracy of your data.
+					<AtrcText
+						tag='h6'
+						className={classNames('at-m')}>
+						{__(
+							'Please note the following regarding changing post types:',
+							'patterns-store'
+						)}
+					</AtrcText>
+					<AtrcList
+						type='ol'
+						className={classNames('at-flx', 'at-flx-col', 'at-gap')}>
+						<AtrcLi className={classNames('at-m')}>
+							<AtrcText
+								tag='h6'
+								className={classNames('at-m')}>
+								{__('No Automatic Conversion:', 'patterns-store')}
+							</AtrcText>
+
+							<AtrcList
+								className={classNames(
+									'at-flx',
+									'at-flx-col',
+									'at-gap',
+									'at-m'
+								)}>
+								<AtrcLi className={classNames('at-m')}>
+									<AtrcText tag='span'>
+										{__(
+											'Changing the post type does not automatically convert the existing post data to the new post type.',
+											'patterns-store'
+										)}
+									</AtrcText>
+								</AtrcLi>
+								<AtrcLi className={classNames('at-m')}>
+									<AtrcText tag='span'>
+										{__(
+											'The data associated with the existing post type will remain unchanged.',
+											'patterns-store'
+										)}
+									</AtrcText>
+								</AtrcLi>
+							</AtrcList>
+						</AtrcLi>
+						<AtrcLi>
+							<AtrcText
+								tag='h6'
+								className={classNames('at-m')}>
+								{__('Manual Adjustment Required:', 'patterns-store')}
+							</AtrcText>
+							<AtrcList
+								className={classNames(
+									'at-flx',
+									'at-flx-col',
+									'at-gap',
+									'at-m'
+								)}>
+								<AtrcLi className={classNames('at-m')}>
+									<AtrcText tag='span'>
+										{__(
+											'If there is already data associated with the current post type, you will need to manually change and adjust this data to fit the new post type.',
+											'patterns-store'
+										)}
+									</AtrcText>
+								</AtrcLi>
+								<AtrcLi className={classNames('at-m')}>
+									<AtrcText tag='span'>
+										{__(
+											'Ensure you review and update all necessary fields to match the requirements of the new post type.',
+											'patterns-store'
+										)}
+									</AtrcText>
+								</AtrcLi>
+							</AtrcList>
+						</AtrcLi>
+
+						<AtrcLi className={classNames('at-m')}>
+							<AtrcText
+								tag='h6'
+								className={classNames('at-m')}>
+								{__('Data Integrity:', 'patterns-store')}
+							</AtrcText>
+							<AtrcList
+								className={classNames(
+									'at-flx',
+									'at-flx-col',
+									'at-gap',
+									'at-m'
+								)}>
+								<AtrcLi className={classNames('at-m')}>
+									<AtrcText tag='span'>
+										{__(
+											'Be mindful of the differences in data structures between post types. Some fields in the original post type may not exist in the new one, and vice versa.',
+											'patterns-store'
+										)}
+									</AtrcText>
+								</AtrcLi>
+								<AtrcLi className={classNames('at-m')}>
+									<AtrcText tag='span'>
+										{__(
+											'Check for any missing or incompatible data and update it accordingly to maintain data integrity.',
+											'patterns-store'
+										)}
+									</AtrcText>
+								</AtrcLi>
+							</AtrcList>
+						</AtrcLi>
+
+						<AtrcLi className={classNames('at-m')}>
+							<AtrcText
+								tag='h6'
+								className={classNames('at-m')}>
+								{__('Backup Recommendation:', 'patterns-store')}
+							</AtrcText>
+							<AtrcList
+								className={classNames(
+									'at-flx',
+									'at-flx-col',
+									'at-gap',
+									'at-m'
+								)}>
+								<AtrcLi className={classNames('at-m')}>
+									<AtrcText tag='span'>
+										{__(
+											'It is highly recommended to back up your data before making any changes to the post type. This will help prevent data loss or corruption during the transition process.',
+											'patterns-store'
+										)}
+									</AtrcText>
+								</AtrcLi>
+							</AtrcList>
+						</AtrcLi>
+						<AtrcLi className={classNames('at-m')}>
+							<AtrcText
+								tag='h6'
+								className={classNames('at-m')}>
+								{__('Detailed Review:', 'patterns-store')}
+							</AtrcText>
+							<AtrcList
+								className={classNames(
+									'at-flx',
+									'at-flx-col',
+									'at-gap',
+									'at-m'
+								)}>
+								<AtrcLi className={classNames('at-m')}>
+									<AtrcText tag='span'>
+										{__(
+											'After changing the post type,thoroughly review the content to ensure all necessary information has been correctly transferred and is accurately reflected in the new post type.',
+											'patterns-store'
+										)}
+									</AtrcText>
+								</AtrcLi>
+							</AtrcList>
+						</AtrcLi>
+					</AtrcList>
+					<AtrcWrap className={classNames('ps-info-modal-footer', 'at-m')}>
+						<AtrcHr />
+						<AtrcText>
+							{__(
+								'By following these guidelines, you can effectively manage the transition between different post types while ensuring the consistency and accuracy of your data.',
+								'patterns-store'
+							)}
+						</AtrcText>
+						<AtrcButtonGroup>
+							<AtrcButton variant='primary'>Confirm</AtrcButton>
+							<AtrcButton variant='danger'>Close Modal</AtrcButton>
+						</AtrcButtonGroup>
+					</AtrcWrap>
 				</AtrcModal>
 				<AtrcControlSelect
 					label={__('Select post type for Pattern', 'patterns-store')}
