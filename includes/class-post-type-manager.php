@@ -29,6 +29,33 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Patterns_Store_Post_Type_Manager {
 
 	/**
+	 * Default post type.
+	 *
+	 * @since    1.0.0
+	 * @access   public
+	 * @var      string    $post_type    Default post type.
+	 */
+	public $default_post_type;
+
+	/**
+	 * Default category.
+	 *
+	 * @since    1.0.0
+	 * @access   public
+	 * @var      string    $default_category    Default category.
+	 */
+	public $default_category;
+
+	/**
+	 * Post tag.
+	 *
+	 * @since    1.0.0
+	 * @access   public
+	 * @var      string    $default_tag    Default tag.
+	 */
+	public $default_tag;
+
+	/**
 	 * Post type.
 	 *
 	 * @since    1.0.0
@@ -176,6 +203,12 @@ class Patterns_Store_Post_Type_Manager {
 			$this->category  = 'pattern-category';
 			$this->tag       = 'pattern-tag';
 		}
+
+		/* Default post type */
+		$this->default_post_type = 'pattern';
+		$this->default_category  = 'pattern-category';
+		$this->default_tag       = 'pattern-tag';
+
 		$this->plugin = 'pattern-plugin';
 	}
 
@@ -208,6 +241,9 @@ class Patterns_Store_Post_Type_Manager {
 
 		/* Register required data like categories, post meta etc */
 		add_action( 'init', array( $this, 'register_data' ) );
+
+		/* Hide default post type admin menu on some condition */
+		add_action( 'admin_menu', array( $this, 'hide_default_post_type_menu' ) );
 
 		/* Adds required extra fields to REST API responses of posts type 'download'. */
 		add_action( 'rest_api_init', array( $this, 'register_rest_fields' ) );
@@ -305,292 +341,317 @@ class Patterns_Store_Post_Type_Manager {
 	 * @since 1.0.0
 	 */
 	public function register_data() {
-		if ( 'pattern' === $this->post_type ) {
-			/* Post type */
-			$slug     = $this->post_type_slug ? $this->post_type_slug : 'patterns';
-			$off_kits = rest_sanitize_boolean( $this->product_data['offKits'] );
+		/* Post type */
+		$slug     = $this->post_type_slug ? $this->post_type_slug : 'patterns';
+		$off_kits = rest_sanitize_boolean( $this->product_data['offKits'] );
 
-			$patterns_labels = apply_filters(
-				'patterns_store_post_type_labels',
-				array(
-					'name'                     => $this->get_post_type_plural_label(),
-					'singular_name'            => $this->get_post_type_singular_label(),
-					'add_new'                  => _x( 'Add New', 'block pattern', 'patterns-store' ),
-					'add_new_item'             => sprintf(
-						/* translators: %s is the post type singular name */
-						__( 'Add New %s', 'patterns-store' ),
-						$this->get_post_type_singular_label()
-					),
-					'edit_item'                => sprintf(
-						/* translators: %s is the post type singular name */
-						__( 'Edit %s', 'patterns-store' ),
-						$this->get_post_type_singular_label()
-					),
-					'new_item'                 => sprintf(
-						/* translators: %s is the post type singular name */
-						__( 'New %s', 'patterns-store' ),
-						$this->get_post_type_singular_label()
-					),
-					'view_item'                => sprintf(
-						/* translators: %s is the post type singular name */
-						__( 'View %s', 'patterns-store' ),
-						$this->get_post_type_singular_label()
-					),
-					'view_items'               => sprintf(
-						/* translators: %s is the post type plural name */
-						__( 'View %s', 'patterns-store' ),
-						$this->get_post_type_plural_label()
-					),
-					'search_items'             => sprintf(
-						/* translators: %s is the post type plural name */
-						__( 'Search %s', 'patterns-store' ),
-						$this->get_post_type_plural_label()
-					),
-					'not_found'                => sprintf(
-						/* translators: %s is the post type plural name */
-						__( 'No %s found.', 'patterns-store' ),
-						$this->get_post_type_plural_label( true )
-					),
-					'not_found_in_trash'       => sprintf(
-						/* translators: %s is the post type plural name */
-						__( 'No %s found in trash.', 'patterns-store' ),
-						$this->get_post_type_plural_label( true )
-					),
-					'all_items'                => sprintf(
-						/* translators: %s is the post type plural name */
-						__( 'All %s', 'patterns-store' ),
-						$this->get_post_type_plural_label()
-					),
-					'archives'                 => sprintf(
-						/* translators: %s is the post type singular name */
-						__( '%s Archives', 'patterns-store' ),
-						$this->get_post_type_singular_label()
-					),
-					'attributes'               => sprintf(
-						/* translators: %s is the post type singular name */
-						__( '%s Attributes', 'patterns-store' ),
-						$this->get_post_type_singular_label()
-					),
-					'insert_into_item'         => sprintf(
-						/* translators: %s is the post type singular name */
-						__( 'Insert into %s', 'patterns-store' ),
-						$this->get_post_type_singular_label( true )
-					),
-					'uploaded_to_this_item'    => sprintf(
-						/* translators: %s is the post type singular name */
-						__( 'Uploaded to this %s', 'patterns-store' ),
-						$this->get_post_type_singular_label( true )
-					),
-					'filter_items_list'        => sprintf(
-						/* translators: %s is the post type plural name */
-						__( 'Filter %s list', 'patterns-store' ),
-						$this->get_post_type_plural_label( true )
-					),
-					'items_list_navigation'    => sprintf(
-						/* translators: %s is the post type plural name */
-						__( ' %s list navigation', 'patterns-store' ),
-						$this->get_post_type_plural_label()
-					),
-					'items_list'               => sprintf(
-						/* translators: %s is the post type plural name */
-						__( ' %s list', 'patterns-store' ),
-						$this->get_post_type_plural_label()
-					),
-					'item_published'           => sprintf(
-						/* translators: %s is the post type singular name */
-						__( ' %s published', 'patterns-store' ),
-						$this->get_post_type_singular_label()
-					),
-					'item_published_privately' => sprintf(
-						/* translators: %s is the post type singular name */
-						__( ' %s published privately', 'patterns-store' ),
-						$this->get_post_type_singular_label()
-					),
-					'item_reverted_to_draft'   => sprintf(
-						/* translators: %s is the post type singular name */
-						__( ' %s reverted to draft.', 'patterns-store' ),
-						$this->get_post_type_singular_label()
-					),
-					'item_scheduled'           => sprintf(
-						/* translators: %s is the post type singular name */
-						__( ' %s scheduled.', 'patterns-store' ),
-						$this->get_post_type_singular_label()
-					),
-					'item_updated'             => sprintf(
-						/* translators: %s is the post type singular name */
-						__( ' %s updated.', 'patterns-store' ),
-						$this->get_post_type_singular_label()
-					),
+		$patterns_labels = apply_filters(
+			'patterns_store_post_type_labels',
+			array(
+				'name'                     => $this->get_post_type_plural_label(),
+				'singular_name'            => $this->get_post_type_singular_label(),
+				'add_new'                  => _x( 'Add New', 'block pattern', 'patterns-store' ),
+				'add_new_item'             => sprintf(
+					/* translators: %s is the post type singular name */
+					__( 'Add New %s', 'patterns-store' ),
+					$this->get_post_type_singular_label()
+				),
+				'edit_item'                => sprintf(
+					/* translators: %s is the post type singular name */
+					__( 'Edit %s', 'patterns-store' ),
+					$this->get_post_type_singular_label()
+				),
+				'new_item'                 => sprintf(
+					/* translators: %s is the post type singular name */
+					__( 'New %s', 'patterns-store' ),
+					$this->get_post_type_singular_label()
+				),
+				'view_item'                => sprintf(
+					/* translators: %s is the post type singular name */
+					__( 'View %s', 'patterns-store' ),
+					$this->get_post_type_singular_label()
+				),
+				'view_items'               => sprintf(
+					/* translators: %s is the post type plural name */
+					__( 'View %s', 'patterns-store' ),
+					$this->get_post_type_plural_label()
+				),
+				'search_items'             => sprintf(
+					/* translators: %s is the post type plural name */
+					__( 'Search %s', 'patterns-store' ),
+					$this->get_post_type_plural_label()
+				),
+				'not_found'                => sprintf(
+					/* translators: %s is the post type plural name */
+					__( 'No %s found.', 'patterns-store' ),
+					$this->get_post_type_plural_label( true )
+				),
+				'not_found_in_trash'       => sprintf(
+					/* translators: %s is the post type plural name */
+					__( 'No %s found in trash.', 'patterns-store' ),
+					$this->get_post_type_plural_label( true )
+				),
+				'all_items'                => sprintf(
+					/* translators: %s is the post type plural name */
+					__( 'All %s', 'patterns-store' ),
+					$this->get_post_type_plural_label()
+				),
+				'archives'                 => sprintf(
+					/* translators: %s is the post type singular name */
+					__( '%s Archives', 'patterns-store' ),
+					$this->get_post_type_singular_label()
+				),
+				'attributes'               => sprintf(
+					/* translators: %s is the post type singular name */
+					__( '%s Attributes', 'patterns-store' ),
+					$this->get_post_type_singular_label()
+				),
+				'insert_into_item'         => sprintf(
+					/* translators: %s is the post type singular name */
+					__( 'Insert into %s', 'patterns-store' ),
+					$this->get_post_type_singular_label( true )
+				),
+				'uploaded_to_this_item'    => sprintf(
+					/* translators: %s is the post type singular name */
+					__( 'Uploaded to this %s', 'patterns-store' ),
+					$this->get_post_type_singular_label( true )
+				),
+				'filter_items_list'        => sprintf(
+					/* translators: %s is the post type plural name */
+					__( 'Filter %s list', 'patterns-store' ),
+					$this->get_post_type_plural_label( true )
+				),
+				'items_list_navigation'    => sprintf(
+					/* translators: %s is the post type plural name */
+					__( ' %s list navigation', 'patterns-store' ),
+					$this->get_post_type_plural_label()
+				),
+				'items_list'               => sprintf(
+					/* translators: %s is the post type plural name */
+					__( ' %s list', 'patterns-store' ),
+					$this->get_post_type_plural_label()
+				),
+				'item_published'           => sprintf(
+					/* translators: %s is the post type singular name */
+					__( ' %s published', 'patterns-store' ),
+					$this->get_post_type_singular_label()
+				),
+				'item_published_privately' => sprintf(
+					/* translators: %s is the post type singular name */
+					__( ' %s published privately', 'patterns-store' ),
+					$this->get_post_type_singular_label()
+				),
+				'item_reverted_to_draft'   => sprintf(
+					/* translators: %s is the post type singular name */
+					__( ' %s reverted to draft.', 'patterns-store' ),
+					$this->get_post_type_singular_label()
+				),
+				'item_scheduled'           => sprintf(
+					/* translators: %s is the post type singular name */
+					__( ' %s scheduled.', 'patterns-store' ),
+					$this->get_post_type_singular_label()
+				),
+				'item_updated'             => sprintf(
+					/* translators: %s is the post type singular name */
+					__( ' %s updated.', 'patterns-store' ),
+					$this->get_post_type_singular_label()
+				),
 
-				)
-			);
+			)
+		);
 
-			$pattern_args = array(
-				'labels'             => $patterns_labels,
-				'public'             => true,
-				'publicly_queryable' => true,
-				'show_ui'            => true,
-				'show_in_menu'       => true,
-				'query_var'          => true,
-				'menu_icon'          => 'dashicons-layout',
-				'rewrite'            => array( 'slug' => $slug ),
-				'hierarchical'       => ! $off_kits,
-				'show_in_rest'       => true,
-				'rest_base'          => 'patterns-store-patterns',
-				'supports'           => array( 'title', 'editor', 'author', 'thumbnail', 'excerpt', 'revisions' ),
-			);
+		$pattern_args = array(
+			'labels'             => $patterns_labels,
+			'public'             => true,
+			'publicly_queryable' => true,
+			'show_ui'            => true,
+			'show_in_menu'       => true,
+			'query_var'          => true,
+			'menu_icon'          => 'dashicons-layout',
+			'rewrite'            => array( 'slug' => $slug ),
+			'hierarchical'       => ! $off_kits,
+			'show_in_rest'       => true,
+			'rest_base'          => 'patterns-store-patterns',
+			'supports'           => array( 'title', 'editor', 'author', 'thumbnail', 'excerpt', 'revisions' ),
+		);
 
-			if ( ! $off_kits ) {
-				$pattern_args['supports'][] = 'page-attributes';
-			}
-
-			register_post_type(
-				$this->post_type,
-				apply_filters(
-					'patterns_store_post_type_args',
-					$pattern_args
-				)
-			);
-
-			// Post type Category labels setup.
-			$category_labels = array(
-				/* translators: %1$s is the post type singular name */
-				'name'                       => _x( '%1$s Categories', 'taxonomy general name', 'patterns-store' ),
-				/* translators: %1$s is the post type singular name */
-				'singular_name'              => _x( '%1$s Category', 'taxonomy singular name', 'patterns-store' ),
-				/* translators: %1$s is the post type singular name */
-				'search_items'               => __( 'Search %1$s Categories', 'patterns-store' ),
-				/* translators: %1$s is the post type singular name */
-				'popular_items'              => __( 'Popular %1$s Categories', 'patterns-store' ),
-				/* translators: %1$s is the post type singular name */
-				'all_items'                  => __( 'All %1$s Categories', 'patterns-store' ),
-				/* translators: %1$s is the post type singular name */
-				'edit_item'                  => __( 'Edit %1$s Category', 'patterns-store' ),
-				/* translators: %1$s is the post type singular name */
-				'view_item'                  => __( 'View %1$s Category', 'patterns-store' ),
-				/* translators: %1$s is the post type singular name */
-				'update_item'                => __( 'Update %1$s Category', 'patterns-store' ),
-				/* translators: %1$s is the post type singular name */
-				'add_new_item'               => __( 'Add New %1$s Category', 'patterns-store' ),
-				/* translators: %1$s is the post type singular name */
-				'new_item_name'              => __( 'New %1$s Category Name', 'patterns-store' ),
-				/* translators: %2$s is the post type singular lowercase name */
-				'separate_items_with_commas' => __( 'Separate %2$s categories with commas', 'patterns-store' ),
-				/* translators: %2$s is the post type singular lowercase name */
-				'add_or_remove_items'        => __( 'Add or remove %2$s categories', 'patterns-store' ),
-				/* translators: %2$s is the post type singular lowercase name */
-				'choose_from_most_used'      => __( 'Choose from the most used %2$s categories', 'patterns-store' ),
-				/* translators: %2$s is the post type singular lowercase name */
-				'not_found'                  => __( 'No %2$s categories found.', 'patterns-store' ),
-				/* translators: %2$s is the post type singular lowercase name */
-				'no_terms'                   => __( 'No %2$s categories', 'patterns-store' ),
-				/* translators: %1$s is the post type singular name */
-				'items_list_navigation'      => __( '%1$s categories list navigation', 'patterns-store' ),
-				/* translators: %1$s is the post type singular name */
-				'items_list'                 => __( '%1$s categories list', 'patterns-store' ),
-				/* translators: Tab heading when selecting from the most used terms. */
-				'most_used'                  => _x( 'Most Used', 'categories', 'patterns-store' ),
-				/* translators: %2$s is the post type singular lowercase name */
-				'back_to_items'              => __( '&larr; Go to %2$s categories', 'patterns-store' ),
-			);
-
-			// Apply filters to allow modification of the category labels.
-			$category_labels = apply_filters( 'patterns_store_category_labels', $this->replace_placeholders_in_labels( $category_labels ) );
-
-			$cat_slug = $this->category_slug ? $this->category_slug : 'pattern-category';
-
-			$category_args = apply_filters(
-				'patterns_store_category_args',
-				array(
-					'labels'       => $category_labels,
-					'hierarchical' => true,
-					'public'       => true,
-					'show_ui'      => true,
-					'query_var'    => 'pattern-store-categories',
-					'rewrite'      => array(
-						'slug' => $cat_slug,
-					),
-					'show_in_rest' => true,
-					'rest_base'    => 'patterns-store-categories',
-				)
-			);
-
-			register_taxonomy(
-				$this->category,
-				$this->post_type,
-				$category_args
-			);
-
-			// Post type Tag labels setup.
-			$tag_labels = array(
-				/* translators: %1$s is the post type singular name */
-				'name'                       => _x( '%1$s Tags', 'taxonomy general name', 'patterns-store' ),
-				/* translators: %1$s is the post type singular name */
-				'singular_name'              => _x( '%1$s Tag', 'taxonomy singular name', 'patterns-store' ),
-				/* translators: %1$s is the post type singular name */
-				'search_items'               => __( 'Search %1$s Tags', 'patterns-store' ),
-				/* translators: %1$s is the post type singular name */
-				'popular_items'              => __( 'Popular %1$s Tags', 'patterns-store' ),
-				/* translators: %1$s is the post type singular name */
-				'all_items'                  => __( 'All %1$s Tags', 'patterns-store' ),
-				/* translators: %1$s is the post type singular name */
-				'edit_item'                  => __( 'Edit %1$s Tag', 'patterns-store' ),
-				/* translators: %1$s is the post type singular name */
-				'view_item'                  => __( 'View %1$s Tag', 'patterns-store' ),
-				/* translators: %1$s is the post type singular name */
-				'update_item'                => __( 'Update %1$s Tag', 'patterns-store' ),
-				/* translators: %1$s is the post type singular name */
-				'add_new_item'               => __( 'Add New %1$s Tag', 'patterns-store' ),
-				/* translators: %1$s is the post type singular name */
-				'new_item_name'              => __( 'New %1$s Tag Name', 'patterns-store' ),
-				/* translators: %2$s is the post type singular lowercase name */
-				'separate_items_with_commas' => __( 'Separate %2$s tags with commas', 'patterns-store' ),
-				/* translators: %2$s is the post type singular lowercase name */
-				'add_or_remove_items'        => __( 'Add or remove %2$s tags', 'patterns-store' ),
-				/* translators: %2$s is the post type singular lowercase name */
-				'choose_from_most_used'      => __( 'Choose from the most used %2$s tags', 'patterns-store' ),
-				/* translators: %2$s is the post type singular lowercase name */
-				'not_found'                  => __( 'No %2$s tags found.', 'patterns-store' ),
-				/* translators: %2$s is the post type singular lowercase name */
-				'no_terms'                   => __( 'No %2$s tags', 'patterns-store' ),
-				/* translators: %1$s is the post type singular name */
-				'items_list_navigation'      => __( '%1$s tags list navigation', 'patterns-store' ),
-				/* translators: %1$s is the post type singular name */
-				'items_list'                 => __( '%1$s tags list', 'patterns-store' ),
-				/* translators: Tab heading when selecting from the most used terms. */
-				'most_used'                  => _x( 'Most Used', 'tags', 'patterns-store' ),
-				/* translators: %2$s is the post type singular lowercase name */
-				'back_to_items'              => __( '&larr; Go to %2$s tags', 'patterns-store' ),
-			);
-			// Apply filters to allow modification of the tag labels.
-			$tag_labels = apply_filters( 'patterns_store_tag_labels', $this->replace_placeholders_in_labels( $tag_labels ) );
-			$tag_slug   = $this->tag_slug ? $this->tag_slug : 'pattern-tag';
-
-			$tag_args = apply_filters(
-				'patterns_store_tag_args',
-				array(
-					'labels'       => $tag_labels,
-					'hierarchical' => false,
-					'public'       => true,
-					'show_ui'      => true,
-					'query_var'    => 'pattern-store-tags',
-					'rewrite'      => array(
-						'slug' => $tag_slug,
-					),
-					'show_in_rest' => true,
-					'rest_base'    => 'patterns-store-tags',
-				)
-			);
-
-			register_taxonomy(
-				$this->tag,
-				$this->post_type,
-				$tag_args
-			);
+		if ( ! $off_kits ) {
+			$pattern_args['supports'][] = 'page-attributes';
 		}
+
+		register_post_type(
+			$this->default_post_type,
+			apply_filters(
+				'patterns_store_post_type_args',
+				$pattern_args
+			)
+		);
+
+		// Post type Category labels setup.
+		$category_labels = array(
+			/* translators: %1$s is the post type singular name */
+			'name'                       => _x( '%1$s Categories', 'taxonomy general name', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'singular_name'              => _x( '%1$s Category', 'taxonomy singular name', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'search_items'               => __( 'Search %1$s Categories', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'popular_items'              => __( 'Popular %1$s Categories', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'all_items'                  => __( 'All %1$s Categories', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'edit_item'                  => __( 'Edit %1$s Category', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'view_item'                  => __( 'View %1$s Category', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'update_item'                => __( 'Update %1$s Category', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'add_new_item'               => __( 'Add New %1$s Category', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'new_item_name'              => __( 'New %1$s Category Name', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'separate_items_with_commas' => __( 'Separate %2$s categories with commas', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'add_or_remove_items'        => __( 'Add or remove %2$s categories', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'choose_from_most_used'      => __( 'Choose from the most used %2$s categories', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'not_found'                  => __( 'No %2$s categories found.', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'no_terms'                   => __( 'No %2$s categories', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'items_list_navigation'      => __( '%1$s categories list navigation', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'items_list'                 => __( '%1$s categories list', 'patterns-store' ),
+			/* translators: Tab heading when selecting from the most used terms. */
+			'most_used'                  => _x( 'Most Used', 'categories', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'back_to_items'              => __( '&larr; Go to %2$s categories', 'patterns-store' ),
+		);
+
+		// Apply filters to allow modification of the category labels.
+		$category_labels = apply_filters( 'patterns_store_category_labels', $this->replace_placeholders_in_labels( $category_labels ) );
+
+		$cat_slug = $this->category_slug ? $this->category_slug : 'pattern-category';
+
+		$category_args = apply_filters(
+			'patterns_store_category_args',
+			array(
+				'labels'       => $category_labels,
+				'hierarchical' => true,
+				'public'       => true,
+				'show_ui'      => true,
+				'query_var'    => 'pattern-store-categories',
+				'rewrite'      => array(
+					'slug' => $cat_slug,
+				),
+				'show_in_rest' => true,
+				'rest_base'    => 'patterns-store-categories',
+			)
+		);
+
+		register_taxonomy(
+			$this->default_category,
+			$this->default_post_type,
+			$category_args
+		);
+
+		// Post type Tag labels setup.
+		$tag_labels = array(
+			/* translators: %1$s is the post type singular name */
+			'name'                       => _x( '%1$s Tags', 'taxonomy general name', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'singular_name'              => _x( '%1$s Tag', 'taxonomy singular name', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'search_items'               => __( 'Search %1$s Tags', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'popular_items'              => __( 'Popular %1$s Tags', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'all_items'                  => __( 'All %1$s Tags', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'edit_item'                  => __( 'Edit %1$s Tag', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'view_item'                  => __( 'View %1$s Tag', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'update_item'                => __( 'Update %1$s Tag', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'add_new_item'               => __( 'Add New %1$s Tag', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'new_item_name'              => __( 'New %1$s Tag Name', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'separate_items_with_commas' => __( 'Separate %2$s tags with commas', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'add_or_remove_items'        => __( 'Add or remove %2$s tags', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'choose_from_most_used'      => __( 'Choose from the most used %2$s tags', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'not_found'                  => __( 'No %2$s tags found.', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'no_terms'                   => __( 'No %2$s tags', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'items_list_navigation'      => __( '%1$s tags list navigation', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'items_list'                 => __( '%1$s tags list', 'patterns-store' ),
+			/* translators: Tab heading when selecting from the most used terms. */
+			'most_used'                  => _x( 'Most Used', 'tags', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'back_to_items'              => __( '&larr; Go to %2$s tags', 'patterns-store' ),
+		);
+		// Apply filters to allow modification of the tag labels.
+		$tag_labels = apply_filters( 'patterns_store_tag_labels', $this->replace_placeholders_in_labels( $tag_labels ) );
+		$tag_slug   = $this->tag_slug ? $this->tag_slug : 'pattern-tag';
+
+		$tag_args = apply_filters(
+			'patterns_store_tag_args',
+			array(
+				'labels'       => $tag_labels,
+				'hierarchical' => false,
+				'public'       => true,
+				'show_ui'      => true,
+				'query_var'    => 'pattern-store-tags',
+				'rewrite'      => array(
+					'slug' => $tag_slug,
+				),
+				'show_in_rest' => true,
+				'rest_base'    => 'patterns-store-tags',
+			)
+		);
+
+		register_taxonomy(
+			$this->default_tag,
+			$this->default_post_type,
+			$tag_args
+		);
 
 		/* Plugin is common for default or EDD */
 		$this->add_plugin_tax();
+	}
+
+	/**
+	 * Check if the default post type exists in the database using WP_Query
+	 * If post exist and default in not selected post type remove menu.
+	 *
+	 * @since 1.0.0
+	 */
+	public function hide_default_post_type_menu() {
+		/* When default is selected as post type no need to remove menu */
+		if ( ! $this->is_download() ) {
+			return;
+		}
+
+		// Check if the custom post type exists in the database using WP_Query.
+		$query = new WP_Query(
+			array(
+				'post_type'      => $this->default_post_type,
+				'posts_per_page' => 1,
+				'post_status'    => 'any',
+			)
+		);
+
+		// If the post type does not exist, remove the menu item.
+		if ( ! $query->have_posts() ) {
+			remove_menu_page( 'edit.php?post_type=' . $this->default_post_type );
+		}
 	}
 
 	/**

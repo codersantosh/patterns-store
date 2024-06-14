@@ -1,7 +1,7 @@
 /* WordPress */
 import { __ } from '@wordpress/i18n';
 
-import { useContext } from '@wordpress/element';
+import { useContext, useState } from '@wordpress/element';
 
 /* Library */
 import classNames from 'classnames';
@@ -25,6 +25,7 @@ import {
 	AtrcLi,
 	AtrcText,
 	AtrcControlText,
+	AtrcModal,
 } from 'atrc';
 
 /* Inbuilt */
@@ -33,6 +34,8 @@ import DocsTitle from '../../../components/molecules/docs-title';
 
 /*Local*/
 const MainContent = () => {
+	const [postTypeChangeNotice, setPostTypeChangeNotice] = useState();
+
 	const data = useContext(AtrcReduxContextData);
 
 	const { dbSettings, dbUpdateSetting } = data;
@@ -54,21 +57,51 @@ const MainContent = () => {
 		dbUpdateSetting('products', settingCloned);
 	};
 
+	const postTypeOptions = [
+		{
+			value: '',
+			label: __('Default', 'patterns-store'),
+		},
+		{
+			value: 'download',
+			label: __('Easy Digital Downloads(EDD)', 'patterns-store'),
+		},
+	];
+
 	return (
 		<>
 			<AtrcPanelRow className={classNames('at-m')}>
+				<AtrcModal
+					bodyOpenClassName='ps-modal__open'
+					onRequestClose={() => setPostTypeChangeNotice('')}
+					title={__(
+						'Important information about changing Post Type',
+						'patterns-store'
+					)}>
+					Please note the following regarding changing post types: No Automatic
+					Conversion: Changing the post type does not automatically convert the
+					existing post data to the new post type. The data associated with the
+					existing post type will remain unchanged. Manual Adjustment Required:
+					If there is already data associated with the current post type, you
+					will need to manually change and adjust this data to fit the new post
+					type. Ensure you review and update all necessary fields to match the
+					requirements of the new post type. Data Integrity: Be mindful of the
+					differences in data structures between post types. Some fields in the
+					original post type may not exist in the new one, and vice versa. Check
+					for any missing or incompatible data and update it accordingly to
+					maintain data integrity. Backup Recommendation: It is highly
+					recommended to back up your data before making any changes to the post
+					type. This will help prevent data loss or corruption during the
+					transition process. Detailed Review: After changing the post type,
+					thoroughly review the content to ensure all necessary information has
+					been correctly transferred and is accurately reflected in the new post
+					type. By following these guidelines, you can effectively manage the
+					transition between different post types while ensuring the consistency
+					and accuracy of your data.
+				</AtrcModal>
 				<AtrcControlSelect
 					label={__('Select post type for Pattern', 'patterns-store')}
-					options={[
-						{
-							value: '',
-							label: __('Default', 'patterns-store'),
-						},
-						{
-							value: 'download',
-							label: __('Easy Digital Downloads(EDD)', 'patterns-store'),
-						},
-					]}
+					options={postTypeOptions}
 					help={
 						<>
 							{__('It is recommended to use ', 'patterns-store')}
@@ -88,7 +121,10 @@ const MainContent = () => {
 						className: 'at-flx-grw-1',
 					}}
 					value={postType}
-					onChange={(newVal) => updateSettingKey('postType', newVal)}
+					onChange={(newVal) => {
+						setPostTypeChangeNotice;
+						updateSettingKey('postType', newVal);
+					}}
 					postType={PatternsStoreLocalize.postType}
 				/>
 			</AtrcPanelRow>
