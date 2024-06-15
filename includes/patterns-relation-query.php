@@ -41,7 +41,6 @@ function patterns_store_relation_pre_render_block( $pre_render, $parsed_block ) 
 				$post    = get_post( $post_id );
 
 				$query['posts_per_page'] = -1;
-				
 				if ( $post->post_parent ) {
 					$query['post_parent'] = $post->post_parent;
 				} else {

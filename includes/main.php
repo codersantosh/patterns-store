@@ -118,6 +118,9 @@ class Patterns_Store {
 		/* pattern realaed query */
 		require_once PATTERNS_STORE_PATH . 'includes/patterns-relation-query.php';
 
+		/* BLocks custom CSS */
+		require_once PATTERNS_STORE_PATH . 'includes/class-blocks-css.php';
+
 		/**
 		 * The class responsible for orchestrating the actions and filters of the
 		 * core plugin.

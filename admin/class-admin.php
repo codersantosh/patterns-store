@@ -170,22 +170,22 @@ class Patterns_Store_Admin {
 				'products'  => array(
 					'type'       => 'object',
 					'properties' => array(
-						'postType'            => array(
+						'postType'     => array(
 							'type' => 'string',
 						),
-						'offRename'           => array(
+						'offRename'    => array(
 							'type' => 'boolean',
 						),
-						'offKits'             => array(
+						'offKits'      => array(
 							'type' => 'boolean',
 						),
-						'excluded'            => array(
+						'excluded'     => array(
 							'type'  => 'array',
 							'items' => array(
 								'type' => 'integer',
 							),
 						),
-						'patternSlug'         => array(
+						'patternSlug'  => array(
 							'type' => 'string',
 						),
 						'categorySlug' => array(
@@ -284,6 +284,12 @@ class Patterns_Store_Admin {
 	 * @throws Error If the build files don't exist.
 	 */
 	public function block_editor_assets() {
+
+		/* From custom css on each block */
+		wp_enqueue_code_editor( array( 'type' => 'text/css' ) );
+		wp_enqueue_script( 'wp-theme-plugin-editor' );
+		wp_enqueue_style( 'wp-codemirror' );
+
 		if ( get_post_type() === patterns_store_post_type_manager()->post_type ) {
 
 			wp_enqueue_code_editor( array( 'type' => 'application/json' ) );
