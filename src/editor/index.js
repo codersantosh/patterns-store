@@ -64,7 +64,6 @@ const PatternsStoreAddPatternsMeta = ({
 	const saveMetaData = async (updatedData) => {
 		setIsSaving(true);
 		const { id, ...dataWithoutId } = updatedData;
-		dataWithoutId.pattern_id = postId;
 		const response = await AtrcApis.doApi({
 			key: 'patternMeta',
 			type: 'updateItem',

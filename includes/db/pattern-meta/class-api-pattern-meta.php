@@ -148,17 +148,6 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 		 */
 		public function update_item( $request ) {
 
-			/* Updating actual meta */
-			$pattern_meta = patterns_store_table_pattern_meta()->get( $request['id'] );
-
-			if ( ! $pattern_meta ) {
-				return new WP_Error(
-					'rest_user_cannot_update_pattern_meta',
-					__( 'Sorry, you are not allowed to edit this pattern meta.', 'patterns-store' ),
-					array( 'status' => rest_authorization_required_code() )
-				);
-			}
-
 			$prepared_pattern_meta = $this->prepare_item_for_database( $request );
 
 			if ( is_wp_error( $prepared_pattern_meta ) ) {
@@ -170,12 +159,18 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 			}
 			$prepared_meta = wp_slash( (array) $prepared_pattern_meta );
 
+			/* Updating actual meta */
+			$pattern_meta = patterns_store_table_pattern_meta()->get( $request['id'] );
 			if ( isset( $pattern_meta->id ) && $pattern_meta->id ) {
+				unset( $prepared_meta['created_at'] );
 				$pattern_meta_id = patterns_store_table_pattern_meta()->update(
 					$pattern_meta->id,
 					$prepared_meta
 				);
 			} else {
+
+				$prepared_meta['id'] = absint( $request['id'] );
+
 				$pattern_meta_id = patterns_store_table_pattern_meta()->insert( $prepared_meta );
 			}
 
@@ -386,7 +381,8 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 				if ( '0000-00-00 00:00:00' !== $request['created_at'] ) {
 					$prepared_pattern_meta->created_at = $request['created_at'];
 				}
-			} elseif ( ! $prepared_pattern_meta->id ) {
+			}
+			if ( ! isset( $prepared_pattern_meta->created_at ) ) {
 				$prepared_pattern_meta->created_at = gmdate( 'Y-m-d H:i:s' );
 			}
 
