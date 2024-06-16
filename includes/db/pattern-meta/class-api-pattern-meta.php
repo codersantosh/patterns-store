@@ -94,7 +94,6 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 			);
 		}
 
-
 		/**
 		 * Checks if a given request has access to read pattern meta.
 		 *
@@ -104,7 +103,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 		 * @return boolean
 		 */
 		public function get_item_permissions_check( $request ) {
-			return current_user_can( 'edit_post', $request['id'] );
+			return isset( $request['id'] ) && current_user_can( 'edit_post', $request['id'] );
 		}
 
 		/**
@@ -135,7 +134,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 		 * @return boolean
 		 */
 		public function update_item_permissions_check( $request ) {
-			return current_user_can( 'edit_post', $request['id'] );
+			return isset( $request['id'] ) && current_user_can( 'edit_post', $request['id'] );
 		}
 
 		/**

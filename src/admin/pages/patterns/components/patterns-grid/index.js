@@ -10,7 +10,7 @@ import EmptyResult from '../../pages/patterns/organisms/not-found';
 /* Local */
 function PatternsGrid(props) {
 	const { patterns, isArchive, ...defaultProps } = props;
-	console.log(props);
+
 	if (!patterns || !patterns.length) {
 		return <EmptyResult />;
 	}

@@ -2,9 +2,12 @@
 import './admin.scss';
 
 /* WordPress */
-import { render, createContext, useContext } from '@wordpress/element';
-
-import { useCallback } from '@wordpress/element';
+import {
+	render,
+	createContext,
+	useContext,
+	useCallback,
+} from '@wordpress/element';
 
 /* Library */
 import { map, isEmpty } from 'lodash';
@@ -30,6 +33,7 @@ import InitSettings from './pages/settings/routes';
 import InitPatterns from './pages/patterns/routes';
 import InitPricing from './pages/pricing/routes';
 import InitSites from './pages/sites/routes';
+
 /* Local */
 
 /* ==============Create Local Storage and Database Settings Context================== */

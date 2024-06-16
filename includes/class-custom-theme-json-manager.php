@@ -193,7 +193,7 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	 * @return boolean
 	 */
 	public function get_item_permissions_check( $request ) {
-		return current_user_can( 'edit_post', $request['id'] );
+		return isset( $request['id'] ) && current_user_can( 'edit_post', $request['id'] );
 	}
 
 	/**
@@ -205,7 +205,6 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	 * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
 	 */
 	public function get_item( $request ) {
-		/* Here $request['id'] is pattern id.*/
 		$this->package_suffix = absint( $request['id'] );
 		$theme_json_package   = $this->get_theme_json_package( $this->package_suffix );
 
@@ -226,7 +225,7 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	 * @return boolean
 	 */
 	public function update_item_permissions_check( $request ) {
-		return current_user_can( 'edit_post', $request['id'] ) && current_user_can( 'upload_files' );
+		return isset( $request['id'] ) && current_user_can( 'edit_post', $request['id'] ) && current_user_can( 'upload_files' );
 	}
 
 	/**
@@ -579,7 +578,6 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 		return $response;
 	}
 
-
 	/**
 	 * Create base directories.
 	 *
@@ -732,6 +730,7 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	 * @access public
 	 *
 	 * @param integer $pattern_id pattern id ( package id).
+	 * @param boolean $exclude_css exclude css file.
 	 * @return array list of files.
 	 */
 	public function get_theme_json_package( $pattern_id, $exclude_css = false ) {

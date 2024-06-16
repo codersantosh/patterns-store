@@ -63,7 +63,6 @@ class Patterns_Store_Blocks_Custom_Css {
 	 * Initialize the class
 	 */
 	public function run() {
-
 		add_action( 'render_block', array( $this, 'render_block_css' ), 10, 2 );
 		add_action( 'wp_loaded', array( $this, 'add_block_attribute' ) );
 	}

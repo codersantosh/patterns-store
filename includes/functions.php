@@ -1,4 +1,9 @@
-<?php
+<?php // phpcs:ignore 
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Reusable functions.
  *
@@ -22,7 +27,7 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 			'products'  => array(
 				'postType'     => 'patterns-store-pattern',
 				'offKits'      => false, /* disable pattern kits and sell only patterns */
-				'offRename'    => false, /* disable renaming downloads to pattern */
+				'offRename'    => true, /* disable renaming downloads to pattern */
 				'excluded'     => array(), /*  Exclude from rest api */
 				'patternSlug'  => '',
 				'categorySlug' => '',
@@ -35,7 +40,6 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 		return apply_filters( 'patterns_store_default_options', $default_options );
 	}
 endif;
-
 
 if ( ! function_exists( 'patterns_store_get_options' ) ) :
 	/**
@@ -393,7 +397,6 @@ if ( ! function_exists( 'patterns_store_get_white_label' ) ) :
 		}
 	}
 endif;
-
 
 if ( ! function_exists( 'patterns_store_get_allowed_product_types' ) ) {
 

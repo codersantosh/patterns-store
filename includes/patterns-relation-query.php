@@ -21,8 +21,7 @@ add_filter( 'pre_render_block', 'patterns_store_relation_pre_render_block', 10, 
 /**
  * Patterns relation query.
  *
- * @since 5.1.0
- * @since 5.9.0 The `$parent_block` parameter was added.
+ * @since 1.0.0
  *
  * @param string|null $pre_render   The pre-rendered content. Default null.
  * @param array       $parsed_block The block being rendered.

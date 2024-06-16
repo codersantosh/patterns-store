@@ -11,7 +11,7 @@ import {
 	AtrcWrap,
 } from 'atrc';
 
-/* Internal */
+/* Local */
 const SelectCategories = (props) => {
 	const {
 		label = __('Categories', 'patterns-store'),

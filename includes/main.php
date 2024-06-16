@@ -210,9 +210,6 @@ class Patterns_Store {
 		$this->loader->add_action( 'rest_api_init', $plugin_admin, 'register_settings' );
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'register_settings' );
 
-		/* Add meta 'pwp_contains_block_types' on post update for the post type only*/
-		$this->loader->add_action( 'save_post_' . patterns_store_post_type_manager()->post_type, $plugin_admin, 'update_contains_block_types_meta' );
-
 		/* Add block editor assets */
 		$this->loader->add_action( 'enqueue_block_editor_assets', $plugin_admin, 'block_editor_assets' );
 	}

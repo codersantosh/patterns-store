@@ -1,7 +1,7 @@
 /* Atrc */
 import { AtrcSearch } from 'atrc';
 
-/* Inbuilt */
+/* Local */
 const PatternSearch = ({ label, param, setQueryArgs, value }) => {
 	return (
 		<AtrcSearch

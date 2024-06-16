@@ -28,6 +28,7 @@ import withPreviewPattern from '../../components/pattern-preview/hoc-preview-pat
 import Pricing from '../../components/pricing';
 import PatternsGrid from '../../components/patterns-grid';
 
+/* Local */
 const PatternDetails = ({
 	onPreviewPatternChange,
 	excerpt,
@@ -399,7 +400,6 @@ const PatternDetails = ({
 const PatternWithPreviewPattern = withPreviewPattern(PatternDetails);
 
 const SinglePattern = (props) => {
-	console.log(props);
 	const { items, item, getItem, setItem } = props;
 
 	const { id } = AtrcUseParams(),

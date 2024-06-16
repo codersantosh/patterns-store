@@ -158,4 +158,3 @@ registerBlockVariation('core/button', {
 	isActive: (blockAttributes) =>
 		'parent-link' === blockAttributes?.metadata?.bindings?.url?.args?.key,
 });
-console.log('parent-link');

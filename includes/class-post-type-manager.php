@@ -109,7 +109,7 @@ class Patterns_Store_Post_Type_Manager {
 	 * @access   public
 	 * @var      string    $tag_slug    Tag slug.
 	 */
-	public $tag_slug = 'pattern-tag';
+	public $tag_slug;
 
 	/**
 	 * Post type plugin.
@@ -129,7 +129,7 @@ class Patterns_Store_Post_Type_Manager {
 	 * @access   public
 	 * @var      string    $plugin_slug    Plugin slug.
 	 */
-	public $plugin_slug = 'pattern-plugin';
+	public $plugin_slug;
 
 	/**
 	 * Product Data.
@@ -176,6 +176,7 @@ class Patterns_Store_Post_Type_Manager {
 
 		$setting_data       = patterns_store_include()->get_settings();
 		$this->product_data = $setting_data['products'];
+
 		if ( isset( $this->product_data['patternSlug'] ) && $this->product_data['patternSlug'] ) {
 			$this->post_type_slug = $this->product_data['patternSlug'];
 		}
@@ -255,6 +256,9 @@ class Patterns_Store_Post_Type_Manager {
 		add_filter( 'rest_' . $this->post_type . '_collection_params', array( $this, 'filter_patterns_collection_params' ) );
 		add_filter( 'rest_' . $this->post_type . '_query', array( $this, 'filter_patterns_query_rest_args' ), 10, 2 );
 		add_filter( 'rest_prepare_' . $this->post_type, array( $this, 'filter_response_fields' ), 10, 3 );
+
+		/* Add meta 'pwp_contains_block_types' on post update for the post type only*/
+		add_filter( 'save_post_' . $this->post_type, array( $this, 'update_contains_block_types_meta' ), 10, 3 );
 
 		if ( $this->is_download() ) {
 			/* Related to EDD */
@@ -835,6 +839,44 @@ class Patterns_Store_Post_Type_Manager {
 		);
 	}
 
+	/**
+	 * Given a post ID, parse out the block types.
+	 *
+	 * @param int $post_id Pattern ID.
+	 */
+	public function update_contains_block_types_meta( $post_id ) {
+		$pattern    = get_post( $post_id );
+		$blocks     = parse_blocks( $pattern->post_content );
+		$all_blocks = _flatten_blocks( $blocks );
+
+		// Get the list of block names and convert it to a single string.
+		$block_names = wp_list_pluck( $all_blocks, 'blockName' );
+		$block_names = array_filter( $block_names ); // Filter out null values (extra line breaks).
+		$block_names = array_unique( $block_names );
+		sort( $block_names );
+		$used_blocks = implode( ',', $block_names );
+
+		$pattern_meta = patterns_store_table_pattern_meta()->get( $post_id );
+		if ( ! is_wp_error( $pattern_meta ) ) {
+			$data = array(
+				'contains_block_types' => $used_blocks,
+				'pattern_id'           => $post_id,
+			);
+			if ( $pattern_meta && ! empty( (array) $pattern_meta ) ) {
+				$meta_id = patterns_store_table_pattern_meta()->update(
+					$pattern_meta->id,
+					$data
+				);
+			} else {
+				$meta_id = patterns_store_table_pattern_meta()->insert( wp_slash( (array) $data ) );
+			}
+			if ( is_wp_error( $meta_id ) ) {
+				error_log( esc_html__( 'Error occurred on update_contains_block_types_meta: ', 'patterns-store' ) .print_r( $meta_id, true ) );//phpcs:ignore
+			}
+		} else {
+            error_log( esc_html__( 'Error occurred on update_contains_block_types_meta: ', 'patterns-store' ) . print_r( $pattern_meta, true ) );//phpcs:ignore
+		}
+	}
 
 	/**
 	 * Restrict the set of blocks allowed in block patterns.

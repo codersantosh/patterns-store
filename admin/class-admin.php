@@ -240,45 +240,6 @@ class Patterns_Store_Admin {
 	}
 
 	/**
-	 * Given a post ID, parse out the block types.
-	 *
-	 * @param int $post_id Pattern ID.
-	 */
-	public function update_contains_block_types_meta( $post_id ) {
-		$pattern    = get_post( $post_id );
-		$blocks     = parse_blocks( $pattern->post_content );
-		$all_blocks = _flatten_blocks( $blocks );
-
-		// Get the list of block names and convert it to a single string.
-		$block_names = wp_list_pluck( $all_blocks, 'blockName' );
-		$block_names = array_filter( $block_names ); // Filter out null values (extra line breaks).
-		$block_names = array_unique( $block_names );
-		sort( $block_names );
-		$used_blocks = implode( ',', $block_names );
-
-		$pattern_meta = patterns_store_table_pattern_meta()->get( absint( $post_id ) );
-		if ( ! is_wp_error( $pattern_meta ) ) {
-			$data = array(
-				'contains_block_types' => $used_blocks,
-				'pattern_id'           => absint( $post_id ),
-			);
-			if ( $pattern_meta && ! empty( (array) $pattern_meta ) ) {
-				$meta_id = patterns_store_table_pattern_meta()->update(
-					$pattern_meta->id,
-					$data
-				);
-			} else {
-				$meta_id = patterns_store_table_pattern_meta()->insert( wp_slash( (array) $data ) );
-			}
-			if ( is_wp_error( $meta_id ) ) {
-				error_log( esc_html__( 'Error occurred on update_contains_block_types_meta: ', 'patterns-store' ) .print_r( $meta_id, true ) );//phpcs:ignore
-			}
-		} else {
-            error_log( esc_html__( 'Error occurred on update_contains_block_types_meta: ', 'patterns-store' ) . print_r( $pattern_meta, true ) );//phpcs:ignore
-		}
-	}
-
-	/**
 	 * Enqueue scripts for the block editor.
 	 *
 	 * @throws Error If the build files don't exist.

@@ -4,7 +4,7 @@ import { useViewportMatch } from '@wordpress/compose';
 /* Atrc */
 import { AtrcControlSelect } from 'atrc';
 
-/* Internal */
+/* Local */
 const PatternSelectControl = ({
 	defaultValue,
 	label,

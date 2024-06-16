@@ -1,6 +1,6 @@
 import { useCallback as AtrcUseCallback } from '@wordpress/element';
 
-import { map as AtrcMap, isEmpty as AtrcIsEmpty } from 'lodash';
+import { map, isEmpty } from 'lodash';
 
 /*Atrc*/
 import {
@@ -48,9 +48,9 @@ const SiteRouters = (props) => {
 				/>
 			</AtrcRoutes>
 			{/*Notice is common*/}
-			{!AtrcIsEmpty(notices) ? (
+			{!isEmpty(notices) ? (
 				<AtrcWrapFloating>
-					{AtrcMap(notices, (value, key) => (
+					{map(notices, (value, key) => (
 						<AtrcNotice
 							key={key}
 							status={value.type}

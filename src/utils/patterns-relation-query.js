@@ -7,6 +7,7 @@ import { PanelBody } from '@wordpress/components';
 /* Atrc */
 import { AtrcControlToggle } from 'atrc';
 
+/* Local */
 const PatternsRelationControls = ({ props: { attributes, setAttributes } }) => {
 	const { query } = attributes;
 	return (

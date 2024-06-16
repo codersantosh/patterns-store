@@ -4,7 +4,7 @@ import { getQueryString, getPathAndQueryString } from '@wordpress/url';
 /* Atrc */
 import { AtrcPaginationType1 } from 'atrc';
 
-/* Inbuilt */
+/* Local */
 export default function Pagination({
 	currentPage = 1,
 	onNavigation,

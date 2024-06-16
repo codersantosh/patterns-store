@@ -75,7 +75,6 @@ const Settings = () => {
 
 	const { postType = '' } = products;
 
-	console.log(dbSettings);
 	const navs = useMemo(() => {
 		if ('download' === postType) {
 			return [

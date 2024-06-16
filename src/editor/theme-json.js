@@ -249,7 +249,6 @@ const ModelThemeJson = () => {
 		setUploading(false);
 	};
 
-	console.log(uploading);
 	useEffect(() => {
 		if (postId) {
 			getThemeJsonPackage();
@@ -355,7 +354,6 @@ const ModelThemeJson = () => {
 								'at-bdr',
 								'at-h'
 							)}>
-							{console.log(themeJsonData)}
 							<>
 								{themeJsonData && Object.keys(themeJsonData).length > 0 ? (
 									<>

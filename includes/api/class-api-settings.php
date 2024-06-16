@@ -121,6 +121,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Settings' ) ) {
 		protected function prepare_value( $value, $schema ) {
 
 			$sanitized_value = rest_sanitize_value_from_schema( $value, $schema );
+
 			if ( isset( $sanitized_value['products']['patternSlug'] ) ) {
 				$sanitized_value['products']['patternSlug'] = sanitize_key( $sanitized_value['products']['patternSlug'] );
 			}

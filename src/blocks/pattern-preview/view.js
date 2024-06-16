@@ -7,7 +7,6 @@ import PatternsStoreDynamicElement from '../../utils/dynamic-div';
 import PatternPreview from './../../admin/pages/patterns/components/pattern-preview';
 import { AtrcRemoveDoubleSlashesFromUrl } from '../../admin/pages/patterns/utils';
 
-console.log(PatternsStoreLocalize);
 /* Local */
 const patternRestUrl = AtrcRemoveDoubleSlashesFromUrl(
 	PatternsStoreLocalize.rest_url + PatternsStoreLocalize.post_type_rest_url
@@ -121,9 +120,6 @@ const PatternsStorePatternPreviewInit = () => {
 				const currentPattern = posts.find(
 					(obj) => obj.id === parseInt(element.getAttribute('data-id'))
 				);
-
-				console.log(currentPattern);
-				console.log(posts);
 
 				// Add element to dom/body
 				const patternStoreDynamicDiv = PatternsStoreDynamicElement();

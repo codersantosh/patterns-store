@@ -1,4 +1,5 @@
 /* WordPress */
+import { __ } from '@wordpress/i18n';
 
 /* Atrc */
 import { Atrc404Template1 } from 'atrc';
@@ -7,9 +8,12 @@ import { Atrc404Template1 } from 'atrc';
 function EmptyResult() {
 	return (
 		<Atrc404Template1
-			title={{ children: 'Not Found', className: 'at-m' }}
+			title={{ children: __('Not Found', 'patterns-store'), className: 'at-m' }}
 			description={{
-				children: 'We cannot seem to find the page you are looking for',
+				children: __(
+					'We cannot seem to find the page you are looking for',
+					'patterns-store'
+				),
 			}}
 			buttons={[
 				{
