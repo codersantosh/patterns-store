@@ -94,6 +94,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 			);
 		}
 
+
 		/**
 		 * Checks if a given request has access to read pattern meta.
 		 *
@@ -117,7 +118,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 		public function get_item( $request ) {
 			$pattern_meta = patterns_store_table_pattern_meta()->get( $request['id'] );
 
-			if ( is_wp_error( $pattern_meta ) ) {
+			if ( ! $pattern_meta || is_wp_error( $pattern_meta ) ) {
 				return $pattern_meta;
 			}
 

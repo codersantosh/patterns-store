@@ -109,7 +109,7 @@ class Patterns_Store {
 		/* Table */
 		require_once PATTERNS_STORE_PATH . 'includes/db/index.php';
 
-		/**Post type manager*/
+		/** Functions*/
 		require_once PATTERNS_STORE_PATH . 'includes/functions.php';
 
 		/* block binding */
