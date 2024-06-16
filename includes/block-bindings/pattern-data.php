@@ -1,4 +1,4 @@
-<?php
+<?php //phpcs:ignore
 /**
  * Block bindings.
  *
@@ -139,8 +139,6 @@ function patterns_store_binding_get_pattern_type_link( array $source_args, $bloc
 
 	return esc_url( add_query_arg( $query_args, $current_url ) );
 }
-
-
 
 /**
  * Gets related items title.

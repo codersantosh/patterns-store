@@ -1,4 +1,8 @@
 <?php // phpcs:ignore Class file names should be based on the class name with "class-" prepended.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * The parent class of all api class of this plugin.
  *

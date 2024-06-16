@@ -256,7 +256,7 @@ class Patterns_Store_Admin {
 		sort( $block_names );
 		$used_blocks = implode( ',', $block_names );
 
-		$pattern_meta = patterns_store_table_pattern_meta()->get_by( 'pattern_id', absint( $post_id ) );
+		$pattern_meta = patterns_store_table_pattern_meta()->get( absint( $post_id ) );
 		if ( ! is_wp_error( $pattern_meta ) ) {
 			$data = array(
 				'contains_block_types' => $used_blocks,
