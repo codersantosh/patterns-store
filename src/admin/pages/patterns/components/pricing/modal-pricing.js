@@ -81,7 +81,11 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
 					className='at-m'>
 					{pricingData.title}
 				</AtrcText>
-				<AtrcText tag='p'>{pricingData.subtitle}</AtrcText>
+				<AtrcText
+					tag='p'
+					className={classNames('at-m')}>
+					{pricingData.subtitle}
+				</AtrcText>
 			</AtrcWrap>
 			<AtrcWrap className='at-flx at-flx-col at-flx-md-row at-al-itm-ctr at-gap at-jfy-cont-btw ps-pricing__modal--cont-flt at-m'>
 				{filter_recurring && filter_recurring.length && pricingData.recView ? (
@@ -153,7 +157,9 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
 											return showItem &&
 												currentProductInfo &&
 												currentProductInfo.subtitle ? (
-												<AtrcText tag='p'>
+												<AtrcText
+													tag='p'
+													className='at-m ps-plan__ttl-sub'>
 													{currentProductInfo.subtitle}
 												</AtrcText>
 											) : null;
@@ -162,7 +168,7 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
 											return showItem && item.price ? (
 												<AtrcText
 													tag='h3'
-													className='ps-plan__price'>
+													className='ps-plan__price at-m'>
 													{item.price}
 												</AtrcText>
 											) : null;
