@@ -8,7 +8,7 @@
 		"build:admin": "wp-scripts build src/admin.js --output-path=build/admin",
 		"build:public": "wp-scripts build src/public.js --webpack-copy-php --output-path=build/public",
 		"build:editor": "wp-scripts build src/editor.js --webpack-copy-php --output-path=build/editor",
-		"build:blocks": "wp-scripts build --webpack-src-dir=src/blocks --webpack-copy-php --output-path=build/blocks",
+		"build:blocks": "wp-scripts build --experimental-modules --webpack-src-dir=src/blocks --webpack-copy-php --output-path=build/blocks",
 		"build": "npm-run-all build:admin build:public build:editor build:blocks",
 		"start:admin": "wp-scripts start src/admin.js --webpack-src-dir=src/admin --output-path=build/admin",
 		"start:public": "wp-scripts start src/public.js --webpack-src-dir=src/admin --webpack-copy-php --output-path=build/public",

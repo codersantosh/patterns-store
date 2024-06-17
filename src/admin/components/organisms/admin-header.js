@@ -29,10 +29,6 @@ const AdminHeader = () => {
 				to: '/settings',
 				children: __('Settings', 'patterns-store'),
 			},
-			{
-				to: '/patterns',
-				children: __('Patterns', 'patterns-store'),
-			},
 		];
 		if (!PatternsStoreLocalize.has_pro) {
 			return adminNav;
