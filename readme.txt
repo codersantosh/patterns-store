@@ -8,7 +8,7 @@ Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Create a comprehensive store to manage and display patterns, pattern kits, and theme JSON packages. Perfect for designers and crafters, this plugin helps you showcase your collection with ease.
+Create a store to manage and display patterns, pattern kits, and theme JSON packages. Perfect for designers and crafters.
 
 == Description ==
 
