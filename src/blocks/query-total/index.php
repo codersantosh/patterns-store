@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function patterns_store_gutenberg_blocks_query_total( $attributes, $content, $block ) {
 	$page_key    = isset( $block->context['queryId'] ) ? 'query-' . $block->context['queryId'] . '-page' : 'query-page';
-	$get_page    = absint( $_GET[ $page_key ] );
+	$get_page    = isset( $_GET[ $page_key ] ) ? absint( $_GET[ $page_key ] ) : 1;
 	$page        = $get_page ? $get_page : 1;
 	$found_posts = 0;
 

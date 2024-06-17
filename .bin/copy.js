@@ -18,7 +18,7 @@ rimraf(destination, (error) => {
 					!file.match(
 						new RegExp(
 							destination +
-								'|src|node_modules|.git|.bin|.babelrc|.gitignore|package.json|package-lock.json|js.pot|translation-js.php|info.md'
+								'|src|node_modules|.git|.bin|.babelrc|.gitignore|package.json|.map|package-lock.json|js.pot|translation-js.php|info.md'
 						)
 					),
 			},

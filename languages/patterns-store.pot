@@ -1,21 +1,21 @@
-# Copyright (C) 2024 acmeit
+# Copyright (C) 2024 codersantosh
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Patterns Store - Creates a store to manage and sell block patterns and patterns kits 1.0.0\n"
+"Project-Id-Version: Patterns Store - Creates a store to manage and display patterns & patterns kits 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/patterns-store\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-04-25T12:23:57+00:00\n"
+"POT-Creation-Date: 2024-06-17T17:36:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: patterns-store\n"
 
 #. Plugin Name of the plugin
-msgid "Patterns Store - Creates a store to manage and sell block patterns and patterns kits"
+msgid "Patterns Store - Creates a store to manage and display patterns & patterns kits"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -28,904 +28,865 @@ msgid "Congratulations on choosing the Patterns Store for your website developme
 msgstr ""
 
 #. Author of the plugin
-msgid "acmeit"
+msgid "codersantosh"
 msgstr ""
 
-#: admin/class-admin.php:453
-#: admin/class-admin.php:456
-#: deploy/admin/class-admin.php:453
-#: deploy/admin/class-admin.php:456
-msgid "Error occurred on update_contains_block_types_meta: "
+#: build/blocks/pattern-copy/index.php:40
+#: build/editor/blocks/pattern-copy/index.php:40
+#: build/public/blocks/pattern-copy/index.php:40
+msgid "View Patterns"
 msgstr ""
 
-#: deploy/includes/api/class-api-pricing.php:68
-#: includes/api/class-api-pricing.php:68
-msgid "Unique identifier for the item."
+#: build/blocks/pattern-copy/index.php:43
+#: build/editor/blocks/pattern-copy/index.php:43
+#: build/public/blocks/pattern-copy/index.php:43
+msgid "Access Denied ! "
 msgstr ""
 
-#: deploy/includes/api/class-api-pricing.php:391
-#: includes/api/class-api-pricing.php:391
-msgid "Initial product details which request for the pricing."
+#: build/blocks/pattern-copy/index.php:46
+#: build/editor/blocks/pattern-copy/index.php:46
+#: build/public/blocks/pattern-copy/index.php:46
+msgid "Copy"
 msgstr ""
 
-#: deploy/includes/api/class-api-pricing.php:400
-#: deploy/includes/api/class-api-pricing.php:422
-#: includes/api/class-api-pricing.php:400
-#: includes/api/class-api-pricing.php:422
-msgid "Product type."
+#: build/blocks/pattern-copy/index.php:47
+#: build/editor/blocks/pattern-copy/index.php:47
+#: build/public/blocks/pattern-copy/index.php:47
+msgid "Copied"
 msgstr ""
 
-#: deploy/includes/api/class-api-pricing.php:409
-#: includes/api/class-api-pricing.php:409
-msgid "Pricing column with the filter data and checkout html."
-msgstr ""
-
-#: deploy/includes/api/class-api-pricing.php:417
-#: includes/api/class-api-pricing.php:417
-msgid "Pricing HTML."
-msgstr ""
-
-#: deploy/includes/api/class-api-pricing.php:427
-#: includes/api/class-api-pricing.php:427
-msgid "Product price."
-msgstr ""
-
-#: deploy/includes/api/class-api-pricing.php:432
-#: includes/api/class-api-pricing.php:432
-msgid "Product activation limit."
-msgstr ""
-
-#: deploy/includes/api/class-api-pricing.php:437
-#: includes/api/class-api-pricing.php:437
-msgid "Product recurring."
-msgstr ""
-
-#: deploy/includes/api/class-api-pricing.php:446
-#: includes/api/class-api-pricing.php:446
-msgid "Available products for filtering."
-msgstr ""
-
-#: deploy/includes/api/class-api-pricing.php:455
-#: includes/api/class-api-pricing.php:455
-msgid "Available license for filtering."
-msgstr ""
-
-#: deploy/includes/api/class-api-pricing.php:464
-#: includes/api/class-api-pricing.php:464
-msgid "Available recurring period for filtering."
-msgstr ""
+#. translators: %s: the result count.
+#: build/blocks/query-total/index.php:56
+#: build/editor/blocks/query-total/index.php:56
+#: build/public/blocks/query-total/index.php:56
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: %s: Property name.
-#: deploy/includes/api/class-api-settings.php:144
-#: includes/api/class-api-settings.php:144
+#: includes/api/class-api-settings.php:157
 msgid "The %s property has an invalid stored value, and cannot be updated to null."
 msgstr ""
 
-#: deploy/includes/api/class-api.php:104
-#: includes/api/class-api.php:104
+#: includes/api/class-api.php:107
 msgid "Not Found!"
 msgstr ""
 
-#: deploy/includes/api/class-api.php:145
-#: deploy/includes/api/class-api.php:157
-#: includes/api/class-api.php:145
-#: includes/api/class-api.php:157
+#: includes/api/class-api.php:148
+#: includes/api/class-api.php:160
+#: includes/class-blocks-css.php:118
+#: includes/class-blocks-css.php:130
 msgid "Cheatin&#8217; huh?"
 msgstr ""
 
-#. translators: %s is a placeholder for the label singular name
-#: deploy/includes/class-include.php:158
-#: includes/class-include.php:158
-msgctxt "taxonomy general name"
-msgid "%s Required Plugins"
+#: includes/block-bindings/pattern-data.php:27
+msgid "Pattern meta data"
 msgstr ""
 
-#. translators: %s is a placeholder for the label singular name
-#: deploy/includes/class-include.php:163
-#: includes/class-include.php:163
-msgctxt "taxonomy singular name"
-msgid "%s Required Plugin"
+#: includes/block-bindings/pattern-data.php:36
+msgid "Pattern type link"
 msgstr ""
 
-#. translators: %s is a placeholder for the label singular name
-#: deploy/includes/class-include.php:168
-#: includes/class-include.php:168
-msgid "Search %s Required Plugins"
+#: includes/block-bindings/pattern-data.php:44
+msgid "Pattern related items title"
 msgstr ""
 
-#. translators: %s is a placeholder for the label singular name
-#: deploy/includes/class-include.php:173
-#: includes/class-include.php:173
-msgid "All %s Required Plugins"
+#: includes/block-bindings/pattern-data.php:81
+msgid "in"
 msgstr ""
 
-#. translators: %s is a placeholder for the label singular name
-#: deploy/includes/class-include.php:178
-#: includes/class-include.php:178
-msgid "Parent %s Required Plugin"
-msgstr ""
-
-#. translators: %s is a placeholder for the label singular name
-#: deploy/includes/class-include.php:183
-#: includes/class-include.php:183
-msgid "Parent %s Required Plugin:"
-msgstr ""
-
-#. translators: %s is a placeholder for the label singular name
-#: deploy/includes/class-include.php:188
-#: includes/class-include.php:188
-msgid "Edit %s Required Plugin"
-msgstr ""
-
-#. translators: %s is a placeholder for the label singular name
-#: deploy/includes/class-include.php:193
-#: includes/class-include.php:193
-msgid "Update %s Required Plugin"
-msgstr ""
-
-#. translators: %s is a placeholder for the label singular name
-#: deploy/includes/class-include.php:198
-#: includes/class-include.php:198
-msgid "Add New %s Required Plugin"
-msgstr ""
-
-#. translators: %s is a placeholder for the label singular name
-#: deploy/includes/class-include.php:203
-#: includes/class-include.php:203
-msgid "New %s Required Plugin Name"
-msgstr ""
-
-#: deploy/includes/class-include.php:206
-#: includes/class-include.php:206
-msgid "Required plugins"
-msgstr ""
-
-#. translators: %s is a placeholder for the label singular name
-#: deploy/includes/class-include.php:209
-#: includes/class-include.php:209
-msgid "Choose from most used %s plugins"
-msgstr ""
-
-#: deploy/includes/class-include.php:432
-#: deploy/includes/functions.php:65
-#: includes/class-include.php:432
-#: includes/functions.php:65
-msgid "Pattern"
-msgstr ""
-
-#: deploy/includes/class-include.php:433
-#: includes/class-include.php:433
+#: includes/block-bindings/pattern-data.php:94
+#: includes/class-post-type-manager.php:288
 msgid "Patterns"
 msgstr ""
 
-#: deploy/includes/class-include.php:491
-#: includes/class-include.php:491
-msgid "Pattern activation limit settings"
+#. Translators: %1$d is the number of patterns, %2$s is the title of the post.
+#: includes/block-bindings/pattern-data.php:187
+msgid "%1$d patterns in %2$s"
 msgstr ""
 
-#: deploy/includes/class-include.php:494
-#: includes/class-include.php:494
-msgid "Activation Limit"
+#. Translators: %1$d is the number of patterns.
+#: includes/block-bindings/pattern-data.php:194
+msgid "%1$d related patterns"
 msgstr ""
 
-#: deploy/includes/class-include.php:494
-#: includes/class-include.php:494
-msgid "For each variable pricing option, set the number of activations allowed."
+#: includes/class-custom-theme-json-manager.php:163
+msgid "Unique pattern id for the theme JSON package."
 msgstr ""
 
-#: deploy/includes/class-include.php:550
-#: includes/class-include.php:550
+#: includes/class-custom-theme-json-manager.php:344
+msgid "The pattern was not found."
+msgstr ""
+
+#: includes/class-custom-theme-json-manager.php:353
+msgid "The issue on getting the theme JSON package."
+msgstr ""
+
+#: includes/class-custom-theme-json-manager.php:357
+msgid "The theme JSON package does not have a theme.json file."
+msgstr ""
+
+#: includes/class-custom-theme-json-manager.php:363
+msgid "Failed to fetch the theme JSON file."
+msgstr ""
+
+#: includes/class-custom-theme-json-manager.php:369
+msgid "The theme JSON package is empty."
+msgstr ""
+
+#: includes/class-custom-theme-json-manager.php:375
+msgid "Invalid JSON in the theme JSON package."
+msgstr ""
+
+#: includes/class-custom-theme-json-manager.php:380
+msgid "Invalid or empty theme.json."
+msgstr ""
+
+#: includes/class-custom-theme-json-manager.php:397
+msgid "Empty CSS."
+msgstr ""
+
+#: includes/class-custom-theme-json-manager.php:402
+msgid "Empty minified CSS."
+msgstr ""
+
+#: includes/class-custom-theme-json-manager.php:413
+msgid "Permission denied to create CSS file."
+msgstr ""
+
+#: includes/class-custom-theme-json-manager.php:466
+msgid "No file provided."
+msgstr ""
+
+#: includes/class-custom-theme-json-manager.php:473
+msgid "Invalid file type or extension."
+msgstr ""
+
+#: includes/class-custom-theme-json-manager.php:485
+msgid "Error on unzipping, Please try again!"
+msgstr ""
+
+#: includes/class-custom-theme-json-manager.php:516
+msgid "Invalid directory in zip."
+msgstr ""
+
+#: includes/class-custom-theme-json-manager.php:525
+msgid "Invalid files in zip."
+msgstr ""
+
+#: includes/class-custom-theme-json-manager.php:553
+msgid "The theme json package does not exist."
+msgstr ""
+
+#: includes/class-custom-theme-json-manager.php:766
+msgid "THEME JSON PACKAGE"
+msgstr ""
+
+#: includes/class-custom-theme-json-manager.php:769
+msgid "GENERATED CSS"
+msgstr ""
+
+#: includes/class-post-type-manager.php:287
+msgid "Pattern"
+msgstr ""
+
+#: includes/class-post-type-manager.php:357
+msgctxt "block pattern"
+msgid "Add New"
+msgstr ""
+
+#. translators: %s is the post type singular name
+#: includes/class-post-type-manager.php:360
+msgid "Add New %s"
+msgstr ""
+
+#. translators: %s is the post type singular name
+#: includes/class-post-type-manager.php:365
+msgid "Edit %s"
+msgstr ""
+
+#. translators: %s is the post type singular name
+#: includes/class-post-type-manager.php:370
+msgid "New %s"
+msgstr ""
+
+#. translators: %s is the post type singular name
+#. translators: %s is the post type plural name
+#: includes/class-post-type-manager.php:375
+#: includes/class-post-type-manager.php:380
+msgid "View %s"
+msgstr ""
+
+#. translators: %s is the post type plural name
+#: includes/class-post-type-manager.php:385
+msgid "Search %s"
+msgstr ""
+
+#. translators: %s is the post type plural name
+#: includes/class-post-type-manager.php:390
+msgid "No %s found."
+msgstr ""
+
+#. translators: %s is the post type plural name
+#: includes/class-post-type-manager.php:395
+msgid "No %s found in trash."
+msgstr ""
+
+#. translators: %s is the post type plural name
+#: includes/class-post-type-manager.php:400
+msgid "All %s"
+msgstr ""
+
+#. translators: %s is the post type singular name
+#: includes/class-post-type-manager.php:405
+msgid "%s Archives"
+msgstr ""
+
+#. translators: %s is the post type singular name
+#: includes/class-post-type-manager.php:410
+msgid "%s Attributes"
+msgstr ""
+
+#. translators: %s is the post type singular name
+#: includes/class-post-type-manager.php:415
+msgid "Insert into %s"
+msgstr ""
+
+#. translators: %s is the post type singular name
+#: includes/class-post-type-manager.php:420
+msgid "Uploaded to this %s"
+msgstr ""
+
+#. translators: %s is the post type plural name
+#: includes/class-post-type-manager.php:425
+msgid "Filter %s list"
+msgstr ""
+
+#. translators: %s is the post type plural name
+#: includes/class-post-type-manager.php:430
+msgid " %s list navigation"
+msgstr ""
+
+#. translators: %s is the post type plural name
+#: includes/class-post-type-manager.php:435
+msgid " %s list"
+msgstr ""
+
+#. translators: %s is the post type singular name
+#: includes/class-post-type-manager.php:440
+msgid " %s published"
+msgstr ""
+
+#. translators: %s is the post type singular name
+#: includes/class-post-type-manager.php:445
+msgid " %s published privately"
+msgstr ""
+
+#. translators: %s is the post type singular name
+#: includes/class-post-type-manager.php:450
+msgid " %s reverted to draft."
+msgstr ""
+
+#. translators: %s is the post type singular name
+#: includes/class-post-type-manager.php:455
+msgid " %s scheduled."
+msgstr ""
+
+#. translators: %s is the post type singular name
+#: includes/class-post-type-manager.php:460
+msgid " %s updated."
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:497
+msgctxt "taxonomy general name"
+msgid "%1$s Categories"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:499
+msgctxt "taxonomy singular name"
+msgid "%1$s Category"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:501
+msgid "Search %1$s Categories"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:503
+msgid "Popular %1$s Categories"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:505
+msgid "All %1$s Categories"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:507
+msgid "Edit %1$s Category"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:509
+msgid "View %1$s Category"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:511
+msgid "Update %1$s Category"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:513
+msgid "Add New %1$s Category"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:515
+msgid "New %1$s Category Name"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/class-post-type-manager.php:517
+msgid "Separate %2$s categories with commas"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/class-post-type-manager.php:519
+msgid "Add or remove %2$s categories"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/class-post-type-manager.php:521
+msgid "Choose from the most used %2$s categories"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/class-post-type-manager.php:523
+msgid "No %2$s categories found."
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/class-post-type-manager.php:525
+msgid "No %2$s categories"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:527
+msgid "%1$s categories list navigation"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:529
+msgid "%1$s categories list"
+msgstr ""
+
+#. translators: Tab heading when selecting from the most used terms.
+#: includes/class-post-type-manager.php:531
+msgctxt "categories"
+msgid "Most Used"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/class-post-type-manager.php:533
+msgid "&larr; Go to %2$s categories"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:566
+msgctxt "taxonomy general name"
+msgid "%1$s Tags"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:568
+msgctxt "taxonomy singular name"
+msgid "%1$s Tag"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:570
+msgid "Search %1$s Tags"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:572
+msgid "Popular %1$s Tags"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:574
+msgid "All %1$s Tags"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:576
+msgid "Edit %1$s Tag"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:578
+msgid "View %1$s Tag"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:580
+msgid "Update %1$s Tag"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:582
+msgid "Add New %1$s Tag"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:584
+msgid "New %1$s Tag Name"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/class-post-type-manager.php:586
+msgid "Separate %2$s tags with commas"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/class-post-type-manager.php:588
+msgid "Add or remove %2$s tags"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/class-post-type-manager.php:590
+msgid "Choose from the most used %2$s tags"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/class-post-type-manager.php:592
+msgid "No %2$s tags found."
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/class-post-type-manager.php:594
+msgid "No %2$s tags"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:596
+msgid "%1$s tags list navigation"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:598
+msgid "%1$s tags list"
+msgstr ""
+
+#. translators: Tab heading when selecting from the most used terms.
+#: includes/class-post-type-manager.php:600
+msgctxt "tags"
+msgid "Most Used"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/class-post-type-manager.php:602
+msgid "&larr; Go to %2$s tags"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:672
+msgctxt "taxonomy general name"
+msgid "%1$s Plugins"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:674
+msgctxt "taxonomy singular name"
+msgid "%1$s Plugin"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:676
+msgid "Search %1$s Plugins"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:678
+msgid "Popular %1$s Plugins"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:680
+msgid "All %1$s Plugins"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:682
+msgid "Edit %1$s Plugin"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:684
+msgid "View %1$s Plugin"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:686
+msgid "Update %1$s Plugin"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:688
+msgid "Add New %1$s Plugin"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:690
+msgid "New %1$s Plugin Name"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/class-post-type-manager.php:692
+msgid "Separate %2$s plugins with commas"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/class-post-type-manager.php:694
+msgid "Add or remove %2$s plugins"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/class-post-type-manager.php:696
+msgid "Choose from the most used %2$s plugins"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/class-post-type-manager.php:698
+msgid "No %2$s plugins found."
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/class-post-type-manager.php:700
+msgid "No %2$s plugins"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:702
+msgid "%1$s plugins list navigation"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/class-post-type-manager.php:704
+msgid "%1$s plugins list"
+msgstr ""
+
+#. translators: Tab heading when selecting from the most used terms.
+#: includes/class-post-type-manager.php:706
+msgctxt "plugins"
+msgid "Most Used"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/class-post-type-manager.php:708
+msgid "&larr; Go to %2$s plugins"
+msgstr ""
+
+#: includes/class-post-type-manager.php:874
+#: includes/class-post-type-manager.php:877
+msgid "Error occurred on update_contains_block_types_meta: "
+msgstr ""
+
+#: includes/class-post-type-manager.php:925
 msgid "Top-level parent post acts as a \"Pattern Kit\" and their children acts as \"Patterns\""
 msgstr ""
 
-#: deploy/includes/class-include.php:557
-#: includes/class-include.php:557
-msgid "All, free or pro"
-msgstr ""
-
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:76
 #: includes/db/pattern-meta/class-api-pattern-meta.php:76
 msgid "Unique pattern id for the pattern-meta."
 msgstr ""
 
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:167
-#: includes/db/pattern-meta/class-api-pattern-meta.php:167
-msgid "Sorry, you are not allowed to edit this pattern meta."
-msgstr ""
-
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:177
-#: deploy/includes/db/sites/class-api-sites.php:420
-#: includes/db/pattern-meta/class-api-pattern-meta.php:177
-#: includes/db/sites/class-api-sites.php:420
+#: includes/db/pattern-meta/class-api-pattern-meta.php:156
 msgid "Sorry, invalid data."
 msgstr ""
 
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:221
-#: includes/db/pattern-meta/class-api-pattern-meta.php:221
-msgid "Sorry, you are not allowed to update the price of the pattern."
-msgstr ""
-
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:229
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:270
-#: includes/db/pattern-meta/class-api-pattern-meta.php:229
-#: includes/db/pattern-meta/class-api-pattern-meta.php:270
-msgid "Personal Plan"
-msgstr ""
-
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:240
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:276
-#: includes/db/pattern-meta/class-api-pattern-meta.php:240
-#: includes/db/pattern-meta/class-api-pattern-meta.php:276
-msgid "Professional Plan"
-msgstr ""
-
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:250
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:282
-#: includes/db/pattern-meta/class-api-pattern-meta.php:250
-#: includes/db/pattern-meta/class-api-pattern-meta.php:282
-msgid "Business Plan"
-msgstr ""
-
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:260
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:288
-#: includes/db/pattern-meta/class-api-pattern-meta.php:260
-#: includes/db/pattern-meta/class-api-pattern-meta.php:288
-msgid "Agency Plan"
-msgstr ""
-
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:325
-#: includes/db/pattern-meta/class-api-pattern-meta.php:325
-msgid "Annual Plan"
-msgstr ""
-
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:336
-#: includes/db/pattern-meta/class-api-pattern-meta.php:336
-msgid "Lifetime Plan"
-msgstr ""
-
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:361
-#: includes/db/pattern-meta/class-api-pattern-meta.php:361
-msgid "Sorry, you are not allowed to update this pattern meta."
-msgstr ""
-
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:484
-#: includes/db/pattern-meta/class-api-pattern-meta.php:484
-msgid "Sorry, you are not allowed to edit this pattern."
-msgstr ""
-
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:495
-#: includes/db/pattern-meta/class-api-pattern-meta.php:495
-msgid "Invalid or empty theme.json."
-msgstr ""
-
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:500
-#: includes/db/pattern-meta/class-api-pattern-meta.php:500
-msgid "Empty CSS."
-msgstr ""
-
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:505
-#: includes/db/pattern-meta/class-api-pattern-meta.php:505
-msgid "Empty minified CSS."
-msgstr ""
-
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:518
-#: includes/db/pattern-meta/class-api-pattern-meta.php:518
-msgid " not exists"
-msgstr ""
-
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:520
-#: includes/db/pattern-meta/class-api-pattern-meta.php:520
-msgid " created"
-msgstr ""
-
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:522
-#: includes/db/pattern-meta/class-api-pattern-meta.php:522
-msgid " create permission issue"
-msgstr ""
-
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:526
-#: includes/db/pattern-meta/class-api-pattern-meta.php:526
-msgid "Permission denied to create css file "
-msgstr ""
-
 #. translators: time
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:594
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:602
-#: deploy/includes/db/sites/class-api-sites.php:479
-#: deploy/includes/db/sites/class-api-sites.php:487
-#: includes/db/pattern-meta/class-api-pattern-meta.php:594
-#: includes/db/pattern-meta/class-api-pattern-meta.php:602
-#: includes/db/sites/class-api-sites.php:479
-#: includes/db/sites/class-api-sites.php:487
+#: includes/db/pattern-meta/class-api-pattern-meta.php:220
+#: includes/db/pattern-meta/class-api-pattern-meta.php:228
 msgid "%s ago"
 msgstr ""
 
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:640
-#: includes/db/pattern-meta/class-api-pattern-meta.php:640
-msgid "Unique identifier for the pattern meta."
+#: includes/db/pattern-meta/class-api-pattern-meta.php:266
+msgid "Unique identifier for the pattern meta.(Pattern id)"
 msgstr ""
 
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:646
-#: includes/db/pattern-meta/class-api-pattern-meta.php:646
-msgid "Custom theme json used in the pattern."
-msgstr ""
-
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:654
-#: includes/db/pattern-meta/class-api-pattern-meta.php:654
+#: includes/db/pattern-meta/class-api-pattern-meta.php:271
 msgid "Image sources used in pattern."
 msgstr ""
 
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:659
-#: includes/db/pattern-meta/class-api-pattern-meta.php:659
+#: includes/db/pattern-meta/class-api-pattern-meta.php:276
 msgid "Pattern view port width."
 msgstr ""
 
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:664
-#: includes/db/pattern-meta/class-api-pattern-meta.php:664
+#: includes/db/pattern-meta/class-api-pattern-meta.php:281
 msgid "Pattern block types."
 msgstr ""
 
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:669
-#: includes/db/pattern-meta/class-api-pattern-meta.php:669
+#: includes/db/pattern-meta/class-api-pattern-meta.php:286
 msgid "Pattern language."
 msgstr ""
 
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:674
-#: includes/db/pattern-meta/class-api-pattern-meta.php:674
+#: includes/db/pattern-meta/class-api-pattern-meta.php:291
 msgid "Pattern lest WordPress version."
 msgstr ""
 
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:679
-#: includes/db/pattern-meta/class-api-pattern-meta.php:679
+#: includes/db/pattern-meta/class-api-pattern-meta.php:296
 msgid "Pattern contain block types."
 msgstr ""
 
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:684
-#: includes/db/pattern-meta/class-api-pattern-meta.php:684
+#: includes/db/pattern-meta/class-api-pattern-meta.php:301
 msgid "Pattern footnotes."
 msgstr ""
 
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:690
-#: includes/db/pattern-meta/class-api-pattern-meta.php:690
+#: includes/db/pattern-meta/class-api-pattern-meta.php:306
 msgid "The date the pattern-meta was published, in the site's timezone."
 msgstr ""
 
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:697
-#: includes/db/pattern-meta/class-api-pattern-meta.php:697
+#: includes/db/pattern-meta/class-api-pattern-meta.php:313
 msgid "The date the pattern-meta was updated, in the site's timezone."
 msgstr ""
 
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:704
-#: includes/db/pattern-meta/class-api-pattern-meta.php:704
-msgid "The IP address of the pattern created."
-msgstr ""
-
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:713
-#: includes/db/pattern-meta/class-api-pattern-meta.php:713
-msgid "Pattern id"
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:97
-#: deploy/includes/db/sites/class-api-sites.php:525
-#: includes/db/sites/class-api-sites.php:97
-#: includes/db/sites/class-api-sites.php:525
-msgid "Unique identifier for the site."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:145
-#: includes/db/sites/class-api-sites.php:145
-msgid "You need to define a search site to order by relevance."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:154
-#: includes/db/sites/class-api-sites.php:154
-msgid "You need to define an include parameter to order by include."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:212
-#: includes/db/sites/class-api-sites.php:212
-msgid "The page number requested is larger than the number of pages available."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:279
-#: includes/db/sites/class-api-sites.php:279
-msgid "Cannot create existing site."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:299
-#: includes/db/sites/class-api-sites.php:299
-msgid "Cannot create site."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:352
-#: includes/db/sites/class-api-sites.php:352
-msgid "The site does not exist."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:365
-#: includes/db/sites/class-api-sites.php:365
-msgid "The site cannot be deleted."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:410
-#: includes/db/sites/class-api-sites.php:410
-msgid "Sorry, you are not allowed to edit this site."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:434
-#: includes/db/sites/class-api-sites.php:434
-msgid "Sorry, you are not allowed to update this site."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:531
-#: includes/db/sites/class-api-sites.php:531
-msgid "Site name."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:536
-#: includes/db/sites/class-api-sites.php:536
-msgid "Site URL."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:544
-#: includes/db/sites/class-api-sites.php:544
-msgid "Site notes."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:549
-#: includes/db/sites/class-api-sites.php:549
-msgid "The ID for the author/user of the site."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:554
-#: includes/db/sites/class-api-sites.php:554
-msgid "The date the site was published, in the site's timezone."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:561
-#: includes/db/sites/class-api-sites.php:561
-msgid "The date the site was updated, in the site's timezone."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:568
-#: includes/db/sites/class-api-sites.php:568
-msgid "The IP address of the site."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:577
-#: includes/db/sites/class-api-sites.php:577
-msgid "Status of the site."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:583
-#: includes/db/sites/class-api-sites.php:583
-msgid "Version of the plugin installed on the site."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:614
-#: includes/db/sites/class-api-sites.php:614
-msgid "Ensure result set excludes specific IDs."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:622
-#: includes/db/sites/class-api-sites.php:622
-msgid "Limit result set to specific IDs."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:630
-#: includes/db/sites/class-api-sites.php:630
-msgid "Offset the result set by a specific number of items."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:635
-#: includes/db/sites/class-api-sites.php:635
-msgid "Order sort attribute ascending or descending."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:642
-#: includes/db/sites/class-api-sites.php:642
-msgid "Sort collection by site attribute."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:657
-#: includes/db/sites/class-api-sites.php:657
-msgid "Limit result set to sites assigned to specific authors."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:665
-#: includes/db/sites/class-api-sites.php:665
-msgid "Ensure result set excludes sites assigned to specific authors."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:673
-#: includes/db/sites/class-api-sites.php:673
-msgid "Date query created at from and to given dates."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:685
-#: includes/db/sites/class-api-sites.php:685
-msgid "Date query updated at from and to given dates."
-msgstr ""
-
-#: deploy/includes/db/sites/class-api-sites.php:698
-#: includes/db/sites/class-api-sites.php:698
-msgid "Limit result set to which plugin version is active."
-msgstr ""
-
-#: deploy/includes/functions.php:33
-#: includes/functions.php:33
-msgid "Plans & pricing"
-msgstr ""
-
-#: deploy/includes/functions.php:34
-#: includes/functions.php:34
-msgid "Launch your website today. Choose a plan and get started!"
-msgstr ""
-
-#: deploy/includes/functions.php:67
-#: includes/functions.php:67
-msgid "Pattern plan"
-msgstr ""
-
-#: deploy/includes/functions.php:68
-#: includes/functions.php:68
-msgid "Get started!"
-msgstr ""
-
-#: deploy/includes/functions.php:70
-#: includes/functions.php:70
-msgid "Individual design sections or layouts."
-msgstr ""
-
-#: deploy/includes/functions.php:71
-#: includes/functions.php:71
-msgid "Standalone design components."
-msgstr ""
-
-#: deploy/includes/functions.php:72
-#: includes/functions.php:72
-msgid "Provides specific styling and structure."
-msgstr ""
-
-#: deploy/includes/functions.php:73
-#: includes/functions.php:73
-msgid "Offers flexibility to mix and match with other patterns."
-msgstr ""
-
-#: deploy/includes/functions.php:74
-#: includes/functions.php:74
-msgid "Ideal for users who need specific design elements for their website."
-msgstr ""
-
-#: deploy/includes/functions.php:78
-#: includes/functions.php:78
-msgid "Pattern kit"
-msgstr ""
-
-#: deploy/includes/functions.php:80
-#: includes/functions.php:80
-msgid "Pattern kit plan"
-msgstr ""
-
-#: deploy/includes/functions.php:81
-#: includes/functions.php:81
-msgid "Save up to 40%"
-msgstr ""
-
-#: deploy/includes/functions.php:83
-#: includes/functions.php:83
-msgid "Collection of related patterns bundled together."
-msgstr ""
-
-#: deploy/includes/functions.php:84
-#: includes/functions.php:84
-msgid "Offers a cohesive set of design elements for a specific purpose or theme."
-msgstr ""
-
-#: deploy/includes/functions.php:85
-#: includes/functions.php:85
-msgid "Simplifies the design process by providing a unified look and feel."
-msgstr ""
-
-#: deploy/includes/functions.php:86
-#: includes/functions.php:86
-msgid "Saves time by avoiding the need to select and style individual patterns."
-msgstr ""
-
-#: deploy/includes/functions.php:87
-#: includes/functions.php:87
-msgid "Great for users who want a consistent and professionally designed website."
-msgstr ""
-
-#: deploy/includes/functions.php:91
-#: includes/functions.php:91
-msgid "All access"
-msgstr ""
-
-#: deploy/includes/functions.php:93
-#: includes/functions.php:93
-msgid "All access plan"
-msgstr ""
-
-#: deploy/includes/functions.php:94
-#: includes/functions.php:94
-msgid "Save up to 90%"
-msgstr ""
-
-#: deploy/includes/functions.php:96
-#: includes/functions.php:96
-msgid "Get access to all available patterns and kits."
-msgstr ""
-
-#: deploy/includes/functions.php:97
-#: includes/functions.php:97
-msgid "Unlocks a wide variety of design options."
-msgstr ""
-
-#: deploy/includes/functions.php:98
-#: includes/functions.php:98
-msgid "Cost-effective for those who need a diverse range of design elements."
-msgstr ""
-
-#: deploy/includes/functions.php:99
-#: includes/functions.php:99
-msgid "Simplifies decision-making as you don't have to choose individual items."
-msgstr ""
-
-#: deploy/includes/functions.php:100
-#: includes/functions.php:100
-msgid "Ideal for users who want flexibility and access to the entire library of design resources."
-msgstr ""
-
-#: deploy/includes/functions.php:107
-#: deploy/includes/functions.php:111
-#: includes/functions.php:107
-#: includes/functions.php:111
-msgid "1 site license"
-msgstr ""
-
-#: deploy/includes/functions.php:115
-#: deploy/includes/functions.php:119
-#: includes/functions.php:115
-#: includes/functions.php:119
-msgid "5 sites license"
-msgstr ""
-
-#: deploy/includes/functions.php:123
-#: deploy/includes/functions.php:127
-#: includes/functions.php:123
-#: includes/functions.php:127
-msgid "25 sites license"
-msgstr ""
-
-#: deploy/includes/functions.php:131
-#: deploy/includes/functions.php:135
-#: includes/functions.php:131
-#: includes/functions.php:135
-msgid "Unlimited site license"
-msgstr ""
-
-#: deploy/includes/functions.php:144
-#: includes/functions.php:144
-msgid "Annually"
-msgstr ""
-
-#: deploy/includes/functions.php:148
-#: includes/functions.php:148
-msgid "Recurring billing on a yearly basis."
-msgstr ""
-
-#: deploy/includes/functions.php:149
-#: includes/functions.php:149
-msgid "Priority support for a year."
-msgstr ""
-
-#: deploy/includes/functions.php:150
-#: includes/functions.php:150
-msgid "Access to 1 year updates."
-msgstr ""
-
-#: deploy/includes/functions.php:154
-#: includes/functions.php:154
-msgid "Lifetime"
-msgstr ""
-
-#: deploy/includes/functions.php:158
-#: includes/functions.php:158
-msgid "One-time payment for lifetime access."
-msgstr ""
-
-#: deploy/includes/functions.php:159
-#: includes/functions.php:159
-msgid "Priority support for a lifetime."
-msgstr ""
-
-#: deploy/includes/functions.php:160
-#: includes/functions.php:160
-msgid "Access to lifetime updates."
-msgstr ""
-
-#: deploy/includes/functions.php:305
-#: deploy/includes/functions.php:313
-#: includes/functions.php:305
-#: includes/functions.php:313
+#: includes/functions.php:174
+#: includes/functions.php:182
 msgid "Patterns Store"
 msgstr ""
 
-#: deploy/includes/functions.php:312
-#: includes/functions.php:312
+#: includes/functions.php:181
 msgid "Patterns Store Page"
 msgstr ""
 
 #. translators: %s is the plugin name
-#: deploy/includes/functions.php:322
-#: includes/functions.php:322
-msgid "Congratulations on choosing the %s for your website development. This plugin is designed to help you quickly and efficiently build your patters store ie patterns and patterns kits. To ensure a smooth process, we recommend taking a few minutes to read the following information on how the plugin works. This page is not just another 'getting started' page, but rather a comprehensive resource that will help you save hundreds of hours in the long run.Please read it carefully to fully understand the plugin's capabilities and how to use them effectively."
+#: includes/functions.php:191
+msgid "Congratulations on choosing the %s for your website development. This plugin is designed to help you quickly and efficiently build your patterns store ie patterns and patterns kits. To ensure a smooth process, we recommend taking a few minutes to read the following information on how the plugin works. This page is not just another 'getting started' page, but rather a comprehensive resource that will help you save hundreds of hours in the long run. Please read it carefully to fully understand the plugin's capabilities and how to use them effectively."
 msgstr ""
 
 #. translators: %s is the plugin name
-#: deploy/includes/functions.php:334
-#: includes/functions.php:334
+#: includes/functions.php:203
 msgid "Congratulations! You have successfully installed %s and ready for you to embark on crafting captivating designs for your users."
 msgstr ""
 
 #. translators: %s is the plugin name
-#: deploy/includes/functions.php:342
-#: includes/functions.php:342
-msgid "If you have any questions or need assistance, please don't hesitate to contact us for support. The %1$s plugin caters to WordPress developers and designers seeking to create and display patterns and pattern kits for their users or clients. It is specifically crafted to facilitate the development and showcasing of various design elements within the WordPress platform. It seamlessly integrates with the Easy Digital Download Plugin (EDD), a free plugin that enables you to display patterns for free. If you decide to sell patterns, you can upgrade to the premium version of %2$s. We hope you enjoy using %3$s and we can't wait to see the amazing designs you offer with it."
+#: includes/functions.php:211
+msgid "If you have any questions or need assistance, please do not hesitate to contact us for support. The %1$s plugin caters to WordPress developers and designers seeking to create and display patterns and pattern kits for their users or clients. It is specifically crafted to facilitate the development and showcasing of various design elements within the WordPress platform. If you decide to sell patterns, you can upgrade to the premium version of %2$s. The premium version seamlessly integrates with the Easy Digital Download Plugin (EDD). We hope you enjoy using %3$s and we cannot wait to see the amazing designs you offer with it."
 msgstr ""
 
-#: deploy/includes/functions.php:353
-#: includes/functions.php:353
+#: includes/functions.php:222
 msgid "Get started"
 msgstr ""
 
-#: deploy/includes/functions.php:359
-#: includes/functions.php:359
+#: includes/functions.php:228
 msgid "Docmentation"
 msgstr ""
 
-#: deploy/includes/functions.php:365
-#: includes/functions.php:365
+#: includes/functions.php:234
 msgid "Get support"
 msgstr ""
 
-#: deploy/includes/functions.php:379
-#: includes/functions.php:379
+#: includes/functions.php:248
 msgid "Visit site"
 msgstr ""
 
-#: deploy/includes/functions.php:385
-#: deploy/includes/functions.php:397
-#: includes/functions.php:385
-#: includes/functions.php:397
+#: includes/functions.php:254
+#: includes/functions.php:266
 msgid "Get Support"
 msgstr ""
 
-#: deploy/includes/functions.php:392
-#: includes/functions.php:392
+#: includes/functions.php:261
 msgid "Contact Information"
 msgstr ""
 
-#: deploy/includes/functions.php:396
-#: includes/functions.php:396
+#: includes/functions.php:265
 msgid "Support"
 msgstr ""
 
-#: deploy/includes/functions.php:403
-#: includes/functions.php:403
+#: includes/functions.php:272
 msgid "Email"
 msgstr ""
 
-#: deploy/includes/functions.php:404
-#: includes/functions.php:404
+#: includes/functions.php:273
 msgid "codersantosh@gmail.com"
 msgstr ""
 
-#: deploy/includes/functions.php:410
-#: includes/functions.php:410
+#: includes/functions.php:279
 msgid "Location"
 msgstr ""
 
-#: deploy/includes/functions.php:411
-#: includes/functions.php:411
+#: includes/functions.php:280
 msgid "Kathmandu, Nepal"
 msgstr ""
 
-#: deploy/includes/functions.php:435
-#: includes/functions.php:435
+#: includes/functions.php:304
 msgid "Create Patterns"
 msgstr ""
 
-#: deploy/includes/functions.php:439
-#: includes/functions.php:439
+#: includes/functions.php:308
 msgid "Bundle to Patterns Kits"
 msgstr ""
 
-#: deploy/includes/functions.php:443
-#: includes/functions.php:443
+#: includes/functions.php:312
 msgid "Start for free or sell them"
 msgstr ""
 
-#: deploy/includes/functions.php:449
-#: includes/functions.php:449
+#: includes/functions.php:318
 msgid "Knowledge base"
 msgstr ""
 
-#: deploy/includes/functions.php:450
-#: includes/functions.php:450
+#: includes/functions.php:319
 msgid "The utilization of this plugin can be facilitated by perusing comprehensive and well-documented articles."
 msgstr ""
 
-#: deploy/includes/functions.php:454
-#: includes/functions.php:454
+#: includes/functions.php:323
 msgid "Visit knowledge base"
 msgstr ""
 
-#: deploy/includes/functions.php:460
-#: includes/functions.php:460
+#: includes/functions.php:329
 msgid "Community"
 msgstr ""
 
 #. translators: %s is the plugin name
-#: deploy/includes/functions.php:463
-#: includes/functions.php:463
+#: includes/functions.php:332
 msgid "Our objective is to enhance the customer experience, we invite you to join our community where you can receive immediate support."
 msgstr ""
 
-#: deploy/includes/functions.php:469
-#: includes/functions.php:469
+#: includes/functions.php:338
 msgid "Visit community page"
 msgstr ""
 
-#: deploy/includes/functions.php:474
-#: includes/functions.php:474
+#: includes/functions.php:343
 msgid "24x7 support"
 msgstr ""
 
 #. translators: %s is the plugin name
-#: deploy/includes/functions.php:477
-#: includes/functions.php:477
+#: includes/functions.php:346
 msgid "Our support team is available 24/7 to assist you in the event that you encounter any problems while utilizing this plugin."
 msgstr ""
 
-#: deploy/includes/functions.php:483
-#: includes/functions.php:483
+#: includes/functions.php:352
 msgid "Create a support thread"
 msgstr ""
 
-#: deploy/includes/functions.php:489
-#: includes/functions.php:489
+#: includes/functions.php:358
 msgid "Video guide"
 msgstr ""
 
 #. translators: %s is the plugin name
-#: deploy/includes/functions.php:492
-#: includes/functions.php:492
+#: includes/functions.php:361
 msgid "The plugin is accompanied by comprehensive video tutorials that provide practical demonstrations for most customization."
 msgstr ""
 
-#: deploy/includes/functions.php:498
-#: includes/functions.php:498
+#: includes/functions.php:367
 msgid "View video guide"
 msgstr ""
 
-#: deploy/includes/functions.php:505
-#: includes/functions.php:505
+#: includes/functions.php:374
 msgid "Quick links to settings"
 msgstr ""
 
-#: deploy/includes/functions.php:518
-#: includes/functions.php:518
+#: includes/functions.php:387
 msgid "Changelog"
 msgstr ""
 
-#: deploy/includes/functions.php:576
-#: includes/functions.php:576
-msgid "You have access"
+#. translators: %s: the post count.
+#: public/class-public.php:216
+msgid "%s pattern kits"
+msgid_plural "%s pattern kits"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: the post count.
+#: public/class-public.php:219
+msgid "%s pattern"
+msgid_plural "%s patterns"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s list of terms used for filtering.
+#: public/class-public.php:377
+msgid "Patterns: %s"
 msgstr ""
 
-#: deploy/includes/functions.php:582
-#: includes/functions.php:582
-msgid "You don't have access"
+#. Translators: %s is the display name of the author.
+#: public/class-public.php:382
+msgid "Author: %s"
+msgstr ""
+
+#: public/class-public.php:384
+msgid "All patterns"
+msgstr ""
+
+#: public/class-public.php:389
+msgid "Search results"
+msgstr ""
+
+#: build/admin/blocks/parent-link/block.json
+#: build/blocks/parent-link/block.json
+#: build/editor/blocks/parent-link/block.json
+#: build/public/blocks/parent-link/block.json
+msgctxt "block title"
+msgid "Pattern Kits (Parent) link"
+msgstr ""
+
+#: build/admin/blocks/parent-link/block.json
+#: build/blocks/parent-link/block.json
+#: build/editor/blocks/parent-link/block.json
+#: build/public/blocks/parent-link/block.json
+msgctxt "block description"
+msgid "A button which will show parent link."
+msgstr ""
+
+#: build/admin/blocks/pattern-copy/block.json
+#: build/blocks/pattern-copy/block.json
+#: build/editor/blocks/pattern-copy/block.json
+#: build/public/blocks/pattern-copy/block.json
+msgctxt "block title"
+msgid "Pattern Copy"
+msgstr ""
+
+#: build/admin/blocks/pattern-copy/block.json
+#: build/blocks/pattern-copy/block.json
+#: build/editor/blocks/pattern-copy/block.json
+#: build/public/blocks/pattern-copy/block.json
+msgctxt "block description"
+msgid "A button which will copy the current pattern code to the clipboard."
+msgstr ""
+
+#: build/admin/blocks/pattern-preview/block.json
+#: build/blocks/pattern-preview/block.json
+#: build/editor/blocks/pattern-preview/block.json
+#: build/public/blocks/pattern-preview/block.json
+msgctxt "block title"
+msgid "Pattern Preview"
+msgstr ""
+
+#: build/admin/blocks/pattern-preview/block.json
+#: build/blocks/pattern-preview/block.json
+#: build/editor/blocks/pattern-preview/block.json
+#: build/public/blocks/pattern-preview/block.json
+msgctxt "block description"
+msgid "A button which will show preview the current pattern on click."
+msgstr ""
+
+#: build/admin/blocks/query-total/block.json
+#: build/blocks/query-total/block.json
+#: build/editor/blocks/query-total/block.json
+#: build/public/blocks/query-total/block.json
+msgctxt "block title"
+msgid "Query Total"
+msgstr ""
+
+#: build/admin/blocks/query-total/block.json
+#: build/blocks/query-total/block.json
+#: build/editor/blocks/query-total/block.json
+#: build/public/blocks/query-total/block.json
+msgctxt "block description"
+msgid "Display the total items found in the current query."
 msgstr ""
