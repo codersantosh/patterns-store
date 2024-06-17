@@ -50,12 +50,7 @@ const ModalPostTypeChange = ({ onChange, value }) => {
 				'Important information about changing Post Type',
 				'patterns-store'
 			)}>
-			<AtrcText className={classNames('at-m')}>
-				{__(
-					'Please note the following regarding changing post types:',
-					'patterns-store'
-				)}
-			</AtrcText>
+
 			<AtrcList
 				type='ol'
 				className={classNames('at-flx', 'at-flx-col', 'at-gap')}>
