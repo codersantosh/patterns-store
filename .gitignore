@@ -5,3 +5,4 @@ build/
 deploy/
 assets/blocks
 /vendor/
+git-source
