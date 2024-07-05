@@ -953,7 +953,7 @@ class Patterns_Store_Post_Type_Manager {
 			$post_not_in = array_unique( array_merge( $post_not_in, array_map( 'absint', $excluded ) ) );
 		}
 
-		/* Filter patterns kits and patterns */
+		/* Filter pattern kits and patterns */
 		if ( ! $off_kits && $request->get_param( 'product-type' ) && in_array( $request->get_param( 'product-type' ), array( 'patterns', 'pattern-kits' ), true ) ) {
 			$product_type = $request->get_param( 'product-type' );
 			if ( 'pattern-kits' === $product_type ) {

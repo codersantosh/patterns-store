@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Patterns Store - Creates a store to manage and display patterns & patterns kits 1.0.0\n"
+"Project-Id-Version: Patterns Store - Creates a store to manage and display patterns & pattern kits 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/patterns-store\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15,7 +15,7 @@ msgstr ""
 "X-Domain: patterns-store\n"
 
 #. Plugin Name of the plugin
-msgid "Patterns Store - Creates a store to manage and display patterns & patterns kits"
+msgid "Patterns Store - Creates a store to manage and display patterns & pattern kits"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -23,7 +23,7 @@ msgid "https://patternswp.com/"
 msgstr ""
 
 #. Description of the plugin
-msgid "Congratulations on choosing the Patterns Store for your website development. This plugin is designed to help you quickly and efficiently build your patters store ie patterns and patterns kits store."
+msgid "Congratulations on choosing the Patterns Store for your website development. This plugin is designed to help you quickly and efficiently build your patters store ie patterns and pattern kits store."
 msgstr ""
 
 #. Author of the plugin
@@ -669,7 +669,7 @@ msgstr ""
 
 #. translators: %s is the plugin name
 #: includes/functions.php:191
-msgid "Congratulations on choosing the %s for your website development. This plugin is designed to help you quickly and efficiently build your patterns store ie patterns and patterns kits. To ensure a smooth process, we recommend taking a few minutes to read the following information on how the plugin works. This page is not just another 'getting started' page, but rather a comprehensive resource that will help you save hundreds of hours in the long run. Please read it carefully to fully understand the plugin's capabilities and how to use them effectively."
+msgid "Congratulations on choosing the %s for your website development. This plugin is designed to help you quickly and efficiently build your patterns store ie patterns and pattern kits. To ensure a smooth process, we recommend taking a few minutes to read the following information on how the plugin works. This page is not just another 'getting started' page, but rather a comprehensive resource that will help you save hundreds of hours in the long run. Please read it carefully to fully understand the plugin's capabilities and how to use them effectively."
 msgstr ""
 
 #. translators: %s is the plugin name

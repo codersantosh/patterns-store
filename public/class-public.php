@@ -247,7 +247,7 @@ class Patterns_Store_Public {
 			$post_not_in = array_unique( array_merge( $post_not_in, array_map( 'absint', $excluded ) ) );
 		}
 
-		/* Filter patterns kits and patterns */
+		/* Filter pattern kits and patterns */
 		$product_type = isset( $_GET['product-type'] ) && $_GET['product-type'] ? sanitize_text_field( $_GET['product-type'] ) : '';//phpcs:ignore
 		if ( ! $off_kits && $product_type && in_array( $product_type, array( 'patterns', 'pattern-kits' ), true ) ) {
 

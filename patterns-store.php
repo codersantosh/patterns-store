@@ -6,9 +6,9 @@
  * @since             1.0.0
  * @package           Patterns_Store
  *
- * Plugin Name:       Patterns Store - Creates a store to manage and display patterns & patterns kits
+ * Plugin Name:       Patterns Store - Creates a store to manage and display patterns & pattern kits
  * Plugin URI:        https://patternswp.com/
- * Description:       Congratulations on choosing the Patterns Store for your website development. This plugin is designed to help you quickly and efficiently build your patters store ie patterns and patterns kits store.
+ * Description:       Congratulations on choosing the Patterns Store for your website development. This plugin is designed to help you quickly and efficiently build your patters store ie patterns and pattern kits store.
  * Version:           1.0.0
  * Author:            codersantosh
  * Author URI:        https://github.com/codersantosh/patterns-store
