@@ -12,6 +12,5 @@
 		"html": false
 	},
 	"usesContext": ["postId", "postType"],
-	"editorScript": "file:./index.js",
-	"viewScript": "file:./view.js"
+	"editorScript": "file:./index.js"
 }
