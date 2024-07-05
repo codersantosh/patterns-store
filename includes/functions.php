@@ -26,13 +26,13 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 		$default_options = array(
 			'products'  => array(
 				'postType'     => 'patterns-store-pattern',
-				'offKits'      => false, /* disable pattern kits and sell only patterns */
-				'offRename'    => true, /* disable renaming downloads to pattern */
-				'excluded'     => array(), /*  Exclude from rest api */
 				'patternSlug'  => '',
 				'categorySlug' => '',
 				'tagSlug'      => '',
 				'pluginSlug'   => '',
+				'offKits'      => false, /* disable pattern kits and sell only patterns */
+				'excluded'     => array(), /*  Exclude from rest api */
+				'offRename'    => true, /* disable renaming downloads to pattern */
 			),
 			'deleteAll' => false,
 		);
@@ -470,5 +470,27 @@ if ( ! function_exists( 'patterns_store_is_modify_patterns_query' ) ) {
 			return false;
 		}
 		return true;
+	}
+}
+
+
+if ( ! function_exists( 'patterns_store_sanitize_date' ) ) {
+
+	/**
+	 * Sanitize the date and time format Y-m-d H:i:s.
+	 *
+	 * @param string $input The date and time string to validate.
+	 * @return string The validated date and time string or an empty string if invalid.
+	 */
+	function patterns_store_sanitize_date( $input ) {
+		$format = 'Y-m-d H:i:s';
+
+		$date = DateTime::createFromFormat( $format, $input );
+
+		if ( $date && $date->format( $format ) === $input ) {
+			return $input;
+		}
+
+		return '';
 	}
 }

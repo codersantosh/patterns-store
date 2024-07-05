@@ -70,9 +70,6 @@ class Patterns_Store_Public {
 	 */
 	public function load_pattern_theme_json_package_style() {
 
-		$file_system = patterns_store_file_system();
-		$upload_dir  = wp_upload_dir();
-
 		/* First check if style with the post id present */
 		$css_prefix = absint( get_the_ID() );
 		$css_path   = patterns_store_custom_theme_json_manager()->get_theme_json_package_css_path( $css_prefix );
@@ -203,6 +200,7 @@ class Patterns_Store_Public {
 			$block,
 			$total_query
 		);
+
 		if ( $has_updated_label ) {
 			return $has_updated_label;
 		}

@@ -11,4 +11,4 @@ if ( ! defined( 'WPINC' ) ) {
 	die;
 }
 
-require_once trailingslashit( __DIR__ ) . 'pattern-data.php';
+require_once trailingslashit( __DIR__ ) . 'class-pattern-data.php';

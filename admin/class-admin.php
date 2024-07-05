@@ -61,7 +61,6 @@ class Patterns_Store_Admin {
 	 * @since    1.0.0
 	 */
 	public function add_admin_menu() {
-
 		$white_label     = patterns_store_include()->get_white_label();
 		$this->menu_info = $white_label['admin_menu_page'];
 
@@ -252,11 +251,6 @@ class Patterns_Store_Admin {
 		wp_enqueue_style( 'wp-codemirror' );
 
 		if ( get_post_type() === patterns_store_post_type_manager()->post_type ) {
-
-			wp_enqueue_code_editor( array( 'type' => 'application/json' ) );
-			wp_enqueue_script( 'wp-theme-plugin-editor' );
-			wp_enqueue_style( 'wp-codemirror' );
-
 			/*Scripts dependency files*/
 			$deps_file = PATTERNS_STORE_PATH . 'build/editor/editor.asset.php';
 

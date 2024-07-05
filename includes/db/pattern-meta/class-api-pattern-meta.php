@@ -263,7 +263,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 				// Base properties for every pattern meta.
 				'properties' => array(
 					'id'                   => array(
-						'description' => __( 'Unique identifier for the pattern meta.(Pattern id)', 'patterns-store' ),
+						'description' => __( 'Unique identifier for the pattern meta.(Post id)', 'patterns-store' ),
 						'type'        => 'integer',
 						'context'     => array( 'view', 'edit' ),
 					),
@@ -307,7 +307,9 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 						'type'        => 'string',
 						'format'      => 'date-time',
 						'context'     => array( 'view', 'edit' ),
-						'readonly'    => true,
+						'arg_options' => array(
+							'sanitize_callback' => 'patterns_store_sanitize_date',
+						),
 					),
 					'updated_at'           => array(
 						'description' => __( "The date the pattern-meta was updated, in the site's timezone.", 'patterns-store' ),
@@ -376,7 +378,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 				$prepared_pattern_meta->footnotes = $request['footnotes'];
 			}
 
-			/*created_at.*/
+			/*created_at can be provide from client*/
 			if ( ! empty( $schema['properties']['created_at'] ) && ! empty( $request['created_at'] ) ) {
 				if ( '0000-00-00 00:00:00' !== $request['created_at'] ) {
 					$prepared_pattern_meta->created_at = $request['created_at'];

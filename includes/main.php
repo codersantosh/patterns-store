@@ -103,14 +103,14 @@ class Patterns_Store {
 		/* Library */
 		require_once PATTERNS_STORE_PATH . 'includes/lib/index.php';
 
+		/** Functions*/
+		require_once PATTERNS_STORE_PATH . 'includes/functions.php';
+
 		/* API */
 		require_once PATTERNS_STORE_PATH . 'includes/api/index.php';
 
 		/* Table */
 		require_once PATTERNS_STORE_PATH . 'includes/db/index.php';
-
-		/** Functions*/
-		require_once PATTERNS_STORE_PATH . 'includes/functions.php';
 
 		/* block binding */
 		require_once PATTERNS_STORE_PATH . 'includes/block-bindings/index.php';

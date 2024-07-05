@@ -141,31 +141,6 @@ class Patterns_Store_Post_Type_Manager {
 	public $product_data;
 
 	/**
-	 * Check if settings is download post type from EDD
-	 *
-	 * @access public
-	 * @return boolean
-	 * @since 1.0.0
-	 */
-	public function is_download() {
-		if ( isset( $this->product_data['postType'] ) && 'download' === $this->product_data['postType'] ) {
-			return true;
-		}
-		return false;
-	}
-
-	/**
-	 * Get array of pattern tags
-	 *
-	 * @access public
-	 * @return array
-	 * @since 1.0.0
-	 */
-	public function get_pattern_taxs() {
-		return array( $this->category, $this->tag, $this->plugin );
-	}
-
-	/**
 	 * Getting thing started.
 	 *
 	 * @since 1.0.0
@@ -190,6 +165,13 @@ class Patterns_Store_Post_Type_Manager {
 			$this->plugin_slug = $this->product_data['pluginSlug'];
 		}
 
+		/* Default post types and taxonomies */
+		$this->default_post_type = 'pattern';
+		$this->default_category  = 'pattern-category';
+		$this->default_tag       = 'pattern-tag';
+		$this->plugin            = 'pattern-plugin';
+
+		/* Conditional post types and taxonomies */
 		if ( $this->is_download() ) {
 			$this->post_type = 'download';
 			$this->category  = 'download_category';
@@ -200,17 +182,35 @@ class Patterns_Store_Post_Type_Manager {
 				define( 'EDD_SLUG', $edd_slug );
 			}
 		} else {
-			$this->post_type = 'pattern';
-			$this->category  = 'pattern-category';
-			$this->tag       = 'pattern-tag';
+			$this->post_type = $this->default_post_type;
+			$this->category  = $this->default_category;
+			$this->tag       = $this->default_tag;
 		}
+	}
 
-		/* Default post type */
-		$this->default_post_type = 'pattern';
-		$this->default_category  = 'pattern-category';
-		$this->default_tag       = 'pattern-tag';
+	/**
+	 * Check if settings is download post type from EDD
+	 *
+	 * @access public
+	 * @return boolean
+	 * @since 1.0.0
+	 */
+	public function is_download() {
+		if ( isset( $this->product_data['postType'] ) && 'download' === $this->product_data['postType'] ) {
+			return true;
+		}
+		return false;
+	}
 
-		$this->plugin = 'pattern-plugin';
+	/**
+	 * Get array of pattern tags
+	 *
+	 * @access public
+	 * @return array
+	 * @since 1.0.0
+	 */
+	public function get_pattern_taxs() {
+		return array( $this->category, $this->tag, $this->plugin );
 	}
 
 	/**
@@ -237,6 +237,9 @@ class Patterns_Store_Post_Type_Manager {
 
 	/**
 	 * Initialize the class
+	 *
+	 * @access public
+	 * @since 1.0.0
 	 */
 	public function run() {
 
@@ -278,6 +281,7 @@ class Patterns_Store_Post_Type_Manager {
 	/**
 	 * Get default labels.
 	 *
+	 * @access public
 	 * @since 1.0.0
 	 *
 	 * @return array $labels Post type labels
@@ -295,6 +299,7 @@ class Patterns_Store_Post_Type_Manager {
 	/**
 	 * Get singular label.
 	 *
+	 * @access public
 	 * @since 1.0.0
 	 *
 	 * @param bool $lowercase Optional. Default false.
@@ -311,6 +316,7 @@ class Patterns_Store_Post_Type_Manager {
 	/**
 	 * Get plural label.
 	 *
+	 * @access public
 	 * @since 1.0.0
 	 *
 	 * @param bool $lowercase Optional. Default false.
@@ -327,6 +333,7 @@ class Patterns_Store_Post_Type_Manager {
 	/**
 	 * Method to replace placeholders in taxonomy labels.
 	 *
+	 * @access public
 	 * @since 1.0.0
 	 *
 	 * @param array $labels taxonomies arrays.
@@ -338,10 +345,11 @@ class Patterns_Store_Post_Type_Manager {
 		}
 		return $labels;
 	}
+
 	/**
 	 * Registers post type, taxonomy, meta data, etc.
-	 * For similar data https://api.wordpress.org/patterns/1.0/
 	 *
+	 * @access public
 	 * @since 1.0.0
 	 */
 	public function register_data() {
@@ -632,36 +640,9 @@ class Patterns_Store_Post_Type_Manager {
 	}
 
 	/**
-	 * Check if the default post type exists in the database using WP_Query
-	 * If post exist and default in not selected post type remove menu.
+	 * Registers a taxonomy for plugin.
 	 *
-	 * @since 1.0.0
-	 */
-	public function hide_default_post_type_menu() {
-		/* When default is selected as post type no need to remove menu */
-		if ( ! $this->is_download() ) {
-			return;
-		}
-
-		// Check if the custom post type exists in the database using WP_Query.
-		$query = new WP_Query(
-			array(
-				'post_type'      => $this->default_post_type,
-				'posts_per_page' => 1,
-				'post_status'    => 'any',
-			)
-		);
-
-		// If the post type does not exist, remove the menu item.
-		if ( ! $query->have_posts() ) {
-			remove_menu_page( 'edit.php?post_type=' . $this->default_post_type );
-		}
-	}
-
-	/**
-	 * Registers , meta data, etc.
-	 * For similar data https://api.wordpress.org/patterns/1.0/
-	 *
+	 * @access public
 	 * @since 1.0.0
 	 */
 	public function add_plugin_tax() {
@@ -736,7 +717,39 @@ class Patterns_Store_Post_Type_Manager {
 	}
 
 	/**
+	 * Check if the default post type exists in the database using WP_Query
+	 * If post exist and default in not selected post type remove menu.
+	 *
+	 * @access public
+	 * @since 1.0.0
+	 */
+	public function hide_default_post_type_menu() {
+		/* When default is selected as post type no need to remove menu */
+		if ( ! $this->is_download() ) {
+			return;
+		}
+
+		// Check if the custom post type exists in the database using WP_Query.
+		$query = new WP_Query(
+			array(
+				'post_type'      => $this->default_post_type,
+				'posts_per_page' => 1,
+				'post_status'    => 'any',
+			)
+		);
+
+		// If the post type does not exist, remove the menu item.
+		if ( ! $query->have_posts() ) {
+			remove_menu_page( 'edit.php?post_type=' . $this->default_post_type );
+		}
+		wp_reset_postdata();
+	}
+
+	/**
 	 * Adds extra fields to REST API responses.
+	 *
+	 * @access public
+	 * @since 1.0.0
 	 */
 	public function register_rest_fields() {
 		/*
@@ -762,7 +775,7 @@ class Patterns_Store_Post_Type_Manager {
 		);
 
 		/*
-		 * Get the author's avatar.
+		 * Get the author's data.
 		 */
 		register_rest_field(
 			$this->post_type,
@@ -842,6 +855,10 @@ class Patterns_Store_Post_Type_Manager {
 	/**
 	 * Given a post ID, parse out the block types.
 	 *
+	 * @see https://github.com/WordPress/pattern-directory/blob/trunk/public_html/wp-content/plugins/pattern-directory/includes/pattern-post-type.php#L519
+	 *
+	 * @access public
+	 * @since 1.0.0
 	 * @param int $post_id Pattern ID.
 	 */
 	public function update_contains_block_types_meta( $post_id ) {
@@ -860,7 +877,7 @@ class Patterns_Store_Post_Type_Manager {
 		if ( ! is_wp_error( $pattern_meta ) ) {
 			$data = array(
 				'contains_block_types' => $used_blocks,
-				'pattern_id'           => $post_id,
+				'id'                   => $post_id,
 			);
 			if ( $pattern_meta && ! empty( (array) $pattern_meta ) ) {
 				$meta_id = patterns_store_table_pattern_meta()->update(
@@ -881,6 +898,10 @@ class Patterns_Store_Post_Type_Manager {
 	/**
 	 * Restrict the set of blocks allowed in block patterns.
 	 *
+	 * @see https://github.com/WordPress/pattern-directory/blob/trunk/public_html/wp-content/plugins/pattern-directory/includes/pattern-post-type.php#L602
+	 *
+	 * @access public
+	 * @since 1.0.0
 	 * @param bool|array              $allowed_block_types  Array of block type slugs, or boolean to enable/disable all.
 	 * @param WP_Block_Editor_Context $block_editor_context The post resource data.
 	 *
@@ -916,6 +937,8 @@ class Patterns_Store_Post_Type_Manager {
 	 * Filter the collection parameters:
 	 * - add a new parameter, `product-type`, for a parent and child.
 	 *
+	 * @access public
+	 * @since 1.0.0
 	 * @param array $query_params JSON Schema-formatted collection parameters.
 	 * @return array Filtered parameters.
 	 */
@@ -932,7 +955,10 @@ class Patterns_Store_Post_Type_Manager {
 
 	/**
 	 * Filter the query args.
+	 * The rest request should have `pattern-store` param to apply this filter.
 	 *
+	 * @access public
+	 * @since 1.0.0
 	 * @param array  $args array of query.
 	 * @param object $request object.
 	 * @return array Filtered args.
@@ -946,7 +972,7 @@ class Patterns_Store_Post_Type_Manager {
 		$excluded = $this->product_data['excluded'];
 
 		/* Excluding posts */
-		$post_not_in = $args['post__not_in'];
+		$post_not_in = isset( $args['post__not_in'] ) ? $args['post__not_in'] : array();
 
 		/* Exclude items */
 		if ( $excluded && is_array( $excluded ) ) {
@@ -976,6 +1002,8 @@ class Patterns_Store_Post_Type_Manager {
 	/**
 	 * Filter the response data.
 	 *
+	 * @access public
+	 * @since 1.0.0
 	 * @param WP_REST_Response $response The response object.
 	 * @param WP_Post          $post     Post object.
 	 * @param WP_REST_Request  $request  Request object.
@@ -1006,6 +1034,7 @@ class Patterns_Store_Post_Type_Manager {
 				$response->remove_link( $key );
 			}
 		}
+
 		/* Add taxonomy terms data */
 		$response->data['patterns_store_pattern_tax_terms'] = array();
 
@@ -1098,6 +1127,7 @@ class Patterns_Store_Post_Type_Manager {
 				$responsed_posts      = array();
 				foreach ( $get_adding_post_ids as $post_id ) {
 					$rest_post = get_post( (int) $post_id );
+
 					/* break infinite */
 					$rest_post->patterns_store_filter_response_fields_break = true;
 
@@ -1118,9 +1148,12 @@ class Patterns_Store_Post_Type_Manager {
 
 		return $response;
 	}
+
 	/**
 	 * Add hierarchical true and update other args of EDD post type "download"
 	 *
+	 * @access public
+	 * @since 1.0.0
 	 * @param array $download_args Download args.
 	 */
 	public function update_edd_download_post_type_args( $download_args ) {
@@ -1135,6 +1168,8 @@ class Patterns_Store_Post_Type_Manager {
 	/**
 	 * Add page-attributes support for the EDD post type "download"
 	 *
+	 * @access public
+	 * @since 1.0.0
 	 * @param array $download_supports Download args.
 	 */
 	public function update_edd_download_supports( $download_supports ) {
@@ -1149,12 +1184,15 @@ class Patterns_Store_Post_Type_Manager {
 	/**
 	 * Update name to Pattern and Patterns for the EDD post type "download"
 	 *
+	 * @access public
+	 * @since 1.0.0
 	 * @param array $labels Download args.
 	 */
 	public function update_edd_default_downloads_name( $labels ) {
 		if ( $this->product_data['offRename'] ) {
 			return $labels;
 		}
+
 		$labels['singular'] = $this->get_post_type_singular_label();
 		$labels['plural']   = $this->get_post_type_plural_label();
 		return $labels;
@@ -1163,6 +1201,8 @@ class Patterns_Store_Post_Type_Manager {
 	/**
 	 * Update EDD category slug
 	 *
+	 * @access public
+	 * @since 1.0.0
 	 * @param array $labels EDD categories args.
 	 */
 	public function update_edd_category_rewrite_slug( $labels ) {

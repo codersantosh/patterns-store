@@ -14,35 +14,35 @@ filePath = filePath.replace(/\\/g, '/');
 const files = glob.sync(filePath);
 
 const options = {
-	files: files,
-	from: [
-		/atrc-text-domain-atrc/g,
-		/atrc_prefix_atrc/g,
-		/atrc-prefix-atrc/g,
-		/ATRC_PREFIX_ATRC/g,
-		/ATRC-PREFIX-ATRC/g,
-		/Atrc-Prefix-Atrc/g,
-		/Atrc_Prefix_Atrc/g,
-	],
-	to: [
-		'patterns-store',
-		'patterns_store',
-		'patterns-store',
-		'PATTERNS_STORE',
-		'PATTERNS-STORE',
-		'Patterns-Store',
-		'Patterns_Store',
-	],
-	verbose: true /*for detailed information*/,
-	dry: false /*true for simulation only, does not really replace*/,
+    files: files,
+    from: [
+        /atrc-text-domain-atrc/g,
+        /atrc_prefix_atrc/g,
+        /atrc-prefix-atrc/g,
+        /ATRC_PREFIX_ATRC/g,
+        /ATRC-PREFIX-ATRC/g,
+        /Atrc-Prefix-Atrc/g,
+        /Atrc_Prefix_Atrc/g,
+    ],
+    to: [
+        'patterns-store',
+        'patterns_store',
+        'patterns-store',
+        'PATTERNS_STORE',
+        'PATTERNS-STORE',
+        'Patterns-Store',
+        'Patterns_Store',
+    ],
+    verbose: true /*for detailed information*/,
+    dry: false /*true for simulation only, does not really replace*/,
 };
 
 async function main() {
-	try {
-		const results = await replace(options);
-		console.log('Replacement results:', results);
-	} catch (error) {
-		console.error('Error occurred:', error);
-	}
+    try {
+        const results = await replace(options);
+        console.log('Replacement results:', results);
+    } catch (error) {
+        console.error('Error occurred:', error);
+    }
 }
 main();

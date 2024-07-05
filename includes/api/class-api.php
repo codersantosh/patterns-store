@@ -78,39 +78,6 @@ if ( ! class_exists( 'Patterns_Store_Api' ) ) {
 		}
 
 		/**
-		 * Response data of user.
-		 * Used by the child classes.
-		 *
-		 * @since 1.0.0
-		 *
-		 * @param int $user_id User id.
-		 * @return array.
-		 */
-		protected function get_user_data( $user_id ) {
-			if ( $user_id ) {
-				$user_data = get_userdata( $user_id );
-				if ( $user_data ) {
-					$user_info = $user_data->data;
-					if ( $user_info ) {
-						return array(
-							'id'   => absint( $user_info->ID ),
-							'name' => esc_html( $user_info->display_name ),
-							'slug' => esc_html( $user_info->user_login ),
-							'img'  => esc_url( get_avatar_url( $user_info->ID, array( 'size' => 32 ) ) ),
-						);
-					}
-				}
-			}
-
-			return array(
-				'id'   => 0,
-				'name' => __( 'Not Found!', 'patterns-store' ),
-				'slug' => '',
-				'img'  => esc_url( get_avatar_url( 0, array( 'size' => 32 ) ) ),
-			);
-		}
-
-		/**
 		 * Gets an instance of this object.
 		 * Prevents duplicate instances which avoid artefacts and improves performance.
 		 *
