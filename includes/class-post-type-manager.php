@@ -483,6 +483,7 @@ class Patterns_Store_Post_Type_Manager {
 			'rewrite'            => array( 'slug' => $slug ),
 			'hierarchical'       => ! $off_kits,
 			'show_in_rest'       => true,
+			'has_archive'        => true,
 			'rest_base'          => 'patterns-store-patterns',
 			'supports'           => array( 'title', 'editor', 'author', 'thumbnail', 'excerpt', 'revisions' ),
 		);
