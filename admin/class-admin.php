@@ -151,6 +151,7 @@ class Patterns_Store_Admin {
 				'postType'           => patterns_store_post_type_manager()->post_type,
 				'white_label'        => patterns_store_include()->get_white_label(),
 				'wp_block_link'      => admin_url( 'edit.php?post_type=wp_block' ),
+				'is_edd_active'      => class_exists( 'EDD_Download' ),
 			)
 		);
 

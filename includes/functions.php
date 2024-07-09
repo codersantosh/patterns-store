@@ -25,7 +25,7 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 	function patterns_store_default_options() {
 		$default_options = array(
 			'products'  => array(
-				'postType'     => 'patterns-store-pattern',
+				'postType'     => '',
 				'patternSlug'  => '',
 				'categorySlug' => '',
 				'tagSlug'      => '',
