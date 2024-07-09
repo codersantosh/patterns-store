@@ -550,16 +550,17 @@ class Patterns_Store_Post_Type_Manager {
 		$category_args = apply_filters(
 			'patterns_store_category_args',
 			array(
-				'labels'       => $category_labels,
-				'hierarchical' => true,
-				'public'       => true,
-				'show_ui'      => true,
-				'query_var'    => 'pattern-store-categories',
-				'rewrite'      => array(
+				'labels'            => $category_labels,
+				'hierarchical'      => true,
+				'public'            => true,
+				'show_ui'           => true,
+				'show_admin_column' => true,
+				'query_var'         => 'pattern-store-categories',
+				'rewrite'           => array(
 					'slug' => $cat_slug,
 				),
-				'show_in_rest' => true,
-				'rest_base'    => 'patterns-store-categories',
+				'show_in_rest'      => true,
+				'rest_base'         => 'patterns-store-categories',
 			)
 		);
 
@@ -617,16 +618,17 @@ class Patterns_Store_Post_Type_Manager {
 		$tag_args = apply_filters(
 			'patterns_store_tag_args',
 			array(
-				'labels'       => $tag_labels,
-				'hierarchical' => false,
-				'public'       => true,
-				'show_ui'      => true,
-				'query_var'    => 'pattern-store-tags',
-				'rewrite'      => array(
+				'labels'            => $tag_labels,
+				'hierarchical'      => false,
+				'public'            => true,
+				'show_ui'           => true,
+				'show_admin_column' => true,
+				'query_var'         => 'pattern-store-tags',
+				'rewrite'           => array(
 					'slug' => $tag_slug,
 				),
-				'show_in_rest' => true,
-				'rest_base'    => 'patterns-store-tags',
+				'show_in_rest'      => true,
+				'rest_base'         => 'patterns-store-tags',
 			)
 		);
 
@@ -697,16 +699,17 @@ class Patterns_Store_Post_Type_Manager {
 		$plugin_args = apply_filters(
 			'patterns_store_plugin_args',
 			array(
-				'labels'       => $plugin_labels,
-				'hierarchical' => false,
-				'public'       => true,
-				'show_ui'      => true,
-				'query_var'    => 'pattern-store-plugins',
-				'rewrite'      => array(
+				'labels'            => $plugin_labels,
+				'hierarchical'      => false,
+				'public'            => true,
+				'show_ui'           => true,
+				'show_admin_column' => true,
+				'query_var'         => 'pattern-store-plugins',
+				'rewrite'           => array(
 					'slug' => $plugin_slug,
 				),
-				'show_in_rest' => true,
-				'rest_base'    => 'patterns-store-plugins',
+				'show_in_rest'      => true,
+				'rest_base'         => 'patterns-store-plugins',
 			)
 		);
 
