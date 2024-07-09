@@ -282,7 +282,6 @@ const MainContent = () => {
                     onChange={() => updateSettingKey('offKits', !offKits)}
                 />
             </AtrcPanelRow>
-            {console.log(postType)}
             <AtrcPanelRow className={classNames('at-m')}>
                 <AtrcControlSelectPost
                     label={__(
