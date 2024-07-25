@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-07-09T17:17:26+00:00\n"
+"POT-Creation-Date: 2024-07-25T11:51:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: patterns-store\n"
@@ -101,12 +101,12 @@ msgid "Patterns"
 msgstr ""
 
 #. Translators: %1$d is the number of patterns, %2$s is the title of the post.
-#: includes/block-bindings/class-pattern-data.php:221
+#: includes/block-bindings/class-pattern-data.php:214
 msgid "%1$d patterns in %2$s"
 msgstr ""
 
 #. Translators: %1$d is the number of patterns.
-#: includes/block-bindings/class-pattern-data.php:228
+#: includes/block-bindings/class-pattern-data.php:221
 msgid "%1$d related patterns"
 msgstr ""
 
@@ -788,6 +788,10 @@ msgstr ""
 
 #: includes/functions.php:374
 msgid "Quick links to settings"
+msgstr ""
+
+#: includes/functions.php:378
+msgid "General settings"
 msgstr ""
 
 #: includes/functions.php:387
