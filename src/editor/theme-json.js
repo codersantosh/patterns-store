@@ -150,21 +150,32 @@ const ModelThemeJson = () => {
     const [uploading, setUploading] = useState(false);
 
     const getThemeJsonPackage = async () => {
-        const getData = await AtrcApis.doApi({
-            key: 'patternCustomThemeJson',
-            type: 'getItem',
-            rowId: postId,
-        });
-        if (getData.error) {
+        setIsLoading(true);
+
+        try {
+            const getData = await AtrcApis.doApi({
+                key: 'patternCustomThemeJson',
+                type: 'getItem',
+                rowId: postId,
+            });
+
+            if (getData.error) {
+                setNotice({
+                    status: 'error',
+                    message: getData.error.response.data.message,
+                });
+            } else {
+                setThemeJsonData(getData.themeJsonPackage);
+            }
+        } catch (error) {
+            console.error(error);
             setNotice({
                 status: 'error',
-                message: getData.error.response.data.message,
+                message: error.message,
             });
-        } else {
-            setThemeJsonData(getData.themeJsonPackage);
+        } finally {
+            setIsLoading(false);
         }
-
-        setIsLoading(false);
     };
 
     const uploadThemeJsonPackage = async (files) => {
@@ -196,57 +207,69 @@ const ModelThemeJson = () => {
 
         const formData = new FormData();
         formData.append('themeJsonPackage', file);
-        const getData = await AtrcApis.doApi({
-            key: 'patternCustomThemeJson',
-            type: 'updateItem',
-            rowId: postId,
-            data: formData,
-        });
 
-        if (getData.error) {
+        try {
+            const getData = await AtrcApis.doApi({
+                key: 'patternCustomThemeJson',
+                type: 'updateItem',
+                rowId: postId,
+                data: formData,
+            });
+
+            if (getData.error) {
+                setNotice({
+                    status: 'error',
+                    message: getData.error.response.data.message,
+                });
+            } else {
+                setThemeJsonData(getData.themeJsonPackage);
+                setNotice({
+                    status: 'success',
+                    message: __('Theme JSON package uploaded successfully.', 'patterns-store'),
+                });
+            }
+        } catch (error) {
+            console.error(error);
             setNotice({
                 status: 'error',
-                message: getData.error.response.data.message,
+                message: error.message,
             });
-        } else {
-            setThemeJsonData(getData.themeJsonPackage);
-            setNotice({
-                status: 'success',
-                message: __(
-                    'Theme JSON package uploaded successfully.',
-                    'patterns-store'
-                ),
-            });
+        } finally {
+            setUploading(false);
         }
-        setUploading(false);
     };
 
     const deleteThemeJsonPackage = async () => {
         setUploading(true);
 
-        const deleteData = await AtrcApis.doApi({
-            key: 'patternCustomThemeJson',
-            type: 'deleteItem',
-            rowId: postId,
-        });
+        try {
+            const deleteData = await AtrcApis.doApi({
+                key: 'patternCustomThemeJson',
+                type: 'deleteItem',
+                rowId: postId,
+            });
 
-        if (deleteData.error) {
+            if (deleteData.error) {
+                setNotice({
+                    status: 'error',
+                    message: deleteData.error.response.data.message,
+                });
+            } else {
+                setThemeJsonData(null);
+                setNotice({
+                    status: 'success',
+                    message: __('Theme JSON package deleted successfully.', 'patterns-store'),
+                });
+            }
+        } catch (error) {
+            console.error(error);
             setNotice({
                 status: 'error',
-                message: deleteData.error.response.data.message,
+                message: error.message,
             });
-        } else {
-            setThemeJsonData(null);
-            setNotice({
-                status: 'success',
-                message: __(
-                    'Theme JSON package deleted successfully.',
-                    'patterns-store'
-                ),
-            });
+        } finally {
+            setUploading(false);
         }
-
-        setUploading(false);
     };
 
     useEffect(() => {
