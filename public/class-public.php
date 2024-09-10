@@ -114,12 +114,12 @@ class Patterns_Store_Public {
 		$deps_file = PATTERNS_STORE_PATH . 'build/public/public.asset.php';
 
 		/*Fallback dependency array*/
-		$dependency = array();
+		$dependency = array('jquery');
 
 		/*Set dependency and version*/
 		if ( file_exists( $deps_file ) ) {
 			$deps_file  = require $deps_file;
-			$dependency = $deps_file['dependencies'];
+			$dependency = array_merge($dependency, $deps_file['dependencies']);
 			$version    = $deps_file['version'];
 		}
 
