@@ -114,12 +114,12 @@ class Patterns_Store_Public {
 		$deps_file = PATTERNS_STORE_PATH . 'build/public/public.asset.php';
 
 		/*Fallback dependency array*/
-		$dependency = array('jquery');
+		$dependency = array( 'jquery' );
 
 		/*Set dependency and version*/
 		if ( file_exists( $deps_file ) ) {
 			$deps_file  = require $deps_file;
-			$dependency = array_merge($dependency, $deps_file['dependencies']);
+			$dependency = array_merge( $dependency, $deps_file['dependencies'] );
 			$version    = $deps_file['version'];
 		}
 
@@ -403,6 +403,59 @@ class Patterns_Store_Public {
 				$title
 			);
 		}
+		return $block_content;
+	}
+
+	/**
+	 * Callback of render_block_core/post-terms.
+	 * Add empty text.
+	 *
+	 * @param string   $block_content The block content.
+	 * @param array    $block         The full block, including name and attributes.
+	 * @param WP_Block $instance      The block instance.
+	 */
+	public function add_empty_text( $block_content, $block, $instance ) { //phpcs:ignore
+		if ( ! $block_content ) {
+			$attributes = $block['attrs'];
+			if ( isset( $attributes['patterns-store-empty-text'] ) && $attributes['patterns-store-empty-text'] ) {
+				return '<div class="wp-block-post-terms">' . esc_html( $attributes['patterns-store-empty-text'] ) . '</div>';
+
+			}
+		}
+		return $block_content;
+	}
+
+	/**
+	 * Callback of render_block_core/button.
+	 * Add variation for pattern parent link, pattern copy and pattern preview.
+	 *
+	 * @param string   $block_content The block content.
+	 * @param array    $block         The full block, including name and attributes.
+	 * @param WP_Block $instance      The block instance.
+	 */
+	public function button_veriation( $block_content, $block, $instance ) { //phpcs:ignore
+		$attributes = $block['attrs'];
+		if ( isset( $attributes['patterns-store-pattern-button-type'] ) && $attributes['patterns-store-pattern-button-type'] ) {
+			$button_type = $attributes['patterns-store-pattern-button-type'];
+			if ( 'parent-link' === $button_type ) {
+				
+			} elseif ( 'pattern-copy' === $button_type ) {
+				$inner_content = patterns_store_preview_modify_html_button( $block_instance['innerBlocks'][0]['innerHTML'], $current_post_id );
+			} elseif ( 'pattern-preview' === $button_type ) {
+				if ( is_singular( patterns_store_post_type_manager()->post_type ) ) {
+					$post = get_post( $current_post_id );
+					if ( $post->post_parent ) {
+						$inner_content = patterns_store_parent_link_modify_html_button( $block_instance['innerBlocks'][0]['innerHTML'], $current_post_id, $post->post_parent );
+					} else {
+						return null;
+
+					}
+				} else {
+					return null;
+				}
+			}
+		}
+
 		return $block_content;
 	}
 }

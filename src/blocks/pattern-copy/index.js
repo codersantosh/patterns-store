@@ -2,10 +2,10 @@
 import { registerBlockType } from '@wordpress/blocks';
 
 /* Core blocks addons/modifications */
-import './core-blocks-addons';
+import '../../utils/core-blocks-variations.js';
 
 /* Patterns relations query */
-import '../../utils/patterns-relation-query';
+import '../../utils/core-blocks-extra-options';
 import '../../utils/block-css.js';
 
 /* Internal */
