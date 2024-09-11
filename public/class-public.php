@@ -425,7 +425,6 @@ class Patterns_Store_Public {
 		return $block_content;
 	}
 
-
 	/**
 	 * Modify html of pattern parent link.
 	 *
@@ -464,8 +463,6 @@ class Patterns_Store_Public {
 
 		return $new_html_button;
 	}
-
-
 
 	/**
 	 * Modify html of pattern copy.
