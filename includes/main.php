@@ -232,7 +232,7 @@ class Patterns_Store {
 		$this->loader->add_filter( 'render_block_core/search', $plugin_public, 'add_additional_field_search_block' );
 		$this->loader->add_filter( 'render_block_core/query-title', $plugin_public, 'update_archive_title', 10, 3 );
 		$this->loader->add_filter( 'render_block_core/post-terms', $plugin_public, 'add_empty_text', 10, 3 );
-		$this->loader->add_filter( 'render_block_core/button', $plugin_public, 'button_veriation', 10, 3 );
+		$this->loader->add_filter( 'render_block_core/button', $plugin_public, 'button_variation', 10, 3 );
 	}
 
 	/**

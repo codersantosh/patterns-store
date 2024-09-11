@@ -426,6 +426,35 @@ class Patterns_Store_Public {
 	}
 
 	/**
+	 * Add class for active status.
+	 *
+	 * @param string $html_button Button HTML.
+	 *
+	 * @return string HTML of block.
+	 */
+	public function add_active_class( $html_button ) {
+
+		// Create a DOMDocument object.
+		$dom = new DOMDocument();
+
+		// it loads the content without adding enclosing html/body tags and also the doctype declaration.
+		$dom->loadHTML( $html_button, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD );
+
+		// Find the button element.
+		$button = $dom->getElementsByTagName( 'a' )->item( 0 );
+
+		if ( $button ) {
+			$existing_class = $button->getAttribute( 'class' );
+			$button->setAttribute( 'class', $existing_class . ' pattern-store-btn-active' );
+		}
+
+		// Save the modified HTML.
+		$new_html_button = $dom->saveHTML();
+
+		return $new_html_button;
+	}
+
+	/**
 	 * Modify html of pattern parent link.
 	 *
 	 * @param string  $html_button Button HTML.
@@ -593,9 +622,10 @@ class Patterns_Store_Public {
 		return $new_html_button;
 	}
 
+
 	/**
 	 * Callback of render_block_core/button.
-	 * Add variation for pattern parent link, pattern copy and pattern preview.
+	 * Add variation for adding active clas and pattern parent link, pattern copy and pattern preview.
 	 *
 	 * @link https://github.com/WordPress/gutenberg/issues/63626#issuecomment-2237121971
 	 *
@@ -603,10 +633,40 @@ class Patterns_Store_Public {
 	 * @param array    $block         The full block, including name and attributes.
 	 * @param WP_Block $instance      The block instance.
 	 */
-	public function button_veriation( $block_content, $block, $instance ) { //phpcs:ignore
+	public function button_variation( $block_content, $block, $instance ) { //phpcs:ignore
 		if ( ! $block_content ) {
 			return $block_content;
 		}
+		$attributes = $block['attrs'];
+		/* Add active class on all, pattern kits and patters filter link */
+		if ( isset( $attributes['metadata']['bindings']['url']['source'] ) && 'patterns-store/pattern-type-link' === $attributes['metadata']['bindings']['url']['source'] ) {
+			$key = $attributes['metadata']['bindings']['url']['args']['key'];
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$selected_filter = isset( $_GET['product-type'] ) ? sanitize_key( $_GET['product-type'] ) : 'all';
+
+			switch ( $key ) {
+				case 'all':
+					if ( 'all' === $selected_filter ) {
+						$block_content = $this->add_active_class( $block_content );
+					}
+					break;
+
+				case 'pattern-kits':
+					if ( 'pattern-kits' === $selected_filter ) {
+						$block_content = $this->add_active_class( $block_content );
+
+					}
+					break;
+
+				case 'patterns':
+					if ( 'patterns' === $selected_filter ) {
+						$block_content = $this->add_active_class( $block_content );
+					}
+					break;
+			}
+		}
+
+		/* parent link, copy and preview variations */
 		if ( ! isset( $instance->context ) || ! isset( $instance->context['postId'] ) ) {
 			return $block_content;
 		}
@@ -615,7 +675,6 @@ class Patterns_Store_Public {
 			return $block_content;
 		}
 
-		$attributes = $block['attrs'];
 		if ( isset( $attributes['patterns-store-pattern-button-type'] ) && $attributes['patterns-store-pattern-button-type'] ) {
 			$button_type = $attributes['patterns-store-pattern-button-type'];
 			if ( 'parent-link' === $button_type ) {
