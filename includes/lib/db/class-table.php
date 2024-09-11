@@ -341,7 +341,7 @@ if ( ! class_exists( 'ATOMIC_WP_CUSTOM_TABLE' ) ) {
 		 * @param any    $column_value value of column.
 		 * @return  integer|object|null
 		 */
-		public function get_column_by( $select_columns = '*', $column_where, $column_value ) {
+		public function get_column_by( $select_columns = '*', $column_where ='', $column_value='' ) {
 			return $this->get_by( $column_where, $column_value, $select_columns );
 		}
 
