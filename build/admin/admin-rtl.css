@@ -3109,6 +3109,7 @@ a[disabled] {
 
 .at-modal:not(.ps-guide__modal) {
   --at-w: 900px;
+  --at-gap: 30px 0;
   width: var(--at-w);
 }
 .at-modal .components-modal__header {
@@ -3117,6 +3118,7 @@ a[disabled] {
 
 .ps-modal:not(.ps-guide__modal) {
   --at-w: 900px;
+  --at-gap: 30px 0;
   width: var(--at-w);
 }
 .ps-modal__open {
