@@ -140,6 +140,22 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	public function run() {
 		/*Custom Rest Routes*/
 		add_action( 'rest_api_init', array( $this, 'register_routes' ) );
+		add_action( 'upload_mimes', array( $this, 'add_upload_mime_types' ) );
+	}
+
+	/**
+	 * Add allowed MIME types.
+	 * We just need zip file to upload.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param array $existing_mimes A list of all the existing MIME types.
+	 * @return array A list of all the new MIME types appended.
+	 */
+	public function add_upload_mime_types( $existing_mimes = array() ) {
+		$existing_mimes['zip'] = 'application/zip';
+
+		return $existing_mimes;
 	}
 
 	/**
