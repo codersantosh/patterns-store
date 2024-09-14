@@ -1369,6 +1369,8 @@ class Patterns_Store_Post_Type_Manager {
 				foreach ( $terms as $idx => $term ) {
 					$terms_data[ $idx ]['id']   = absint( $term->term_id );
 					$terms_data[ $idx ]['name'] = esc_html( $term->name );
+					$terms_data[ $idx ]['slug'] = esc_html( $term->slug );
+					$terms_data[ $idx ]['type'] = esc_html( patterns_store_taxonomy_meta()->get_patterns_store_type( $term->term_id ) );
 					$terms_data[ $idx ]['link'] = esc_url( get_term_link( $term->slug, $tax ) );
 				}
 				$response->data['patterns_store_pattern_tax_terms'][ $tax ] = $terms_data;
