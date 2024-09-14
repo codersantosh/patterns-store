@@ -139,7 +139,7 @@ class Patterns_Store {
 		require_once PATTERNS_STORE_PATH . 'includes/class-include.php';
 
 		/**Pattern post type manager*/
-		require_once PATTERNS_STORE_PATH . 'includes/class-post-type-manager.php';
+		require_once PATTERNS_STORE_PATH . 'includes/type-manager/index.php';
 
 		/**Pattern custom theme json manager*/
 		require_once PATTERNS_STORE_PATH . 'includes/class-custom-theme-json-manager.php';
