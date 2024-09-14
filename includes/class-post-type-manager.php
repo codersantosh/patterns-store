@@ -74,7 +74,7 @@ class Patterns_Store_Post_Type_Manager {
 	public $post_type_slug;
 
 	/**
-	 * Post type category.
+	 * Pattern categories.
 	 * Taxonomy.
 	 *
 	 * @since    1.0.0
@@ -93,7 +93,7 @@ class Patterns_Store_Post_Type_Manager {
 	public $category_slug;
 
 	/**
-	 * Post type tag.
+	 * Pattern tags(keywords).
 	 * Taxonomy.
 	 *
 	 * @since    1.0.0
@@ -112,13 +112,12 @@ class Patterns_Store_Post_Type_Manager {
 	public $tag_slug;
 
 	/**
-	 * Post type plugin.
 	 * Plugin used on patterns.
 	 * Taxonomy.
 	 *
 	 * @since    1.0.0
 	 * @access   public
-	 * @var      string    $tag    Post type plugin.
+	 * @var      string    $plugin    Post type plugin.
 	 */
 	public $plugin;
 
@@ -130,6 +129,63 @@ class Patterns_Store_Post_Type_Manager {
 	 * @var      string    $plugin_slug    Plugin slug.
 	 */
 	public $plugin_slug;
+
+	/**
+	 * Block names for patterns.
+	 * Taxonomy.
+	 *
+	 * @since    1.0.0
+	 * @access   public
+	 * @var      string    $block_type    Block names for patterns.
+	 */
+	public $block_type;
+
+	/**
+	 * Block type slug
+	 *
+	 * @since    1.0.0
+	 * @access   public
+	 * @var      string    $block_type_slug    Block type slug.
+	 */
+	public $block_type_slug;
+
+	/**
+	 * Template types for patterns.
+	 * Taxonomy.
+	 *
+	 * @since    1.0.0
+	 * @access   public
+	 * @var      string    $template_type    Template types for patterns.
+	 */
+	public $template_type;
+
+	/**
+	 * Template type slug
+	 *
+	 * @since    1.0.0
+	 * @access   public
+	 * @var      string    $template_type_slug    Template type slug.
+	 */
+	public $template_type_slug;
+
+	/**
+	 * Post types for patterns.
+	 * Taxonomy.
+	 *
+	 * @since    1.0.0
+	 * @access   public
+	 * @var      string    $post_type_tax    Post types for patterns.
+	 */
+	public $post_type_tax;
+
+	/**
+	 * Post type tax slug
+	 *
+	 * @since    1.0.0
+	 * @access   public
+	 * @var      string    $post_type_tax_slug    Post type tax slug.
+	 */
+	public $post_type_tax_slug;
 
 	/**
 	 * Product Data.
@@ -165,11 +221,26 @@ class Patterns_Store_Post_Type_Manager {
 			$this->plugin_slug = $this->product_data['pluginSlug'];
 		}
 
+		if ( isset( $this->product_data['blockTypeSlug'] ) && $this->product_data['blockTypeSlug'] ) {
+			$this->block_type_slug = $this->product_data['blockTypeSlug'];
+		}
+
+		if ( isset( $this->product_data['templateTypeSlug'] ) && $this->product_data['templateTypeSlug'] ) {
+			$this->template_type_slug = $this->product_data['templateTypeSlug'];
+		}
+
+		if ( isset( $this->product_data['postTypeTaxSlug'] ) && $this->product_data['postTypeTaxSlug'] ) {
+			$this->post_type_tax_slug = $this->product_data['postTypeTaxSlug'];
+		}
+
 		/* Default post types and taxonomies */
 		$this->default_post_type = 'pattern';
 		$this->default_category  = 'pattern-category';
 		$this->default_tag       = 'pattern-tag';
 		$this->plugin            = 'pattern-plugin';
+		$this->block_type        = 'pattern-block-type';
+		$this->template_type     = 'pattern-template-type';
+		$this->post_type_tax     = 'pattern-post-type';
 
 		/* Conditional post types and taxonomies */
 		if ( $this->is_download() ) {
@@ -210,7 +281,7 @@ class Patterns_Store_Post_Type_Manager {
 	 * @since 1.0.0
 	 */
 	public function get_pattern_taxs() {
-		return array( $this->category, $this->tag, $this->plugin );
+		return array( $this->category, $this->tag, $this->plugin, $this->block_type, $this->template_type, $this->post_type_tax );
 	}
 
 	/**
@@ -647,8 +718,11 @@ class Patterns_Store_Post_Type_Manager {
 			$tag_args
 		);
 
-		/* Plugin is common for default or EDD */
+		/* Add common taxonomies */
 		$this->add_plugin_tax();
+		$this->add_block_type_tax();
+		$this->add_template_type_tax();
+		$this->add_post_type_tax();
 	}
 
 	/**
@@ -726,6 +800,240 @@ class Patterns_Store_Post_Type_Manager {
 			$this->plugin,
 			$this->post_type,
 			$plugin_args
+		);
+	}
+
+	/**
+	 * Registers a taxonomy for block types.
+	 *
+	 * @access public
+	 * @since 1.0.0
+	 */
+	public function add_block_type_tax() {
+
+		// Block Type taxonomy labels setup.
+		$block_type_labels = array(
+			/* translators: %1$s is the post type singular name */
+			'name'                       => _x( '%1$s Block Types', 'taxonomy general name', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'singular_name'              => _x( '%1$s Block Type', 'taxonomy singular name', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'search_items'               => __( 'Search %1$s Block Types', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'popular_items'              => __( 'Popular %1$s Block Types', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'all_items'                  => __( 'All %1$s Block Types', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'edit_item'                  => __( 'Edit %1$s Block Type', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'view_item'                  => __( 'View %1$s Block Type', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'update_item'                => __( 'Update %1$s Block Type', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'add_new_item'               => __( 'Add New %1$s Block Type', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'new_item_name'              => __( 'New %1$s Block Type Name', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'separate_items_with_commas' => __( 'Separate %2$s block types with commas', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'add_or_remove_items'        => __( 'Add or remove %2$s block types', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'choose_from_most_used'      => __( 'Choose from the most used %2$s block types', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'not_found'                  => __( 'No %2$s block types found.', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'no_terms'                   => __( 'No %2$s block types', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'items_list_navigation'      => __( '%1$s block types list navigation', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'items_list'                 => __( '%1$s block types list', 'patterns-store' ),
+			/* translators: Tab heading when selecting from the most used terms. */
+			'most_used'                  => _x( 'Most Used', 'block types', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'back_to_items'              => __( '&larr; Go to %2$s block types', 'patterns-store' ),
+		);
+
+		// Apply filters to allow modification of the block type labels.
+		$block_type_labels = apply_filters( 'patterns_store_block_type_labels', $this->replace_placeholders_in_labels( $block_type_labels ) );
+		$block_type_slug   = $this->block_type_slug ? $this->block_type_slug : 'pattern-block-type';
+
+		$block_type_args = apply_filters(
+			'patterns_store_block_type_args',
+			array(
+				'labels'            => $block_type_labels,
+				'hierarchical'      => false,
+				'public'            => true,
+				'show_ui'           => true,
+				'show_admin_column' => true,
+				'query_var'         => 'pattern-store-block-types',
+				'rewrite'           => array(
+					'slug' => $block_type_slug,
+				),
+				'show_in_rest'      => true,
+				'rest_base'         => 'patterns-store-block-types',
+			)
+		);
+
+		register_taxonomy(
+			$this->block_type,
+			$this->post_type,
+			$block_type_args
+		);
+	}
+
+	/**
+	 * Registers a taxonomy for template types.
+	 *
+	 * @access public
+	 * @since 1.0.0
+	 */
+	public function add_template_type_tax() {
+
+		// Template Type taxonomy labels setup.
+		$template_type_labels = array(
+			/* translators: %1$s is the post type singular name */
+			'name'                       => _x( '%1$s Template Types', 'taxonomy general name', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'singular_name'              => _x( '%1$s Template Type', 'taxonomy singular name', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'search_items'               => __( 'Search %1$s Template Types', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'popular_items'              => __( 'Popular %1$s Template Types', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'all_items'                  => __( 'All %1$s Template Types', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'edit_item'                  => __( 'Edit %1$s Template Type', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'view_item'                  => __( 'View %1$s Template Type', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'update_item'                => __( 'Update %1$s Template Type', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'add_new_item'               => __( 'Add New %1$s Template Type', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'new_item_name'              => __( 'New %1$s Template Type Name', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'separate_items_with_commas' => __( 'Separate %2$s template types with commas', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'add_or_remove_items'        => __( 'Add or remove %2$s template types', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'choose_from_most_used'      => __( 'Choose from the most used %2$s template types', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'not_found'                  => __( 'No %2$s template types found.', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'no_terms'                   => __( 'No %2$s template types', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'items_list_navigation'      => __( '%1$s template types list navigation', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'items_list'                 => __( '%1$s template types list', 'patterns-store' ),
+			/* translators: Tab heading when selecting from the most used terms. */
+			'most_used'                  => _x( 'Most Used', 'template types', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'back_to_items'              => __( '&larr; Go to %2$s template types', 'patterns-store' ),
+		);
+
+		// Apply filters to allow modification of the template type labels.
+		$template_type_labels = apply_filters( 'patterns_store_template_type_labels', $this->replace_placeholders_in_labels( $template_type_labels ) );
+		$template_type_slug   = $this->template_type_slug ? $this->template_type_slug : 'pattern-template-type';
+
+		$template_type_args = apply_filters(
+			'patterns_store_template_type_args',
+			array(
+				'labels'            => $template_type_labels,
+				'hierarchical'      => false,
+				'public'            => true,
+				'show_ui'           => true,
+				'show_admin_column' => true,
+				'query_var'         => 'pattern-store-template-types',
+				'rewrite'           => array(
+					'slug' => $template_type_slug,
+				),
+				'show_in_rest'      => true,
+				'rest_base'         => 'patterns-store-template-types',
+			)
+		);
+
+		register_taxonomy(
+			$this->template_type,
+			$this->post_type,
+			$template_type_args
+		);
+	}
+
+	/**
+	 * Registers a taxonomy for post types.
+	 *
+	 * @access public
+	 * @since 1.0.0
+	 */
+	public function add_post_type_tax() {
+
+		// Post Type taxonomy labels setup.
+		$post_type_tax_labels = array(
+			/* translators: %1$s is the post type singular name */
+			'name'                       => _x( '%1$s Post Types', 'taxonomy general name', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'singular_name'              => _x( '%1$s Post Type', 'taxonomy singular name', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'search_items'               => __( 'Search %1$s Post Types', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'popular_items'              => __( 'Popular %1$s Post Types', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'all_items'                  => __( 'All %1$s Post Types', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'edit_item'                  => __( 'Edit %1$s Post Type', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'view_item'                  => __( 'View %1$s Post Type', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'update_item'                => __( 'Update %1$s Post Type', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'add_new_item'               => __( 'Add New %1$s Post Type', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'new_item_name'              => __( 'New %1$s Post Type Name', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'separate_items_with_commas' => __( 'Separate %2$s post types with commas', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'add_or_remove_items'        => __( 'Add or remove %2$s post types', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'choose_from_most_used'      => __( 'Choose from the most used %2$s post types', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'not_found'                  => __( 'No %2$s post types found.', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'no_terms'                   => __( 'No %2$s post types', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'items_list_navigation'      => __( '%1$s post types list navigation', 'patterns-store' ),
+			/* translators: %1$s is the post type singular name */
+			'items_list'                 => __( '%1$s post types list', 'patterns-store' ),
+			/* translators: Tab heading when selecting from the most used terms. */
+			'most_used'                  => _x( 'Most Used', 'post types', 'patterns-store' ),
+			/* translators: %2$s is the post type singular lowercase name */
+			'back_to_items'              => __( '&larr; Go to %2$s post types', 'patterns-store' ),
+		);
+
+		// Apply filters to allow modification of the post type taxonomy labels.
+		$post_type_tax_labels = apply_filters( 'patterns_store_post_type_tax_labels', $this->replace_placeholders_in_labels( $post_type_tax_labels ) );
+		$post_type_tax_slug   = $this->post_type_tax_slug ? $this->post_type_tax_slug : 'pattern-post-type';
+
+		$post_type_tax_args = apply_filters(
+			'patterns_store_post_type_tax_args',
+			array(
+				'labels'            => $post_type_tax_labels,
+				'hierarchical'      => false,
+				'public'            => true,
+				'show_ui'           => true,
+				'show_admin_column' => true,
+				'query_var'         => 'pattern-store-post-types',
+				'rewrite'           => array(
+					'slug' => $post_type_tax_slug,
+				),
+				'show_in_rest'      => true,
+				'rest_base'         => 'patterns-store-post-types',
+			)
+		);
+
+		register_taxonomy(
+			$this->post_type_tax,
+			$this->post_type,
+			$post_type_tax_args
 		);
 	}
 
@@ -1095,7 +1403,6 @@ class Patterns_Store_Post_Type_Manager {
 		if ( ! is_wp_error( $pattern_meta ) && $pattern_meta && isset( $pattern_meta->id ) ) {
 			$response->data['patterns_meta'] = array(
 				'viewport_width'       => esc_html( $pattern_meta->viewport_width ),
-				'block_types'          => esc_html( $pattern_meta->block_types ),
 				'wp_locale'            => esc_html( $pattern_meta->wp_locale ),
 				'wp_version'           => esc_html( $pattern_meta->wp_version ),
 				'contains_block_types' => esc_html( $pattern_meta->contains_block_types ),

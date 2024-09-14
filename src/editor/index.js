@@ -170,14 +170,6 @@ const PatternsStoreAddPatternsMeta = ({
                     <ModelThemeJson />
                 </AtrcReduxContextEditData.Provider>
             </AtrcPanelRow>
-            <AtrcPanelRow className={classNames('at-m')}>
-                <AtrcControlTextarea
-                    allowReset={false}
-                    label={__('Block types', 'patterns-store')}
-                    value={metaData.block_types}
-                    onChange={(newVal) => handleInputChange(newVal, 'block_types')}
-                />
-            </AtrcPanelRow>
 
             <AtrcPanelRow className={classNames('at-m')}>
                 <AtrcControlTextarea
