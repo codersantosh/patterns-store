@@ -9,10 +9,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-09-14T06:48:03+00:00\n"
+"POT-Creation-Date: 2024-09-14T08:57:04+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: patterns-store\n"
+
+#: src/blocks/query-total/index.js:15
+msgid "10 items"
+msgstr ""
 
 #. Plugin Name of the plugin
 msgid "Patterns Store - Creates a store to manage and display patterns & pattern kits"
@@ -70,7 +74,7 @@ msgid "in"
 msgstr ""
 
 #: includes/block-bindings/class-pattern-data.php:126
-#: includes/class-post-type-manager.php:367
+#: includes/type-manager/class-post-type-manager.php:367
 msgid "Patterns"
 msgstr ""
 
@@ -162,714 +166,6 @@ msgstr ""
 
 #: includes/class-custom-theme-json-manager.php:789
 msgid "GENERATED CSS"
-msgstr ""
-
-#: includes/class-post-type-manager.php:366
-msgid "Pattern"
-msgstr ""
-
-#: includes/class-post-type-manager.php:448
-msgctxt "block pattern"
-msgid "Add New"
-msgstr ""
-
-#. translators: %s is the post type singular name
-#: includes/class-post-type-manager.php:451
-msgid "Add New %s"
-msgstr ""
-
-#. translators: %s is the post type singular name
-#: includes/class-post-type-manager.php:456
-msgid "Edit %s"
-msgstr ""
-
-#. translators: %s is the post type singular name
-#: includes/class-post-type-manager.php:461
-msgid "New %s"
-msgstr ""
-
-#. translators: %s is the post type singular name
-#. translators: %s is the post type plural name
-#: includes/class-post-type-manager.php:466
-#: includes/class-post-type-manager.php:471
-msgid "View %s"
-msgstr ""
-
-#. translators: %s is the post type plural name
-#: includes/class-post-type-manager.php:476
-msgid "Search %s"
-msgstr ""
-
-#. translators: %s is the post type plural name
-#: includes/class-post-type-manager.php:481
-msgid "No %s found."
-msgstr ""
-
-#. translators: %s is the post type plural name
-#: includes/class-post-type-manager.php:486
-msgid "No %s found in trash."
-msgstr ""
-
-#. translators: %s is the post type plural name
-#: includes/class-post-type-manager.php:491
-msgid "All %s"
-msgstr ""
-
-#. translators: %s is the post type singular name
-#: includes/class-post-type-manager.php:496
-msgid "%s Archives"
-msgstr ""
-
-#. translators: %s is the post type singular name
-#: includes/class-post-type-manager.php:501
-msgid "%s Attributes"
-msgstr ""
-
-#. translators: %s is the post type singular name
-#: includes/class-post-type-manager.php:506
-msgid "Insert into %s"
-msgstr ""
-
-#. translators: %s is the post type singular name
-#: includes/class-post-type-manager.php:511
-msgid "Uploaded to this %s"
-msgstr ""
-
-#. translators: %s is the post type plural name
-#: includes/class-post-type-manager.php:516
-msgid "Filter %s list"
-msgstr ""
-
-#. translators: %s is the post type plural name
-#: includes/class-post-type-manager.php:521
-msgid " %s list navigation"
-msgstr ""
-
-#. translators: %s is the post type plural name
-#: includes/class-post-type-manager.php:526
-msgid " %s list"
-msgstr ""
-
-#. translators: %s is the post type singular name
-#: includes/class-post-type-manager.php:531
-msgid " %s published"
-msgstr ""
-
-#. translators: %s is the post type singular name
-#: includes/class-post-type-manager.php:536
-msgid " %s published privately"
-msgstr ""
-
-#. translators: %s is the post type singular name
-#: includes/class-post-type-manager.php:541
-msgid " %s reverted to draft."
-msgstr ""
-
-#. translators: %s is the post type singular name
-#: includes/class-post-type-manager.php:546
-msgid " %s scheduled."
-msgstr ""
-
-#. translators: %s is the post type singular name
-#: includes/class-post-type-manager.php:551
-msgid " %s updated."
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:589
-msgctxt "taxonomy general name"
-msgid "%1$s Categories"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:591
-msgctxt "taxonomy singular name"
-msgid "%1$s Category"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:593
-msgid "Search %1$s Categories"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:595
-msgid "Popular %1$s Categories"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:597
-msgid "All %1$s Categories"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:599
-msgid "Edit %1$s Category"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:601
-msgid "View %1$s Category"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:603
-msgid "Update %1$s Category"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:605
-msgid "Add New %1$s Category"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:607
-msgid "New %1$s Category Name"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:609
-msgid "Separate %2$s categories with commas"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:611
-msgid "Add or remove %2$s categories"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:613
-msgid "Choose from the most used %2$s categories"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:615
-msgid "No %2$s categories found."
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:617
-msgid "No %2$s categories"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:619
-msgid "%1$s categories list navigation"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:621
-msgid "%1$s categories list"
-msgstr ""
-
-#. translators: Tab heading when selecting from the most used terms.
-#: includes/class-post-type-manager.php:623
-msgctxt "categories"
-msgid "Most Used"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:625
-msgid "&larr; Go to %2$s categories"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:657
-msgctxt "taxonomy general name"
-msgid "%1$s Tags"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:659
-msgctxt "taxonomy singular name"
-msgid "%1$s Tag"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:661
-msgid "Search %1$s Tags"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:663
-msgid "Popular %1$s Tags"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:665
-msgid "All %1$s Tags"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:667
-msgid "Edit %1$s Tag"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:669
-msgid "View %1$s Tag"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:671
-msgid "Update %1$s Tag"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:673
-msgid "Add New %1$s Tag"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:675
-msgid "New %1$s Tag Name"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:677
-msgid "Separate %2$s tags with commas"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:679
-msgid "Add or remove %2$s tags"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:681
-msgid "Choose from the most used %2$s tags"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:683
-msgid "No %2$s tags found."
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:685
-msgid "No %2$s tags"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:687
-msgid "%1$s tags list navigation"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:689
-msgid "%1$s tags list"
-msgstr ""
-
-#. translators: Tab heading when selecting from the most used terms.
-#: includes/class-post-type-manager.php:691
-msgctxt "tags"
-msgid "Most Used"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:693
-msgid "&larr; Go to %2$s tags"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:739
-msgctxt "taxonomy general name"
-msgid "%1$s Plugins"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:741
-msgctxt "taxonomy singular name"
-msgid "%1$s Plugin"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:743
-msgid "Search %1$s Plugins"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:745
-msgid "Popular %1$s Plugins"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:747
-msgid "All %1$s Plugins"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:749
-msgid "Edit %1$s Plugin"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:751
-msgid "View %1$s Plugin"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:753
-msgid "Update %1$s Plugin"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:755
-msgid "Add New %1$s Plugin"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:757
-msgid "New %1$s Plugin Name"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:759
-msgid "Separate %2$s plugins with commas"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:761
-msgid "Add or remove %2$s plugins"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:763
-msgid "Choose from the most used %2$s plugins"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:765
-msgid "No %2$s plugins found."
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:767
-msgid "No %2$s plugins"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:769
-msgid "%1$s plugins list navigation"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:771
-msgid "%1$s plugins list"
-msgstr ""
-
-#. translators: Tab heading when selecting from the most used terms.
-#: includes/class-post-type-manager.php:773
-msgctxt "plugins"
-msgid "Most Used"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:775
-msgid "&larr; Go to %2$s plugins"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:817
-msgctxt "taxonomy general name"
-msgid "%1$s Block Types"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:819
-msgctxt "taxonomy singular name"
-msgid "%1$s Block Type"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:821
-msgid "Search %1$s Block Types"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:823
-msgid "Popular %1$s Block Types"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:825
-msgid "All %1$s Block Types"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:827
-msgid "Edit %1$s Block Type"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:829
-msgid "View %1$s Block Type"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:831
-msgid "Update %1$s Block Type"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:833
-msgid "Add New %1$s Block Type"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:835
-msgid "New %1$s Block Type Name"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:837
-msgid "Separate %2$s block types with commas"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:839
-msgid "Add or remove %2$s block types"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:841
-msgid "Choose from the most used %2$s block types"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:843
-msgid "No %2$s block types found."
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:845
-msgid "No %2$s block types"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:847
-msgid "%1$s block types list navigation"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:849
-msgid "%1$s block types list"
-msgstr ""
-
-#. translators: Tab heading when selecting from the most used terms.
-#: includes/class-post-type-manager.php:851
-msgctxt "block types"
-msgid "Most Used"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:853
-msgid "&larr; Go to %2$s block types"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:895
-msgctxt "taxonomy general name"
-msgid "%1$s Template Types"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:897
-msgctxt "taxonomy singular name"
-msgid "%1$s Template Type"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:899
-msgid "Search %1$s Template Types"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:901
-msgid "Popular %1$s Template Types"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:903
-msgid "All %1$s Template Types"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:905
-msgid "Edit %1$s Template Type"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:907
-msgid "View %1$s Template Type"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:909
-msgid "Update %1$s Template Type"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:911
-msgid "Add New %1$s Template Type"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:913
-msgid "New %1$s Template Type Name"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:915
-msgid "Separate %2$s template types with commas"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:917
-msgid "Add or remove %2$s template types"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:919
-msgid "Choose from the most used %2$s template types"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:921
-msgid "No %2$s template types found."
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:923
-msgid "No %2$s template types"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:925
-msgid "%1$s template types list navigation"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:927
-msgid "%1$s template types list"
-msgstr ""
-
-#. translators: Tab heading when selecting from the most used terms.
-#: includes/class-post-type-manager.php:929
-msgctxt "template types"
-msgid "Most Used"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:931
-msgid "&larr; Go to %2$s template types"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:973
-msgctxt "taxonomy general name"
-msgid "%1$s Post Types"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:975
-msgctxt "taxonomy singular name"
-msgid "%1$s Post Type"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:977
-msgid "Search %1$s Post Types"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:979
-msgid "Popular %1$s Post Types"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:981
-msgid "All %1$s Post Types"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:983
-msgid "Edit %1$s Post Type"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:985
-msgid "View %1$s Post Type"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:987
-msgid "Update %1$s Post Type"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:989
-msgid "Add New %1$s Post Type"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:991
-msgid "New %1$s Post Type Name"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:993
-msgid "Separate %2$s post types with commas"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:995
-msgid "Add or remove %2$s post types"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:997
-msgid "Choose from the most used %2$s post types"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:999
-msgid "No %2$s post types found."
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:1001
-msgid "No %2$s post types"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:1003
-msgid "%1$s post types list navigation"
-msgstr ""
-
-#. translators: %1$s is the post type singular name
-#: includes/class-post-type-manager.php:1005
-msgid "%1$s post types list"
-msgstr ""
-
-#. translators: Tab heading when selecting from the most used terms.
-#: includes/class-post-type-manager.php:1007
-msgctxt "post types"
-msgid "Most Used"
-msgstr ""
-
-#. translators: %2$s is the post type singular lowercase name
-#: includes/class-post-type-manager.php:1009
-msgid "&larr; Go to %2$s post types"
-msgstr ""
-
-#: includes/class-post-type-manager.php:1212
-#: includes/class-post-type-manager.php:1215
-msgid "Error occurred on update_contains_block_types_meta: "
-msgstr ""
-
-#: includes/class-post-type-manager.php:1269
-msgid "Top-level parent post acts as a \"Pattern Kit\" and their children acts as \"Patterns\""
 msgstr ""
 
 #: includes/db/pattern-meta/class-api-pattern-meta.php:76
@@ -1064,6 +360,732 @@ msgstr ""
 
 #: includes/functions.php:390
 msgid "Changelog"
+msgstr ""
+
+#: includes/type-manager/class-post-type-manager.php:366
+msgid "Pattern"
+msgstr ""
+
+#: includes/type-manager/class-post-type-manager.php:448
+msgctxt "block pattern"
+msgid "Add New"
+msgstr ""
+
+#. translators: %s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:451
+msgid "Add New %s"
+msgstr ""
+
+#. translators: %s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:456
+msgid "Edit %s"
+msgstr ""
+
+#. translators: %s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:461
+msgid "New %s"
+msgstr ""
+
+#. translators: %s is the post type singular name
+#. translators: %s is the post type plural name
+#: includes/type-manager/class-post-type-manager.php:466
+#: includes/type-manager/class-post-type-manager.php:471
+msgid "View %s"
+msgstr ""
+
+#. translators: %s is the post type plural name
+#: includes/type-manager/class-post-type-manager.php:476
+msgid "Search %s"
+msgstr ""
+
+#. translators: %s is the post type plural name
+#: includes/type-manager/class-post-type-manager.php:481
+msgid "No %s found."
+msgstr ""
+
+#. translators: %s is the post type plural name
+#: includes/type-manager/class-post-type-manager.php:486
+msgid "No %s found in trash."
+msgstr ""
+
+#. translators: %s is the post type plural name
+#: includes/type-manager/class-post-type-manager.php:491
+msgid "All %s"
+msgstr ""
+
+#. translators: %s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:496
+msgid "%s Archives"
+msgstr ""
+
+#. translators: %s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:501
+msgid "%s Attributes"
+msgstr ""
+
+#. translators: %s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:506
+msgid "Insert into %s"
+msgstr ""
+
+#. translators: %s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:511
+msgid "Uploaded to this %s"
+msgstr ""
+
+#. translators: %s is the post type plural name
+#: includes/type-manager/class-post-type-manager.php:516
+msgid "Filter %s list"
+msgstr ""
+
+#. translators: %s is the post type plural name
+#: includes/type-manager/class-post-type-manager.php:521
+msgid " %s list navigation"
+msgstr ""
+
+#. translators: %s is the post type plural name
+#: includes/type-manager/class-post-type-manager.php:526
+msgid " %s list"
+msgstr ""
+
+#. translators: %s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:531
+msgid " %s published"
+msgstr ""
+
+#. translators: %s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:536
+msgid " %s published privately"
+msgstr ""
+
+#. translators: %s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:541
+msgid " %s reverted to draft."
+msgstr ""
+
+#. translators: %s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:546
+msgid " %s scheduled."
+msgstr ""
+
+#. translators: %s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:551
+msgid " %s updated."
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:589
+msgctxt "taxonomy general name"
+msgid "%1$s Categories"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:591
+msgctxt "taxonomy singular name"
+msgid "%1$s Category"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:593
+msgid "Search %1$s Categories"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:595
+msgid "Popular %1$s Categories"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:597
+msgid "All %1$s Categories"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:599
+msgid "Edit %1$s Category"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:601
+msgid "View %1$s Category"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:603
+msgid "Update %1$s Category"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:605
+msgid "Add New %1$s Category"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:607
+msgid "New %1$s Category Name"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:609
+msgid "Separate %2$s categories with commas"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:611
+msgid "Add or remove %2$s categories"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:613
+msgid "Choose from the most used %2$s categories"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:615
+msgid "No %2$s categories found."
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:617
+msgid "No %2$s categories"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:619
+msgid "%1$s categories list navigation"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:621
+msgid "%1$s categories list"
+msgstr ""
+
+#. translators: Tab heading when selecting from the most used terms.
+#: includes/type-manager/class-post-type-manager.php:623
+msgctxt "categories"
+msgid "Most Used"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:625
+msgid "&larr; Go to %2$s categories"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:657
+msgctxt "taxonomy general name"
+msgid "%1$s Tags"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:659
+msgctxt "taxonomy singular name"
+msgid "%1$s Tag"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:661
+msgid "Search %1$s Tags"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:663
+msgid "Popular %1$s Tags"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:665
+msgid "All %1$s Tags"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:667
+msgid "Edit %1$s Tag"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:669
+msgid "View %1$s Tag"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:671
+msgid "Update %1$s Tag"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:673
+msgid "Add New %1$s Tag"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:675
+msgid "New %1$s Tag Name"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:677
+msgid "Separate %2$s tags with commas"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:679
+msgid "Add or remove %2$s tags"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:681
+msgid "Choose from the most used %2$s tags"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:683
+msgid "No %2$s tags found."
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:685
+msgid "No %2$s tags"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:687
+msgid "%1$s tags list navigation"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:689
+msgid "%1$s tags list"
+msgstr ""
+
+#. translators: Tab heading when selecting from the most used terms.
+#: includes/type-manager/class-post-type-manager.php:691
+msgctxt "tags"
+msgid "Most Used"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:693
+msgid "&larr; Go to %2$s tags"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:739
+msgctxt "taxonomy general name"
+msgid "%1$s Plugins"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:741
+msgctxt "taxonomy singular name"
+msgid "%1$s Plugin"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:743
+msgid "Search %1$s Plugins"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:745
+msgid "Popular %1$s Plugins"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:747
+msgid "All %1$s Plugins"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:749
+msgid "Edit %1$s Plugin"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:751
+msgid "View %1$s Plugin"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:753
+msgid "Update %1$s Plugin"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:755
+msgid "Add New %1$s Plugin"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:757
+msgid "New %1$s Plugin Name"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:759
+msgid "Separate %2$s plugins with commas"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:761
+msgid "Add or remove %2$s plugins"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:763
+msgid "Choose from the most used %2$s plugins"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:765
+msgid "No %2$s plugins found."
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:767
+msgid "No %2$s plugins"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:769
+msgid "%1$s plugins list navigation"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:771
+msgid "%1$s plugins list"
+msgstr ""
+
+#. translators: Tab heading when selecting from the most used terms.
+#: includes/type-manager/class-post-type-manager.php:773
+msgctxt "plugins"
+msgid "Most Used"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:775
+msgid "&larr; Go to %2$s plugins"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:817
+msgctxt "taxonomy general name"
+msgid "%1$s Block Types"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:819
+msgctxt "taxonomy singular name"
+msgid "%1$s Block Type"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:821
+msgid "Search %1$s Block Types"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:823
+msgid "Popular %1$s Block Types"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:825
+msgid "All %1$s Block Types"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:827
+msgid "Edit %1$s Block Type"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:829
+msgid "View %1$s Block Type"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:831
+msgid "Update %1$s Block Type"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:833
+msgid "Add New %1$s Block Type"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:835
+msgid "New %1$s Block Type Name"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:837
+msgid "Separate %2$s block types with commas"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:839
+msgid "Add or remove %2$s block types"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:841
+msgid "Choose from the most used %2$s block types"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:843
+msgid "No %2$s block types found."
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:845
+msgid "No %2$s block types"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:847
+msgid "%1$s block types list navigation"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:849
+msgid "%1$s block types list"
+msgstr ""
+
+#. translators: Tab heading when selecting from the most used terms.
+#: includes/type-manager/class-post-type-manager.php:851
+msgctxt "block types"
+msgid "Most Used"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:853
+msgid "&larr; Go to %2$s block types"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:895
+msgctxt "taxonomy general name"
+msgid "%1$s Template Types"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:897
+msgctxt "taxonomy singular name"
+msgid "%1$s Template Type"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:899
+msgid "Search %1$s Template Types"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:901
+msgid "Popular %1$s Template Types"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:903
+msgid "All %1$s Template Types"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:905
+msgid "Edit %1$s Template Type"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:907
+msgid "View %1$s Template Type"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:909
+msgid "Update %1$s Template Type"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:911
+msgid "Add New %1$s Template Type"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:913
+msgid "New %1$s Template Type Name"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:915
+msgid "Separate %2$s template types with commas"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:917
+msgid "Add or remove %2$s template types"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:919
+msgid "Choose from the most used %2$s template types"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:921
+msgid "No %2$s template types found."
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:923
+msgid "No %2$s template types"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:925
+msgid "%1$s template types list navigation"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:927
+msgid "%1$s template types list"
+msgstr ""
+
+#. translators: Tab heading when selecting from the most used terms.
+#: includes/type-manager/class-post-type-manager.php:929
+msgctxt "template types"
+msgid "Most Used"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:931
+msgid "&larr; Go to %2$s template types"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:973
+msgctxt "taxonomy general name"
+msgid "%1$s Post Types"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:975
+msgctxt "taxonomy singular name"
+msgid "%1$s Post Type"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:977
+msgid "Search %1$s Post Types"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:979
+msgid "Popular %1$s Post Types"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:981
+msgid "All %1$s Post Types"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:983
+msgid "Edit %1$s Post Type"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:985
+msgid "View %1$s Post Type"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:987
+msgid "Update %1$s Post Type"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:989
+msgid "Add New %1$s Post Type"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:991
+msgid "New %1$s Post Type Name"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:993
+msgid "Separate %2$s post types with commas"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:995
+msgid "Add or remove %2$s post types"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:997
+msgid "Choose from the most used %2$s post types"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:999
+msgid "No %2$s post types found."
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:1001
+msgid "No %2$s post types"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:1003
+msgid "%1$s post types list navigation"
+msgstr ""
+
+#. translators: %1$s is the post type singular name
+#: includes/type-manager/class-post-type-manager.php:1005
+msgid "%1$s post types list"
+msgstr ""
+
+#. translators: Tab heading when selecting from the most used terms.
+#: includes/type-manager/class-post-type-manager.php:1007
+msgctxt "post types"
+msgid "Most Used"
+msgstr ""
+
+#. translators: %2$s is the post type singular lowercase name
+#: includes/type-manager/class-post-type-manager.php:1009
+msgid "&larr; Go to %2$s post types"
+msgstr ""
+
+#: includes/type-manager/class-post-type-manager.php:1212
+#: includes/type-manager/class-post-type-manager.php:1215
+msgid "Error occurred on update_contains_block_types_meta: "
+msgstr ""
+
+#: includes/type-manager/class-post-type-manager.php:1269
+msgid "Top-level parent post acts as a \"Pattern Kit\" and their children acts as \"Patterns\""
+msgstr ""
+
+#: includes/type-manager/class-taxonomy-meta.php:103
+#: includes/type-manager/class-taxonomy-meta.php:125
+msgid "Type"
+msgstr ""
+
+#: includes/type-manager/class-taxonomy-meta.php:106
+#: includes/type-manager/class-taxonomy-meta.php:130
+msgid "The “type” must comply with the conditions specified in the WordPress Patterns documentation for registration."
+msgstr ""
+
+#: includes/type-manager/class-taxonomy-meta.php:212
+msgid "Cloning is not allowed."
+msgstr ""
+
+#: includes/type-manager/class-taxonomy-meta.php:221
+msgid "Unserializing instances is not allowed."
 msgstr ""
 
 #. translators: %s: the post count.
