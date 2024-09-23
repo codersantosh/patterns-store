@@ -1,5 +1,5 @@
-=== Patterns Store - Creates a store for WordPress Patterns ===
-Contributors: codersantosh
+=== Patterns Store - Patterns Store - Creates a store to manage and display patterns & pattern kits ===
+Contributors: patternswp, codersantosh
 Tags: patterns, pattern kits, templates, gutenberg, blocks
 Requires at least: 6.5
 Tested up to: 6.6
@@ -87,9 +87,16 @@ After installation, activate the plugin through WordPress's 'Plugins' menu.
 == Screenshots ==
 
 1. Dashboard - Getting started
-2. Dashboard - Settings
-3. Dashboard - Settings - General
-4. Dashboard - Settings - Advanced
+2. Dashboard - Settings - General
+3. Dashboard - Settings - Advanced
+4. Featured Query Grid
+5. Archive Query Grid
+6. Single Pattern
+7. Single Pattern Kit
+8. Preview Patterns
+9. Pattern Copy
+10. Explore patterns within the Pattern Kit
+11. Pattern Copy-Paste guide
 
 
 == Changelog ==
