@@ -50,6 +50,7 @@
 		"use-deep-compare-effect": "^1.8.1"
 	},
 	"devDependencies": {
+		"@wordpress/babel-plugin-makepot": "^6.7.0",
 		"@wordpress/scripts": "^28.6.0",
 		"autoprefixer": "^10.4.16",
 		"ncp": "^2.0.0",
