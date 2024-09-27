@@ -2258,20 +2258,12 @@ Block-level elements: These elements create a new block formatting context and o
 
 Inline elements: These elements only take up as much width as necessary and do not create a new line before or after the element. Examples include <span>, <a>, <img>, <em>, <strong>, <small>, etc.
 
-
 Interactivity: elements that provide interactive features such as buttons, checkboxes, radio buttons, and forms.
 
 Phrasing content: elements that define phrasing content and the way it is rendered, such as <em>, <strong>, <small>, etc.
 
 Metadata: elements that provide metadata about the document, such as <meta>, <title>, <link>, etc.
 */
-* {
-    margin: 0;
-    padding: 0;
-    -webkit-box-sizing: var(--at-box-szg, initial);
-    box-sizing: var(--at-box-szg, initial);
-}
-
 html {
     scroll-behavior: var(--at-scr-beh, initial);
 }
@@ -2338,7 +2330,8 @@ html {
 }
 
 .at-row * {
-    --at-box-szg: border-box;
+    -webkit-box-sizing: var(--at-box-szg, border-box);
+    box-sizing: var(--at-box-szg, border-box);
 }
 
 .at-txt, .at-txt * {
