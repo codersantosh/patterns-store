@@ -35,7 +35,7 @@ global $wp_embed;
 	$content = convert_smilies( $content );
 	$content = wp_filter_content_tags( $content, 'template' );
 	$content = str_replace( ']]>', ']]&gt;', $content );
-	echo wp_kses_post( $content );
+	echo  $content;
 	wp_footer();
 	?>
 </body>
