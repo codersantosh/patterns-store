@@ -122,6 +122,7 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
 
             <AtrcWrap className={classNames('at-row', 'at-gap')}>
                 {filteredItems.map((item, iDx) => {
+                    iDx = iDx + '-filter-item';
                     const currentProductInfo = getCurrentPlanInfo(item['product-type']);
 
                     let currentLicenseInfo;
@@ -139,7 +140,8 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
                             className={atColClasses}
                             key={iDx}>
                             <AtrcWrap className='ps-card at-bdr at-p'>
-                                {pricingData.planContent.sort.map((sortItem) => {
+                                {pricingData.planContent.sort.map((sortItem, iDx1) => {
+                                    iDx1 = iDx1 + '-plan-content';
                                     const showItem = pricingData.planContent[sortItem];
                                     switch (sortItem) {
                                         case 'title':
@@ -147,6 +149,7 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
                                                 currentProductInfo &&
                                                 currentProductInfo.title ? (
                                                 <AtrcText
+                                                    key={iDx1}
                                                     tag='h5'
                                                     className='at-m ps-plan__ttl'>
                                                     {currentProductInfo.title}
@@ -158,6 +161,7 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
                                                 currentProductInfo &&
                                                 currentProductInfo.subtitle ? (
                                                 <AtrcText
+                                                    key={iDx1}
                                                     tag='p'
                                                     className='at-m ps-plan__ttl-sub'>
                                                     {currentProductInfo.subtitle}
@@ -167,6 +171,7 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
                                         case 'price':
                                             return showItem && item.price ? (
                                                 <AtrcText
+                                                    key={iDx1}
                                                     tag='h3'
                                                     className='ps-plan__price at-m'>
                                                     {item.price}
@@ -177,6 +182,7 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
                                         case 'purchaseButton':
                                             return showItem && item['pricing-html'] ? (
                                                 <AtrcWrap
+                                                    key={iDx1}
                                                     className='ps-plan__btn--purchase'
                                                     dangerouslySetInnerHTML={{
                                                         __html: item['pricing-html'],
@@ -189,16 +195,24 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
                                             return showItem &&
                                                 currentProductInfo &&
                                                 currentProductInfo.desc ? (
-                                                <AtrcList className='ps-plan__desc at-m at-bdr at-p at-gap at-flx at-flx-col'>
-                                                    {currentProductInfo.desc.map((itm) => (
-                                                        <AtrcLi className='at-flx at-gap at-al-itm-st at-txt at-bdr at-p'>
-                                                            <AtrcIcon
-                                                                type='svg'
-                                                                svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16">  <path d="M3 14.5A1.5 1.5 0 0 1 1.5 13V3A1.5 1.5 0 0 1 3 1.5h8a.5.5 0 0 1 0 1H3a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V8a.5.5 0 0 1 1 0v5a1.5 1.5 0 0 1-1.5 1.5z"/><path d="m8.354 10.354 7-7a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0"/></svg>'
-                                                            />
-                                                            {itm}
-                                                        </AtrcLi>
-                                                    ))}
+                                                <AtrcList
+                                                    key={iDx1}
+                                                    className='ps-plan__desc at-m at-bdr at-p at-gap at-flx at-flx-col'>
+                                                    {currentProductInfo.desc.map((itm, iDx2) => {
+                                                        iDx2 = iDx2 + '-product-desc';
+
+                                                        return (
+                                                            <AtrcLi
+                                                                key={iDx2}
+                                                                className='at-flx at-gap at-al-itm-st at-txt at-bdr at-p'>
+                                                                <AtrcIcon
+                                                                    type='svg'
+                                                                    svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16">  <path d="M3 14.5A1.5 1.5 0 0 1 1.5 13V3A1.5 1.5 0 0 1 3 1.5h8a.5.5 0 0 1 0 1H3a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V8a.5.5 0 0 1 1 0v5a1.5 1.5 0 0 1-1.5 1.5z"/><path d="m8.354 10.354 7-7a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0"/></svg>'
+                                                                />
+                                                                {itm}
+                                                            </AtrcLi>
+                                                        )
+                                                    })}
                                                 </AtrcList>
                                             ) : null;
                                             break;
@@ -207,7 +221,9 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
                                             return showItem &&
                                                 currentLicenseInfo &&
                                                 currentLicenseInfo.filterLabel ? (
-                                                <AtrcText>{currentLicenseInfo.filterLabe}</AtrcText>
+                                                <AtrcText
+                                                    key={iDx1}
+                                                >{currentLicenseInfo.filterLabe}</AtrcText>
                                             ) : null;
                                             break;
 
@@ -215,16 +231,23 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
                                             return showItem &&
                                                 currentLicenseInfo &&
                                                 currentLicenseInfo.desc ? (
-                                                <AtrcList className='ps-plan__desc at-m at-bdr at-p at-gap at-flx at-flx-col'>
-                                                    {currentLicenseInfo.desc.map((itm) => (
-                                                        <AtrcLi className='at-flx at-gap at-al-itm-st at-txt at-bdr at-p'>
-                                                            <AtrcIcon
-                                                                type='svg'
-                                                                svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16">  <path d="M3 14.5A1.5 1.5 0 0 1 1.5 13V3A1.5 1.5 0 0 1 3 1.5h8a.5.5 0 0 1 0 1H3a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V8a.5.5 0 0 1 1 0v5a1.5 1.5 0 0 1-1.5 1.5z"/><path d="m8.354 10.354 7-7a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0"/></svg>'
-                                                            />
-                                                            {itm}
-                                                        </AtrcLi>
-                                                    ))}
+                                                <AtrcList
+                                                    key={iDx1}
+                                                    className='ps-plan__desc at-m at-bdr at-p at-gap at-flx at-flx-col'>
+                                                    {currentLicenseInfo.desc.map((itm, iDx3) => {
+                                                        iDx3 = iDx3 + '-license-desc';
+                                                        return (
+                                                            <AtrcLi
+                                                                key={iDx3}
+                                                                className='at-flx at-gap at-al-itm-st at-txt at-bdr at-p'>
+                                                                <AtrcIcon
+                                                                    type='svg'
+                                                                    svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16">  <path d="M3 14.5A1.5 1.5 0 0 1 1.5 13V3A1.5 1.5 0 0 1 3 1.5h8a.5.5 0 0 1 0 1H3a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V8a.5.5 0 0 1 1 0v5a1.5 1.5 0 0 1-1.5 1.5z"/><path d="m8.354 10.354 7-7a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0"/></svg>'
+                                                                />
+                                                                {itm}
+                                                            </AtrcLi>
+                                                        )
+                                                    })}
                                                 </AtrcList>
                                             ) : null;
                                             break;
@@ -233,7 +256,7 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
                                             return showItem &&
                                                 currentRecurringInfo &&
                                                 currentRecurringInfo.filterLabel ? (
-                                                <AtrcText>{currentRecurringInfo.filterLabel}</AtrcText>
+                                                <AtrcText key={iDx1}>{currentRecurringInfo.filterLabel}</AtrcText>
                                             ) : null;
                                             break;
 
@@ -241,16 +264,23 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
                                             return showItem &&
                                                 currentRecurringInfo &&
                                                 currentRecurringInfo.desc ? (
-                                                <AtrcList className='ps-plan__desc at-m at-bdr at-p at-gap at-flx at-flx-col'>
-                                                    {currentRecurringInfo.desc.map((itm) => (
-                                                        <AtrcLi className='at-flx at-gap at-al-itm-st at-txt at-bdr at-p'>
-                                                            <AtrcIcon
-                                                                type='svg'
-                                                                svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16">  <path d="M3 14.5A1.5 1.5 0 0 1 1.5 13V3A1.5 1.5 0 0 1 3 1.5h8a.5.5 0 0 1 0 1H3a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V8a.5.5 0 0 1 1 0v5a1.5 1.5 0 0 1-1.5 1.5z"/><path d="m8.354 10.354 7-7a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0"/></svg>'
-                                                            />
-                                                            {itm}
-                                                        </AtrcLi>
-                                                    ))}
+                                                <AtrcList
+                                                    key={iDx1}
+                                                    className='ps-plan__desc at-m at-bdr at-p at-gap at-flx at-flx-col'>
+                                                    {currentRecurringInfo.desc.map((itm, iDx4) => {
+                                                        iDx4 = iDx4 + '-recurring-desc';
+                                                        return (
+                                                            <AtrcLi
+                                                                key={iDx4}
+                                                                className='at-flx at-gap at-al-itm-st at-txt at-bdr at-p'>
+                                                                <AtrcIcon
+                                                                    type='svg'
+                                                                    svg='<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="at-svg" viewBox="0 0 16 16">  <path d="M3 14.5A1.5 1.5 0 0 1 1.5 13V3A1.5 1.5 0 0 1 3 1.5h8a.5.5 0 0 1 0 1H3a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V8a.5.5 0 0 1 1 0v5a1.5 1.5 0 0 1-1.5 1.5z"/><path d="m8.354 10.354 7-7a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0"/></svg>'
+                                                                />
+                                                                {itm}
+                                                            </AtrcLi>
+                                                        )
+                                                    })}
                                                 </AtrcList>
                                             ) : null;
                                             break;
@@ -259,7 +289,9 @@ const PricingContent = ({ checkoutData, setShowModal }) => {
                                             return showItem &&
                                                 currentProductInfo &&
                                                 currentProductInfo.filterLabel ? (
-                                                <AtrcText>{currentProductInfo.filterLabel}</AtrcText>
+                                                <AtrcText
+                                                    key={iDx1}
+                                                >{currentProductInfo.filterLabel}</AtrcText>
                                             ) : null;
                                             break;
 

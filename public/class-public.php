@@ -415,14 +415,14 @@ class Patterns_Store_Public {
 	 * @param WP_Block $instance      The block instance.
 	 */
 	public function add_empty_text( $block_content, $block, $instance ) { //phpcs:ignore
-        if ( ! $block_content ) {
-            $attributes = $block['attrs'];
-            if ( isset( $attributes['patterns-store-empty-text'] ) && $attributes['patterns-store-empty-text'] ) {
-                return '<p class="' . esc_attr( 'taxonomy-' . $attributes['term']  ) . '">' . esc_html( $attributes['patterns-store-empty-text'] ) . '</p>';
-            }
-        }
-        return $block_content;
-    }
+		if ( ! $block_content ) {
+			$attributes = $block['attrs'];
+			if ( isset( $attributes['patterns-store-empty-text'] ) && $attributes['patterns-store-empty-text'] ) {
+				return '<p class="' . esc_attr( 'taxonomy-' . $attributes['term'] ) . '">' . esc_html( $attributes['patterns-store-empty-text'] ) . '</p>';
+			}
+		}
+		return $block_content;
+	}
 
 	/**
 	 * Add class to button.
@@ -432,7 +432,7 @@ class Patterns_Store_Public {
 	 *
 	 * @return string HTML of block.
 	 */
-	public function add_button_class( $html_button, $class_name='ps-btn-active' ) {
+	public function add_button_class( $html_button, $class_name = 'ps-btn-active' ) {
 
 		// Create a DOMDocument object.
 		$dom = new DOMDocument();
@@ -445,7 +445,7 @@ class Patterns_Store_Public {
 
 		if ( $button ) {
 			$existing_class = $button->getAttribute( 'class' );
-			$button->setAttribute( 'class', $existing_class . ' '. esc_attr($class_name) );
+			$button->setAttribute( 'class', $existing_class . ' ' . esc_attr( $class_name ) );
 		}
 
 		// Save the modified HTML.
@@ -643,7 +643,7 @@ class Patterns_Store_Public {
 			$key = $attributes['metadata']['bindings']['url']['args']['key'];
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$selected_filter = isset( $_GET['product-type'] ) ? sanitize_key( $_GET['product-type'] ) : 'all';
-            $block_content = $this->add_button_class( $block_content, 'ps-fl-btn' );
+			$block_content   = $this->add_button_class( $block_content, 'ps-fl-btn' );
 
 			switch ( $key ) {
 				case 'all':

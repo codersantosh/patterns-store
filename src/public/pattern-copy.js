@@ -92,7 +92,6 @@ const PatternsStorePatternCopyInit = () => {
             button.disabled = false;
             button.onclick = async () => {
 
-
                 // Add element to dom/body
                 const patternStoreDynamicDiv = PatternsStoreDynamicElement();
                 document.body.appendChild(patternStoreDynamicDiv);

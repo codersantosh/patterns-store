@@ -9,13 +9,49 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-09-27T12:29:28+02:00\n"
+"POT-Creation-Date: 2024-09-30T09:50:59+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: patterns-store\n"
 
-#: src/blocks/query-total/index.js:15
-msgid "10 items"
+#: src/editor/index.js:139
+msgid "Patterns metadata"
+msgstr ""
+
+#: src/editor/index.js:166
+msgid "Upload new theme.json package"
+msgstr ""
+
+#: src/editor/index.js:176
+msgid "Image sources used in pattern(if any)"
+msgstr ""
+
+#: src/editor/index.js:184
+msgid "Contains block types"
+msgstr ""
+
+#: src/editor/index.js:192
+msgid "Footnotes"
+msgstr ""
+
+#: src/editor/index.js:200
+msgid "Viewport width"
+msgstr ""
+
+#: src/editor/index.js:208
+msgid "WP locale"
+msgstr ""
+
+#: src/editor/index.js:216
+msgid "WP version"
+msgstr ""
+
+#: src/editor/index.js:89
+msgid "Saved metadata"
+msgstr ""
+
+#: src/editor/index.js:95
+msgid "Error saving metadata:"
 msgstr ""
 
 #. Plugin Name of the plugin
@@ -39,7 +75,7 @@ msgid "https://github.com/codersantosh"
 msgstr ""
 
 #. translators: %s: the result count.
-#: build/blocks/query-total/index.php:61
+#: build/blocks/query-total/index.php:60
 msgid "%s item"
 msgid_plural "%s items"
 msgstr[0] ""
