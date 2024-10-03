@@ -3,42 +3,68 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "X-Generator: babel-plugin-makepot\n"
 
-#: src/editor/index.js:139
-msgid "Patterns metadata"
+#: src/admin/pages/patterns/components/pattern-copy-or-message/action-msg.js:29
+msgid "Pattern copied!"
 msgstr ""
 
-#: src/editor/index.js:166
-msgid "Upload new theme.json package"
+#: src/admin/pages/patterns/components/pattern-copy-or-message/action-msg.js:30
+msgid "You can now paste it into any WordPress post or page."
 msgstr ""
 
-#: src/editor/index.js:176
-msgid "Image sources used in pattern(if any)"
+#: src/admin/pages/patterns/components/pattern-copy-or-message/action-msg.js:34
+msgid "Learn more"
 msgstr ""
 
-#: src/editor/index.js:184
-msgid "Contains block types"
+#: src/admin/pages/patterns/components/pattern-copy-or-message/action-msg.js:40
+msgid "Pattern Kits"
 msgstr ""
 
-#: src/editor/index.js:192
-msgid "Footnotes"
+#: src/admin/pages/patterns/components/pattern-copy-or-message/action-msg.js:41
+msgid "Explore all patterns within this Pattern Kit and easily copy them."
 msgstr ""
 
-#: src/editor/index.js:200
-msgid "Viewport width"
+#: src/admin/pages/patterns/components/pattern-copy-or-message/action-msg.js:45
+msgid "View patterns"
 msgstr ""
 
-#: src/editor/index.js:208
-msgid "WP locale"
+#: src/admin/pages/patterns/components/pattern-copy-or-message/action-msg.js:51
+msgid "Access denied!"
 msgstr ""
 
-#: src/editor/index.js:216
-msgid "WP version"
+#: src/admin/pages/patterns/components/pattern-copy-or-message/action-msg.js:52
+msgid "You need to purchase the item to gain access."
 msgstr ""
 
-#: src/editor/index.js:89
-msgid "Saved metadata"
+#: src/admin/pages/patterns/components/pattern-copy-or-message/action-msg.js:56
+msgid "View pricing plan"
 msgstr ""
 
-#: src/editor/index.js:95
-msgid "Error saving metadata:"
+#: src/admin/pages/patterns/components/pattern-copy-or-message/copy-or-buy.js:46
+msgid "Copied pattern to clipboard."
+msgstr ""
+
+#: src/admin/pages/patterns/components/pattern-copy-or-message/copy-or-buy.js:61
+msgid "Copy Denied!"
+msgstr ""
+
+#: src/admin/pages/patterns/components/pattern-copy-or-message/copy-or-buy.js:74
+msgid "Details"
+msgstr ""
+
+#: src/admin/pages/patterns/components/pattern-copy-or-message/copy-or-buy.js:80
+msgid "Copied"
+msgstr ""
+
+#: src/admin/pages/patterns/components/pattern-copy-or-message/copy-or-buy.js:81
+msgid "Copy"
+msgstr ""
+
+#: src/admin/pages/patterns/components/pricing/modal-pricing.js:308
+msgid ""
+"The selected pricing plan could not be found. Please review the other "
+"available plans."
+msgstr ""
+
+#: src/admin/pages/patterns/components/pricing/modal-pricing.js:334
+msgid "Error fetching pricing. Please try again later."
 msgstr ""

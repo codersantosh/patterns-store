@@ -30,7 +30,7 @@ const InitBlocksPatternCopyOrMessage = ({ element, button }) => {
             }
             setDynamicPattern(patternInfo)
         }
-        if (button.classList.contains('pattern-store-button-pattern-kit')) {
+        if (button.classList.contains('pattern-store-button-pattern-kit') || button.classList.contains('pattern-store-button-no-access')) {
             getDynamicPattern();
         }
     }, [patternInfo.id, button.classList]);

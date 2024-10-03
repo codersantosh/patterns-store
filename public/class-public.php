@@ -524,7 +524,7 @@ class Patterns_Store_Public {
 			$label           = __( 'View Patterns', 'patterns-store' );
 			$button_classes .= ' pattern-store-button-pattern-kit';
 		} elseif ( ! $access['has_access'] ) {
-			$label           = __( 'Access Denied ! ', 'patterns-store' );
+			$label           = __( 'Copy Denied ! ', 'patterns-store' );
 			$button_classes .= ' pattern-store-button-no-access';
 		} elseif ( 'pattern' === $product_type ) {
 			$label           = __( 'Copy', 'patterns-store' );
