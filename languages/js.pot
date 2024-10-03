@@ -3,12 +3,6 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "X-Generator: babel-plugin-makepot\n"
 
-#: src/admin/pages/patterns/components/pricing/modal-pricing.js:321
-msgid ""
-"The selected pricing plan could not be found. Please review the other "
-"available plans."
-msgstr ""
-
-#: src/admin/pages/patterns/components/pricing/modal-pricing.js:352
-msgid "Error fetching pricing. Please try again later."
+#: src/public/pattern-preview.js:95
+msgid "Error fetching posts:"
 msgstr ""

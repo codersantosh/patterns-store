@@ -30,7 +30,13 @@ async function PatternsStoreGetCurrentPageItems({ currentPattern, postIds }) {
             const urlObject = new URL(patternRestUrl);
             urlObject.searchParams.append('include', postIds.join(','));
             urlObject.searchParams.append('orderby', 'include');
-            const response = await fetch(urlObject.toString());
+            console.log(urlObject.toString())
+            const response = await fetch(urlObject.toString(), {
+                method: 'GET',
+                headers: {
+                    'X-WP-Nonce': PatternsStoreLocalize.nonce
+                }
+            });
             if (!response.ok) {
                 throw new Error(__('Error fetching posts:', 'patterns-store') + `${response.statusText}`);
             }
@@ -68,7 +74,12 @@ export async function PatternsStoreGetPatterData({ id }) {
             } else {
                 const urlObject = new URL(`${patternRestUrl}/${id}`);
 
-                const response = await fetch(urlObject.toString());
+                const response = await fetch(urlObject.toString(), {
+                    method: 'GET',
+                    headers: {
+                        'X-WP-Nonce': PatternsStoreLocalize.nonce
+                    }
+                });
                 if (!response.ok) {
                     throw new Error(`${response.statusText}`);
                 }
@@ -92,7 +103,7 @@ function PatternsStoreGetPostIdsFromPreviewButtons(element) {
     const postTemplates = element.closest('.wp-block-post-template');
     if (postTemplates) {
         const previewButtons = postTemplates.querySelectorAll(
-            '.pattern-store-button-preview'
+            '.patterns-store-button-preview'
         );
         if (previewButtons) {
             // Convert NodeList to an array and sort by DOM position
@@ -141,7 +152,7 @@ const InitPatternPreview = ({ element }) => {
     );
 };
 const PatternsStorePatternPreviewInit = () => {
-    const containers = document.querySelectorAll('.pattern-store-button-preview');
+    const containers = document.querySelectorAll('.patterns-store-button-preview');
     if (containers) {
         containers.forEach((element) => {
             element.disabled = false;

@@ -482,7 +482,7 @@ class Patterns_Store_Public {
 		if ( $button ) {
 			// Add extra class to the button.
 			$existing_class = $button->getAttribute( 'class' );
-			$button->setAttribute( 'class', $existing_class . ' pattern-store-parent-link' );
+			$button->setAttribute( 'class', $existing_class . ' patterns-store-parent-link' );
 
 			$button->setAttribute( 'href', esc_url( get_permalink( $parent_id ) ) );
 		}
@@ -505,8 +505,8 @@ class Patterns_Store_Public {
 		$label         = '';
 		$label_success = '';
 
-		$classes        = array( 'pattern-store-button' );
-		$button_classes = 'pattern-store-button';
+		$classes        = array( 'patterns-store-button' );
+		$button_classes = 'patterns-store-button';
 
 		$item = get_post( $post_id );
 
@@ -522,14 +522,14 @@ class Patterns_Store_Public {
 		$product_type = $item->post_parent ? 'pattern' : 'pattern-kit';
 		if ( 'pattern-kit' === $product_type ) {
 			$label           = __( 'View Patterns', 'patterns-store' );
-			$button_classes .= ' pattern-store-button-pattern-kit';
+			$button_classes .= ' patterns-store-button-pattern-kit';
 		} elseif ( ! $access['has_access'] ) {
 			$label           = __( 'Copy Denied ! ', 'patterns-store' );
-			$button_classes .= ' pattern-store-button-no-access';
+			$button_classes .= ' patterns-store-button-no-access';
 		} elseif ( 'pattern' === $product_type ) {
 			$label           = __( 'Copy', 'patterns-store' );
 			$label_success   = __( 'Copied', 'patterns-store' );
-			$button_classes .= ' pattern-store-button-pattern';
+			$button_classes .= ' patterns-store-button-pattern';
 		}
 
 		if ( ! $label ) {
@@ -610,7 +610,7 @@ class Patterns_Store_Public {
 		if ( $button ) {
 			// Add extra class to the button.
 			$existing_class = $button->getAttribute( 'class' );
-			$button->setAttribute( 'class', $existing_class . ' pattern-store-button-preview' );
+			$button->setAttribute( 'class', $existing_class . ' patterns-store-button-preview' );
 
 			$button->setAttribute( 'disabled', 'disabled' );
 			$button->setAttribute( 'data-id', esc_attr( $post_id ) );

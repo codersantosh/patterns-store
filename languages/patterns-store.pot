@@ -9,13 +9,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-10-03T11:11:21+00:00\n"
+"POT-Creation-Date: 2024-10-03T22:37:46+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: patterns-store\n"
 
-#: src/public/pattern-copy.js:50
-msgid "Copied pattern to clipboard."
+#: src/public/pattern-preview.js:95
+msgid "Error fetching posts:"
 msgstr ""
 
 #. Plugin Name of the plugin

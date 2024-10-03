@@ -636,7 +636,7 @@ class Patterns_Store_Post_Type_Manager {
 				'public'            => ! $this->is_download(),
 				'show_ui'           => true,
 				'show_admin_column' => true,
-				'query_var'         => 'pattern-store-categories',
+				'query_var'         => 'patterns-store-categories',
 				'rewrite'           => array(
 					'slug' => $cat_slug,
 				),
@@ -703,7 +703,7 @@ class Patterns_Store_Post_Type_Manager {
 				'public'            => ! $this->is_download(),
 				'show_ui'           => true,
 				'show_admin_column' => true,
-				'query_var'         => 'pattern-store-tags',
+				'query_var'         => 'patterns-store-tags',
 				'rewrite'           => array(
 					'slug' => $tag_slug,
 				),
@@ -787,7 +787,7 @@ class Patterns_Store_Post_Type_Manager {
 				'public'            => true,
 				'show_ui'           => true,
 				'show_admin_column' => true,
-				'query_var'         => 'pattern-store-plugins',
+				'query_var'         => 'patterns-store-plugins',
 				'rewrite'           => array(
 					'slug' => $plugin_slug,
 				),
@@ -865,7 +865,7 @@ class Patterns_Store_Post_Type_Manager {
 				'public'            => true,
 				'show_ui'           => true,
 				'show_admin_column' => true,
-				'query_var'         => 'pattern-store-block-types',
+				'query_var'         => 'patterns-store-block-types',
 				'rewrite'           => array(
 					'slug' => $block_type_slug,
 				),
@@ -943,7 +943,7 @@ class Patterns_Store_Post_Type_Manager {
 				'public'            => true,
 				'show_ui'           => true,
 				'show_admin_column' => true,
-				'query_var'         => 'pattern-store-template-types',
+				'query_var'         => 'patterns-store-template-types',
 				'rewrite'           => array(
 					'slug' => $template_type_slug,
 				),
@@ -1021,7 +1021,7 @@ class Patterns_Store_Post_Type_Manager {
 				'public'            => true,
 				'show_ui'           => true,
 				'show_admin_column' => true,
-				'query_var'         => 'pattern-store-post-types',
+				'query_var'         => 'patterns-store-post-types',
 				'rewrite'           => array(
 					'slug' => $post_type_tax_slug,
 				),
@@ -1276,7 +1276,7 @@ class Patterns_Store_Post_Type_Manager {
 
 	/**
 	 * Filter the query args.
-	 * The rest request should have `pattern-store` param to apply this filter.
+	 * The rest request should have `patterns-store` param to apply this filter.
 	 *
 	 * @access public
 	 * @since 1.0.0
@@ -1285,7 +1285,7 @@ class Patterns_Store_Post_Type_Manager {
 	 * @return array Filtered args.
 	 */
 	public function filter_patterns_query_rest_args( $args, $request ) {
-		if ( ! $request->get_param( 'pattern-store' ) ) {
+		if ( ! $request->get_param( 'patterns-store' ) ) {
 			return $args;
 		}
 

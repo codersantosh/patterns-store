@@ -293,6 +293,16 @@ class Patterns_Store_Admin {
 		}
 
 		wp_enqueue_script( $unique_id, PATTERNS_STORE_URL . 'build/blocks-extra/blocks-extra.js', $dependency, $version, true );
+		wp_set_script_translations( $unique_id, PATTERNS_STORE_PLUGIN_NAME );
+
+		$localize = apply_filters(
+			'patterns_store_editor_localize',
+			array(
+				'postType' => patterns_store_post_type_manager()->post_type,
+				'has_pro'  => function_exists( 'patterns_store_pro_run' ),
+			)
+		);
+		wp_localize_script( $unique_id, 'PatternsStoreEditorLocalize', $localize );
 
 		/* ===== Editor pattern  ===== */
 		if ( get_post_type() === patterns_store_post_type_manager()->post_type ) {

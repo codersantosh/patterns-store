@@ -476,7 +476,6 @@ if ( ! function_exists( 'patterns_store_is_modify_patterns_query' ) ) {
 	}
 }
 
-
 if ( ! function_exists( 'patterns_store_sanitize_date' ) ) {
 
 	/**
