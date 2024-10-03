@@ -30,7 +30,6 @@ async function PatternsStoreGetCurrentPageItems({ currentPattern, postIds }) {
             const urlObject = new URL(patternRestUrl);
             urlObject.searchParams.append('include', postIds.join(','));
             urlObject.searchParams.append('orderby', 'include');
-            console.log(urlObject.toString())
             const response = await fetch(urlObject.toString(), {
                 method: 'GET',
                 headers: {
