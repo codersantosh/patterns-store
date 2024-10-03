@@ -3445,6 +3445,13 @@ a[disabled] {
   --at-m: 0;
   margin: var(--at-m) !important;
 }
+.ps-pricing__modal--cont-not-found {
+  --at-txt-al: center;
+  --at-p: 20px;
+  --at-fnt-sz: 14px;
+  --at-bg-cl: #fef8e7;
+  --at-cl: #191e23;
+}
 .ps-pricing__modal-loading {
   background: transparent !important;
   -webkit-box-shadow: none !important;
