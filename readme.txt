@@ -102,7 +102,7 @@ After installation, activate the plugin through WordPress's 'Plugins' menu.
 == Changelog ==
 
 = 1.0.0 =
-* Added: meta patterns_store_preview_url will replace the current pattern preview
+* Added: Added preview support to post
 * Added: Patterns for Archive and Single Pages for Plugin's Custom Post Type
 * Fixed: Response has been truncated
 * Fixed: Preview for more than 10 items
