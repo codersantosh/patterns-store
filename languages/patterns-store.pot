@@ -9,13 +9,69 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-10-03T22:47:05+00:00\n"
+"POT-Creation-Date: 2024-10-07T22:15:34+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: patterns-store\n"
 
-#: src/public/pattern-preview.js:94
-msgid "Error fetching posts:"
+#: src/admin/pages/patterns/components/pattern-copy-or-message/action-msg.js:29
+msgid "Pattern copied!"
+msgstr ""
+
+#: src/admin/pages/patterns/components/pattern-copy-or-message/action-msg.js:30
+msgid "You can now paste it into any WordPress post or page."
+msgstr ""
+
+#: src/admin/pages/patterns/components/pattern-copy-or-message/action-msg.js:34
+msgid "Learn more"
+msgstr ""
+
+#: src/admin/pages/patterns/components/pattern-copy-or-message/action-msg.js:40
+msgid "Pattern Kits"
+msgstr ""
+
+#: src/admin/pages/patterns/components/pattern-copy-or-message/action-msg.js:41
+msgid "Explore all patterns within this Pattern Kit and easily copy them."
+msgstr ""
+
+#: src/admin/pages/patterns/components/pattern-copy-or-message/action-msg.js:45
+msgid "View patterns"
+msgstr ""
+
+#: src/admin/pages/patterns/components/pattern-copy-or-message/action-msg.js:51
+msgid "Access denied!"
+msgstr ""
+
+#: src/admin/pages/patterns/components/pattern-copy-or-message/action-msg.js:52
+msgid "You need to purchase the item to gain access."
+msgstr ""
+
+#: src/admin/pages/patterns/components/pattern-copy-or-message/action-msg.js:56
+msgid "View pricing plan"
+msgstr ""
+
+#: src/admin/pages/patterns/components/pattern-copy-or-message/copy-or-buy.js:46
+msgid "Copied pattern to clipboard."
+msgstr ""
+
+#: src/admin/pages/patterns/components/pattern-copy-or-message/copy-or-buy.js:60
+msgid "Copy Denied!"
+msgstr ""
+
+#: src/admin/pages/patterns/components/pattern-copy-or-message/copy-or-buy.js:72
+msgid "Details"
+msgstr ""
+
+#: src/admin/pages/patterns/components/pattern-copy-or-message/copy-or-buy.js:78
+#: public/class-public.php:531
+msgid "Copied"
+msgstr ""
+
+#: src/admin/pages/patterns/components/pattern-copy-or-message/copy-or-buy.js:79
+#: patterns/hidden-query-pattern-post-template-content.php:19
+#: patterns/pattern-content-header.php:34
+#: public/class-public.php:530
+msgid "Copy"
 msgstr ""
 
 #. Plugin Name of the plugin
@@ -40,22 +96,16 @@ msgstr ""
 
 #. translators: %s: the result count.
 #: build/blocks/query-total/index.php:60
-#: deploy/build/blocks/query-total/index.php:60
 msgid "%s item"
 msgid_plural "%s items"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Property name.
-#: deploy/includes/api/class-api-settings.php:166
 #: includes/api/class-api-settings.php:166
 msgid "The %s property has an invalid stored value, and cannot be updated to null."
 msgstr ""
 
-#: deploy/includes/api/class-api.php:115
-#: deploy/includes/api/class-api.php:127
-#: deploy/includes/class-blocks-css.php:118
-#: deploy/includes/class-blocks-css.php:130
 #: includes/api/class-api.php:115
 #: includes/api/class-api.php:127
 #: includes/class-blocks-css.php:118
@@ -63,1420 +113,1157 @@ msgstr ""
 msgid "Cheatin&#8217; huh?"
 msgstr ""
 
-#: deploy/includes/block-bindings/class-pattern-data.php:59
 #: includes/block-bindings/class-pattern-data.php:59
 msgid "Pattern related meta data"
 msgstr ""
 
-#: deploy/includes/block-bindings/class-pattern-data.php:68
 #: includes/block-bindings/class-pattern-data.php:68
 msgid "Pattern type link"
 msgstr ""
 
-#: deploy/includes/block-bindings/class-pattern-data.php:76
 #: includes/block-bindings/class-pattern-data.php:76
 msgid "Pattern related items title"
 msgstr ""
 
-#: deploy/includes/block-bindings/class-pattern-data.php:113
 #: includes/block-bindings/class-pattern-data.php:113
 msgid "in"
 msgstr ""
 
-#: deploy/includes/block-bindings/class-pattern-data.php:126
-#: deploy/includes/type-manager/class-post-type-manager.php:367
-#: deploy/patterns/query-pattern-header.php:33
 #: includes/block-bindings/class-pattern-data.php:126
-#: includes/type-manager/class-post-type-manager.php:367
+#: includes/type-manager/class-post-type-manager.php:378
 #: patterns/query-pattern-header.php:33
 msgid "Patterns"
 msgstr ""
 
 #. Translators: %1$d is the number of patterns, %2$s is the title of the post.
-#: deploy/includes/block-bindings/class-pattern-data.php:214
 #: includes/block-bindings/class-pattern-data.php:214
 msgid "%1$d patterns in %2$s"
 msgstr ""
 
 #. Translators: %1$d is the number of patterns.
-#: deploy/includes/block-bindings/class-pattern-data.php:221
 #: includes/block-bindings/class-pattern-data.php:221
 msgid "%1$d related patterns"
 msgstr ""
 
-#: deploy/includes/block-bindings/class-pattern-data.php:226
 #: includes/block-bindings/class-pattern-data.php:226
 msgid "No related patterns"
 msgstr ""
 
-#: deploy/includes/class-custom-theme-json-manager.php:179
 #: includes/class-custom-theme-json-manager.php:179
 msgid "Unique pattern id for the theme JSON package."
 msgstr ""
 
-#: deploy/includes/class-custom-theme-json-manager.php:360
 #: includes/class-custom-theme-json-manager.php:360
 msgid "The pattern was not found."
 msgstr ""
 
-#: deploy/includes/class-custom-theme-json-manager.php:369
 #: includes/class-custom-theme-json-manager.php:369
 msgid "The issue on getting the theme JSON package."
 msgstr ""
 
-#: deploy/includes/class-custom-theme-json-manager.php:373
 #: includes/class-custom-theme-json-manager.php:373
 msgid "The theme JSON package does not have a theme.json file."
 msgstr ""
 
-#: deploy/includes/class-custom-theme-json-manager.php:379
 #: includes/class-custom-theme-json-manager.php:379
 msgid "Failed to fetch the theme JSON file."
 msgstr ""
 
-#: deploy/includes/class-custom-theme-json-manager.php:385
 #: includes/class-custom-theme-json-manager.php:385
 msgid "The theme JSON package is empty."
 msgstr ""
 
-#: deploy/includes/class-custom-theme-json-manager.php:391
 #: includes/class-custom-theme-json-manager.php:391
 msgid "Invalid JSON in the theme JSON package."
 msgstr ""
 
-#: deploy/includes/class-custom-theme-json-manager.php:396
 #: includes/class-custom-theme-json-manager.php:396
 msgid "Invalid or empty theme.json."
 msgstr ""
 
-#: deploy/includes/class-custom-theme-json-manager.php:413
 #: includes/class-custom-theme-json-manager.php:413
 msgid "Empty CSS."
 msgstr ""
 
-#: deploy/includes/class-custom-theme-json-manager.php:418
 #: includes/class-custom-theme-json-manager.php:418
 msgid "Empty minified CSS."
 msgstr ""
 
-#: deploy/includes/class-custom-theme-json-manager.php:429
 #: includes/class-custom-theme-json-manager.php:429
 msgid "Permission denied to create CSS file."
 msgstr ""
 
-#: deploy/includes/class-custom-theme-json-manager.php:482
 #: includes/class-custom-theme-json-manager.php:482
 msgid "No file provided."
 msgstr ""
 
-#: deploy/includes/class-custom-theme-json-manager.php:485
 #: includes/class-custom-theme-json-manager.php:485
 msgid "Maximum upload file size exceeded or other system errors."
 msgstr ""
 
-#: deploy/includes/class-custom-theme-json-manager.php:493
 #: includes/class-custom-theme-json-manager.php:493
 msgid "Invalid file type or extension."
 msgstr ""
 
-#: deploy/includes/class-custom-theme-json-manager.php:505
 #: includes/class-custom-theme-json-manager.php:505
 msgid "Error on unzipping, Please try again!"
 msgstr ""
 
-#: deploy/includes/class-custom-theme-json-manager.php:536
 #: includes/class-custom-theme-json-manager.php:536
 msgid "Invalid directory in zip."
 msgstr ""
 
-#: deploy/includes/class-custom-theme-json-manager.php:545
 #: includes/class-custom-theme-json-manager.php:545
 msgid "Invalid files in zip."
 msgstr ""
 
-#: deploy/includes/class-custom-theme-json-manager.php:573
 #: includes/class-custom-theme-json-manager.php:573
 msgid "The theme json package does not exist."
 msgstr ""
 
-#: deploy/includes/class-custom-theme-json-manager.php:786
 #: includes/class-custom-theme-json-manager.php:786
 msgid "THEME JSON PACKAGE"
 msgstr ""
 
-#: deploy/includes/class-custom-theme-json-manager.php:789
 #: includes/class-custom-theme-json-manager.php:789
 msgid "GENERATED CSS"
 msgstr ""
 
-#: deploy/includes/class-patterns.php:76
 #: includes/class-patterns.php:76
 msgid "Coming Soon and Maintenance"
 msgstr ""
 
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:76
 #: includes/db/pattern-meta/class-api-pattern-meta.php:76
 msgid "Unique pattern id for the pattern-meta."
 msgstr ""
 
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:156
 #: includes/db/pattern-meta/class-api-pattern-meta.php:156
 msgid "Sorry, invalid data."
 msgstr ""
 
 #. translators: time
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:219
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:227
 #: includes/db/pattern-meta/class-api-pattern-meta.php:219
 #: includes/db/pattern-meta/class-api-pattern-meta.php:227
 msgid "%s ago"
 msgstr ""
 
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:265
 #: includes/db/pattern-meta/class-api-pattern-meta.php:265
 msgid "Unique identifier for the pattern meta.(Post id)"
 msgstr ""
 
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:270
 #: includes/db/pattern-meta/class-api-pattern-meta.php:270
 msgid "Image sources used in pattern."
 msgstr ""
 
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:275
 #: includes/db/pattern-meta/class-api-pattern-meta.php:275
 msgid "Pattern view port width."
 msgstr ""
 
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:280
 #: includes/db/pattern-meta/class-api-pattern-meta.php:280
 msgid "Pattern language."
 msgstr ""
 
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:285
 #: includes/db/pattern-meta/class-api-pattern-meta.php:285
 msgid "Pattern lest WordPress version."
 msgstr ""
 
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:290
 #: includes/db/pattern-meta/class-api-pattern-meta.php:290
 msgid "Pattern contain block types."
 msgstr ""
 
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:295
 #: includes/db/pattern-meta/class-api-pattern-meta.php:295
 msgid "Pattern footnotes."
 msgstr ""
 
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:300
 #: includes/db/pattern-meta/class-api-pattern-meta.php:300
 msgid "The date the pattern-meta was published, in the site's timezone."
 msgstr ""
 
-#: deploy/includes/db/pattern-meta/class-api-pattern-meta.php:309
 #: includes/db/pattern-meta/class-api-pattern-meta.php:309
 msgid "The date the pattern-meta was updated, in the site's timezone."
 msgstr ""
 
-#: deploy/includes/functions.php:177
-#: deploy/includes/functions.php:185
 #: includes/functions.php:177
 #: includes/functions.php:185
 msgid "Patterns Store"
 msgstr ""
 
-#: deploy/includes/functions.php:184
 #: includes/functions.php:184
 msgid "Patterns Store Page"
 msgstr ""
 
 #. translators: %s is the plugin name
-#: deploy/includes/functions.php:194
 #: includes/functions.php:194
 msgid "Congratulations on choosing the %s for your website development. This plugin is designed to help you quickly and efficiently build your patterns store ie patterns and pattern kits. To ensure a smooth process, we recommend taking a few minutes to read the following information on how the plugin works. This page is not just another 'getting started' page, but rather a comprehensive resource that will help you save hundreds of hours in the long run. Please read it carefully to fully understand the plugin's capabilities and how to use them effectively."
 msgstr ""
 
 #. translators: %s is the plugin name
-#: deploy/includes/functions.php:206
 #: includes/functions.php:206
 msgid "Congratulations! You have successfully installed %s and ready for you to embark on crafting captivating designs for your users."
 msgstr ""
 
 #. translators: %s is the plugin name
-#: deploy/includes/functions.php:214
 #: includes/functions.php:214
 msgid "If you have any questions or need assistance, please do not hesitate to contact us for support. The %1$s plugin caters to WordPress developers and designers seeking to create and display patterns and pattern kits for their users or clients. It is specifically crafted to facilitate the development and showcasing of various design elements within the WordPress platform. If you decide to sell patterns, you can upgrade to the premium version of %2$s. The premium version seamlessly integrates with the Easy Digital Download Plugin (EDD). We hope you enjoy using %3$s and we cannot wait to see the amazing designs you offer with it."
 msgstr ""
 
-#: deploy/includes/functions.php:225
 #: includes/functions.php:225
 msgid "Get started"
 msgstr ""
 
-#: deploy/includes/functions.php:231
 #: includes/functions.php:231
 msgid "Docmentation"
 msgstr ""
 
-#: deploy/includes/functions.php:237
 #: includes/functions.php:237
 msgid "Get support"
 msgstr ""
 
-#: deploy/includes/functions.php:251
 #: includes/functions.php:251
 msgid "Visit site"
 msgstr ""
 
-#: deploy/includes/functions.php:257
-#: deploy/includes/functions.php:269
 #: includes/functions.php:257
 #: includes/functions.php:269
 msgid "Get Support"
 msgstr ""
 
-#: deploy/includes/functions.php:264
 #: includes/functions.php:264
 msgid "Contact Information"
 msgstr ""
 
-#: deploy/includes/functions.php:268
 #: includes/functions.php:268
 msgid "Support"
 msgstr ""
 
-#: deploy/includes/functions.php:275
 #: includes/functions.php:275
 msgid "Email"
 msgstr ""
 
-#: deploy/includes/functions.php:276
 #: includes/functions.php:276
 msgid "codersantosh@gmail.com"
 msgstr ""
 
-#: deploy/includes/functions.php:282
 #: includes/functions.php:282
 msgid "Location"
 msgstr ""
 
-#: deploy/includes/functions.php:283
 #: includes/functions.php:283
 msgid "Kathmandu, Nepal"
 msgstr ""
 
-#: deploy/includes/functions.php:307
 #: includes/functions.php:307
 msgid "Create Patterns"
 msgstr ""
 
-#: deploy/includes/functions.php:311
 #: includes/functions.php:311
 msgid "Bundle to Patterns Kits"
 msgstr ""
 
-#: deploy/includes/functions.php:315
 #: includes/functions.php:315
 msgid "Start for free or sell them"
 msgstr ""
 
-#: deploy/includes/functions.php:321
 #: includes/functions.php:321
 msgid "Knowledge base"
 msgstr ""
 
-#: deploy/includes/functions.php:322
 #: includes/functions.php:322
 msgid "The utilization of this plugin can be facilitated by perusing comprehensive and well-documented articles."
 msgstr ""
 
-#: deploy/includes/functions.php:326
 #: includes/functions.php:326
 msgid "Visit knowledge base"
 msgstr ""
 
-#: deploy/includes/functions.php:332
 #: includes/functions.php:332
 msgid "Community"
 msgstr ""
 
 #. translators: %s is the plugin name
-#: deploy/includes/functions.php:335
 #: includes/functions.php:335
 msgid "Our objective is to enhance the customer experience, we invite you to join our community where you can receive immediate support."
 msgstr ""
 
-#: deploy/includes/functions.php:341
 #: includes/functions.php:341
 msgid "Visit community page"
 msgstr ""
 
-#: deploy/includes/functions.php:346
 #: includes/functions.php:346
 msgid "24x7 support"
 msgstr ""
 
 #. translators: %s is the plugin name
-#: deploy/includes/functions.php:349
 #: includes/functions.php:349
 msgid "Our support team is available 24/7 to assist you in the event that you encounter any problems while utilizing this plugin."
 msgstr ""
 
-#: deploy/includes/functions.php:355
 #: includes/functions.php:355
 msgid "Create a support thread"
 msgstr ""
 
-#: deploy/includes/functions.php:361
 #: includes/functions.php:361
 msgid "Video guide"
 msgstr ""
 
 #. translators: %s is the plugin name
-#: deploy/includes/functions.php:364
 #: includes/functions.php:364
 msgid "The plugin is accompanied by comprehensive video tutorials that provide practical demonstrations for most customization."
 msgstr ""
 
-#: deploy/includes/functions.php:370
 #: includes/functions.php:370
 msgid "View video guide"
 msgstr ""
 
-#: deploy/includes/functions.php:377
 #: includes/functions.php:377
 msgid "Quick links to settings"
 msgstr ""
 
-#: deploy/includes/functions.php:381
 #: includes/functions.php:381
 msgid "General settings"
 msgstr ""
 
-#: deploy/includes/functions.php:390
 #: includes/functions.php:390
 msgid "Changelog"
 msgstr ""
 
 #. translators: 1: file name.
-#: deploy/includes/lib/plugin-pattern/plugin-pattern.php:112
 #: includes/lib/plugin-pattern/plugin-pattern.php:112
 msgid "Could not register file \"%s\" as a block pattern (\"Slug\" field missing)"
 msgstr ""
 
 #. translators: 1: file name; 2: slug value found.
-#: deploy/includes/lib/plugin-pattern/plugin-pattern.php:125
 #: includes/lib/plugin-pattern/plugin-pattern.php:125
 msgid "Could not register file \"%1$s\" as a block pattern (invalid slug \"%2$s\")"
 msgstr ""
 
 #. translators: 1: file name.
-#: deploy/includes/lib/plugin-pattern/plugin-pattern.php:139
 #: includes/lib/plugin-pattern/plugin-pattern.php:139
 msgid "Could not register file \"%s\" as a block pattern (\"Title\" field missing)"
 msgstr ""
 
-#: deploy/includes/type-manager/class-post-type-manager.php:366
-#: includes/type-manager/class-post-type-manager.php:366
+#: includes/type-manager/class-post-type-manager.php:377
 msgid "Pattern"
 msgstr ""
 
-#: deploy/includes/type-manager/class-post-type-manager.php:448
-#: includes/type-manager/class-post-type-manager.php:448
+#: includes/type-manager/class-post-type-manager.php:459
 msgctxt "block pattern"
 msgid "Add New"
 msgstr ""
 
 #. translators: %s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:451
-#: includes/type-manager/class-post-type-manager.php:451
+#: includes/type-manager/class-post-type-manager.php:462
 msgid "Add New %s"
 msgstr ""
 
 #. translators: %s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:456
-#: includes/type-manager/class-post-type-manager.php:456
+#: includes/type-manager/class-post-type-manager.php:467
 msgid "Edit %s"
 msgstr ""
 
 #. translators: %s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:461
-#: includes/type-manager/class-post-type-manager.php:461
+#: includes/type-manager/class-post-type-manager.php:472
 msgid "New %s"
 msgstr ""
 
 #. translators: %s is the post type singular name
 #. translators: %s is the post type plural name
-#: deploy/includes/type-manager/class-post-type-manager.php:466
-#: deploy/includes/type-manager/class-post-type-manager.php:471
-#: includes/type-manager/class-post-type-manager.php:466
-#: includes/type-manager/class-post-type-manager.php:471
+#: includes/type-manager/class-post-type-manager.php:477
+#: includes/type-manager/class-post-type-manager.php:482
 msgid "View %s"
 msgstr ""
 
 #. translators: %s is the post type plural name
-#: deploy/includes/type-manager/class-post-type-manager.php:476
-#: includes/type-manager/class-post-type-manager.php:476
+#: includes/type-manager/class-post-type-manager.php:487
 msgid "Search %s"
 msgstr ""
 
 #. translators: %s is the post type plural name
-#: deploy/includes/type-manager/class-post-type-manager.php:481
-#: includes/type-manager/class-post-type-manager.php:481
+#: includes/type-manager/class-post-type-manager.php:492
 msgid "No %s found."
 msgstr ""
 
 #. translators: %s is the post type plural name
-#: deploy/includes/type-manager/class-post-type-manager.php:486
-#: includes/type-manager/class-post-type-manager.php:486
+#: includes/type-manager/class-post-type-manager.php:497
 msgid "No %s found in trash."
 msgstr ""
 
 #. translators: %s is the post type plural name
-#: deploy/includes/type-manager/class-post-type-manager.php:491
-#: includes/type-manager/class-post-type-manager.php:491
+#: includes/type-manager/class-post-type-manager.php:502
 msgid "All %s"
 msgstr ""
 
 #. translators: %s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:496
-#: includes/type-manager/class-post-type-manager.php:496
+#: includes/type-manager/class-post-type-manager.php:507
 msgid "%s Archives"
 msgstr ""
 
 #. translators: %s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:501
-#: includes/type-manager/class-post-type-manager.php:501
+#: includes/type-manager/class-post-type-manager.php:512
 msgid "%s Attributes"
 msgstr ""
 
 #. translators: %s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:506
-#: includes/type-manager/class-post-type-manager.php:506
+#: includes/type-manager/class-post-type-manager.php:517
 msgid "Insert into %s"
 msgstr ""
 
 #. translators: %s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:511
-#: includes/type-manager/class-post-type-manager.php:511
+#: includes/type-manager/class-post-type-manager.php:522
 msgid "Uploaded to this %s"
 msgstr ""
 
 #. translators: %s is the post type plural name
-#: deploy/includes/type-manager/class-post-type-manager.php:516
-#: includes/type-manager/class-post-type-manager.php:516
+#: includes/type-manager/class-post-type-manager.php:527
 msgid "Filter %s list"
 msgstr ""
 
 #. translators: %s is the post type plural name
-#: deploy/includes/type-manager/class-post-type-manager.php:521
-#: includes/type-manager/class-post-type-manager.php:521
+#: includes/type-manager/class-post-type-manager.php:532
 msgid " %s list navigation"
 msgstr ""
 
 #. translators: %s is the post type plural name
-#: deploy/includes/type-manager/class-post-type-manager.php:526
-#: includes/type-manager/class-post-type-manager.php:526
+#: includes/type-manager/class-post-type-manager.php:537
 msgid " %s list"
 msgstr ""
 
 #. translators: %s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:531
-#: includes/type-manager/class-post-type-manager.php:531
+#: includes/type-manager/class-post-type-manager.php:542
 msgid " %s published"
 msgstr ""
 
 #. translators: %s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:536
-#: includes/type-manager/class-post-type-manager.php:536
+#: includes/type-manager/class-post-type-manager.php:547
 msgid " %s published privately"
 msgstr ""
 
 #. translators: %s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:541
-#: includes/type-manager/class-post-type-manager.php:541
+#: includes/type-manager/class-post-type-manager.php:552
 msgid " %s reverted to draft."
 msgstr ""
 
 #. translators: %s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:546
-#: includes/type-manager/class-post-type-manager.php:546
+#: includes/type-manager/class-post-type-manager.php:557
 msgid " %s scheduled."
 msgstr ""
 
 #. translators: %s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:551
-#: includes/type-manager/class-post-type-manager.php:551
+#: includes/type-manager/class-post-type-manager.php:562
 msgid " %s updated."
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:589
-#: includes/type-manager/class-post-type-manager.php:589
+#: includes/type-manager/class-post-type-manager.php:600
 msgctxt "taxonomy general name"
 msgid "%1$s Categories"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:591
-#: includes/type-manager/class-post-type-manager.php:591
+#: includes/type-manager/class-post-type-manager.php:602
 msgctxt "taxonomy singular name"
 msgid "%1$s Category"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:593
-#: includes/type-manager/class-post-type-manager.php:593
+#: includes/type-manager/class-post-type-manager.php:604
 msgid "Search %1$s Categories"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:595
-#: includes/type-manager/class-post-type-manager.php:595
+#: includes/type-manager/class-post-type-manager.php:606
 msgid "Popular %1$s Categories"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:597
-#: includes/type-manager/class-post-type-manager.php:597
+#: includes/type-manager/class-post-type-manager.php:608
 msgid "All %1$s Categories"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:599
-#: includes/type-manager/class-post-type-manager.php:599
+#: includes/type-manager/class-post-type-manager.php:610
 msgid "Edit %1$s Category"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:601
-#: includes/type-manager/class-post-type-manager.php:601
+#: includes/type-manager/class-post-type-manager.php:612
 msgid "View %1$s Category"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:603
-#: includes/type-manager/class-post-type-manager.php:603
+#: includes/type-manager/class-post-type-manager.php:614
 msgid "Update %1$s Category"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:605
-#: includes/type-manager/class-post-type-manager.php:605
+#: includes/type-manager/class-post-type-manager.php:616
 msgid "Add New %1$s Category"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:607
-#: includes/type-manager/class-post-type-manager.php:607
+#: includes/type-manager/class-post-type-manager.php:618
 msgid "New %1$s Category Name"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:609
-#: includes/type-manager/class-post-type-manager.php:609
+#: includes/type-manager/class-post-type-manager.php:620
 msgid "Separate %2$s categories with commas"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:611
-#: includes/type-manager/class-post-type-manager.php:611
+#: includes/type-manager/class-post-type-manager.php:622
 msgid "Add or remove %2$s categories"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:613
-#: includes/type-manager/class-post-type-manager.php:613
+#: includes/type-manager/class-post-type-manager.php:624
 msgid "Choose from the most used %2$s categories"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:615
-#: includes/type-manager/class-post-type-manager.php:615
+#: includes/type-manager/class-post-type-manager.php:626
 msgid "No %2$s categories found."
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:617
-#: includes/type-manager/class-post-type-manager.php:617
+#: includes/type-manager/class-post-type-manager.php:628
 msgid "No %2$s categories"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:619
-#: includes/type-manager/class-post-type-manager.php:619
+#: includes/type-manager/class-post-type-manager.php:630
 msgid "%1$s categories list navigation"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:621
-#: includes/type-manager/class-post-type-manager.php:621
+#: includes/type-manager/class-post-type-manager.php:632
 msgid "%1$s categories list"
 msgstr ""
 
 #. translators: Tab heading when selecting from the most used terms.
-#: deploy/includes/type-manager/class-post-type-manager.php:623
-#: includes/type-manager/class-post-type-manager.php:623
+#: includes/type-manager/class-post-type-manager.php:634
 msgctxt "categories"
 msgid "Most Used"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:625
-#: includes/type-manager/class-post-type-manager.php:625
+#: includes/type-manager/class-post-type-manager.php:636
 msgid "&larr; Go to %2$s categories"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:657
-#: includes/type-manager/class-post-type-manager.php:657
+#: includes/type-manager/class-post-type-manager.php:668
 msgctxt "taxonomy general name"
 msgid "%1$s Tags"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:659
-#: includes/type-manager/class-post-type-manager.php:659
+#: includes/type-manager/class-post-type-manager.php:670
 msgctxt "taxonomy singular name"
 msgid "%1$s Tag"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:661
-#: includes/type-manager/class-post-type-manager.php:661
+#: includes/type-manager/class-post-type-manager.php:672
 msgid "Search %1$s Tags"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:663
-#: includes/type-manager/class-post-type-manager.php:663
+#: includes/type-manager/class-post-type-manager.php:674
 msgid "Popular %1$s Tags"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:665
-#: includes/type-manager/class-post-type-manager.php:665
+#: includes/type-manager/class-post-type-manager.php:676
 msgid "All %1$s Tags"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:667
-#: includes/type-manager/class-post-type-manager.php:667
+#: includes/type-manager/class-post-type-manager.php:678
 msgid "Edit %1$s Tag"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:669
-#: includes/type-manager/class-post-type-manager.php:669
+#: includes/type-manager/class-post-type-manager.php:680
 msgid "View %1$s Tag"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:671
-#: includes/type-manager/class-post-type-manager.php:671
+#: includes/type-manager/class-post-type-manager.php:682
 msgid "Update %1$s Tag"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:673
-#: includes/type-manager/class-post-type-manager.php:673
+#: includes/type-manager/class-post-type-manager.php:684
 msgid "Add New %1$s Tag"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:675
-#: includes/type-manager/class-post-type-manager.php:675
+#: includes/type-manager/class-post-type-manager.php:686
 msgid "New %1$s Tag Name"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:677
-#: includes/type-manager/class-post-type-manager.php:677
+#: includes/type-manager/class-post-type-manager.php:688
 msgid "Separate %2$s tags with commas"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:679
-#: includes/type-manager/class-post-type-manager.php:679
+#: includes/type-manager/class-post-type-manager.php:690
 msgid "Add or remove %2$s tags"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:681
-#: includes/type-manager/class-post-type-manager.php:681
+#: includes/type-manager/class-post-type-manager.php:692
 msgid "Choose from the most used %2$s tags"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:683
-#: includes/type-manager/class-post-type-manager.php:683
+#: includes/type-manager/class-post-type-manager.php:694
 msgid "No %2$s tags found."
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:685
-#: includes/type-manager/class-post-type-manager.php:685
+#: includes/type-manager/class-post-type-manager.php:696
 msgid "No %2$s tags"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:687
-#: includes/type-manager/class-post-type-manager.php:687
+#: includes/type-manager/class-post-type-manager.php:698
 msgid "%1$s tags list navigation"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:689
-#: includes/type-manager/class-post-type-manager.php:689
+#: includes/type-manager/class-post-type-manager.php:700
 msgid "%1$s tags list"
 msgstr ""
 
 #. translators: Tab heading when selecting from the most used terms.
-#: deploy/includes/type-manager/class-post-type-manager.php:691
-#: includes/type-manager/class-post-type-manager.php:691
+#: includes/type-manager/class-post-type-manager.php:702
 msgctxt "tags"
 msgid "Most Used"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:693
-#: includes/type-manager/class-post-type-manager.php:693
+#: includes/type-manager/class-post-type-manager.php:704
 msgid "&larr; Go to %2$s tags"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:739
-#: includes/type-manager/class-post-type-manager.php:739
+#: includes/type-manager/class-post-type-manager.php:750
 msgctxt "taxonomy general name"
 msgid "%1$s Plugins"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:741
-#: includes/type-manager/class-post-type-manager.php:741
+#: includes/type-manager/class-post-type-manager.php:752
 msgctxt "taxonomy singular name"
 msgid "%1$s Plugin"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:743
-#: includes/type-manager/class-post-type-manager.php:743
+#: includes/type-manager/class-post-type-manager.php:754
 msgid "Search %1$s Plugins"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:745
-#: includes/type-manager/class-post-type-manager.php:745
+#: includes/type-manager/class-post-type-manager.php:756
 msgid "Popular %1$s Plugins"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:747
-#: includes/type-manager/class-post-type-manager.php:747
+#: includes/type-manager/class-post-type-manager.php:758
 msgid "All %1$s Plugins"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:749
-#: includes/type-manager/class-post-type-manager.php:749
+#: includes/type-manager/class-post-type-manager.php:760
 msgid "Edit %1$s Plugin"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:751
-#: includes/type-manager/class-post-type-manager.php:751
+#: includes/type-manager/class-post-type-manager.php:762
 msgid "View %1$s Plugin"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:753
-#: includes/type-manager/class-post-type-manager.php:753
+#: includes/type-manager/class-post-type-manager.php:764
 msgid "Update %1$s Plugin"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:755
-#: includes/type-manager/class-post-type-manager.php:755
+#: includes/type-manager/class-post-type-manager.php:766
 msgid "Add New %1$s Plugin"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:757
-#: includes/type-manager/class-post-type-manager.php:757
+#: includes/type-manager/class-post-type-manager.php:768
 msgid "New %1$s Plugin Name"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:759
-#: includes/type-manager/class-post-type-manager.php:759
+#: includes/type-manager/class-post-type-manager.php:770
 msgid "Separate %2$s plugins with commas"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:761
-#: includes/type-manager/class-post-type-manager.php:761
+#: includes/type-manager/class-post-type-manager.php:772
 msgid "Add or remove %2$s plugins"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:763
-#: includes/type-manager/class-post-type-manager.php:763
+#: includes/type-manager/class-post-type-manager.php:774
 msgid "Choose from the most used %2$s plugins"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:765
-#: includes/type-manager/class-post-type-manager.php:765
+#: includes/type-manager/class-post-type-manager.php:776
 msgid "No %2$s plugins found."
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:767
-#: includes/type-manager/class-post-type-manager.php:767
+#: includes/type-manager/class-post-type-manager.php:778
 msgid "No %2$s plugins"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:769
-#: includes/type-manager/class-post-type-manager.php:769
+#: includes/type-manager/class-post-type-manager.php:780
 msgid "%1$s plugins list navigation"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:771
-#: includes/type-manager/class-post-type-manager.php:771
+#: includes/type-manager/class-post-type-manager.php:782
 msgid "%1$s plugins list"
 msgstr ""
 
 #. translators: Tab heading when selecting from the most used terms.
-#: deploy/includes/type-manager/class-post-type-manager.php:773
-#: includes/type-manager/class-post-type-manager.php:773
+#: includes/type-manager/class-post-type-manager.php:784
 msgctxt "plugins"
 msgid "Most Used"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:775
-#: includes/type-manager/class-post-type-manager.php:775
+#: includes/type-manager/class-post-type-manager.php:786
 msgid "&larr; Go to %2$s plugins"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:817
-#: includes/type-manager/class-post-type-manager.php:817
+#: includes/type-manager/class-post-type-manager.php:828
 msgctxt "taxonomy general name"
 msgid "%1$s Block Types"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:819
-#: includes/type-manager/class-post-type-manager.php:819
+#: includes/type-manager/class-post-type-manager.php:830
 msgctxt "taxonomy singular name"
 msgid "%1$s Block Type"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:821
-#: includes/type-manager/class-post-type-manager.php:821
+#: includes/type-manager/class-post-type-manager.php:832
 msgid "Search %1$s Block Types"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:823
-#: includes/type-manager/class-post-type-manager.php:823
+#: includes/type-manager/class-post-type-manager.php:834
 msgid "Popular %1$s Block Types"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:825
-#: includes/type-manager/class-post-type-manager.php:825
+#: includes/type-manager/class-post-type-manager.php:836
 msgid "All %1$s Block Types"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:827
-#: includes/type-manager/class-post-type-manager.php:827
+#: includes/type-manager/class-post-type-manager.php:838
 msgid "Edit %1$s Block Type"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:829
-#: includes/type-manager/class-post-type-manager.php:829
+#: includes/type-manager/class-post-type-manager.php:840
 msgid "View %1$s Block Type"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:831
-#: includes/type-manager/class-post-type-manager.php:831
+#: includes/type-manager/class-post-type-manager.php:842
 msgid "Update %1$s Block Type"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:833
-#: includes/type-manager/class-post-type-manager.php:833
+#: includes/type-manager/class-post-type-manager.php:844
 msgid "Add New %1$s Block Type"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:835
-#: includes/type-manager/class-post-type-manager.php:835
+#: includes/type-manager/class-post-type-manager.php:846
 msgid "New %1$s Block Type Name"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:837
-#: includes/type-manager/class-post-type-manager.php:837
+#: includes/type-manager/class-post-type-manager.php:848
 msgid "Separate %2$s block types with commas"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:839
-#: includes/type-manager/class-post-type-manager.php:839
+#: includes/type-manager/class-post-type-manager.php:850
 msgid "Add or remove %2$s block types"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:841
-#: includes/type-manager/class-post-type-manager.php:841
+#: includes/type-manager/class-post-type-manager.php:852
 msgid "Choose from the most used %2$s block types"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:843
-#: includes/type-manager/class-post-type-manager.php:843
+#: includes/type-manager/class-post-type-manager.php:854
 msgid "No %2$s block types found."
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:845
-#: includes/type-manager/class-post-type-manager.php:845
+#: includes/type-manager/class-post-type-manager.php:856
 msgid "No %2$s block types"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:847
-#: includes/type-manager/class-post-type-manager.php:847
+#: includes/type-manager/class-post-type-manager.php:858
 msgid "%1$s block types list navigation"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:849
-#: includes/type-manager/class-post-type-manager.php:849
+#: includes/type-manager/class-post-type-manager.php:860
 msgid "%1$s block types list"
 msgstr ""
 
 #. translators: Tab heading when selecting from the most used terms.
-#: deploy/includes/type-manager/class-post-type-manager.php:851
-#: includes/type-manager/class-post-type-manager.php:851
+#: includes/type-manager/class-post-type-manager.php:862
 msgctxt "block types"
 msgid "Most Used"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:853
-#: includes/type-manager/class-post-type-manager.php:853
+#: includes/type-manager/class-post-type-manager.php:864
 msgid "&larr; Go to %2$s block types"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:895
-#: includes/type-manager/class-post-type-manager.php:895
+#: includes/type-manager/class-post-type-manager.php:906
 msgctxt "taxonomy general name"
 msgid "%1$s Template Types"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:897
-#: includes/type-manager/class-post-type-manager.php:897
+#: includes/type-manager/class-post-type-manager.php:908
 msgctxt "taxonomy singular name"
 msgid "%1$s Template Type"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:899
-#: includes/type-manager/class-post-type-manager.php:899
+#: includes/type-manager/class-post-type-manager.php:910
 msgid "Search %1$s Template Types"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:901
-#: includes/type-manager/class-post-type-manager.php:901
+#: includes/type-manager/class-post-type-manager.php:912
 msgid "Popular %1$s Template Types"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:903
-#: includes/type-manager/class-post-type-manager.php:903
+#: includes/type-manager/class-post-type-manager.php:914
 msgid "All %1$s Template Types"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:905
-#: includes/type-manager/class-post-type-manager.php:905
+#: includes/type-manager/class-post-type-manager.php:916
 msgid "Edit %1$s Template Type"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:907
-#: includes/type-manager/class-post-type-manager.php:907
+#: includes/type-manager/class-post-type-manager.php:918
 msgid "View %1$s Template Type"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:909
-#: includes/type-manager/class-post-type-manager.php:909
+#: includes/type-manager/class-post-type-manager.php:920
 msgid "Update %1$s Template Type"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:911
-#: includes/type-manager/class-post-type-manager.php:911
+#: includes/type-manager/class-post-type-manager.php:922
 msgid "Add New %1$s Template Type"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:913
-#: includes/type-manager/class-post-type-manager.php:913
+#: includes/type-manager/class-post-type-manager.php:924
 msgid "New %1$s Template Type Name"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:915
-#: includes/type-manager/class-post-type-manager.php:915
+#: includes/type-manager/class-post-type-manager.php:926
 msgid "Separate %2$s template types with commas"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:917
-#: includes/type-manager/class-post-type-manager.php:917
+#: includes/type-manager/class-post-type-manager.php:928
 msgid "Add or remove %2$s template types"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:919
-#: includes/type-manager/class-post-type-manager.php:919
+#: includes/type-manager/class-post-type-manager.php:930
 msgid "Choose from the most used %2$s template types"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:921
-#: includes/type-manager/class-post-type-manager.php:921
+#: includes/type-manager/class-post-type-manager.php:932
 msgid "No %2$s template types found."
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:923
-#: includes/type-manager/class-post-type-manager.php:923
+#: includes/type-manager/class-post-type-manager.php:934
 msgid "No %2$s template types"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:925
-#: includes/type-manager/class-post-type-manager.php:925
+#: includes/type-manager/class-post-type-manager.php:936
 msgid "%1$s template types list navigation"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:927
-#: includes/type-manager/class-post-type-manager.php:927
+#: includes/type-manager/class-post-type-manager.php:938
 msgid "%1$s template types list"
 msgstr ""
 
 #. translators: Tab heading when selecting from the most used terms.
-#: deploy/includes/type-manager/class-post-type-manager.php:929
-#: includes/type-manager/class-post-type-manager.php:929
+#: includes/type-manager/class-post-type-manager.php:940
 msgctxt "template types"
 msgid "Most Used"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:931
-#: includes/type-manager/class-post-type-manager.php:931
+#: includes/type-manager/class-post-type-manager.php:942
 msgid "&larr; Go to %2$s template types"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:973
-#: includes/type-manager/class-post-type-manager.php:973
+#: includes/type-manager/class-post-type-manager.php:984
 msgctxt "taxonomy general name"
 msgid "%1$s Post Types"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:975
-#: includes/type-manager/class-post-type-manager.php:975
+#: includes/type-manager/class-post-type-manager.php:986
 msgctxt "taxonomy singular name"
 msgid "%1$s Post Type"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:977
-#: includes/type-manager/class-post-type-manager.php:977
+#: includes/type-manager/class-post-type-manager.php:988
 msgid "Search %1$s Post Types"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:979
-#: includes/type-manager/class-post-type-manager.php:979
+#: includes/type-manager/class-post-type-manager.php:990
 msgid "Popular %1$s Post Types"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:981
-#: includes/type-manager/class-post-type-manager.php:981
+#: includes/type-manager/class-post-type-manager.php:992
 msgid "All %1$s Post Types"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:983
-#: includes/type-manager/class-post-type-manager.php:983
+#: includes/type-manager/class-post-type-manager.php:994
 msgid "Edit %1$s Post Type"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:985
-#: includes/type-manager/class-post-type-manager.php:985
+#: includes/type-manager/class-post-type-manager.php:996
 msgid "View %1$s Post Type"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:987
-#: includes/type-manager/class-post-type-manager.php:987
+#: includes/type-manager/class-post-type-manager.php:998
 msgid "Update %1$s Post Type"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:989
-#: includes/type-manager/class-post-type-manager.php:989
+#: includes/type-manager/class-post-type-manager.php:1000
 msgid "Add New %1$s Post Type"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:991
-#: includes/type-manager/class-post-type-manager.php:991
+#: includes/type-manager/class-post-type-manager.php:1002
 msgid "New %1$s Post Type Name"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:993
-#: includes/type-manager/class-post-type-manager.php:993
+#: includes/type-manager/class-post-type-manager.php:1004
 msgid "Separate %2$s post types with commas"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:995
-#: includes/type-manager/class-post-type-manager.php:995
+#: includes/type-manager/class-post-type-manager.php:1006
 msgid "Add or remove %2$s post types"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:997
-#: includes/type-manager/class-post-type-manager.php:997
+#: includes/type-manager/class-post-type-manager.php:1008
 msgid "Choose from the most used %2$s post types"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:999
-#: includes/type-manager/class-post-type-manager.php:999
+#: includes/type-manager/class-post-type-manager.php:1010
 msgid "No %2$s post types found."
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:1001
-#: includes/type-manager/class-post-type-manager.php:1001
+#: includes/type-manager/class-post-type-manager.php:1012
 msgid "No %2$s post types"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:1003
-#: includes/type-manager/class-post-type-manager.php:1003
+#: includes/type-manager/class-post-type-manager.php:1014
 msgid "%1$s post types list navigation"
 msgstr ""
 
 #. translators: %1$s is the post type singular name
-#: deploy/includes/type-manager/class-post-type-manager.php:1005
-#: includes/type-manager/class-post-type-manager.php:1005
+#: includes/type-manager/class-post-type-manager.php:1016
 msgid "%1$s post types list"
 msgstr ""
 
 #. translators: Tab heading when selecting from the most used terms.
-#: deploy/includes/type-manager/class-post-type-manager.php:1007
-#: includes/type-manager/class-post-type-manager.php:1007
+#: includes/type-manager/class-post-type-manager.php:1018
 msgctxt "post types"
 msgid "Most Used"
 msgstr ""
 
 #. translators: %2$s is the post type singular lowercase name
-#: deploy/includes/type-manager/class-post-type-manager.php:1009
-#: includes/type-manager/class-post-type-manager.php:1009
+#: includes/type-manager/class-post-type-manager.php:1020
 msgid "&larr; Go to %2$s post types"
 msgstr ""
 
-#: deploy/includes/type-manager/class-post-type-manager.php:1212
-#: deploy/includes/type-manager/class-post-type-manager.php:1215
-#: includes/type-manager/class-post-type-manager.php:1212
-#: includes/type-manager/class-post-type-manager.php:1215
+#: includes/type-manager/class-post-type-manager.php:1223
+#: includes/type-manager/class-post-type-manager.php:1226
 msgid "Error occurred on update_contains_block_types_meta: "
 msgstr ""
 
-#: deploy/includes/type-manager/class-post-type-manager.php:1269
-#: includes/type-manager/class-post-type-manager.php:1269
+#: includes/type-manager/class-post-type-manager.php:1280
 msgid "Top-level parent post acts as a \"Pattern Kit\" and their children acts as \"Patterns\""
 msgstr ""
 
-#: deploy/includes/type-manager/class-taxonomy-meta.php:103
-#: deploy/includes/type-manager/class-taxonomy-meta.php:125
 #: includes/type-manager/class-taxonomy-meta.php:103
 #: includes/type-manager/class-taxonomy-meta.php:125
 msgid "Type"
 msgstr ""
 
-#: deploy/includes/type-manager/class-taxonomy-meta.php:106
-#: deploy/includes/type-manager/class-taxonomy-meta.php:130
 #: includes/type-manager/class-taxonomy-meta.php:106
 #: includes/type-manager/class-taxonomy-meta.php:130
 msgid "The “type” must comply with the conditions specified in the WordPress Patterns documentation for registration."
 msgstr ""
 
-#: deploy/includes/type-manager/class-taxonomy-meta.php:212
 #: includes/type-manager/class-taxonomy-meta.php:212
 msgid "Cloning is not allowed."
 msgstr ""
 
-#: deploy/includes/type-manager/class-taxonomy-meta.php:221
 #: includes/type-manager/class-taxonomy-meta.php:221
 msgid "Unserializing instances is not allowed."
 msgstr ""
 
-#: deploy/patterns/featured-section-title.php:17
 #: patterns/featured-section-title.php:17
 msgid "Largest Library of Pre-Built Templates"
 msgstr ""
 
-#: deploy/patterns/featured-section-title.php:21
 #: patterns/featured-section-title.php:21
 msgid "Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old."
 msgstr ""
 
-#: deploy/patterns/featured-section-title.php:27
 #: patterns/featured-section-title.php:27
 msgid "View All Demos"
 msgstr ""
 
-#: deploy/patterns/hidden-query-no-results.php:15
 #: patterns/hidden-query-no-results.php:15
 msgid "Page could not be found"
 msgstr ""
 
-#: deploy/patterns/hidden-query-no-results.php:19
 #: patterns/hidden-query-no-results.php:19
 msgid "We're sorry, the page you requested could not be found. Please go back to the homepage"
 msgstr ""
 
-#: deploy/patterns/hidden-query-no-results.php:24
 #: patterns/hidden-query-no-results.php:24
 msgid "Back to Home"
 msgstr ""
 
-#: deploy/patterns/hidden-query-pattern-post-template-content.php:19
-#: deploy/patterns/pattern-content-header.php:34
-#: deploy/public/class-public.php:530
-#: patterns/hidden-query-pattern-post-template-content.php:19
-#: patterns/pattern-content-header.php:34
-#: public/class-public.php:530
-msgid "Copy"
-msgstr ""
-
-#: deploy/patterns/hidden-query-pattern-post-template-content.php:32
-#: deploy/patterns/pattern-content-header.php:18
 #: patterns/hidden-query-pattern-post-template-content.php:32
 #: patterns/pattern-content-header.php:18
 msgid "Relation"
 msgstr ""
 
-#: deploy/patterns/hidden-query-pattern-post-template-content.php:48
 #: patterns/hidden-query-pattern-post-template-content.php:48
 msgid "Preview"
 msgstr ""
 
-#: deploy/patterns/hidden-single-pattern-sidebar.php:18
 #: patterns/hidden-single-pattern-sidebar.php:18
 msgid "Required Plugin/s"
 msgstr ""
 
-#: deploy/patterns/hidden-single-pattern-sidebar.php:24
 #: patterns/hidden-single-pattern-sidebar.php:24
 msgid "No recommended plugins."
 msgstr ""
 
-#: deploy/patterns/hidden-single-pattern-sidebar.php:32
 #: patterns/hidden-single-pattern-sidebar.php:32
 msgid "Author"
 msgstr ""
 
-#: deploy/patterns/hidden-single-pattern-sidebar.php:44
 #: patterns/hidden-single-pattern-sidebar.php:44
 msgid "Category"
 msgstr ""
 
-#: deploy/patterns/hidden-single-pattern-sidebar.php:50
 #: patterns/hidden-single-pattern-sidebar.php:50
 msgid "Categories not found."
 msgstr ""
 
-#: deploy/patterns/hidden-single-pattern-sidebar.php:58
 #: patterns/hidden-single-pattern-sidebar.php:58
 msgid "Tags"
 msgstr ""
 
-#: deploy/patterns/hidden-single-pattern-sidebar.php:64
 #: patterns/hidden-single-pattern-sidebar.php:64
 msgid "Tags not found."
 msgstr ""
 
-#: deploy/patterns/pagination.php:15
 #: patterns/pagination.php:15
 msgctxt "label"
 msgid "Previous"
 msgstr ""
 
-#: deploy/patterns/pagination.php:19
 #: patterns/pagination.php:19
 msgctxt "label"
 msgid "Next"
 msgstr ""
 
-#: deploy/patterns/pattern-content-header.php:26
 #: patterns/pattern-content-header.php:26
 msgid "Live Preview"
 msgstr ""
 
-#: deploy/patterns/pattern-content-header.php:30
 #: patterns/pattern-content-header.php:30
 msgid "View Patterns Kits"
 msgstr ""
 
-#: deploy/patterns/pattern-related-title.php:17
 #: patterns/pattern-related-title.php:17
 msgid "Pattern related title"
 msgstr ""
 
-#: deploy/patterns/query-pattern-header.php:25
 #: patterns/query-pattern-header.php:25
 msgid "All"
 msgstr ""
 
-#: deploy/patterns/query-pattern-header.php:29
 #: patterns/query-pattern-header.php:29
 msgid "Pattern kits"
 msgstr ""
 
-#: deploy/patterns/query-pattern-header.php:38
 #: patterns/query-pattern-header.php:38
 msgid "Search"
 msgstr ""
 
 #. translators: %s: the post count.
-#: deploy/public/class-public.php:214
 #: public/class-public.php:214
 msgid "%s pattern kits"
 msgid_plural "%s pattern kits"
@@ -1484,7 +1271,6 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: the post count.
-#: deploy/public/class-public.php:217
 #: public/class-public.php:217
 msgid "%s pattern"
 msgid_plural "%s patterns"
@@ -1492,50 +1278,37 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s list of terms used for filtering.
-#: deploy/public/class-public.php:375
 #: public/class-public.php:375
 msgid "Patterns: %s"
 msgstr ""
 
 #. Translators: %s is the display name of the author.
-#: deploy/public/class-public.php:380
 #: public/class-public.php:380
 msgid "Author: %s"
 msgstr ""
 
-#: deploy/public/class-public.php:382
 #: public/class-public.php:382
 msgid "All patterns"
 msgstr ""
 
-#: deploy/public/class-public.php:387
 #: public/class-public.php:387
 msgid "Search results"
 msgstr ""
 
-#: deploy/public/class-public.php:524
 #: public/class-public.php:524
 msgid "View Patterns"
 msgstr ""
 
-#: deploy/public/class-public.php:527
 #: public/class-public.php:527
 msgid "Copy Denied ! "
 msgstr ""
 
-#: deploy/public/class-public.php:531
-#: public/class-public.php:531
-msgid "Copied"
-msgstr ""
-
 #: build/blocks/query-total/block.json
-#: deploy/build/blocks/query-total/block.json
 msgctxt "block title"
 msgid "Query Total"
 msgstr ""
 
 #: build/blocks/query-total/block.json
-#: deploy/build/blocks/query-total/block.json
 msgctxt "block description"
 msgid "Display the total items found in the current query."
 msgstr ""

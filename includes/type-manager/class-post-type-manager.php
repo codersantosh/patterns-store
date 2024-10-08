@@ -196,6 +196,17 @@ class Patterns_Store_Post_Type_Manager {
 	 */
 	public $product_data;
 
+
+	/**
+	 * Response ids.
+	 * To fix : Response has been truncated
+	 *
+	 * @since    1.0.1
+	 * @access   public
+	 * @var      array    $response_ids    array of ids.
+	 */
+	public $response_ids = array();
+
 	/**
 	 * Getting thing started.
 	 *
@@ -1350,6 +1361,18 @@ class Patterns_Store_Post_Type_Manager {
 			unset( $response->data['modified'] );
 			unset( $response->data['modified_gmt'] );
 			unset( $response->data['type'] );
+			unset( $response->data['content'] );
+			unset( $response->data['author'] );
+			unset( $response->data['featured_media'] );
+			unset( $response->data['menu_order'] );
+			unset( $response->data['template'] );
+			unset( $response->data['edd-categories'] );
+			unset( $response->data['edd-tags'] );
+			unset( $response->data['patterns-store-plugins'] );
+			unset( $response->data['patterns-store-block-types'] );
+			unset( $response->data['patterns-store-template-types'] );
+			unset( $response->data['patterns-store-post-types'] );
+			unset( $response->data['class_list'] );
 
 			foreach ( $response->get_links() as $key => $val ) {
 				$response->remove_link( $key );
@@ -1404,6 +1427,7 @@ class Patterns_Store_Post_Type_Manager {
 		$pattern_meta = patterns_store_table_pattern_meta()->get( $post->ID );
 		if ( ! is_wp_error( $pattern_meta ) && $pattern_meta && isset( $pattern_meta->id ) ) {
 			$response->data['patterns_meta'] = array(
+				'demo_url'             => esc_url( $pattern_meta->demo_url ),
 				'viewport_width'       => esc_html( $pattern_meta->viewport_width ),
 				'wp_locale'            => esc_html( $pattern_meta->wp_locale ),
 				'wp_version'           => esc_html( $pattern_meta->wp_version ),
@@ -1467,6 +1491,20 @@ class Patterns_Store_Post_Type_Manager {
 				}
 			}
 		}
+
+		if ( in_array( $post->ID, $this->response_ids, true ) ) {
+			$old_data                       = $response->data;
+			$response->data                 = array();
+			$response->data['reference-id'] = $old_data['id'];
+			if ( isset( $old_data['patterns'] ) ) {
+				$response->data['patterns'] = $old_data['patterns'];
+			}
+			if ( isset( $old_data['pattern-kit'] ) ) {
+				$response->data['pattern-kit'] = $old_data['pattern-kit'];
+			}
+			return $response;
+		}
+		$this->response_ids[] = $post->ID;
 
 		return $response;
 	}

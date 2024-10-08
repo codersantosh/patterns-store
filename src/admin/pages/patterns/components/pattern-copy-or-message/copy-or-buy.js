@@ -54,7 +54,6 @@ const CopyOrBuy = (props) => {
     if (!access || !access.has_access) {
         return (
             <AtrcButton
-                isPrimary
                 onClick={(e) =>
                     handleClick({ target: e.target, type: 'access-denied' })
                 }>
@@ -69,7 +68,6 @@ const CopyOrBuy = (props) => {
         }
         return (
             <AtrcButton
-                isPrimary
                 onClick={(e) => handleClick({ target: e.target, type: 'patterns' })}>
                 {__('Details', 'patterns-store')}
             </AtrcButton>
@@ -82,7 +80,6 @@ const CopyOrBuy = (props) => {
 
     return (
         <AtrcButton
-            isPrimary
             onClick={(e) => handleClick({ target: e.target, type: 'copy' })}>
             {label}
         </AtrcButton>

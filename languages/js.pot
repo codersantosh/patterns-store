@@ -3,18 +3,6 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "X-Generator: babel-plugin-makepot\n"
 
-#: src/admin/pages/patterns/components/patterns-grid/pattern.js:126
-msgid "Free"
-msgstr ""
-
-#: src/admin/pages/patterns/components/patterns-grid/pattern.js:174
-msgid "Preview"
-msgstr ""
-
-#: src/admin/pages/patterns/components/patterns-grid/pattern.js:39
-msgid "%d patterns"
-msgstr ""
-
-#: src/admin/pages/patterns/components/patterns-grid/pattern.js:57
-msgid "in"
+#: src/public/pattern-preview.js:153
+msgid "Error fetching posts:"
 msgstr ""

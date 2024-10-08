@@ -16,6 +16,8 @@ import { ModalLoading } from '../admin/components/molecules';
 const patternRestUrl = AtrcRemoveDoubleSlashesFromUrl(
     PatternsStoreLocalize.rest_url + PatternsStoreLocalize.post_type_rest_url
 );
+
+window.PatternsStoreGlobalItems = {};
 const PatternsStoreGlobalRelatedItems = {};
 async function PatternsStoreGetCurrentPageItems({ currentPattern, postIds }) {
     try {
@@ -30,19 +32,72 @@ async function PatternsStoreGetCurrentPageItems({ currentPattern, postIds }) {
             const urlObject = new URL(patternRestUrl);
             urlObject.searchParams.append('include', postIds.join(','));
             urlObject.searchParams.append('orderby', 'include');
+            urlObject.searchParams.append('per_page', postIds.length);
             const response = await fetch(urlObject.toString(), {
                 method: 'GET',
                 headers: {
                     'X-WP-Nonce': PatternsStoreLocalize.nonce
                 }
             });
+
             if (!response.ok) {
                 throw new Error(__('Error fetching posts:', 'patterns-store') + `${response.statusText}`);
             }
+
             const data = await response.json();
 
+            /* 
+            * Set these items in window.PatternsStoreGlobalItems for global access
+            */
+            if (data) {
+                data.forEach(item => {
+                    if (item.id) {
+                        window.PatternsStoreGlobalItems[item.id] = item;
+
+                        if (item.patterns && Array.isArray(item.patterns)) {
+                            item.patterns.forEach(pattern => {
+                                if (pattern.id) {
+                                    window.PatternsStoreGlobalItems[pattern.id] = pattern;
+                                }
+                            });
+                        }
+
+                        if (item['pattern-kit'] && item['pattern-kit'].id) {
+                            window.PatternsStoreGlobalItems[item['pattern-kit'].id] = item['pattern-kit'];
+                        }
+                    }
+                });
+            }
+
+            // Clone the data to create newData for processing references
+            const newData = JSON.parse(JSON.stringify(data)); // Deep clone using JSON methods
+
+            data.forEach((item, iDx) => {
+                // Check and replace with reference-id if exists
+                if (item['reference-id'] && window.PatternsStoreGlobalItems.hasOwnProperty(item['reference-id'])) {
+                    newData[iDx] = window.PatternsStoreGlobalItems[item['reference-id']];
+                }
+
+                // Handle patterns in each item
+                if (item.patterns && Array.isArray(item.patterns)) {
+                    item.patterns.forEach((pattern, iDx1) => {
+                        if (pattern['reference-id'] && window.PatternsStoreGlobalItems.hasOwnProperty(pattern['reference-id'])) {
+                            if (!newData[iDx]['patterns']) {
+                                newData[iDx]['patterns'] = [];
+                            }
+                            newData[iDx]['patterns'][iDx1] = window.PatternsStoreGlobalItems[pattern['reference-id']];
+                        }
+                    });
+                } else if (item['pattern-kit']) {
+                    // Handle pattern kit reference
+                    if (item['pattern-kit']['reference-id'] && window.PatternsStoreGlobalItems.hasOwnProperty(item['pattern-kit']['reference-id'])) {
+                        newData[iDx]['pattern-kit'] = window.PatternsStoreGlobalItems[item['pattern-kit']['reference-id']];
+                    }
+                }
+            });
+
             /* Caching */
-            PatternsStoreGlobalRelatedItems[cacheKey] = data;
+            PatternsStoreGlobalRelatedItems[cacheKey] = newData;
         }
         return PatternsStoreGlobalRelatedItems[cacheKey];
     } catch (error) {
