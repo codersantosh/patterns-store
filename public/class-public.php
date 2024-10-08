@@ -562,6 +562,8 @@ class Patterns_Store_Public {
 			$button->setAttribute( 'disabled', 'disabled' );
 			$button->setAttribute( 'data-label', esc_attr( $label ) );
 			$button->setAttribute( 'data-id', esc_attr( $item->ID ) );
+			$button->setAttribute( 'data-rest-url', esc_attr( rest_get_route_for_post_type_items( $item->post_type ) ) );
+
 			if ( $label_success ) {
 				$button->setAttribute( 'data-label-success', esc_attr( $label_success ) );
 			}
@@ -614,6 +616,7 @@ class Patterns_Store_Public {
 
 			$button->setAttribute( 'disabled', 'disabled' );
 			$button->setAttribute( 'data-id', esc_attr( $post_id ) );
+			$button->setAttribute( 'data-rest-url', esc_attr( rest_get_route_for_post_type_items( get_post_type( $post_id ) ) ) );
 		}
 
 		// Save the modified HTML.

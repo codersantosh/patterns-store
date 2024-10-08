@@ -19,7 +19,7 @@ const patternRestUrl = AtrcRemoveDoubleSlashesFromUrl(
 
 window.PatternsStoreGlobalItems = {};
 const PatternsStoreGlobalRelatedItems = {};
-async function PatternsStoreGetCurrentPageItems({ currentPattern, postIds }) {
+async function PatternsStoreGetCurrentPageItems({ currentPattern, postIds, restUrl }) {
     try {
         const cacheKey =
             postIds && postIds.length ? 'ps-' + postIds.join('-') : null;
@@ -29,7 +29,7 @@ async function PatternsStoreGetCurrentPageItems({ currentPattern, postIds }) {
         }
 
         if (!PatternsStoreGlobalRelatedItems.hasOwnProperty(cacheKey)) {
-            const urlObject = new URL(patternRestUrl);
+            const urlObject = new URL(restUrl ? restUrl : patternRestUrl);
             urlObject.searchParams.append('include', postIds.join(','));
             urlObject.searchParams.append('orderby', 'include');
             urlObject.searchParams.append('per_page', postIds.length);
@@ -182,8 +182,15 @@ const InitPatternPreview = ({ element }) => {
 
     useEffect(() => {
         const getPosts = async () => {
+            let restUrl = '';
+            if (element.getAttribute('data-rest-url')) {
+                restUrl = AtrcRemoveDoubleSlashesFromUrl(
+                    PatternsStoreLocalize.rest_url + element.getAttribute('data-rest-url')
+                );
+            }
             const gotPosts = await PatternsStoreGetCurrentPageItems({
                 postIds,
+                restUrl
             });
             setPosts(gotPosts);
         };

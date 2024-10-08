@@ -95665,12 +95665,25 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+/* Get demo url */
+
+var getDemoUrl = function getDemoUrl(pattern) {
+  if (pattern.demo_url) {
+    return pattern.demo_url;
+  }
+  if (pattern.patterns_meta && pattern.patterns_meta.demo_url) {
+    return pattern.patterns_meta.demo_url;
+  }
+  return (0,_wordpress_url__WEBPACK_IMPORTED_MODULE_3__.addQueryArgs)(pattern.link, {
+    view: 'patterns-store-pattern-only'
+  });
+};
+
 /* Local 
 Initial product is the product which first trigger this component.
 Main product is the product which details is used for the main preview for the Header part. It is required because of Pattern Kits.
 Related items are patterns for pattern kits and all posts for pattern.
 */
-
 var PatternSinglePreview = function PatternSinglePreview(_ref) {
   var currentPattern = _ref.currentPattern,
     onPreviewPatternChange = _ref.onPreviewPatternChange,
@@ -95952,9 +95965,7 @@ var PatternSinglePreview = function PatternSinglePreview(_ref) {
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(atrc__WEBPACK_IMPORTED_MODULE_7__.AtrcWrap, {
         className: classnames__WEBPACK_IMPORTED_MODULE_5___default()('at-trs', 'at-p', 'at-pos', 'at-h', 'at-w', 'ps-preview__modal--main', 'at-bg-cl', 'at-tf', deviceControl ? 'at-m' : ''),
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_canvas__WEBPACK_IMPORTED_MODULE_8__["default"], {
-          url: (0,_wordpress_url__WEBPACK_IMPORTED_MODULE_3__.addQueryArgs)(currentPattern.link, {
-            view: 'patterns-store-pattern-only'
-          })
+          url: getDemoUrl(currentPattern)
         })
       })]
     })
@@ -97271,11 +97282,11 @@ function PatternsStoreGetCurrentPageItems(_x) {
 }
 function _PatternsStoreGetCurrentPageItems() {
   _PatternsStoreGetCurrentPageItems = (0,_babel_runtime_helpers_asyncToGenerator__WEBPACK_IMPORTED_MODULE_1__["default"])( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_2___default().mark(function _callee2(_ref) {
-    var currentPattern, postIds, cacheKey, urlObject, response, data, newData;
+    var currentPattern, postIds, restUrl, cacheKey, urlObject, response, data, newData;
     return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_2___default().wrap(function _callee2$(_context2) {
       while (1) switch (_context2.prev = _context2.next) {
         case 0:
-          currentPattern = _ref.currentPattern, postIds = _ref.postIds;
+          currentPattern = _ref.currentPattern, postIds = _ref.postIds, restUrl = _ref.restUrl;
           _context2.prev = 1;
           cacheKey = postIds && postIds.length ? 'ps-' + postIds.join('-') : null;
           if (cacheKey) {
@@ -97288,7 +97299,7 @@ function _PatternsStoreGetCurrentPageItems() {
             _context2.next = 22;
             break;
           }
-          urlObject = new URL(patternRestUrl);
+          urlObject = new URL(restUrl ? restUrl : patternRestUrl);
           urlObject.searchParams.append('include', postIds.join(','));
           urlObject.searchParams.append('orderby', 'include');
           urlObject.searchParams.append('per_page', postIds.length);
@@ -97493,18 +97504,23 @@ var InitPatternPreview = function InitPatternPreview(_ref3) {
   (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_4__.useEffect)(function () {
     var getPosts = /*#__PURE__*/function () {
       var _ref4 = (0,_babel_runtime_helpers_asyncToGenerator__WEBPACK_IMPORTED_MODULE_1__["default"])( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_2___default().mark(function _callee() {
-        var gotPosts;
+        var restUrl, gotPosts;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_2___default().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
-              _context.next = 2;
+              restUrl = '';
+              if (element.getAttribute('data-rest-url')) {
+                restUrl = (0,_admin_pages_patterns_utils__WEBPACK_IMPORTED_MODULE_7__.AtrcRemoveDoubleSlashesFromUrl)(PatternsStoreLocalize.rest_url + element.getAttribute('data-rest-url'));
+              }
+              _context.next = 4;
               return PatternsStoreGetCurrentPageItems({
-                postIds: postIds
+                postIds: postIds,
+                restUrl: restUrl
               });
-            case 2:
+            case 4:
               gotPosts = _context.sent;
               setPosts(gotPosts);
-            case 4:
+            case 6:
             case "end":
               return _context.stop();
           }

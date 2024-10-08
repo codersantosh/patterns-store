@@ -1138,50 +1138,72 @@ class Patterns_Store_Post_Type_Manager {
 			)
 		);
 
-		/*
-		 * Get the all image sizes.
-		 */
-		register_rest_field(
-			$this->post_type,
-			'featured_images',
-			array(
-				'get_callback' => function ( $post ) {
-					$featured_images = array();
+		/* Added support on post since 1.0.1 */
+		$feature_image_posts = array( $this->post_type, 'post' );
+		foreach ( $feature_image_posts as $fi_post ) {
+			/*
+			* Get the all image sizes.
+			*/
+			register_rest_field(
+				$fi_post,
+				'featured_images',
+				array(
+					'get_callback' => function ( $post ) {
+						$featured_images = array();
 
-					$featured_image_id = get_post_thumbnail_id( $post['id'] );
+						$featured_image_id = get_post_thumbnail_id( $post['id'] );
 
-					if ( $featured_image_id ) {
-						$full_size_image = wp_get_attachment_image_src( $featured_image_id, 'full' );
+						if ( $featured_image_id ) {
+							$full_size_image = wp_get_attachment_image_src( $featured_image_id, 'full' );
 
-						$featured_images['full'] = array(
-							'url'    => $full_size_image[0],
-							'width'  => $full_size_image[1],
-							'height' => $full_size_image[2],
-						);
+							$featured_images['full'] = array(
+								'url'    => $full_size_image[0],
+								'width'  => $full_size_image[1],
+								'height' => $full_size_image[2],
+							);
 
-						$image_sizes = get_intermediate_image_sizes();
+							$image_sizes = get_intermediate_image_sizes();
 
-						foreach ( $image_sizes as $size_name ) {
-							$size_image = wp_get_attachment_image_src( $featured_image_id, $size_name );
+							foreach ( $image_sizes as $size_name ) {
+								$size_image = wp_get_attachment_image_src( $featured_image_id, $size_name );
 
-							$featured_images[ $size_name ] = array(
-								'url'    => $size_image[0],
-								'width'  => $size_image[1],
-								'height' => $size_image[2],
+								$featured_images[ $size_name ] = array(
+									'url'    => $size_image[0],
+									'width'  => $size_image[1],
+									'height' => $size_image[2],
+								);
+							}
+						} else {
+							$featured_images['full'] = array(
+								'url'    => PATTERNS_STORE_URL . 'assets/img/logo.png',
+								'width'  => 200,
+								'height' => 200,
 							);
 						}
-					} else {
-						$featured_images['full'] = array(
-							'url'    => PATTERNS_STORE_URL . 'assets/img/logo.png',
-							'width'  => 200,
-							'height' => 200,
-						);
-					}
-					return $featured_images;
-				},
-				'schema'       => null,
-			)
-		);
+						return $featured_images;
+					},
+					'schema'       => null,
+				)
+			);
+		}
+
+		/* Add support for demo url on post since 1.0.1 */
+		$feature_image_posts = array( 'post' );
+		foreach ( $feature_image_posts as $fi_post ) {
+			/*
+			* Get the all image sizes.
+			*/
+			register_rest_field(
+				$fi_post,
+				'demo_url',
+				array(
+					'get_callback' => function ( $post ) {
+						return get_post_meta( $post['id'], 'patterns_store_demo_url', true );
+					},
+					'schema'       => null,
+				)
+			);
+		}
 	}
 
 	/**

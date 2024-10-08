@@ -100494,12 +100494,25 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+/* Get demo url */
+
+var getDemoUrl = function getDemoUrl(pattern) {
+  if (pattern.demo_url) {
+    return pattern.demo_url;
+  }
+  if (pattern.patterns_meta && pattern.patterns_meta.demo_url) {
+    return pattern.patterns_meta.demo_url;
+  }
+  return (0,_wordpress_url__WEBPACK_IMPORTED_MODULE_3__.addQueryArgs)(pattern.link, {
+    view: 'patterns-store-pattern-only'
+  });
+};
+
 /* Local 
 Initial product is the product which first trigger this component.
 Main product is the product which details is used for the main preview for the Header part. It is required because of Pattern Kits.
 Related items are patterns for pattern kits and all posts for pattern.
 */
-
 var PatternSinglePreview = function PatternSinglePreview(_ref) {
   var currentPattern = _ref.currentPattern,
     onPreviewPatternChange = _ref.onPreviewPatternChange,
@@ -100781,9 +100794,7 @@ var PatternSinglePreview = function PatternSinglePreview(_ref) {
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(atrc__WEBPACK_IMPORTED_MODULE_7__.AtrcWrap, {
         className: classnames__WEBPACK_IMPORTED_MODULE_5___default()('at-trs', 'at-p', 'at-pos', 'at-h', 'at-w', 'ps-preview__modal--main', 'at-bg-cl', 'at-tf', deviceControl ? 'at-m' : ''),
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_canvas__WEBPACK_IMPORTED_MODULE_8__["default"], {
-          url: (0,_wordpress_url__WEBPACK_IMPORTED_MODULE_3__.addQueryArgs)(currentPattern.link, {
-            view: 'patterns-store-pattern-only'
-          })
+          url: getDemoUrl(currentPattern)
         })
       })]
     })
