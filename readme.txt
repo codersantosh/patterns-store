@@ -101,11 +101,11 @@ After installation, activate the plugin through WordPress's 'Plugins' menu.
 
 == Changelog ==
 
-= 1.0.0 =
-* Added: Added preview support to post
-* Added: Patterns for Archive and Single Pages for Plugin's Custom Post Type
-* Fixed: Response has been truncated
-* Fixed: Preview for more than 10 items
+= 1.0.1 =
+* Added: Introduced preview support for posts utilizing the custom field `patterns_store_demo_url`
+* Added: Added patterns for Archive and Single Pages for the plugin's custom post type
+* Fixed: Resolved issues with truncated responses
+* Fixed: Improved preview functionality for more than 10 items
 
 = 1.0.0 =
 * Initial release
