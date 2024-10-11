@@ -131,7 +131,7 @@ class Patterns_Store_Public {
 			array(
 				'PATTERNS_STORE_URL' => PATTERNS_STORE_URL,
 				'site_url'           => esc_url( home_url() ),
-				'currentPattternId'  => is_singular( patterns_store_post_type_manager()->post_type ) ? intval( get_the_ID() ) : null,
+				'currentPattternId'  => is_singular() ? intval( get_the_ID() ) : null,
 				'rest_url'           => get_rest_url(),
 				'category_rest_url'  => rest_get_route_for_taxonomy_items( patterns_store_post_type_manager()->category ),
 				'post_type_rest_url' => rest_get_route_for_post_type_items( patterns_store_post_type_manager()->post_type ),

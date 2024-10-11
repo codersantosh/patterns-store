@@ -213,9 +213,9 @@ const InitPatternPreview = ({ element }) => {
     );
 };
 const PatternsStorePatternPreviewInit = () => {
-    const containers = document.querySelectorAll('.patterns-store-button-preview');
-    if (containers) {
-        containers.forEach((element) => {
+    const previewButtons = document.querySelectorAll('.patterns-store-button-preview');
+    if (previewButtons) {
+        previewButtons.forEach((element) => {
             element.disabled = false;
             element.onclick = () => {
                 // Add element to dom/body

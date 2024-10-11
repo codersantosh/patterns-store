@@ -3,50 +3,6 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "X-Generator: babel-plugin-makepot\n"
 
-#: src/editor/index.js:139
-msgid "Patterns metadata"
-msgstr ""
-
-#: src/editor/index.js:166
-msgid "Upload new theme.json package"
-msgstr ""
-
-#: src/editor/index.js:176
-msgid "Image sources used in pattern(if any)"
-msgstr ""
-
-#: src/editor/index.js:184
-msgid "Contains block types"
-msgstr ""
-
-#: src/editor/index.js:192
-msgid "Footnotes"
-msgstr ""
-
-#: src/editor/index.js:200
-msgid "Demo URL"
-msgstr ""
-
-#: src/editor/index.js:201
-msgid "Demo URL will replace the current preview url of the pattern."
-msgstr ""
-
-#: src/editor/index.js:209
-msgid "Viewport width"
-msgstr ""
-
-#: src/editor/index.js:217
-msgid "WP locale"
-msgstr ""
-
-#: src/editor/index.js:225
-msgid "WP version"
-msgstr ""
-
-#: src/editor/index.js:89
-msgid "Saved metadata"
-msgstr ""
-
-#: src/editor/index.js:95
-msgid "Error saving metadata:"
+#: src/public/pattern-preview.js:149
+msgid "Error fetching posts:"
 msgstr ""
