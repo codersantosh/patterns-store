@@ -3,6 +3,6 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "X-Generator: babel-plugin-makepot\n"
 
-#: src/public/pattern-preview.js:149
-msgid "Error fetching posts:"
+#: src/blocks/query-total/index.js:15
+msgid "10 items"
 msgstr ""

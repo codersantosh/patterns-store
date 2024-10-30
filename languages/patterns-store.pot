@@ -2,64 +2,20 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Patterns Store - Creates a store to manage and display patterns & pattern kits 1.0.0\n"
+"Project-Id-Version: Patterns Store - Creates a store to manage and display patterns & pattern kits 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/patterns-store\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-10-08T10:40:31+00:00\n"
+"POT-Creation-Date: 2024-10-30T12:45:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: patterns-store\n"
 
-#: src/editor/index.js:139
-msgid "Patterns metadata"
-msgstr ""
-
-#: src/editor/index.js:166
-msgid "Upload new theme.json package"
-msgstr ""
-
-#: src/editor/index.js:176
-msgid "Image sources used in pattern(if any)"
-msgstr ""
-
-#: src/editor/index.js:184
-msgid "Contains block types"
-msgstr ""
-
-#: src/editor/index.js:192
-msgid "Footnotes"
-msgstr ""
-
-#: src/editor/index.js:200
-msgid "Demo URL"
-msgstr ""
-
-#: src/editor/index.js:201
-msgid "Demo URL will replace the current preview url of the pattern."
-msgstr ""
-
-#: src/editor/index.js:209
-msgid "Viewport width"
-msgstr ""
-
-#: src/editor/index.js:217
-msgid "WP locale"
-msgstr ""
-
-#: src/editor/index.js:225
-msgid "WP version"
-msgstr ""
-
-#: src/editor/index.js:89
-msgid "Saved metadata"
-msgstr ""
-
-#: src/editor/index.js:95
-msgid "Error saving metadata:"
+#: src/blocks/query-total/index.js:15
+msgid "10 items"
 msgstr ""
 
 #. Plugin Name of the plugin
@@ -67,7 +23,7 @@ msgid "Patterns Store - Creates a store to manage and display patterns & pattern
 msgstr ""
 
 #. Plugin URI of the plugin
-msgid "https://github.com/codersantosh/patterns-store"
+msgid "https://patternswp.com//patterns-store"
 msgstr ""
 
 #. Description of the plugin
@@ -79,7 +35,7 @@ msgid "patternswp"
 msgstr ""
 
 #. Author URI of the plugin
-msgid "https://github.com/codersantosh"
+msgid "https://patternswp.com/"
 msgstr ""
 
 #. translators: %s: the result count.
@@ -1186,7 +1142,7 @@ msgstr ""
 
 #: patterns/hidden-query-pattern-post-template-content.php:19
 #: patterns/pattern-content-header.php:34
-#: public/class-public.php:530
+#: public/class-public.php:532
 msgid "Copy"
 msgstr ""
 
@@ -1262,46 +1218,46 @@ msgid "Search"
 msgstr ""
 
 #. translators: %s: the post count.
-#: public/class-public.php:214
+#: public/class-public.php:216
 msgid "%s pattern kits"
 msgid_plural "%s pattern kits"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: the post count.
-#: public/class-public.php:217
+#: public/class-public.php:219
 msgid "%s pattern"
 msgid_plural "%s patterns"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s list of terms used for filtering.
-#: public/class-public.php:375
+#: public/class-public.php:377
 msgid "Patterns: %s"
 msgstr ""
 
 #. Translators: %s is the display name of the author.
-#: public/class-public.php:380
+#: public/class-public.php:382
 msgid "Author: %s"
 msgstr ""
 
-#: public/class-public.php:382
+#: public/class-public.php:384
 msgid "All patterns"
 msgstr ""
 
-#: public/class-public.php:387
+#: public/class-public.php:389
 msgid "Search results"
 msgstr ""
 
-#: public/class-public.php:524
+#: public/class-public.php:526
 msgid "View Patterns"
 msgstr ""
 
-#: public/class-public.php:527
+#: public/class-public.php:529
 msgid "Copy Denied ! "
 msgstr ""
 
-#: public/class-public.php:531
+#: public/class-public.php:533
 msgid "Copied"
 msgstr ""
 

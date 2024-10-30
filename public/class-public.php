@@ -105,10 +105,12 @@ class Patterns_Store_Public {
 
 		/* Atomic CSS */
 		wp_enqueue_style( 'atomic' );
+		wp_style_add_data( 'atomic', 'rtl', 'replace' );
 
 		$version = PATTERNS_STORE_VERSION;
 
 		wp_enqueue_style( PATTERNS_STORE_PLUGIN_NAME, PATTERNS_STORE_URL . 'build/public/public.css', array( 'wp-components' ), $version );
+		wp_style_add_data( PATTERNS_STORE_PLUGIN_NAME, 'rtl', 'replace' );
 
 		/*Scripts dependency files*/
 		$deps_file = PATTERNS_STORE_PATH . 'build/public/public.asset.php';
