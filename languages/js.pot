@@ -3,6 +3,82 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "X-Generator: babel-plugin-makepot\n"
 
-#: src/blocks/query-total/index.js:15
-msgid "10 items"
+#: src/blocks-extra/core-blocks-variations.js:118
+msgid "Patterns filter"
+msgstr ""
+
+#: src/blocks-extra/core-blocks-variations.js:119
+msgid "Displays a button with the patterns filter link"
+msgstr ""
+
+#: src/blocks-extra/core-blocks-variations.js:124
+msgid "Patterns"
+msgstr ""
+
+#: src/blocks-extra/core-blocks-variations.js:145
+msgid "Pattern Kits (Parent) link"
+msgstr ""
+
+#: src/blocks-extra/core-blocks-variations.js:146
+msgid "This button will display a link to the parent pattern kit."
+msgstr ""
+
+#: src/blocks-extra/core-blocks-variations.js:156
+msgid "Pattern Copy"
+msgstr ""
+
+#: src/blocks-extra/core-blocks-variations.js:157
+msgid "This button copies the current pattern code to the clipboard when clicked."
+msgstr ""
+
+#: src/blocks-extra/core-blocks-variations.js:168
+msgid "Pattern Preview"
+msgstr ""
+
+#: src/blocks-extra/core-blocks-variations.js:169
+msgid "This button displays a preview of the current pattern when clicked."
+msgstr ""
+
+#: src/blocks-extra/core-blocks-variations.js:24
+msgid "Relation"
+msgstr ""
+
+#: src/blocks-extra/core-blocks-variations.js:36
+msgid "Displays the related query title."
+msgstr ""
+
+#: src/blocks-extra/core-blocks-variations.js:51
+msgid "Pattern related title"
+msgstr ""
+
+#: src/blocks-extra/core-blocks-variations.js:62
+msgid "All pattern filter"
+msgstr ""
+
+#: src/blocks-extra/core-blocks-variations.js:63
+msgid "Displays a button with the all pattern filter link."
+msgstr ""
+
+#: src/blocks-extra/core-blocks-variations.js:71
+msgid "All"
+msgstr ""
+
+#: src/blocks-extra/core-blocks-variations.js:8
+msgid "Pattern relation"
+msgstr ""
+
+#: src/blocks-extra/core-blocks-variations.js:9
+msgid "Displays the pattern relation."
+msgstr ""
+
+#: src/blocks-extra/core-blocks-variations.js:90
+msgid "Pattern kits filter"
+msgstr ""
+
+#: src/blocks-extra/core-blocks-variations.js:91
+msgid "Displays a button with the pattern kits filter link."
+msgstr ""
+
+#: src/blocks-extra/core-blocks-variations.js:99
+msgid "Pattern kits"
 msgstr ""
