@@ -4,7 +4,7 @@ Tags: patterns, pattern kits, templates, gutenberg, blocks
 Requires at least: 6.5
 Tested up to: 6.7
 Requires PHP: 5.6.20
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,6 +98,9 @@ After installation, activate the plugin through WordPress's 'Plugins' menu.
 
 
 == Changelog ==
+
+= 1.0.2 =
+* Fixed:  Block variations issue on singular pages.
 
 = 1.0.1 =
 * Added: Tested with the latest WordPress

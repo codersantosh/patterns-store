@@ -672,11 +672,15 @@ class Patterns_Store_Public {
 			}
 		}
 
+		$current_post_id = 0;
 		/* parent link, copy and preview variations */
-		if ( ! isset( $instance->context ) || ! isset( $instance->context['postId'] ) ) {
-			return $block_content;
+		if ( isset( $instance->context ) && isset( $instance->context['postId'] ) ) {
+			$current_post_id = $instance->context['postId'];
+
+		} elseif ( is_singular() ) {
+			$current_post_id = get_the_ID();
 		}
-		$current_post_id = $instance->context['postId'];
+
 		if ( ! $current_post_id ) {
 			return $block_content;
 		}

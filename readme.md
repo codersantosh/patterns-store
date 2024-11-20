@@ -120,13 +120,13 @@ Thank you for contributing to this project!
 
 - **Santosh Kunwar** - [codersantosh](https://twitter.com/codersantosh)
 
-See also the list of [contributors](https://patternswp.com//patterns-store/graphs/contributors) who participated in this project.
+See also the list of [contributors](https://github.com/codersantosh/patterns-store/graphs/contributors) who participated in this project.
 
 ## Resources
 
-- [ATOMIC WP CUSTOM TABLE AND QUERY](https://patternswp.com//atomic-wp-custom-table-and-query)
+- [ATOMIC WP CUSTOM TABLE AND QUERY](https://github.com/codersantosh/atomic-wp-custom-table-and-query)
 - [Atrc (atrc) - Atomic React Components](https://www.npmjs.com/package/atrc)
-- [Atomic CSS](https://patternswp.com//atomic-css)
+- [Atomic CSS](https://github.com/codersantosh/atomic-css)
 
 ## License & Attribution
 
