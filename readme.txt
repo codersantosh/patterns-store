@@ -100,7 +100,7 @@ After installation, activate the plugin through WordPress's 'Plugins' menu.
 == Changelog ==
 
 = 1.0.2 =
-* Fixed:  Block variations issue on singular pages.
+* Fixed:  Block variations buttons issue on singular pages.
 
 = 1.0.1 =
 * Added: Tested with the latest WordPress
