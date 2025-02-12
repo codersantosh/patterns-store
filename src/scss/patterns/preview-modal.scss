@@ -1,382 +1,385 @@
 :root {
-	--ps-sidebar-w: 270px;
+    --ps-sidebar-w: 270px;
 }
+
 #{$prjPrefix} {
-	&-preview {
-		&__modal {
-			@include respond-below(sm) {
-				#{$varPrefix}-m: 0;
-				margin: var(#{$varPrefix}-m);
-			}
-			#{$appPrefix} {
-				&-btn {
-					&[disabled] {
-						opacity: 0.5;
-						cursor: not-allowed;
-					}
-					&-icon {
-						#{$varPrefix}-gap: 0 5px;
-					}
-				}
-				&-hr {
-					#{$varPrefix}-bdr-w: 1px 0 0 0;
-					#{$varPrefix}bdr-sty: solid;
-					#{$varPrefix}-bdr-cl: var(--wp--preset--color--quinary, #d3d9de);
-					border-width: var(#{$varPrefix}-bdr-w);
-					border-style: var(#{$varPrefix}-bdr-sty);
-					border-color: var(#{$varPrefix}-bdr-cl);
-				}
-			}
-			&--loading {
-				#{$prjPrefix} {
-					&-preview {
-						&__modal {
-							&--main {
-								&-loading {
-									#{$varPrefix}-h: 100vh;
-									#{$appPrefix} {
-										&-spinner {
-											#{$varPrefix}-w: 30px;
-											#{$varPrefix}-h: 30px;
-											height: var(#{$varPrefix}-h) !important;
-											width: var(#{$varPrefix}-w) !important;
-										}
-									}
-								}
-							}
-						}
-					}
-				}
-			}
+    &-preview {
+        &__modal {
+            @include respond-below(sm) {
+                #{$varPrefix}-m: 0;
+                margin: var(#{$varPrefix}-m);
+            }
 
-			&--body {
-				#{$varPrefix}-h: 100vh;
-				#{$varPrefix}-pos: fixed;
-				#{$varPrefix}-l: 0;
-				#{$varPrefix}-r: 0;
-				#{$varPrefix}-t: 0;
-				#{$varPrefix}-b: 0;
-				#{$varPrefix}-w: 100%;
-				#{$varPrefix}-bg-cl: #2e312f;
+            #{$appPrefix} {
+                &-btn {
+                    &[disabled] {
+                        opacity: 0.5;
+                        cursor: not-allowed;
+                    }
 
-				&:not(#{$prjPrefix}-preview__modal--hide-ctrl) {
-					#{$prjPrefix} {
-						&-preview {
-							&__modal {
-								&--main {
-									#{$varPrefix}-p: 0 0 0 var(--ps-sidebar-w, initial);
-								}
-							}
-						}
-					}
-				}
+                    &-icon {
+                        #{$varPrefix}-gap: 0 5px;
+                    }
+                }
 
-				&#{$prjPrefix}-preview__modal--hide-ctrl {
-					#{$prjPrefix} {
-						&-preview {
-							&__modal {
-								&--sidebar {
-									#{$varPrefix}-l: calc(-1 * var(--ps-sidebar-w));
-								}
-							}
-						}
-					}
-				}
+                &-hr {
+                    #{$varPrefix}-bdr-w: 1px 0 0 0;
+                    #{$varPrefix}bdr-sty: solid;
+                    #{$varPrefix}-bdr-cl: var(--wp--preset--color--quinary, #d3d9de);
+                    border-width: var(#{$varPrefix}-bdr-w);
+                    border-style: var(#{$varPrefix}-bdr-sty);
+                    border-color: var(#{$varPrefix}-bdr-cl);
+                }
+            }
 
-				#{$appPrefix} {
-					&-spinner {
-						&:not(#{$appPrefix}-spinner-inline) {
-							#{$varPrefix}-w: 30px;
-							#{$varPrefix}-h: 30px;
-							#{$varPrefix}-pos: absolute;
-							#{$varPrefix}-l: 50%;
-							#{$varPrefix}-t: 50%;
-							#{$varPrefix}-tf: translate(-50%, -50%);
+            &--loading {
+                #{$prjPrefix} {
+                    &-preview {
+                        &__modal {
+                            &--main {
+                                &-loading {
+                                    #{$varPrefix}-h: 100vh;
 
-							left: var(#{$varPrefix}-l);
-							top: var(#{$varPrefix}-t);
-							position: var(#{$varPrefix}-pos) !important;
-							height: var(#{$varPrefix}-h) !important;
-							width: var(#{$varPrefix}-w) !important;
-							transform: var(#{$varPrefix}-tf);
-						}
-					}
-				}
-			}
+                                    #{$appPrefix} {
+                                        &-spinner {
+                                            #{$varPrefix}-w: 30px;
+                                            #{$varPrefix}-h: 30px;
+                                            height: var(#{$varPrefix}-h) !important;
+                                            width: var(#{$varPrefix}-w) !important;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
 
-			.components-modal__content {
-				#{$varPrefix}-p: 0;
-				padding: var(#{$varPrefix}-p);
-			}
+            &--body {
+                #{$varPrefix}-h: 100vh;
+                #{$varPrefix}-pos: fixed;
+                #{$varPrefix}-l: 0;
+                #{$varPrefix}-r: 0;
+                #{$varPrefix}-t: 0;
+                #{$varPrefix}-b: 0;
+                #{$varPrefix}-w: 100%;
+                #{$varPrefix}-bg-cl: #2e312f;
 
-			&--sidebar {
-				#{$varPrefix}-pos: fixed;
-				#{$varPrefix}-w: 100%;
-				#{$varPrefix}-h: 40px;
-				#{$varPrefix}-t: 0;
-				#{$varPrefix}-b: 0;
-				#{$varPrefix}-l: 0;
-				#{$varPrefix}-z-idx: 10;
-				#{$varPrefix}-bg-cl: #f1f1f1;
-				#{$varPrefix}-bdr-w: 0 1px 0 0;
-				#{$varPrefix}-bdr-sty: solid;
-				#{$varPrefix}-bdr-cl: #d3d9de;
-				#{$varPrefix}-trs: all 0.2s ease;
-				#{$varPrefix}-box-szg: border-box;
+                &:not(#{$prjPrefix}-preview__modal--hide-ctrl) {
+                    #{$prjPrefix} {
+                        &-preview {
+                            &__modal {
+                                &--main {
+                                    #{$varPrefix}-p: 0 0 0 var(--ps-sidebar-w, initial);
+                                }
+                            }
+                        }
+                    }
+                }
 
-				@include respond-above(md) {
-					#{$varPrefix}-w: var(--ps-sidebar-w);
-					#{$varPrefix}-h: 100%;
-				}
-			}
+                &#{$prjPrefix}-preview__modal--hide-ctrl {
+                    #{$prjPrefix} {
+                        &-preview {
+                            &__modal {
+                                &--sidebar {
+                                    #{$varPrefix}-l: calc(-1 * var(--ps-sidebar-w));
+                                }
+                            }
+                        }
+                    }
+                }
 
-			&--hdr {
-				#{$varPrefix}-pos: absolute;
-				#{$varPrefix}-l: 0;
-				#{$varPrefix}-r: 0;
-				#{$varPrefix}-t: 0;
-				#{$varPrefix}-b: initial;
-				#{$varPrefix}-z-idx: 10;
-				#{$varPrefix}-bdr-w: 0 0 1px 0;
-				#{$varPrefix}-bdr-sty: solid;
-				#{$varPrefix}-bdr-cl: #ddd;
-				#{$varPrefix}-bg-cl: #eee;
+                #{$appPrefix} {
+                    &-spinner {
+                        &:not(#{$appPrefix}-spinner-inline) {
+                            #{$varPrefix}-w: 30px;
+                            #{$varPrefix}-h: 30px;
+                            #{$varPrefix}-pos: absolute;
+                            #{$varPrefix}-l: 50%;
+                            #{$varPrefix}-t: 50%;
+                            #{$varPrefix}-tf: translate(-50%, -50%);
 
-				&-actions {
-					#{$varPrefix}-gap: 0;
-				}
+                            left: var(#{$varPrefix}-l);
+                            top: var(#{$varPrefix}-t);
+                            position: var(#{$varPrefix}-pos) !important;
+                            height: var(#{$varPrefix}-h) !important;
+                            width: var(#{$varPrefix}-w) !important;
+                            transform: var(#{$varPrefix}-tf);
+                        }
+                    }
+                }
+            }
 
-				#{$appPrefix} {
-					&-btn {
-						#{$varPrefix}-bdr-w: 0 1px;
-						#{$varPrefix}-bdr-sty: solid;
-						#{$varPrefix}-bdr-cl: #ddd;
-						#{$varPrefix}-h: 40px;
-						#{$varPrefix}-p: 6px 12px;
-						#{$varPrefix}-bg-cl: #eee;
-						#{$varPrefix}-fnt-sz: 14px;
-						#{$varPrefix}-cl: #2e312f;
+            .components-modal__content {
+                #{$varPrefix}-p: 0;
+                padding: var(#{$varPrefix}-p);
+            }
 
-						&:hover {
-							#{$varPrefix}-bg-cl: #fff;
-						}
-					}
+            &--sidebar {
+                #{$varPrefix}-pos: fixed;
+                #{$varPrefix}-w: 100%;
+                #{$varPrefix}-h: 40px;
+                #{$varPrefix}-t: 0;
+                #{$varPrefix}-b: 0;
+                #{$varPrefix}-l: 0;
+                #{$varPrefix}-z-idx: 10;
+                #{$varPrefix}-bg-cl: #f1f1f1;
+                #{$varPrefix}-bdr-w: 0 1px 0 0;
+                #{$varPrefix}-bdr-sty: solid;
+                #{$varPrefix}-bdr-cl: #d3d9de;
+                #{$varPrefix}-trs: all 0.2s ease;
+                #{$varPrefix}-box-szg: border-box;
 
-					&-svg {
-						#{$varPrefix}-h: 20px;
-						#{$varPrefix}-w: 20px;
-					}
-				}
-			}
+                @include respond-above(md) {
+                    #{$varPrefix}-w: var(--ps-sidebar-w);
+                    #{$varPrefix}-h: 100%;
+                }
+            }
 
-			&--cont {
-				#{$varPrefix}-pos: absolute;
-				#{$varPrefix}-l: 0;
-				#{$varPrefix}-t: 40px;
-				#{$varPrefix}-b: 0;
-				#{$varPrefix}-w: 100%;
-				#{$varPrefix}-h: 90%;
-				#{$varPrefix}-ovf: hidden auto;
-				#{$varPrefix}-p: 20px;
-				#{$varPrefix}-z-idx: -1;
+            &--hdr {
+                #{$varPrefix}-pos: absolute;
+                #{$varPrefix}-l: 0;
+                #{$varPrefix}-r: 0;
+                #{$varPrefix}-t: 0;
+                #{$varPrefix}-b: initial;
+                #{$varPrefix}-z-idx: 10;
+                #{$varPrefix}-bdr-w: 0 0 1px 0;
+                #{$varPrefix}-bdr-sty: solid;
+                #{$varPrefix}-bdr-cl: #ddd;
+                #{$varPrefix}-bg-cl: #eee;
 
-				&-itm {
-					#{$appPrefix} {
-						&-hr {
-							#{$varPrefix}-m: 30px 0;
-							#{$varPrefix}-bdr-cl: #d3d9de;
-						}
-						&-txt-h4 {
-							#{$varPrefix}-fnt-sz: 24px;
-							#{$varPrefix}-fnt-wt: 500;
-							#{$varPrefix}-fnt-fam: var(
-								--wp--preset--font-family--body,
-								Arial,
-								Helvetica,
-								sans-serif
-							);
-							#{$varPrefix}-ln-h: 1.5;
-							#{$varPrefix}-m: 0 0 20px 0;
-							margin: var(#{$varPrefix}-m);
-						}
-					}
-				}
-			}
+                &-actions {
+                    #{$varPrefix}-gap: 0;
+                }
 
-			&--ftr {
-				#{$varPrefix}-pos: fixed;
-				#{$varPrefix}-b: 0;
-				#{$varPrefix}-t: initial;
-				#{$varPrefix}-z-idx: 10;
-				#{$varPrefix}-bdr-w: 1px 1px 0 0;
-				#{$varPrefix}-bdr-sty: solid;
-				#{$varPrefix}-bdr-cl: #ddd;
+                #{$appPrefix} {
+                    &-btn {
+                        #{$varPrefix}-bdr-w: 0 1px;
+                        #{$varPrefix}-bdr-sty: solid;
+                        #{$varPrefix}-bdr-cl: #ddd;
+                        #{$varPrefix}-h: 40px;
+                        #{$varPrefix}-p: 6px 12px;
+                        #{$varPrefix}-bg-cl: #eee;
+                        #{$varPrefix}-fnt-sz: 14px;
+                        #{$varPrefix}-cl: #2e312f;
 
-				#{$varPrefix}-h: 45px;
+                        &:hover {
+                            #{$varPrefix}-bg-cl: #fff;
+                        }
+                    }
 
-				#{$prjPrefix} {
-					&-preview {
-						&__collapse {
-							&--btn {
-								#{$varPrefix}-pos: fixed;
-								#{$varPrefix}-b: 8px;
-								#{$varPrefix}-l: 0;
-								#{$varPrefix}-r: initial;
-								#{$varPrefix}-z-idx: 99999;
-								#{$varPrefix}-bg-cl: transparent;
-								#{$varPrefix}-cl: #9da29f;
+                    &-svg {
+                        #{$varPrefix}-h: 20px;
+                        #{$varPrefix}-w: 20px;
+                    }
+                }
+            }
 
-								#{$varPrefix}-bdr-w: initial;
-								#{$varPrefix}-bdr-sty: initial;
-								#{$varPrefix}-bdr-cl: initial;
-								#{$varPrefix}-fnt-fam: var(
-									--wp--preset--font-family--body,
-									Arial,
-									Helvetica,
-									sans-serif
-								);
-								#{$varPrefix}-fnt-sz: 13px;
-								#{$varPrefix}-p: 6px 12px;
+            &--cont {
+                #{$varPrefix}-pos: absolute;
+                #{$varPrefix}-l: 0;
+                #{$varPrefix}-t: 40px;
+                #{$varPrefix}-b: 0;
+                #{$varPrefix}-w: 100%;
+                #{$varPrefix}-h: 90%;
+                #{$varPrefix}-ovf: hidden auto;
+                #{$varPrefix}-p: 20px;
+                #{$varPrefix}-z-idx: -1;
 
-								&:focus {
-									#{$varPrefix}-cl: var(--wp--preset--color--primary, #48b44f);
-								}
-							}
+                &-itm {
+                    #{$appPrefix} {
+                        &-hr {
+                            #{$varPrefix}-m: 30px 0;
+                            #{$varPrefix}-bdr-cl: #d3d9de;
+                        }
 
-							&--arrow {
-								#{$varPrefix}-trs: all 0.5s ease;
-								#{$varPrefix}-tf: rotate(-180deg);
-								#{$varPrefix}-tf-org: center;
+                        &-txt-h4 {
+                            #{$varPrefix}-fnt-sz: 24px;
+                            #{$varPrefix}-fnt-wt: 500;
+                            #{$varPrefix}-fnt-fam: var(--wp--preset--font-family--body,
+                                    Arial,
+                                    Helvetica,
+                                    sans-serif);
+                            #{$varPrefix}-ln-h: 1.5;
+                            #{$varPrefix}-m: 0 0 20px 0;
+                            margin: var(#{$varPrefix}-m);
+                        }
+                    }
+                }
+            }
 
-								&-open {
-									#{$varPrefix}-tf: rotate(0deg);
-								}
-							}
-						}
-					}
-				}
+            &--ftr {
+                #{$varPrefix}-pos: fixed;
+                #{$varPrefix}-b: 0;
+                #{$varPrefix}-t: initial;
+                #{$varPrefix}-z-idx: 10;
+                #{$varPrefix}-bdr-w: 1px 1px 0 0;
+                #{$varPrefix}-bdr-sty: solid;
+                #{$varPrefix}-bdr-cl: #ddd;
 
-				#{$appPrefix} {
-					&-svg {
-						#{$varPrefix}-h: 20px;
-						#{$varPrefix}-w: 20px;
-					}
-				}
-			}
+                #{$varPrefix}-h: 45px;
 
-			&--main {
-				#{$varPrefix}-w: 100%;
-				#{$varPrefix}-l: 0;
-				#{$varPrefix}-r: 0;
-				#{$varPrefix}-b: 0;
-				#{$varPrefix}-pos: absolute;
-				#{$varPrefix}-z-idx: 99;
-				#{$varPrefix}-h: 100%;
-				#{$varPrefix}-trs: all 0.2s ease;
-				#{$varPrefix}-bg-cl: var(--wp--preset--color--white, #fff);
-			}
+                #{$prjPrefix} {
+                    &-preview {
+                        &__collapse {
+                            &--btn {
+                                #{$varPrefix}-pos: fixed;
+                                #{$varPrefix}-b: 8px;
+                                #{$varPrefix}-l: 0;
+                                #{$varPrefix}-r: initial;
+                                #{$varPrefix}-z-idx: 99999;
+                                #{$varPrefix}-bg-cl: transparent;
+                                #{$varPrefix}-cl: #9da29f;
 
-			&--prev {
-				#{$varPrefix}-m: 0 -1px;
-			}
+                                #{$varPrefix}-bdr-w: initial;
+                                #{$varPrefix}-bdr-sty: initial;
+                                #{$varPrefix}-bdr-cl: initial;
+                                #{$varPrefix}-fnt-fam: var(--wp--preset--font-family--body,
+                                        Arial,
+                                        Helvetica,
+                                        sans-serif);
+                                #{$varPrefix}-fnt-sz: 13px;
+                                #{$varPrefix}-p: 6px 12px;
 
-			&--devices {
-				#{$varPrefix}-gap: 5px 8px;
-				#{$appPrefix} {
-					&-btn {
-						#{$varPrefix}-bdr-w: initial;
-						#{$varPrefix}-bdr-sty: initial;
-						#{$varPrefix}-bdr-cl: initial;
-						#{$varPrefix}-p: 6px 12px;
-						#{$varPrefix}-bg-cl: #eee;
-						#{$varPrefix}-fnt-sz: 14px;
-						#{$varPrefix}-cl: #9da29f;
-						#{$varPrefix}-ln-h: normal;
+                                &:focus {
+                                    #{$varPrefix}-cl: var(--wp--preset--color--primary, #48b44f);
+                                }
+                            }
 
-						&-active {
-							#{$varPrefix}-bg-cl: var(--wp--preset--color--primary, #48b44f);
-							#{$varPrefix}-cl: var(--wp--preset--color--white, #fff);
-						}
-					}
-					&-svg {
-						#{$varPrefix}-h: 14px;
-						#{$varPrefix}-w: 14px;
-					}
-				}
-			}
+                            &--arrow {
+                                #{$varPrefix}-trs: all 0.5s ease;
+                                #{$varPrefix}-tf: rotate(-180deg);
+                                #{$varPrefix}-tf-org: center;
 
-			&--device {
-				&-t {
-					#{$prjPrefix} {
-						&-preview {
-							&__modal {
-								&--main {
-									#{$varPrefix}-w: 768px;
-									#{$varPrefix}-h: 1024px;
-									#{$varPrefix}-m: auto;
-									#{$varPrefix}-l: inherit;
-									#{$varPrefix}-tf: inherit;
-								}
-							}
-						}
-					}
-					&:not(#{$prjPrefix}-preview__modal--hide-ctrl) {
-						#{$prjPrefix} {
-							&-preview {
-								&__modal {
-									&--main {
-										#{$varPrefix}-p: 0 !important;
-										#{$varPrefix}-tf: translate(
-											calc(50% - var(--ps-sidebar-w) + 30px),
-											0
-										);
-									}
-								}
-							}
-						}
-					}
-				}
+                                &-open {
+                                    #{$varPrefix}-tf: rotate(0deg);
+                                }
+                            }
+                        }
+                    }
+                }
 
-				&-m {
-					#{$prjPrefix} {
-						&-preview {
-							&__modal {
-								&--main {
-									#{$varPrefix}-w: 320px;
-									#{$varPrefix}-h: 480px;
-									#{$varPrefix}-m: auto;
-									#{$varPrefix}-l: inherit;
-									#{$varPrefix}-tf: inherit;
-								}
-							}
-						}
-					}
-					&:not(#{$prjPrefix}-preview__modal--hide-ctrl) {
-						#{$prjPrefix} {
-							&-preview {
-								&__modal {
-									&--main {
-										#{$varPrefix}-p: 0 !important;
-										#{$varPrefix}-tf: translate(
-											calc(50% - var(--ps-sidebar-w) + 220px),
-											0
-										);
-									}
-								}
-							}
-						}
-					}
-				}
-			}
+                #{$appPrefix} {
+                    &-svg {
+                        #{$varPrefix}-h: 20px;
+                        #{$varPrefix}-w: 20px;
+                    }
+                }
+            }
 
-			&--close {
-				#{$varPrefix}-m: 0 auto 0 0;
-			}
+            &--main {
+                #{$varPrefix}-w: 100%;
+                #{$varPrefix}-l: 0;
+                #{$varPrefix}-r: 0;
+                #{$varPrefix}-b: 0;
+                #{$varPrefix}-pos: relative;
+                #{$varPrefix}-z-idx: 99;
+                #{$varPrefix}-h: 100%;
+                #{$varPrefix}-trs: all 0.2s ease;
+                #{$varPrefix}-bg-cl: var(--wp--preset--color--white, #fff);
+            }
 
-			&-open {
-				#{$varPrefix}-ovf: hidden;
-				overflow: var(#{$varPrefix}-ovf);
-			}
-		}
-	}
+            &--prev {
+                #{$varPrefix}-m: 0 -1px;
+            }
+
+            &--devices {
+                #{$varPrefix}-gap: 5px 8px;
+
+                #{$appPrefix} {
+                    &-btn {
+                        #{$varPrefix}-bdr-w: initial;
+                        #{$varPrefix}-bdr-sty: initial;
+                        #{$varPrefix}-bdr-cl: initial;
+                        #{$varPrefix}-p: 6px 12px;
+                        #{$varPrefix}-bg-cl: #eee;
+                        #{$varPrefix}-fnt-sz: 14px;
+                        #{$varPrefix}-cl: #9da29f;
+                        #{$varPrefix}-ln-h: normal;
+
+                        &-active {
+                            #{$varPrefix}-bg-cl: var(--wp--preset--color--primary, #48b44f);
+                            #{$varPrefix}-cl: var(--wp--preset--color--white, #fff);
+                        }
+                    }
+
+                    &-svg {
+                        #{$varPrefix}-h: 14px;
+                        #{$varPrefix}-w: 14px;
+                    }
+                }
+            }
+
+            &--device {
+                &-t {
+                    #{$prjPrefix} {
+                        &-preview {
+                            &__modal {
+                                &--main {
+                                    #{$varPrefix}-w: 768px;
+                                    #{$varPrefix}-h: 1024px;
+                                    #{$varPrefix}-m: auto;
+                                    #{$varPrefix}-l: inherit;
+                                    #{$varPrefix}-tf: inherit;
+                                }
+                            }
+                        }
+                    }
+
+                    &:not(#{$prjPrefix}-preview__modal--hide-ctrl) {
+                        #{$prjPrefix} {
+                            &-preview {
+                                &__modal {
+                                    &--main {
+                                        #{$varPrefix}-p: 0 !important;
+                                        #{$varPrefix}-tf: translate(calc(50% - var(--ps-sidebar-w) + 30px),
+                                                0);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                &-m {
+                    #{$prjPrefix} {
+                        &-preview {
+                            &__modal {
+                                &--main {
+                                    #{$varPrefix}-w: 320px;
+                                    #{$varPrefix}-h: 480px;
+                                    #{$varPrefix}-m: auto;
+                                    #{$varPrefix}-l: inherit;
+                                    #{$varPrefix}-tf: inherit;
+                                }
+                            }
+                        }
+                    }
+
+                    &:not(#{$prjPrefix}-preview__modal--hide-ctrl) {
+                        #{$prjPrefix} {
+                            &-preview {
+                                &__modal {
+                                    &--main {
+                                        #{$varPrefix}-p: 0 !important;
+                                        #{$varPrefix}-tf: translate(calc(50% - var(--ps-sidebar-w) + 220px),
+                                                0);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            &--close {
+                #{$varPrefix}-m: 0 auto 0 0;
+            }
+
+            &-open {
+                #{$varPrefix}-ovf: hidden;
+                overflow: var(#{$varPrefix}-ovf);
+            }
+        }
+    }
 }
