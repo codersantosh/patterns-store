@@ -36,10 +36,14 @@ function PatternThumbnail(props) {
                         className='screen-reader-text'>
                         {decodeEntities(pattern.title.rendered)}
                     </AtrcText>
-                    <AtrcImg
-                        src={pattern.featured_images.full.url}
-                        alt={decodeEntities(pattern.title.rendered)}
-                    />
+                    {pattern.featured_images &&
+                        pattern.featured_images.full &&
+                        pattern.featured_images.full.url ? (
+                        <AtrcImg
+                            src={pattern.featured_images.full.url}
+                            alt={decodeEntities(pattern.title.rendered)}
+                        />
+                    ) : null}
                 </AtrcLink>
             )}
 

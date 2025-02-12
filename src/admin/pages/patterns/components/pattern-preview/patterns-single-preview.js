@@ -213,10 +213,15 @@ const PatternSinglePreview = ({
                                         {decodeEntities(mainProduct.title.rendered)}
                                     </AtrcText>
                                     <AtrcWrap className='ps-ls-itm-preview at-pos at-z-idx'>
-                                        <AtrcImg
-                                            src={mainProduct.featured_images.full.url}
-                                            alt={decodeEntities(mainProduct.title.rendered)}
-                                        />
+                                        {mainProduct.featured_images &&
+                                            mainProduct.featured_images.full &&
+                                            mainProduct.featured_images.full.url ? (
+                                            <AtrcImg
+                                                src={mainProduct.featured_images.full.url}
+                                                alt={decodeEntities(mainProduct.title.rendered)}
+                                            />
+                                        ) : null}
+
                                         <PatternCopyOrMessage
                                             pattern={mainProduct}
                                             showGuide={false}

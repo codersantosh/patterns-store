@@ -3,71 +3,18 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "X-Generator: babel-plugin-makepot\n"
 
-#: src/editor/theme-json.js:107
-msgid "Allowed directories : "
+#: src/admin/pages/patterns/components/pattern-preview/patterns-single-preview.js:287
+msgid "Hide control"
 msgstr ""
 
-#: src/editor/theme-json.js:118
-msgid "Example folder structure : "
+#: src/admin/pages/patterns/components/pattern-preview/patterns-single-preview.js:303
+msgid "Enter desktop preview mode"
 msgstr ""
 
-#: src/editor/theme-json.js:187
-msgid "No files selected."
+#: src/admin/pages/patterns/components/pattern-preview/patterns-single-preview.js:319
+msgid "Enter tablet preview mode"
 msgstr ""
 
-#: src/editor/theme-json.js:201
-msgid "Please upload a valid zip file."
-msgstr ""
-
-#: src/editor/theme-json.js:228
-msgid "Theme JSON package uploaded successfully."
-msgstr ""
-
-#: src/editor/theme-json.js:261
-msgid "Theme JSON package deleted successfully."
-msgstr ""
-
-#: src/editor/theme-json.js:290
-msgid "Theme.json package"
-msgstr ""
-
-#: src/editor/theme-json.js:315
-msgid "Delete"
-msgstr ""
-
-#: src/editor/theme-json.js:342
-msgid "Upload new theme.json package"
-msgstr ""
-
-#: src/editor/theme-json.js:345
-msgid "Maximum upload file size:"
-msgstr ""
-
-#: src/editor/theme-json.js:352
-msgid ""
-"Please make sure that your zip file adheres to these guidelines. Any files "
-"or directories outside of these specifications may lead to processing "
-"errors."
-msgstr ""
-
-#: src/editor/theme-json.js:364
-msgid "Documentation"
-msgstr ""
-
-#: src/editor/theme-json.js:387
-msgid "No theme.json package found!"
-msgstr ""
-
-#: src/editor/theme-json.js:77
-msgid "Theme JSON package guidelines"
-msgstr ""
-
-#: src/editor/theme-json.js:88
-msgid ""
-"To ensure smooth processing of your theme JSON package zip file, please "
-"follow these guidelines:"
-msgstr ""
-
-#: src/editor/theme-json.js:97
-msgid "Allowed file extensions : "
+#: src/admin/pages/patterns/components/pattern-preview/patterns-single-preview.js:335
+msgid "Enter mobile preview mode"
 msgstr ""

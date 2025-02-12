@@ -101,6 +101,7 @@ After installation, activate the plugin through WordPress's 'Plugins' menu.
 
 = 1.0.4 =
 * Fixed: Preview on some devices.
+* Fixed: Preview if no Featured image.
 
 = 1.0.3 =
 * Updated: Combined theme.json with the default theme.json before generating CSS.
