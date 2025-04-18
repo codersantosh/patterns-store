@@ -161,6 +161,20 @@ class Patterns_Store_Public {
 	}
 
 	/**
+	 * Load pattern style.
+	 *
+	 * @since    1.0.0
+	 * @return void.
+	 */
+	public function remove_global_style() {
+
+		if ( $this->is_pattern_preview() ) {
+			/* remove default global styles */
+			wp_dequeue_style( 'global-styles' );
+		}
+	}
+
+	/**
 	 * Check if the view parameter is set in the URL.
 	 *
 	 * @since    1.0.0
