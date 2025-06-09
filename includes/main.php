@@ -226,7 +226,8 @@ class Patterns_Store {
 
 		$plugin_public = patterns_store_public();
 
-		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_public_resources' );
+		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_public_resources', 5 );
+		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'remove_global_style' );
 		$this->loader->add_filter( 'template_include', $plugin_public, 'single_pattern_preview' );
 		$this->loader->add_filter( 'patterns_store_query_total_label', $plugin_public, 'update_query_total_label', 10, 4 );
 		$this->loader->add_action( 'pre_get_posts', $plugin_public, 'modify_patterns_query' );

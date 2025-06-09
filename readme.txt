@@ -2,9 +2,9 @@
 Contributors: patternswp, codersantosh
 Tags: patterns, pattern kits, templates, gutenberg, blocks
 Requires at least: 6.5
-Tested up to: 6.7
+Tested up to: 6.8
 Requires PHP: 5.6.20
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,6 +98,10 @@ After installation, activate the plugin through WordPress's 'Plugins' menu.
 
 
 == Changelog ==
+
+= 1.0.5 =
+* Added: WordPress latest compatibility
+* Fixed: Resolved issue with translation function preload
 
 = 1.0.4 =
 * Fixed: Preview on some devices.
