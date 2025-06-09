@@ -1,4 +1,4 @@
-# Copyright (C) 2025 patternswp
+#  Copyright (C) 2025 patternswp
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
