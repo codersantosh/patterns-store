@@ -65,6 +65,9 @@ class Patterns_Store_Table_Pattern_Meta extends Atomic_WP_Custom_Table {
 		);
 
 		$this->primary_key = 'id';
+		// Fidelity contract: REST reads return the exact stored strings
+		// (no kses on read; sanitization happens on write via the API).
+		$this->use_wp_kses_post = false;
 		$this->version     = '1.0.2';
 		$this->cache_group = 'patterns-store-pattern-meta';
 
@@ -165,7 +168,11 @@ class Patterns_Store_Table_Pattern_Meta extends Atomic_WP_Custom_Table {
 		if ( version_compare( $this->version, $db_version, '>' ) ) {
 
 			$column = 'demo_url';
-			$this->alter_table( 'ADD', $column, 'varchar(255)', 'NOT NULL default ""', "COMMENT 'Meta $column'" );
+			global $wpdb;
+			$column_exists = $wpdb->get_var( $wpdb->prepare( "SHOW COLUMNS FROM {$this->table_name} LIKE %s", $column ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is our prefixed literal property.
+			if ( ! $column_exists ) {
+				$this->alter_table( 'ADD', $column, 'varchar(255)', 'NOT NULL default ""', "COMMENT 'Meta $column'" );
+			}
 
 			$this->update_version();
 		}

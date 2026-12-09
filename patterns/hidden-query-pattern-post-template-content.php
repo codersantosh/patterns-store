@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 /**
  * Title: Content inside post template of pattern
  * Slug: patterns-store/hidden-query-pattern-post-template-content

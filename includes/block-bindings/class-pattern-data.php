@@ -101,6 +101,9 @@ if ( ! class_exists( 'Patterns_Store_Bb_Pattern_Data' ) ) {
 			$post_id = $block_instance->context['postId'];
 
 			$post = get_post( $post_id );
+			if ( ! $post ) {
+				return null;
+			}
 
 			$binding_data = null;
 
@@ -188,6 +191,9 @@ if ( ! class_exists( 'Patterns_Store_Bb_Pattern_Data' ) ) {
 
 			$post_id      = get_the_ID();
 			$post         = get_post( $post_id );
+			if ( ! $post ) {
+				return null;
+			}
 			$product_type = $post->post_parent ? 'pattern' : 'pattern-kit';
 
 			$args = array(

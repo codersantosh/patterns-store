@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 /**
  * Title: Query Pattern Single
  * Slug: patterns-store/query-pattern-single

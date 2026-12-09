@@ -116,7 +116,7 @@ class Patterns_Store_Include {
 	 */
 	public function register_blocks() {
 		// Get the list of directories inside the "blocks" folder.
-		$directories = glob( PATTERNS_STORE_PATH . 'build/blocks/*', GLOB_ONLYDIR );
+		$directories = glob( PATTERNS_STORE_PATH . 'build/blocks/*', GLOB_ONLYDIR ) ?: array();
 
 		// Loop through each directory and include the "index.php" file.
 		foreach ( $directories as $directory ) {

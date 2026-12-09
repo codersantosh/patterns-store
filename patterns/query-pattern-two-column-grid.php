@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 /**
  * Title: Query Pattern Two Column Grid
  * Slug: patterns-store/query-pattern-two-column-grid

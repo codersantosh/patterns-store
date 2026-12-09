@@ -157,7 +157,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 					array( 'status' => 400 )
 				);
 			}
-			$prepared_meta = wp_slash( (array) $prepared_pattern_meta );
+			$prepared_meta = (array) $prepared_pattern_meta;
 
 			/* Updating actual meta */
 			$pattern_meta = patterns_store_table_pattern_meta()->get( $request['id'] );
@@ -202,19 +202,19 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 			$data = array();
 
 			$data['id']                   = absint( $item->id );
-			$data['image_sources']        = esc_html( $item->image_sources );
-			$data['demo_url']             = esc_url( $item->demo_url );
-			$data['viewport_width']       = esc_html( $item->viewport_width );
-			$data['wp_locale']            = esc_html( $item->wp_locale );
-			$data['wp_version']           = esc_html( $item->wp_version );
-			$data['contains_block_types'] = esc_html( $item->contains_block_types );
-			$data['footnotes']            = esc_html( $item->footnotes );
-			$data['created_at']           = esc_html( $item->created_at );
-			$data['updated_at']           = esc_html( $item->updated_at );
+			$data['image_sources']        = $item->image_sources;
+			$data['demo_url']             = esc_url_raw( $item->demo_url );
+			$data['viewport_width']       = $item->viewport_width;
+			$data['wp_locale']            = $item->wp_locale;
+			$data['wp_version']           = $item->wp_version;
+			$data['contains_block_types'] = $item->contains_block_types;
+			$data['footnotes']            = $item->footnotes;
+			$data['created_at']           = $item->created_at;
+			$data['updated_at']           = $item->updated_at;
 
 			/* Extra data fro our app */
 			$data['created_details'] = array(
-				'date' => esc_html( $item->created_at ),
+				'date' => $item->created_at,
 				'ago'  => sprintf(
 				/* translators: time */
 					esc_html__( '%s ago', 'patterns-store' ),
@@ -222,7 +222,7 @@ if ( ! class_exists( 'Patterns_Store_Api_Pattern_Meta' ) ) {
 				),
 			);
 			$data['updated_details'] = array(
-				'date' => esc_html( $item->updated_at ),
+				'date' => $item->updated_at,
 				'ago'  => sprintf(
 				/* translators: time */
 					esc_html__( '%s ago', 'patterns-store' ),

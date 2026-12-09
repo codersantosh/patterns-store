@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 /**
  * Title: Featured Section With query Pattern
  * Slug: patterns-store/featured-section-with-query-pattern

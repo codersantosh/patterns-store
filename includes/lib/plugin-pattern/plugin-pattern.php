@@ -117,7 +117,7 @@ final class Patterns_Store_Plugin_Pattern {
 				continue;
 			}
 
-			if ( ! preg_match( '/^[A-z0-9\/_-]+$/', $pattern['slug'] ) ) {
+			if ( ! preg_match( '/^[a-z0-9\/_-]+$/', $pattern['slug'] ) ) {
 				_doing_it_wrong(
 					__FUNCTION__,
 					sprintf(
@@ -128,6 +128,7 @@ final class Patterns_Store_Plugin_Pattern {
 					),
 					'6.0.0'
 				);
+				continue;
 			}
 
 			// Title is a required property.
@@ -251,14 +252,9 @@ function patterns_store_register_block_pattern() { //phpcs:ignore
 		return;
 	}
 
-	$plugin_file = 'patterns-store/patterns-store.php';
-
-	if ( ! function_exists( 'get_plugin_data' ) ) {
-		require_once ABSPATH . 'wp-admin/includes/plugin.php';
-	}
-
-	// Construct the full path to the plugin directory.
-	$plugin_dir = WP_PLUGIN_DIR . '/' . dirname( $plugin_file );
+	// Plugin directory and metadata come from constants to avoid a
+	// get_plugin_data() file parse on every init request.
+	$plugin_dir = WP_PLUGIN_DIR . '/patterns-store';
 
 	// Check if the patterns directory exists.
 	$patterns_dir = $plugin_dir . '/patterns/';
@@ -266,10 +262,8 @@ function patterns_store_register_block_pattern() { //phpcs:ignore
 		return; // Skip if the patterns directory does not exist.
 	}
 
-	// Get the plugin metadata, such as version.
-	$plugin_data    = get_plugin_data( WP_PLUGIN_DIR . '/' . $plugin_file );
-	$plugin_version = $plugin_data['Version'];
-	$text_domain    = $plugin_data['TextDomain'];
+	$plugin_version = defined( 'PATTERNS_STORE_VERSION' ) ? PATTERNS_STORE_VERSION : '1.0.6';
+	$text_domain    = 'patterns-store';
 
 	// Initialize the Patterns_Store_Plugin_Pattern class.
 	$pattern_manager = new Patterns_Store_Plugin_Pattern( $plugin_dir, $plugin_version );

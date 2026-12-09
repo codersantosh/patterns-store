@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 /**
  * Title: Single pattern sidebar
  * Slug: patterns-store/hidden-single-pattern-sidebar
