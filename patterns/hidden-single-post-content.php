@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 /**
  * Title: Single Post
  * Slug: patterns-store/hidden-single-post-content

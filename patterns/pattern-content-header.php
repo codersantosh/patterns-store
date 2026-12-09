@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 /**
  * Title: Pattern content header
  * Slug: patterns-store/pattern-content-header

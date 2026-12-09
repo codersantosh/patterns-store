@@ -369,14 +369,16 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 			// @see get_merged_data of WP_Theme_JSON_Resolver.
 			$theme_json_obj = new WP_Theme_JSON();
 			$theme_json_obj->merge( WP_Theme_JSON_Resolver::get_core_data() );
-			$theme_json_obj->merge( $theme_json_package_data );
+			if ( $theme_json_package_data instanceof WP_Theme_JSON ) {
+				$theme_json_obj->merge( $theme_json_package_data );
+			}
 
 			$theme_json = $theme_json_obj->get_raw_data();
 
 			/* CSS generated from theme JSON */
 			$theme_json_css = $theme_json_obj->get_stylesheet();
 
-			$fonts = $this->parse_settings( $theme_json['settings'] );
+			$fonts = $this->parse_settings( isset( $theme_json['settings'] ) && is_array( $theme_json['settings'] ) ? $theme_json['settings'] : array() );
 
 			/* Font CSS generated from theme JSON */
 			$font_css = $this->generate_font_face_css( $fonts );
@@ -403,7 +405,7 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 			if ( ! $file_system->put_contents( $css_path, $minified_css, 0644 ) ) {
 				throw new Exception( __( 'Permission denied to create CSS file.', 'patterns-store' ) . $css_path );
 			}
-		} catch ( Exception $e ) {
+		} catch ( Throwable $e ) {
 			return new WP_Error(
 				'rest_user_cannot_update_css',
 				$e->getMessage(),
@@ -436,6 +438,62 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	}
 
 	/**
+	 * Writes silence/deny-PHP protections into an uploaded package directory.
+	 *
+	 * @param string $dir Directory path.
+	 * @return void
+	 */
+	private function write_package_protections( $dir ) {
+		$file_system = patterns_store_file_system();
+		if ( ! $file_system->exists( $dir . '/index.php' ) ) {
+			$file_system->put_contents( $dir . '/index.php', "<?php\n// Silence is golden.\n" );
+		}
+		if ( ! $file_system->exists( $dir . '/.htaccess' ) ) {
+			$file_system->put_contents( $dir . '/.htaccess', "<FilesMatch \"\\.(php|phtml|phar|cgi|pl|asp|aspx|shtml|shtm|ini)$\">\nRequire all denied\n</FilesMatch>\nOptions -ExecCGI\n" );
+		}
+	}
+
+	/**
+	 * Recursively validates an extracted theme JSON package directory.
+	 *
+	 * Root-level directories must be in the allow-list; nested subdirectories
+	 * below an allowed root are unrestricted. Every file at any depth must
+	 * pass the extension allow-list. Root `index.php`/`.htaccess` written by
+	 * write_package_protections() are exempt.
+	 *
+	 * @param string $dir Staging directory path.
+	 * @return true|WP_Error
+	 */
+	private function validate_theme_json_package_dir( $dir ) {
+		$root     = rtrim( $dir, DIRECTORY_SEPARATOR );
+		$iterator = new RecursiveIteratorIterator(
+			new RecursiveDirectoryIterator( $dir, FilesystemIterator::SKIP_DOTS ),
+			RecursiveIteratorIterator::SELF_FIRST
+		);
+		foreach ( $iterator as $path => $info ) {
+			$relative = str_replace( DIRECTORY_SEPARATOR, '/', substr( $path, strlen( $root ) + 1 ) );
+			if ( $info->isLink() ) {
+				return new WP_Error( 'invalid_file_type', __( 'Invalid file in zip.', 'patterns-store' ), array( 'status' => 400 ) );
+			}
+			if ( $info->isDir() ) {
+				$parts = explode( '/', $relative );
+				if ( 1 === count( $parts ) && ! in_array( $parts[0], $this->allowed_directories, true ) ) {
+					return new WP_Error( 'invalid_file_type', __( 'Invalid directory in zip.', 'patterns-store' ), array( 'status' => 400 ) );
+				}
+				continue;
+			}
+			if ( false === strpos( $relative, '/' ) && in_array( $relative, array( 'index.php', '.htaccess' ), true ) ) {
+				continue;
+			}
+			$filetype = $this->check_file_type( $info->getFilename() );
+			if ( empty( $filetype['ext'] ) || ! in_array( $filetype['ext'], $this->allowed_extensions, true ) ) {
+				return new WP_Error( 'invalid_file_type', __( 'Invalid files in zip.', 'patterns-store' ), array( 'status' => 400 ) );
+			}
+		}
+		return true;
+	}
+
+	/**
 	 * Updates theme JSON package for a single pattern.
 	 *
 	 * @since 1.0.0
@@ -452,7 +510,8 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 		}
 
 		/* Upload theme JSON package */
-		$file = $request->get_file_params()['themeJsonPackage'];
+		$file_params = $request->get_file_params();
+		$file        = isset( $file_params['themeJsonPackage'] ) && is_array( $file_params['themeJsonPackage'] ) ? $file_params['themeJsonPackage'] : null;
 		if ( empty( $file ) || ! isset( $file['name'] ) || empty( $file['name'] ) ) {
 			return new WP_Error( 'no_file', __( 'No file provided.', 'patterns-store' ), array( 'status' => 400 ) );
 		}
@@ -468,62 +527,103 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 			return new WP_Error( 'invalid_file_type', __( 'Invalid file type or extension.', 'patterns-store' ), array( 'status' => 400 ) );
 		}
 
-		$package_path = $this->get_theme_json_package_path( $this->package_suffix );
+				$package_path = $this->get_theme_json_package_path( $this->package_suffix );
+		$package_parent = dirname( rtrim( $package_path, DIRECTORY_SEPARATOR ) );
+		$staging_suffix = $this->package_suffix . '-' . wp_generate_password( 8, false, false );
+		$staging_path = $package_parent . DIRECTORY_SEPARATOR . '.staging-' . $staging_suffix;
+		$backup_path = $package_parent . DIRECTORY_SEPARATOR . '.backup-' . $staging_suffix;
+		$css_path = $this->get_theme_json_package_css_path( $this->package_suffix );
+		$css_backup_path = dirname( $css_path ) . DIRECTORY_SEPARATOR . '.p-' . $staging_suffix . '.css';
+		$had_css_backup = false;
+		$had_package_backup = false;
 
 		$file_system = patterns_store_file_system();
 
-		/* Create base directoies, it will create folder if it is not already exist */
+		/* Create base directories (with protections) if they do not exist yet. */
 		$this->create_base_dir();
-		$file_system->rmdir( $package_path, true );
-		$unzipfile = unzip_file( $file['tmp_name'], $package_path );
+		if ( ! $file_system->mkdir( $staging_path ) ) {
+			return new WP_Error( 'permission_denied', __( 'Permission denied to create package directory.', 'patterns-store' ), array( 'status' => 500 ) );
+		}
+		$this->write_package_protections( $staging_path );
+
+		$unzipfile = unzip_file( $file['tmp_name'], $staging_path );
 		if ( is_wp_error( $unzipfile ) ) {
+			$file_system->rmdir( $staging_path, true );
 			return new WP_Error( 'invalid_file_type', __( 'Error on unzipping, Please try again!', 'patterns-store' ), array( 'status' => 400 ) );
 		}
 
-		$dirlist = $file_system->dirlist( $package_path );
+		$dirlist = $file_system->dirlist( $staging_path );
 
-		/*
-		Handle if the zip file contains a single directory.
-		When the user zips the folder it contains a single folder inside the unzip package.
-		Move the files to the root folder of the unzip package.
-		*/
-		if ( 1 === count( $dirlist ) ) {
-			foreach ( $dirlist as $dirname => $dirinfo ) {
+		/* Handle zip containing a single top-level directory (flatten into staging root). */
+		if ( 1 === count( (array) $dirlist ) ) {
+			foreach ( (array) $dirlist as $dirname => $dirinfo ) {
 				if ( 'd' === $dirinfo['type'] ) {
-					$single_dir    = $package_path . '/' . $dirname;
+					$single_dir = $staging_path . '/' . $dirname;
 					$inner_dirlist = $file_system->dirlist( $single_dir );
-
-					// Move files from the single directory to the root directory.
 					foreach ( (array) $inner_dirlist as $inner_filename => $inner_fileinfo ) {
-						$file_system->move( $single_dir . '/' . $inner_filename, $package_path . '/' . $inner_filename );
+						$file_system->move( $single_dir . '/' . $inner_filename, $staging_path . '/' . $inner_filename );
 					}
 					$file_system->rmdir( $single_dir, true );
-					$dirlist = $file_system->dirlist( $package_path ); // Refresh the directory list.
-				}
-			}
-		}
-		foreach ( (array) $dirlist as $filename => $fileinfo ) {
-			if ( 'd' === $fileinfo['type'] ) {
-				if ( in_array( $filename, $this->allowed_directories, true ) ) {
-					continue;
-				} else {
-					$file_system->rmdir( $package_path, true );
-					return new WP_Error( 'invalid_file_type', __( 'Invalid directory in zip.', 'patterns-store' ), array( 'status' => 400 ) );
-				}
-			} else {
-
-				$filetype = $this->check_file_type( $filename );
-
-				if ( empty( $filetype['ext'] ) || ! in_array( $filetype['ext'], $this->allowed_extensions, true ) ) {
-
-					$file_system->rmdir( $package_path, true );
-					return new WP_Error( 'invalid_file_type', __( 'Invalid files in zip.', 'patterns-store' ), array( 'status' => 400 ) );
 				}
 			}
 		}
 
-		/* Since the theme JSON package is uploaded, Now generate CSS. */
-		return $this->update_css( $request );
+		$validation = $this->validate_theme_json_package_dir( $staging_path );
+		if ( is_wp_error( $validation ) ) {
+			$file_system->rmdir( $staging_path, true );
+			return $validation;
+		}
+
+		if ( ! file_exists( $staging_path . '/theme.json' ) ) {
+			$file_system->rmdir( $staging_path, true );
+			return new WP_Error( 'invalid_file_type', __( 'Invalid files in zip: theme.json missing.', 'patterns-store' ), array( 'status' => 400 ) );
+		}
+		$decoded_theme_json = wp_json_file_decode( $staging_path . '/theme.json', array( 'associative' => true ) );
+		if ( ! is_array( $decoded_theme_json ) ) {
+			$file_system->rmdir( $staging_path, true );
+			return new WP_Error( 'invalid_file_type', __( 'Invalid theme.json in zip.', 'patterns-store' ), array( 'status' => 400 ) );
+		}
+
+		/* Swap staging into place, backing up the current package and CSS first. */
+		if ( file_exists( $css_path ) ) {
+			$file_system->move( $css_path, $css_backup_path );
+			$had_css_backup = true;
+		}
+		if ( $file_system->is_dir( $package_path ) ) {
+			$file_system->move( $package_path, $backup_path );
+			$had_package_backup = true;
+		}
+		if ( ! $file_system->move( $staging_path, $package_path ) ) {
+			if ( $had_package_backup ) {
+				$file_system->move( $backup_path, $package_path );
+			}
+			if ( $had_css_backup ) {
+				$file_system->move( $css_backup_path, $css_path );
+			}
+			return new WP_Error( 'permission_denied', __( 'Error on installing package, Please try again!', 'patterns-store' ), array( 'status' => 500 ) );
+		}
+
+		$response = $this->update_css( $request );
+		if ( is_wp_error( $response ) ) {
+			$file_system->rmdir( $package_path, true );
+			if ( $had_package_backup ) {
+				$file_system->move( $backup_path, $package_path );
+			}
+			if ( $had_css_backup ) {
+				$file_system->move( $css_backup_path, $css_path );
+			} elseif ( file_exists( $css_path ) ) {
+				$file_system->delete( $css_path );
+			}
+			return $response;
+		}
+
+		if ( $had_package_backup ) {
+			$file_system->rmdir( $backup_path, true );
+		}
+		if ( $had_css_backup ) {
+			$file_system->delete( $css_backup_path );
+		}
+		return $response;
 	}
 
 	/**
@@ -591,17 +691,20 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 		if ( ! $file_system->is_dir( $root_dir ) ) {
 			$file_system->mkdir( $root_dir );
 		}
+		$this->write_package_protections( $root_dir );
 
 		$package_path = $root_dir . 'theme-json-package' . DIRECTORY_SEPARATOR;
 		if ( ! $file_system->is_dir( $package_path ) ) {
 			$file_system->mkdir( $package_path );
 		}
+		$this->write_package_protections( $package_path );
 
 		$css_path = $root_dir . 'css' . DIRECTORY_SEPARATOR;
 
 		if ( ! $file_system->is_dir( $css_path ) ) {
 			$file_system->mkdir( $css_path );
 		}
+		$this->write_package_protections( $css_path );
 	}
 
 	/**
@@ -614,6 +717,7 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	 * @return string folder path.
 	 */
 	public function get_theme_json_package_path( $package_suffix ) {
+		$package_suffix = absint( $package_suffix );
 
 		$upload_dir = wp_upload_dir();
 
@@ -632,6 +736,7 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	 * @return string folder url.
 	 */
 	private function get_theme_json_package_url( $package_suffix ) {
+		$package_suffix = absint( $package_suffix );
 
 		$upload_dir = wp_upload_dir();
 
@@ -650,6 +755,7 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	 * @return string CSS file path.
 	 */
 	public function get_theme_json_package_css_path( $package_suffix ) {
+		$package_suffix = absint( $package_suffix );
 
 		$upload_dir = wp_upload_dir();
 
@@ -668,6 +774,7 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	 * @return string CSS file url.
 	 */
 	public function get_theme_json_package_css_url( $package_suffix ) {
+		$package_suffix = absint( $package_suffix );
 
 		$upload_dir = wp_upload_dir();
 
@@ -895,6 +1002,9 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 		$converted_font_faces = array();
 
 		foreach ( $font_face_definition as $font_face ) {
+			if ( ! is_array( $font_face ) ) {
+				continue;
+			}
 			// Add the font-family property to the font-face.
 			$font_face['font-family'] = $font_family_property;
 
@@ -953,11 +1063,14 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 
 		foreach ( $src as $src_key => $src_url ) {
 			// Skip if the src doesn't start with the placeholder, as there's nothing to replace.
-			if ( ! str_starts_with( $src_url, $placeholder ) ) {
+			if ( ! is_string( $src_url ) || ! str_starts_with( $src_url, $placeholder ) ) {
 				continue;
 			}
 
-			$src_file        = str_replace( $placeholder, '', $src_url );
+			$src_file = str_replace( $placeholder, '', $src_url );
+			if ( preg_match( '#(?:^|/)\.\.(?:/|$)#', $src_file ) ) {
+				continue;
+			}
 			$src[ $src_key ] = $this->get_theme_file_uri( $src_file );
 		}
 
@@ -995,10 +1108,19 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	 * @return array Returns an array of fonts, grouped by font-family.
 	 */
 	private function parse_settings( array $settings ) {
-		$fonts = array();
+		$fonts          = array();
+		$font_families  = isset( $settings['typography']['fontFamilies'] ) && is_array( $settings['typography']['fontFamilies'] )
+			? $settings['typography']['fontFamilies']
+			: array();
 
-		foreach ( $settings['typography']['fontFamilies'] as $font_families ) {
-			foreach ( $font_families as $definition ) {
+		foreach ( $font_families as $font_family_group ) {
+			if ( ! is_array( $font_family_group ) ) {
+				continue;
+			}
+			foreach ( $font_family_group as $definition ) {
+				if ( ! is_array( $definition ) ) {
+					continue;
+				}
 
 				// Skip if "fontFace" is not defined, meaning there are no variations.
 				if ( empty( $definition['fontFace'] ) ) {
@@ -1006,7 +1128,10 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 				}
 
 				// Skip if "fontFamily" is not defined.
-				if ( empty( $definition['fontFamily'] ) ) {
+				if ( empty( $definition['fontFamily'] ) || ! is_string( $definition['fontFamily'] ) ) {
+					continue;
+				}
+				if ( ! is_array( $definition['fontFace'] ) ) {
 					continue;
 				}
 

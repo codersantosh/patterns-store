@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 /**
  * Title: Featured Image with Border
  * Slug: patterns-store/featured-image-with-border

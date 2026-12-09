@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 /**
  * Title: Footer part of query pattern
  * Slug: patterns-store/hidden-query-pattern-footer

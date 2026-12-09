@@ -1,0 +1,365 @@
+name: Deploy to WordPress.org
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Exact vX.Y.Z tag to build (dry runs use a tag as well)"
+        required: true
+        type: string
+      dry_run:
+        description: "Dry run (build + package only, no SVN commit, no secrets)"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: patterns-store-wordpress-org
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    name: Resolve release and SVN guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.resolve.outputs.version }}
+      commit: ${{ steps.resolve.outputs.commit }}
+      tag: ${{ steps.resolve.outputs.tag }}
+      release_url: ${{ steps.resolve.outputs.release_url }}
+      exists: ${{ steps.svn-guard.outputs.exists }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Resolve version and immutable commit
+        id: resolve
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_URL: ${{ github.event.release.html_url }}
+          INPUT_REF: ${{ inputs.ref }}
+        run: |
+          set -euo pipefail
+
+          if [[ "$EVENT_NAME" == 'release' ]]; then
+            tag="$RELEASE_TAG"
+            release_url="$RELEASE_URL"
+          else
+            tag="$INPUT_REF"
+            release_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/tag/${tag}"
+          fi
+
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Release tag must look like v3.0.7; received '$tag'."
+            exit 1
+          fi
+          if ! git show-ref --verify --quiet "refs/tags/${tag}"; then
+            echo "::error::Tag refs/tags/${tag} does not exist."
+            exit 1
+          fi
+
+          commit="$(git rev-parse "refs/tags/${tag}^{commit}")"
+          head_commit="$(git rev-parse HEAD)"
+          if [[ "$commit" != "$head_commit" ]]; then
+            echo "::error::Tag $tag resolves to $commit but checkout is $head_commit."
+            exit 1
+          fi
+
+          version="${tag#v}"
+          header_version="$(sed -n 's/^Version:[[:space:]]*\([0-9][0-9.]*\).*/\1/p' patterns-store.php | head -1)"
+          constant_version="$(sed -n "s/.*PATTERNS_STORE_VERSION', '\([0-9][0-9.]*\)'.*/\1/p" patterns-store.php | head -1)"
+          if [[ "$header_version" != "$version" || "$constant_version" != "$version" ]]; then
+            echo "::error::Tag version $version does not match plugin header Version ($header_version) / PATTERNS_STORE_VERSION ($constant_version)."
+            exit 1
+          fi
+
+          {
+            echo "version=${tag#v}"
+            echo "commit=${commit}"
+            echo "tag=${tag}"
+            echo "release_url=${release_url}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Install SVN
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq subversion
+
+      - name: Check SVN tag does not already exist
+        id: svn-guard
+        env:
+          VERSION: ${{ steps.resolve.outputs.version }}
+        run: |
+          set -euo pipefail
+          if svn ls --non-interactive "https://plugins.svn.wordpress.org/patterns-store/tags/${VERSION}" >/dev/null 2>&1; then
+            echo "::notice::SVN tag tags/${VERSION} already exists; downstream jobs will be skipped."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  package:
+    name: Build release package
+    needs: guard
+    if: needs.guard.outputs.exists == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ needs.guard.outputs.version }}
+      commit: ${{ needs.guard.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.guard.outputs.commit }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install JS dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build production assets
+        run: |
+          set -euo pipefail
+          npm run build
+          npm run replace
+
+      - name: Assert build targets and placeholder replacement
+        run: |
+          set -euo pipefail
+          for f in build/admin/admin.js build/public/public.js build/editor-pattern/editor-pattern.js build/blocks-extra/blocks-extra.js build/blocks/query-total/index.php; do
+            test -f "$f" || { echo "::error::Missing build target $f"; exit 1; }
+          done
+          if grep -rlE 'atrc-text-domain-atrc|atrc_prefix_atrc|atrc-prefix-atrc|ATRC_PREFIX_ATRC|ATRC-PREFIX-ATRC|Atrc-Prefix-Atrc|Atrc_Prefix_Atrc' build --include='*.js' --include='*.php'; then
+            echo "::error::Unreplaced ATRC placeholders in build output"
+            exit 1
+          fi
+          echo "Build targets present, placeholders replaced"
+
+      - name: Install pinned WP-CLI
+        run: bash .github/scripts/install-wp-cli.sh
+
+      - name: Bundle staging tree
+        env:
+          VERSION: ${{ needs.guard.outputs.version }}
+        run: |
+          set -euo pipefail
+          staging="deploy/package/patterns-store"
+          mkdir -p "$staging/languages"
+          for d in admin assets build includes patterns public; do cp -a "$d" "$staging/$d"; done
+          for f in patterns-store.php readme.txt LICENSE uninstall.php; do cp "$f" "$staging/$f"; done
+          test -f "$staging/patterns-store.php"
+          test -f "$staging/LICENSE"
+          test -f "$staging/readme.txt"
+          test -f "$staging/uninstall.php"
+          test ! -e "$staging/deploy"
+          test ! -e "$staging/.github"
+          test ! -e "$staging/tests"
+
+      - name: Regenerate translation template into languages/
+        env:
+          VERSION: ${{ needs.guard.outputs.version }}
+          COMMIT: ${{ needs.guard.outputs.commit }}
+        run: |
+          set -euo pipefail
+          staging="deploy/package/patterns-store"
+          wp i18n make-pot "$staging" "$staging/languages/patterns-store.pot" \
+            --domain=patterns-store \
+            --skip-js \
+            --merge=languages/js.pot \
+            --exclude=vendor,node_modules
+          epoch="$(git log -1 --format=%ct "$COMMIT")"
+          python3 .github/scripts/normalize-pot.py "$staging/languages/patterns-store.pot" "$epoch"
+          grep -Fq "Project-Id-Version: Patterns Store - Creates a store to manage and display patterns & pattern kits ${VERSION}" "$staging/languages/patterns-store.pot"
+          test ! -e "$staging/languages/js.pot"
+
+      - name: Lint staged PHP
+        run: |
+          find deploy/package/patterns-store -type f -name '*.php' -print0 \
+            | xargs -0 -n1 php -l >/dev/null
+          echo "Staged PHP lint OK"
+
+      - name: Build ZIP twice and compare
+        env:
+          VERSION: ${{ needs.guard.outputs.version }}
+          COMMIT: ${{ needs.guard.outputs.commit }}
+        run: |
+          set -euo pipefail
+          staging="deploy/package/patterns-store"
+          epoch="$(git log -1 --format=%ct "$COMMIT")"
+          python3 .github/scripts/build-zip.py "$staging" "deploy/patterns-store-${VERSION}.zip" "$epoch"
+          python3 .github/scripts/build-zip.py "$staging" "deploy/patterns-store-${VERSION}-second.zip" "$epoch"
+          cmp "deploy/patterns-store-${VERSION}.zip" "deploy/patterns-store-${VERSION}-second.zip"
+          echo "Within-job ZIP determinism verified (cmp clean)."
+          rm "deploy/patterns-store-${VERSION}-second.zip"
+
+      - name: Checksum sidecar and manifest
+        env:
+          VERSION: ${{ needs.guard.outputs.version }}
+          COMMIT: ${{ needs.guard.outputs.commit }}
+        run: |
+          set -euo pipefail
+          (cd deploy && sha256sum "patterns-store-${VERSION}.zip" > "patterns-store-${VERSION}.zip.sha256")
+          python3 .github/scripts/create-manifest.py \
+            "deploy/package/patterns-store" \
+            "deploy/patterns-store-${VERSION}.zip" \
+            "deploy/artifact-manifest.json" \
+            "$VERSION" "$COMMIT"
+          cat deploy/artifact-manifest.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: patterns-store-${{ needs.guard.outputs.version }}
+          path: |
+            deploy/package/patterns-store/
+            deploy/patterns-store-${{ needs.guard.outputs.version }}.zip
+            deploy/patterns-store-${{ needs.guard.outputs.version }}.zip.sha256
+            deploy/artifact-manifest.json
+          if-no-files-found: error
+          retention-days: 14
+
+  # Release-event only: workflow_dispatch always stops after packaging
+  # (dry-run), so the published release asset is the sole deploy input.
+  # Recovery from a failed post-publish deploy is a fix-forward patch tag.
+  deploy:
+    name: Deploy to WordPress.org SVN
+    needs: [guard, package]
+    if: >-
+      needs.guard.outputs.exists == 'false' &&
+      github.event_name == 'release' && github.event.release.prerelease == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    environment: wordpress-org
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.guard.outputs.commit }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: patterns-store-${{ needs.guard.outputs.version }}
+          path: deploy/artifact
+
+      - name: Download published release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.guard.outputs.tag }}
+          VERSION: ${{ needs.guard.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p asset
+          gh release download "$TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern "patterns-store-${VERSION}.zip" \
+            --pattern "patterns-store-${VERSION}.zip.sha256" \
+            --dir asset
+
+      - name: Gate 1 — asset verifies against its attached sidecar
+        env:
+          VERSION: ${{ needs.guard.outputs.version }}
+        run: |
+          set -euo pipefail
+          (cd asset && sha256sum -c "patterns-store-${VERSION}.zip.sha256")
+
+      - name: Extract asset and run Gate 2 — tree vs manifest
+        env:
+          VERSION: ${{ needs.guard.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p extracted
+          unzip -q "asset/patterns-store-${VERSION}.zip" -d extracted
+          python3 .github/scripts/verify-manifest.py \
+            "deploy/artifact/artifact-manifest.json" \
+            "extracted/patterns-store"
+
+      - name: Advisory — cross-run ZIP digest comparison
+        env:
+          VERSION: ${{ needs.guard.outputs.version }}
+        run: |
+          set -euo pipefail
+          asset_sha="$(sha256sum "asset/patterns-store-${VERSION}.zip" | cut -d ' ' -f 1)"
+          manifest_sha="$(python3 -c "import json; print(json.load(open('deploy/artifact/artifact-manifest.json'))['zip_sha256'])")"
+          if [[ "$asset_sha" == "$manifest_sha" ]]; then
+            echo "Advisory: asset ZIP digest equals rebuilt ZIP digest ($asset_sha)."
+          else
+            echo "::warning::Advisory: asset ZIP digest $asset_sha differs from rebuilt ZIP digest $manifest_sha. Tree-hash gate (Gate 2) passed; cross-run byte equality is advisory in the hotfix workflow."
+          fi
+
+      - name: Install SVN
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq subversion rsync unzip
+
+      - name: Sync trunk and tag to SVN
+        id: publish
+        env:
+          WORK_DIR: ${{ runner.temp }}/svn-patterns-store
+          EXTRACTED_DIR: ${{ github.workspace }}/extracted/patterns-store
+          VERSION: ${{ needs.guard.outputs.version }}
+          RELEASE_COMMIT: ${{ needs.guard.outputs.commit }}
+          RELEASE_URL: ${{ needs.guard.outputs.release_url }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SVN_URL: https://plugins.svn.wordpress.org/patterns-store
+        run: |
+          set -euo pipefail
+          export ZIP_SHA256="$(python3 -c "import json; print(json.load(open('deploy/artifact/artifact-manifest.json'))['zip_sha256'])")"
+          out="$(bash .github/scripts/svn-sync.sh)"
+          echo "$out"
+          echo "revision=$(printf '%s' "$out" | sed -n 's/^REVISION=//p' | tail -1)" >> "$GITHUB_OUTPUT"
+
+      - name: Verify remote SVN tag matches extracted tree
+        env:
+          VERSION: ${{ needs.guard.outputs.version }}
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: |
+          set -euo pipefail
+          svn ls --non-interactive \
+            --username "$SVN_USERNAME" --password "$SVN_PASSWORD" --no-auth-cache \
+            "https://plugins.svn.wordpress.org/patterns-store/tags/${VERSION}/"
+          rm -rf "${RUNNER_TEMP}/svn-export"
+          svn export --quiet --non-interactive \
+            --username "$SVN_USERNAME" --password "$SVN_PASSWORD" --no-auth-cache \
+            "https://plugins.svn.wordpress.org/patterns-store/tags/${VERSION}" \
+            "${RUNNER_TEMP}/svn-export"
+          diff -qr "${GITHUB_WORKSPACE}/extracted/patterns-store" "${RUNNER_TEMP}/svn-export"
+          echo "Remote SVN tag verified byte-for-byte against the reviewed extracted tree."
+
+      - name: Deployment summary
+        env:
+          VERSION: ${{ needs.guard.outputs.version }}
+          COMMIT: ${{ needs.guard.outputs.commit }}
+          REVISION: ${{ steps.publish.outputs.revision }}
+        run: |
+          echo "### patterns-store ${VERSION} deployed"
+          echo "- SVN revision: r${REVISION}"
+          echo "- Git commit: ${COMMIT}"
+          echo "- Workflow: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"

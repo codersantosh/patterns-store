@@ -257,6 +257,7 @@ if ( ! class_exists( 'Atomic_WP_Custom_Table' ) ) {
 				}
 				$select_columns = esc_sql( $select_columns );
 
+				$where_column = is_string( $column_where ) ? esc_sql( $column_where ) : '';
 				if ( ! $column_where || ! is_string( $column_where ) ) {
 					throw new InvalidArgumentException(
 						sprintf(
@@ -266,7 +267,7 @@ if ( ! class_exists( 'Atomic_WP_Custom_Table' ) ) {
 						)
 					);
 				}
-				$where_column = esc_sql( $column_where );
+				// $where_column assigned above before validation.
 
 				// get placeholder for the column.
 				$column_placeholder = $this->get_column_format_specifiers( $where_column );

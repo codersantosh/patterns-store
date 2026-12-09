@@ -144,14 +144,18 @@ if ( ! class_exists( 'Patterns_Store_Taxonomy_Meta' ) ) {
 			// Verify the nonce.
             // phpcs:ignore WP.Security.ValidatedSanitizedInput.InputNotSanitized -- $_POST[$this->nonce_name] not unslashed before sanitization. Use wp_unslash() or similar
             // phpcs:ignore WP.Security.ValidatedSanitizedInput.NonSanitizedInput -- Detected usage of a non-sanitized input variable: $_POST[$this->nonce_name]
-			if ( ! isset( $_POST[ $this->nonce_name ] ) || ! wp_verify_nonce( $_POST[ $this->nonce_name ], $this->nonce_action ) ) { //phpcs:ignore
+			if ( ! isset( $_POST[ $this->nonce_name ] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ $this->nonce_name ] ) ), $this->nonce_action ) ) { //phpcs:ignore
+				return;
+			}
+
+			if ( ! current_user_can( 'edit_term', $term_id ) ) {
 				return;
 			}
 
 			// Save the meta field value.
 			if ( isset( $_POST['patterns_store_type'] ) ) {
                 // phpcs:ignore WP.Security.ValidatedSanitizedInput.InputNotSanitized -- $_POST[$this->nonce_name] not unslashed before sanitization. Use wp_unslash() or similar
-				$patterns_store_type = sanitize_text_field( $_POST['patterns_store_type'] );//phpcs:ignore
+				$patterns_store_type = is_scalar( $_POST['patterns_store_type'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['patterns_store_type'] ) ) : '';//phpcs:ignore
 				update_term_meta( $term_id, 'patterns_store_type', $patterns_store_type );
 			}
 		}
@@ -164,13 +168,17 @@ if ( ! class_exists( 'Patterns_Store_Taxonomy_Meta' ) ) {
 		 */
 		public function add_patterns_store_type_on_creation( $term_id ) {
 			// Verify the nonce.
-			if ( ! isset( $_POST[ $this->nonce_name ] ) || ! wp_verify_nonce( $_POST[ $this->nonce_name ], $this->nonce_action ) ) {//phpcs:ignore
+			if ( ! isset( $_POST[ $this->nonce_name ] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ $this->nonce_name ] ) ), $this->nonce_action ) ) {//phpcs:ignore
+				return;
+			}
+
+			if ( ! current_user_can( 'edit_term', $term_id ) ) {
 				return;
 			}
 
 			// Add the meta field value.
 			if ( isset( $_POST['patterns_store_type'] ) ) {
-				$patterns_store_type = sanitize_text_field( $_POST['patterns_store_type'] );//phpcs:ignore
+				$patterns_store_type = is_scalar( $_POST['patterns_store_type'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['patterns_store_type'] ) ) : '';//phpcs:ignore
 				add_term_meta( $term_id, 'patterns_store_type', $patterns_store_type, true );
 			}
 		}

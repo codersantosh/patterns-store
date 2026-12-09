@@ -2,11 +2,11 @@
 Contributors: patternswp, codersantosh
 Tags: patterns, pattern kits, templates, gutenberg, blocks
 Requires at least: 6.5
-Tested up to: 6.8
-Requires PHP: 5.6.20
-Stable tag: 1.0.5
+Tested up to: 7.2
+Requires PHP: 8.0
+Stable tag: 1.0.6
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Create a store to manage and display patterns, pattern kits, and theme JSON packages. Perfect for designers and developers.
 
@@ -98,6 +98,20 @@ After installation, activate the plugin through WordPress's 'Plugins' menu.
 
 
 == Changelog ==
+
+= 1.0.6 – 2026-12-09 =
+* Security: Theme JSON package uploads are now validated in a staging directory before replacing the live package (recursive extension/directory checks, `theme.json` required and validated, upload directories deny PHP execution). A failed upload no longer destroys the previously working package. Package paths are integer-cast centrally.
+* Security: The archive search form value is now escaped when reflected into the search input.
+* Fixed: Settings updates merge partial payloads instead of replacing the whole option; legacy stored values are deep-merged with defaults on read.
+* Fixed: Pattern-meta REST responses return stored values verbatim (no double-escaping or read-side HTML stripping); write paths no longer pre-slash data.
+* Fixed: Second-device login rejections no longer stamp the account-wide logout flag.
+* Fixed: PHP 8 fatals/warnings in theme JSON handling (missing fontFamilies, malformed theme.json) and in the users-facing pattern button markup with missing posts/elements.
+* Fixed: Related-patterns query filter no longer leaks into later query blocks.
+* Fixed: Removed the dead remote patterns.json fetch on every admin page load; pattern slug validation now rejects invalid slugs.
+* Fixed: Changelog parsing (LF handling and heading format).
+* Added: `uninstall.php` removes settings, per-user/per-term metadata, the pattern-meta table and uploaded theme JSON packages on uninstall. Deactivation behavior is unchanged.
+* Added: Direct-access guards on pattern template files; flush rewrite rules on activation/settings save.
+* Changed: Minimum PHP declared as 8.0 (the code already required PHP 8.0 syntax; the previous 5.6.20 declaration was incorrect). Tested up to WordPress 7.2.
 
 = 1.0.5 =
 * Added: WordPress latest compatibility

@@ -44,6 +44,54 @@ if ( ! function_exists( 'patterns_store_default_options' ) ) :
 	}
 endif;
 
+if ( ! function_exists( 'patterns_store_is_list_array' ) ) :
+	/**
+	 * Whether an array is a sequential list (or empty).
+	 *
+	 * @param mixed $value Value to check.
+	 * @return boolean
+	 */
+	function patterns_store_is_list_array( $value ) {
+		if ( ! is_array( $value ) ) {
+			return false;
+		}
+		if ( array() === $value ) {
+			return true;
+		}
+		return array_keys( $value ) === range( 0, count( $value ) - 1 );
+	}
+endif;
+
+if ( ! function_exists( 'patterns_store_merge_options' ) ) :
+	/**
+	 * Deep-merge stored options over defaults.
+	 *
+	 * Associative sections are merged key-wise so partial stored option
+	 * arrays (e.g. from older versions) gain newer default keys; list
+	 * values (e.g. `excluded`) are replaced wholesale when present,
+	 * including an intentional empty list.
+	 *
+	 * @param array $defaults Default options.
+	 * @param mixed $stored   Stored options.
+	 * @return array Merged options.
+	 */
+	function patterns_store_merge_options( $defaults, $stored ) {
+		if ( ! is_array( $stored ) ) {
+			return $defaults;
+		}
+		$merged = $defaults;
+		foreach ( $stored as $key => $value ) {
+			if ( is_array( $value ) && isset( $merged[ $key ] ) && is_array( $merged[ $key ] )
+			&& ! patterns_store_is_list_array( $value ) && ! patterns_store_is_list_array( $merged[ $key ] ) ) {
+				$merged[ $key ] = patterns_store_merge_options( $merged[ $key ], $value );
+			} else {
+				$merged[ $key ] = $value;
+			}
+		}
+		return $merged;
+	}
+endif;
+
 if ( ! function_exists( 'patterns_store_get_options' ) ) :
 	/**
 	 * Get the Plugin Saved Options.
@@ -60,18 +108,12 @@ if ( ! function_exists( 'patterns_store_get_options' ) ) :
 	function patterns_store_get_options( $key = '' ) {
 		$options         = get_option( PATTERNS_STORE_OPTION_NAME );
 		$default_options = patterns_store_default_options();
+		$merged          = patterns_store_merge_options( $default_options, is_array( $options ) ? $options : array() );
 
 		if ( ! empty( $key ) ) {
-			if ( isset( $options[ $key ] ) ) {
-				return $options[ $key ];
-			}
-			return isset( $default_options[ $key ] ) ? $default_options[ $key ] : false;
-		} else {
-			if ( ! is_array( $options ) ) {
-				$options = array();
-			}
-			return array_merge( $default_options, $options );
+			return array_key_exists( $key, $merged ) ? $merged[ $key ] : false;
 		}
+		return $merged;
 	}
 endif;
 
@@ -92,8 +134,11 @@ if ( ! function_exists( 'patterns_store_update_options' ) ) :
 		if ( is_string( $key_or_data ) ) {
 			$options                 = patterns_store_get_options();
 			$options[ $key_or_data ] = $val;
+		} elseif ( is_array( $key_or_data ) ) {
+			// Deep-merge partial updates so omitted sibling keys survive.
+			$options = patterns_store_merge_options( patterns_store_get_options(), $key_or_data );
 		} else {
-			$options = $key_or_data;
+			return;
 		}
 		update_option( PATTERNS_STORE_OPTION_NAME, $options );
 	}
@@ -151,10 +196,13 @@ if ( ! function_exists( 'patterns_store_parse_changelog' ) ) {
 		$changelog = '';
 
 		if ( preg_match( $regexp, $content, $matches ) ) {
-			$changes = explode( '\r\n', trim( $matches[1] ) );
+			$changes = explode( "\n", trim( $matches[1] ) );
 
 			foreach ( $changes as $index => $line ) {
-				$changelog .= wp_kses_post( preg_replace( '~(=\s*Version\s*(\d+(?:\.\d+)+)\s*=|$)~Uis', '', $line ) );
+				if ( preg_match( '/^=\s*[^=]+=\s*$/', trim( $line ) ) ) {
+					continue;
+				}
+				$changelog .= wp_kses_post( $line ) . "\n";
 			}
 		}
 
@@ -506,14 +554,22 @@ if ( ! function_exists( 'patterns_store_get_theme_json_data' ) ) {
 		}
 
 		$decoded_file = wp_json_file_decode( $theme_json_path, array( 'associative' => true ) );
+		if ( ! is_array( $decoded_file ) ) {
+			$decoded_file = array();
+		}
 
 		$theme_json = apply_filters( 'patterns_store_theme_json_data', new WP_Theme_JSON_Data( $decoded_file, 'default' ), $theme_json_path );
 
 		if ( $theme_json instanceof WP_Theme_JSON_Data ) {
-			$cache[ $theme_json_path ] = $theme_json->get_theme_json();
+			// WP < 6.6: get_theme_json() returns an array. WP >= 6.6: returns a WP_Theme_JSON object.
+			$theme_json_data = $theme_json->get_theme_json();
+			$cache[ $theme_json_path ] = $theme_json_data instanceof WP_Theme_JSON ? $theme_json_data : new WP_Theme_JSON( is_array( $theme_json_data ) ? $theme_json_data : array(), 'default' );
+		} elseif ( $theme_json instanceof WP_Theme_JSON ) {
+			$cache[ $theme_json_path ] = $theme_json;
+		} elseif ( is_array( $theme_json ) ) {
+			$cache[ $theme_json_path ] = new WP_Theme_JSON( $theme_json, 'default' );
 		} else {
-			$config                    = $theme_json->get_data();
-			$cache[ $theme_json_path ] = new WP_Theme_JSON( $config, 'default' );
+			$cache[ $theme_json_path ] = new WP_Theme_JSON( array(), 'default' );
 		}
 
 		return $cache[ $theme_json_path ];

@@ -1216,7 +1216,13 @@ class Patterns_Store_Post_Type_Manager {
 	 * @param int $post_id Pattern ID.
 	 */
 	public function update_contains_block_types_meta( $post_id ) {
-		$pattern    = get_post( $post_id );
+		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || wp_is_post_autosave( $post_id ) || wp_is_post_revision( $post_id ) ) {
+			return $post_id;
+		}
+		$pattern = get_post( $post_id );
+		if ( ! $pattern || $this->post_type !== $pattern->post_type || 'auto-draft' === $pattern->post_status ) {
+			return $post_id;
+		}
 		$blocks     = parse_blocks( $pattern->post_content );
 		$all_blocks = _flatten_blocks( $blocks );
 
@@ -1239,7 +1245,7 @@ class Patterns_Store_Post_Type_Manager {
 					$data
 				);
 			} else {
-				$meta_id = patterns_store_table_pattern_meta()->insert( wp_slash( (array) $data ) );
+				$meta_id = patterns_store_table_pattern_meta()->insert( $data );
 			}
 			if ( is_wp_error( $meta_id ) ) {
 				error_log( esc_html__( 'Error occurred on update_contains_block_types_meta: ', 'patterns-store' ) .print_r( $meta_id, true ) );//phpcs:ignore

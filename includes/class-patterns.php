@@ -59,8 +59,8 @@ class Patterns_Store_Patterns {
 	 */
 	public function run() {
 
-		add_action( 'admin_init', array( $this, 'register_block_pattern_category' ) );
-		add_action( 'admin_init', array( $this, 'register_patterns' ) );
+		add_action( 'init', array( $this, 'register_block_pattern_category' ) );
+		add_action( 'init', array( $this, 'register_patterns' ) );
 	}
 
 	/**
@@ -85,20 +85,10 @@ class Patterns_Store_Patterns {
 	 * @return void
 	 */
 	public function register_patterns() {
-		/* No need to register this pattern for patterns_store_front theme */
-		if ( function_exists( 'patterns_store_front_run' ) ) {
-			return;
-		}
-		$pattern_api_url = PATTERNS_STORE_URL . 'includes/json/patterns.json';
-		$response        = wp_remote_get( $pattern_api_url );
-		if ( ! is_wp_error( $response ) ) {
-			$patterns = json_decode( wp_remote_retrieve_body( $response ), true );
-			if ( $patterns ) {
-				foreach ( $patterns as $pattern ) {
-					$this->register_block_pattern( $pattern );
-				}
-			}
-		}
+		// Deprecated no-op since 1.0.6: patterns are registered from the
+		// local patterns/ directory by Patterns_Store_Plugin_Pattern.
+		// The previous remote fetch (includes/json/patterns.json, which
+		// never shipped) ran on every admin_init and is removed.
 	}
 
 	/**

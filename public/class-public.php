@@ -53,9 +53,52 @@ class Patterns_Store_Public {
 	 * @since    1.0.0
 	 * @return boolean true if pattern previewing.
 	 */
+	/**
+	 * Reads a scalar $_GET parameter, unslashed and sanitized.
+	 *
+	 * @param string $key Query parameter name.
+	 * @param string $default Default when absent or non-scalar.
+	 * @return string
+	 */
+	private function get_sanitized_query_param( $key, $default = '' ) {
+		if ( ! isset( $_GET[ $key ] ) || ! is_scalar( $_GET[ $key ] ) ) {
+			return $default;
+		}
+		return sanitize_text_field( wp_unslash( (string) $_GET[ $key ] ) );
+	}
+
+	/**
+	 * Loads an HTML fragment into a DOMDocument without mangling UTF-8.
+	 *
+	 * @param string $html HTML fragment.
+	 * @return DOMDocument
+	 */
+	private function load_html_fragment( $html ) {
+		$dom = new DOMDocument();
+		$dom->loadHTML( '<?xml encoding="utf-8" ?>' . $html, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD );
+		foreach ( iterator_to_array( $dom->childNodes ) as $child ) {
+			if ( XML_PI_NODE === $child->nodeType ) {
+				$dom->removeChild( $child );
+			}
+		}
+		return $dom;
+	}
+
+	/**
+	 * Serializes a fragment DOMDocument back to HTML.
+	 *
+	 * @param DOMDocument $dom DOM document.
+	 * @return string
+	 */
+	private function save_html_fragment( $dom ) {
+		$output = $dom->saveHTML();
+		$trimmed = preg_replace( '/^<\?xml[^>]*\?>\s*/', '', $output );
+		return null !== $trimmed ? $trimmed : $output;
+	}
+
 	public function is_pattern_preview() {
 		if ( is_singular( patterns_store_post_type_manager()->post_type )
-		&& isset( $_GET['view'] ) && 'patterns-store-pattern-only' === $_GET['view']//phpcs:ignore
+		&& isset( $_GET['view'] ) && 'patterns-store-pattern-only' === $this->get_sanitized_query_param( 'view' )//phpcs:ignore
 		) {
 			return true;
 		}
@@ -221,7 +264,7 @@ class Patterns_Store_Public {
 			return $has_updated_label;
 		}
 
-		$product_type = isset( $_GET['product-type'] ) && $_GET['product-type'] ? sanitize_text_field( $_GET['product-type'] ) : '';//phpcs:ignore
+		$product_type = $this->get_sanitized_query_param( 'product-type' );
 
 		$allowed_product_types = patterns_store_get_allowed_product_types();
 		if ( in_array( $product_type, $allowed_product_types, true ) ) {
@@ -262,7 +305,7 @@ class Patterns_Store_Public {
 		}
 
 		/* Filter pattern kits and patterns */
-		$product_type = isset( $_GET['product-type'] ) && $_GET['product-type'] ? sanitize_text_field( $_GET['product-type'] ) : '';//phpcs:ignore
+		$product_type = $this->get_sanitized_query_param( 'product-type' );
 		if ( ! $off_kits && $product_type && in_array( $product_type, array( 'patterns', 'pattern-kits' ), true ) ) {
 
 			if ( 'pattern-kits' === $product_type ) {
@@ -280,7 +323,7 @@ class Patterns_Store_Public {
 		Check if $_GET['search'] is set and has a value.
 		*/
 		if ( isset( $_GET['search'] ) && $_GET['search'] ) {/* phpcs:ignore */
-			$query->set( 's', sanitize_text_field( $_GET['search'] ) );//phpcs:ignore
+			$query->set( 's', $this->get_sanitized_query_param( 'search' ) );
 		}
 
 		/*
@@ -292,7 +335,7 @@ class Patterns_Store_Public {
 				array(
 					'taxonomy'         => patterns_store_post_type_manager()->category,
 					'field'            => 'slug',
-					'terms'            => sanitize_text_field( $_GET['pattern-categories'] ),/* phpcs:ignore */
+					'terms'            => $this->get_sanitized_query_param( 'pattern-categories' ),
 					'include_children' => false,
 				),
 			);
@@ -323,7 +366,7 @@ class Patterns_Store_Public {
 		// Check if $_GET['search'] is set and has a value.
 		if ( isset( $_GET['search'] ) && $_GET['search'] ) {/* phpcs:ignore */
 			// Replace the value in the input field.
-			$block_content = preg_replace( '/<input.*?value=""/', '<input value="' . sanitize_text_field( $_GET['search'] ) . '"', $block_content );/* phpcs:ignore */
+			$block_content = preg_replace_callback( '/<input.*?value=""/', function () { return '<input value="' . esc_attr( $this->get_sanitized_query_param( 'search' ) ) . '"'; }, $block_content, 1 );
 		}
 
 		$category_inputs = '';
@@ -454,7 +497,7 @@ class Patterns_Store_Public {
 		$dom = new DOMDocument();
 
 		// it loads the content without adding enclosing html/body tags and also the doctype declaration.
-		$dom->loadHTML( $html_button, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD );
+		$dom = $this->load_html_fragment( $html_button );
 
 		// Find the button element.
 		$button = $dom->getElementsByTagName( 'a' )->item( 0 );
@@ -465,7 +508,7 @@ class Patterns_Store_Public {
 		}
 
 		// Save the modified HTML.
-		$new_html_button = $dom->saveHTML();
+		$new_html_button = $this->save_html_fragment( $dom );
 
 		return $new_html_button;
 	}
@@ -485,10 +528,13 @@ class Patterns_Store_Public {
 		$dom = new DOMDocument();
 
 		// it loads the content without adding enclosing html/body tags and also the doctype declaration.
-		$dom->loadHTML( $html_button, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD );
+		$dom = $this->load_html_fragment( $html_button );
 
 		// Find the button wrap div.
 		$button_wrap                = $dom->getElementsByTagName( 'div' )->item( 0 );
+		if ( ! $button_wrap ) {
+			return $html_button;
+		}
 		$button_wrap_existing_class = $button_wrap->getAttribute( 'class' );
 		$button_wrap->setAttribute( 'class', $button_wrap_existing_class . ' wp-block-patterns-store-parent-link' );
 
@@ -504,7 +550,7 @@ class Patterns_Store_Public {
 		}
 
 		// Save the modified HTML.
-		$new_html_button = $dom->saveHTML();
+		$new_html_button = $this->save_html_fragment( $dom );
 
 		return $new_html_button;
 	}
@@ -525,6 +571,9 @@ class Patterns_Store_Public {
 		$button_classes = 'patterns-store-button';
 
 		$item = get_post( $post_id );
+		if ( ! $item ) {
+			return '';
+		}
 
 		/* Filter if user has pattern access */
 		$access       = apply_filters(
@@ -556,10 +605,13 @@ class Patterns_Store_Public {
 		$dom = new DOMDocument();
 
 		// it loads the content without adding enclosing html/body tags and also the doctype declaration.
-		$dom->loadHTML( $html_button, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD );
+		$dom = $this->load_html_fragment( $html_button );
 
 		// Find the button wrap div.
 		$button_wrap                = $dom->getElementsByTagName( 'div' )->item( 0 );
+		if ( ! $button_wrap ) {
+			return $html_button;
+		}
 		$button_wrap_existing_class = $button_wrap->getAttribute( 'class' );
 		$button_wrap->setAttribute( 'class', $button_wrap_existing_class . ' wp-block-patterns-store-pattern-copy' );
 
@@ -595,7 +647,7 @@ class Patterns_Store_Public {
 		}
 
 		// Save the modified HTML.
-		$new_html_button = $dom->saveHTML();
+		$new_html_button = $this->save_html_fragment( $dom );
 
 		return $new_html_button;
 	}
@@ -615,10 +667,13 @@ class Patterns_Store_Public {
 		$dom = new DOMDocument();
 
 		// it loads the content without adding enclosing html/body tags and also the doctype declaration.
-		$dom->loadHTML( $html_button, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD );
+		$dom = $this->load_html_fragment( $html_button );
 
 		// Find the button wrap div.
 		$button_wrap                = $dom->getElementsByTagName( 'div' )->item( 0 );
+		if ( ! $button_wrap ) {
+			return $html_button;
+		}
 		$button_wrap_existing_class = $button_wrap->getAttribute( 'class' );
 		$button_wrap->setAttribute( 'class', $button_wrap_existing_class . ' wp-block-patterns-store-pattern-preview' );
 
@@ -636,7 +691,7 @@ class Patterns_Store_Public {
 		}
 
 		// Save the modified HTML.
-		$new_html_button = $dom->saveHTML();
+		$new_html_button = $this->save_html_fragment( $dom );
 
 		return $new_html_button;
 	}
@@ -661,7 +716,7 @@ class Patterns_Store_Public {
 		if ( isset( $attributes['metadata']['bindings']['url']['source'] ) && 'patterns-store/pattern-type-link' === $attributes['metadata']['bindings']['url']['source'] ) {
 			$key = $attributes['metadata']['bindings']['url']['args']['key'];
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$selected_filter = isset( $_GET['product-type'] ) ? sanitize_key( $_GET['product-type'] ) : 'all';
+			$selected_filter = $this->get_sanitized_query_param( 'product-type', 'all' );
 			$block_content   = $this->add_button_class( $block_content, 'ps-fl-btn' );
 
 			switch ( $key ) {
@@ -704,7 +759,7 @@ class Patterns_Store_Public {
 			if ( 'parent-link' === $button_type ) {
 				if ( is_singular( patterns_store_post_type_manager()->post_type ) ) {
 					$post = get_post( $current_post_id );
-					if ( $post->post_parent ) {
+					if ( $post && $post->post_parent ) {
 						$block_content = $this->parent_link_modify_html_button( $block_content, $current_post_id, $post->post_parent );
 
 					} else {
