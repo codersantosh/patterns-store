@@ -77,7 +77,7 @@ jobs:
           fi
 
           version="${tag#v}"
-          header_version="$(sed -n 's/^Version:[[:space:]]*\([0-9][0-9.]*\).*/\1/p' patterns-store.php | head -1)"
+          header_version="$(sed -n 's/.*Version:[[:space:]]*\([0-9][0-9.]*\).*/\1/p' patterns-store.php | head -1)"
           constant_version="$(sed -n "s/.*PATTERNS_STORE_VERSION', '\([0-9][0-9.]*\)'.*/\1/p" patterns-store.php | head -1)"
           if [[ "$header_version" != "$version" || "$constant_version" != "$version" ]]; then
             echo "::error::Tag version $version does not match plugin header Version ($header_version) / PATTERNS_STORE_VERSION ($constant_version)."
