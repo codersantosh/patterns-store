@@ -438,19 +438,61 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	}
 
 	/**
-	 * Writes silence/deny-PHP protections into an uploaded package directory.
+	 * Writes silence/deny-PHP protections into a package directory.
+	 *
+	 * Always overwrites: callers invoke this after extracting an uploaded
+	 * zip (which may itself contain root `index.php`/`.htaccess` payloads),
+	 * so the known-good contents must win over whatever extraction left.
 	 *
 	 * @param string $dir Directory path.
-	 * @return void
+	 * @return bool Whether both protection files were written.
 	 */
 	private function write_package_protections( $dir ) {
+		if ( ! $dir ) {
+			return false;
+		}
 		$file_system = patterns_store_file_system();
-		if ( ! $file_system->exists( $dir . '/index.php' ) ) {
-			$file_system->put_contents( $dir . '/index.php', "<?php\n// Silence is golden.\n" );
+		$written     = true;
+		if ( ! $file_system->put_contents( $dir . '/index.php', "<?php\n// Silence is golden.\n" ) ) {
+			$written = false;
 		}
-		if ( ! $file_system->exists( $dir . '/.htaccess' ) ) {
-			$file_system->put_contents( $dir . '/.htaccess', "<FilesMatch \"\\.(php|phtml|phar|cgi|pl|asp|aspx|shtml|shtm|ini)$\">\nRequire all denied\n</FilesMatch>\nOptions -ExecCGI\n" );
+		if ( ! $file_system->put_contents( $dir . '/.htaccess', "<FilesMatch \"\\.(php|phtml|phar|cgi|pl|asp|aspx|shtml|shtm|ini)$\">\nRequire all denied\n</FilesMatch>\nOptions -ExecCGI\n" ) ) {
+			$written = false;
 		}
+		return $written;
+	}
+
+	/**
+	 * Finds a single wrapper directory in a staging directory listing.
+	 *
+	 * Zips produced by archiving a folder contain one top-level directory;
+	 * its entries are flattened into the staging root (pre-1.0.6 behavior).
+	 * Protection files pre-written into staging are ignored so they do not
+	 * inflate the entry count and defeat this detection.
+	 *
+	 * @param mixed $dirlist Result of WP_Filesystem::dirlist() on staging.
+	 * @return string|null Wrapper directory name, or null when not exactly one.
+	 */
+	private function find_single_wrapper_directory( $dirlist ) {
+		if ( ! is_array( $dirlist ) ) {
+			return null;
+		}
+		$entries = array();
+		foreach ( $dirlist as $name => $info ) {
+			if ( isset( $info['type'] ) && 'f' === $info['type'] && in_array( $name, array( 'index.php', '.htaccess' ), true ) ) {
+				continue;
+			}
+			$entries[ $name ] = $info;
+		}
+		if ( 1 !== count( $entries ) ) {
+			return null;
+		}
+		$name = key( $entries );
+		$info = reset( $entries );
+		if ( ! isset( $info['type'] ) || 'd' !== $info['type'] ) {
+			return null;
+		}
+		return (string) $name;
 	}
 
 	/**
@@ -458,8 +500,9 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 	 *
 	 * Root-level directories must be in the allow-list; nested subdirectories
 	 * below an allowed root are unrestricted. Every file at any depth must
-	 * pass the extension allow-list. Root `index.php`/`.htaccess` written by
-	 * write_package_protections() are exempt.
+	 * pass the extension allow-list. Root `index.php`/`.htaccess` whose
+	 * contents are forcibly rewritten by write_package_protections()
+	 * before validation are exempt.
 	 *
 	 * @param string $dir Staging directory path.
 	 * @return true|WP_Error
@@ -544,7 +587,10 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 		if ( ! $file_system->mkdir( $staging_path ) ) {
 			return new WP_Error( 'permission_denied', __( 'Permission denied to create package directory.', 'patterns-store' ), array( 'status' => 500 ) );
 		}
-		$this->write_package_protections( $staging_path );
+		if ( ! $this->write_package_protections( $staging_path ) ) {
+			$file_system->rmdir( $staging_path, true );
+			return new WP_Error( 'permission_denied', __( 'Error on installing package, Please try again!', 'patterns-store' ), array( 'status' => 500 ) );
+		}
 
 		$unzipfile = unzip_file( $file['tmp_name'], $staging_path );
 		if ( is_wp_error( $unzipfile ) ) {
@@ -555,17 +601,37 @@ class Patterns_Store_Custom_Theme_Json_Manager {
 		$dirlist = $file_system->dirlist( $staging_path );
 
 		/* Handle zip containing a single top-level directory (flatten into staging root). */
-		if ( 1 === count( (array) $dirlist ) ) {
-			foreach ( (array) $dirlist as $dirname => $dirinfo ) {
-				if ( 'd' === $dirinfo['type'] ) {
-					$single_dir = $staging_path . '/' . $dirname;
-					$inner_dirlist = $file_system->dirlist( $single_dir );
-					foreach ( (array) $inner_dirlist as $inner_filename => $inner_fileinfo ) {
-						$file_system->move( $single_dir . '/' . $inner_filename, $staging_path . '/' . $inner_filename );
-					}
-					$file_system->rmdir( $single_dir, true );
+		$wrapper_dirname = $this->find_single_wrapper_directory( $dirlist );
+		if ( null !== $wrapper_dirname ) {
+			$single_dir      = $staging_path . '/' . $wrapper_dirname;
+			$inner_dirlist   = $file_system->dirlist( $single_dir );
+			$flatten_failed  = false;
+			foreach ( (array) $inner_dirlist as $inner_filename => $inner_fileinfo ) {
+				/* Wrapper-provided protection names collide with the files
+				   pre-written into staging; allow overwriting those two so
+				   the post-flatten re-protect can normalize their contents. */
+				$overwrite = in_array( $inner_filename, array( 'index.php', '.htaccess' ), true );
+				if ( ! $file_system->move( $single_dir . '/' . $inner_filename, $staging_path . '/' . $inner_filename, $overwrite ) ) {
+					$flatten_failed = true;
+					break;
 				}
 			}
+			if ( ! $flatten_failed ) {
+				$file_system->rmdir( $single_dir, true );
+				$flatten_failed = $file_system->is_dir( $single_dir );
+			}
+			if ( $flatten_failed ) {
+				$file_system->rmdir( $staging_path, true );
+				return new WP_Error( 'permission_denied', __( 'Error on installing package, Please try again!', 'patterns-store' ), array( 'status' => 500 ) );
+			}
+		}
+
+		/* Extraction may have overwritten the pre-written protections with
+		   zip-provided root files; forcibly rewrite the known contents so
+		   the validator's by-name exemption for them is content-safe. */
+		if ( ! $this->write_package_protections( $staging_path ) ) {
+			$file_system->rmdir( $staging_path, true );
+			return new WP_Error( 'permission_denied', __( 'Error on installing package, Please try again!', 'patterns-store' ), array( 'status' => 500 ) );
 		}
 
 		$validation = $this->validate_theme_json_package_dir( $staging_path );
