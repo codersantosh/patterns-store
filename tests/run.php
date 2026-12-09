@@ -28,6 +28,12 @@ class Fake_Filesystem {
 	public function get_contents( $file ) {
 		return file_get_contents( $file );
 	}
+	public function put_contents( $file, $contents, $mode = false ) {
+		return false !== file_put_contents( $file, $contents );
+	}
+	public function exists( $file ) {
+		return file_exists( $file );
+	}
 }
 $GLOBALS['wp_filesystem'] = new Fake_Filesystem();
 
@@ -292,6 +298,42 @@ run_case(
 		check( is_array( $fonts ) && count( $fonts ) === 1, 'parse_settings: one family converted' );
 		$src = $fonts[0][0]['src'] ?? array();
 		check( isset( $src[0] ) && false !== strpos( (string) $src[0], '/theme-json-package/' ), 'parse_settings: file:./ src rewritten to package URL' );
+	}
+);
+
+// --- Zip flatten detection + protection overwrite ---
+run_case(
+	'zip-flatten-protections',
+	function () {
+		$mgr    = Patterns_Store_Custom_Theme_Json_Manager::get_instance();
+		$find   = new ReflectionMethod( $mgr, 'find_single_wrapper_directory' );
+		$find->setAccessible( true );
+		$f      = array( 'type' => 'f' );
+		$d      = array( 'type' => 'd' );
+		$prot   = array( 'index.php' => $f, '.htaccess' => $f );
+
+		check( null === $find->invoke( $mgr, $prot + array( 'theme.json' => $f, 'assets' => $d ) ), 'flatten: root-level zip not flattened' );
+		check( 'my-theme' === $find->invoke( $mgr, $prot + array( 'my-theme' => $d ) ), 'flatten: wrapped zip detected despite pre-written protections' );
+		check( 'my-theme' === $find->invoke( $mgr, array( 'my-theme' => $d ) ), 'flatten: wrapped zip without protections detected' );
+		check( null === $find->invoke( $mgr, $prot + array( 'my-theme' => $d, 'extra.css' => $f ) ), 'flatten: wrapper plus extra root file not flattened' );
+		check( null === $find->invoke( $mgr, $prot + array( 'theme.json' => $f ) ), 'flatten: single root file not flattened' );
+		check( null === $find->invoke( $mgr, $prot + array( 'assets' => $d, 'fonts' => $d ) ), 'flatten: two top-level dirs not flattened' );
+		check( null === $find->invoke( $mgr, false ), 'flatten: non-array dirlist -> null' );
+		check( null === $find->invoke( $mgr, array() ), 'flatten: empty dirlist -> null' );
+
+		$dir = '/tmp/opencode/ps-tj/pkg-protect';
+		if ( ! is_dir( $dir ) ) {
+			mkdir( $dir, 0777, true );
+		}
+		file_put_contents( $dir . '/index.php', "<?php // PWNED\n" );
+		file_put_contents( $dir . '.htaccess', "AddHandler evil .php\n" );
+		$write = new ReflectionMethod( $mgr, 'write_package_protections' );
+		$write->setAccessible( true );
+		check( true === $write->invoke( $mgr, $dir ), 'protections: writer reports success' );
+		check( "<?php\n// Silence is golden.\n" === file_get_contents( $dir . '/index.php' ), 'protections: payload index.php overwritten with silence file' );
+		$deny = "<FilesMatch \"\\.(php|phtml|phar|cgi|pl|asp|aspx|shtml|shtm|ini)$\">\nRequire all denied\n</FilesMatch>\nOptions -ExecCGI\n";
+		check( $deny === file_get_contents( $dir . '/.htaccess' ), 'protections: payload .htaccess overwritten with deny file' );
+		check( false === $write->invoke( $mgr, '' ), 'protections: empty dir -> false (fail-closed)' );
 	}
 );
 
