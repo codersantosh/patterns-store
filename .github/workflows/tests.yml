@@ -1,0 +1,50 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  php80-lint:
+    name: PHP 8.0 syntax lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint shipped files under PHP 8.0
+        run: |
+          set -euo pipefail
+          docker run --rm \
+            --volume "${GITHUB_WORKSPACE}:/app" \
+            --workdir /app \
+            php:8.0-cli \
+            sh -c 'php -l patterns-store.php && php -l uninstall.php && find includes admin public patterns src/blocks -name "*.php" -print0 | sort -z | xargs -0 -n1 php -l >/dev/null && echo "PHP 8.0 lint OK"'
+
+  runner:
+    name: Test runner (PHP ${{ matrix.php-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: ['8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Post-PHP-8.0 function audit
+        run: |
+          set -euo pipefail
+          if grep -rnE '\b(array_is_list|array_find|array_find_key|str_increment|str_decrement)\b' patterns-store.php uninstall.php includes admin public patterns src/blocks --include='*.php'; then
+            echo "::error::Post-PHP-8.0 functions found in shipped code"
+            exit 1
+          fi
+          echo "Audit clean: no post-8.0 functions (lint proves syntax only)"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          coverage: none
+      - name: Lint all PHP files
+        run: |
+          php -l patterns-store.php
+          php -l uninstall.php
+          find includes admin public patterns src tests -name '*.php' -print0 | xargs -0 -n1 php -l >/dev/null
+      - name: Run tests
+        run: php tests/run.php
