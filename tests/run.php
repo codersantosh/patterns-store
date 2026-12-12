@@ -18,7 +18,7 @@ define( 'PATTERNS_STORE_PATH', '/tmp/opencode/ps-tj/' );
 define( 'PATTERNS_STORE_URL', 'https://example.test/wp-content/plugins/patterns-store/' );
 define( 'PATTERNS_STORE_OPTION_NAME', 'patterns_store_options' );
 define( 'PATTERNS_STORE_PLUGIN_NAME', 'patterns-store' );
-define( 'PATTERNS_STORE_VERSION', '1.0.6' );
+define( 'PATTERNS_STORE_VERSION', '1.0.7' );
 
 $GLOBALS['options_store'] = array();
 $GLOBALS['posts_store']   = array();
@@ -400,7 +400,7 @@ run_case(
 		$stable  = preg_match( '/^Stable tag: (.+)$/m', $readme, $m ) ? trim( $m[1] ) : '';
 		$section = substr( $readme, strpos( $readme, '== Changelog ==' ) );
 		$latest  = preg_match( '/^= ([0-9]+\.[0-9]+\.[0-9]+)[^\n]*=$/m', $section, $m ) ? $m[1] : '';
-		check( $header === '1.0.6', "metadata: header 1.0.6 (got $header)" );
+		check( $header === '1.0.7', "metadata: header 1.0.7 (got $header)" );
 		check( $const === $header, 'metadata: constant matches header' );
 		check( ( $pkg['version'] ?? '' ) === $header, 'metadata: package.json version matches header' );
 		check( $stable === $header, 'metadata: Stable tag matches header' );

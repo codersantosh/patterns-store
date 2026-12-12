@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Patterns Store - Creates a store to manage and display patterns & pattern kits 1.0.6\n"
+"Project-Id-Version: Patterns Store - Creates a store to manage and display patterns & pattern kits 1.0.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/patterns-store\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
