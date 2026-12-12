@@ -168,7 +168,7 @@ if ( ! class_exists( 'Atomic_WP_Custom_Query' ) ) {
 		 */
 		public function __construct( $query = '', $db_instance = null ) {
 			if ( ! $db_instance ) {
-				error_log( esc_html__( 'Database instance is null', 'atomic-wp-custom-table-and-query' ) );//phpcs:ignore
+				error_log( esc_html__( 'Database instance is null', 'patterns-store' ) );//phpcs:ignore
 				return;
 			}
 			$this->db_instance = $db_instance;
@@ -393,7 +393,7 @@ if ( ! class_exists( 'Atomic_WP_Custom_Query' ) ) {
 				// If an error occurs, log it and return an empty array.
 				$error_message = sprintf(
 				// translators: Error message when executing a query. %s will be replaced with the actual error message.
-					__( 'Error executing query: %s', 'atomic-wp-custom-table-and-query' ),
+					__( 'Error executing query: %s', 'patterns-store' ),
 					$e->getMessage()
 				);
 				// phpcs:ignore

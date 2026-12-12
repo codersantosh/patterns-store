@@ -220,7 +220,7 @@ if ( ! class_exists( 'Atomic_WP_Custom_Table' ) ) {
 
 			return sprintf(
 			// Translators: %1$s is a placeholder for the message, %2$s is a placeholder for the function name, and %3$s is a placeholder for the table name.
-				esc_html__( '%1$s on function %2$s on table %3$s.', 'atomic-wp-custom-table-and-query' ),
+				esc_html__( '%1$s on function %2$s on table %3$s.', 'patterns-store' ),
 				$message,
 				$function_name,
 				$this->table_name
@@ -253,7 +253,7 @@ if ( ! class_exists( 'Atomic_WP_Custom_Table' ) ) {
 			try {
 
 				if ( ! $select_columns || ! is_string( $select_columns ) ) {
-					throw new InvalidArgumentException( esc_html__( '$select_columns must be a non-empty string', 'atomic-wp-custom-table-and-query' ) );
+					throw new InvalidArgumentException( esc_html__( '$select_columns must be a non-empty string', 'patterns-store' ) );
 				}
 				$select_columns = esc_sql( $select_columns );
 
@@ -262,7 +262,7 @@ if ( ! class_exists( 'Atomic_WP_Custom_Table' ) ) {
 					throw new InvalidArgumentException(
 						sprintf(
 						// Translators: %s is a placeholder for the row ID.
-							esc_html__( '$column_where must be a non-empty string but provided "%s"', 'atomic-wp-custom-table-and-query' ),
+							esc_html__( '$column_where must be a non-empty string but provided "%s"', 'patterns-store' ),
 							$where_column
 						)
 					);
@@ -275,7 +275,7 @@ if ( ! class_exists( 'Atomic_WP_Custom_Table' ) ) {
 					throw new InvalidArgumentException(
 						sprintf(
 						// Translators: %s is a placeholder for the row ID.
-							esc_html__( '"%s" must be a valid column', 'atomic-wp-custom-table-and-query' ),
+							esc_html__( '"%s" must be a valid column', 'patterns-store' ),
 							$where_column
 						)
 					);
@@ -450,7 +450,7 @@ if ( ! class_exists( 'Atomic_WP_Custom_Table' ) ) {
 			try {
 				// Make sure $data is an array.
 				if ( ! is_array( $data ) ) {
-					throw new InvalidArgumentException( esc_html__( '$data must be an array', 'atomic-wp-custom-table-and-query' ) );
+					throw new InvalidArgumentException( esc_html__( '$data must be an array', 'patterns-store' ) );
 				}
 
 				// Sanitize and validate each field in the array.
@@ -539,7 +539,7 @@ if ( ! class_exists( 'Atomic_WP_Custom_Table' ) ) {
 		public function insert( $data ) {
 			try {
 				if ( ! ( is_array( $data ) || is_object( $data ) ) ) {
-					throw new InvalidArgumentException( esc_html__( '$data must be an array or object', 'atomic-wp-custom-table-and-query' ) );
+					throw new InvalidArgumentException( esc_html__( '$data must be an array or object', 'patterns-store' ) );
 				}
 
 				/*Expected array type data as sanitized data*/
@@ -604,11 +604,11 @@ if ( ! class_exists( 'Atomic_WP_Custom_Table' ) ) {
 				$row_id = absint( $row_id );
 
 				if ( ! $row_id ) {
-					throw new InvalidArgumentException( esc_html__( '$row_id must be a non-zero integer', 'atomic-wp-custom-table-and-query' ) );
+					throw new InvalidArgumentException( esc_html__( '$row_id must be a non-zero integer', 'patterns-store' ) );
 				}
 
 				if ( ! ( is_array( $data ) || is_object( $data ) ) ) {
-					throw new InvalidArgumentException( esc_html__( '$data must be an array or object', 'atomic-wp-custom-table-and-query' ) );
+					throw new InvalidArgumentException( esc_html__( '$data must be an array or object', 'patterns-store' ) );
 				}
 
 				/*Expected array type data as sanitized data*/
@@ -627,7 +627,7 @@ if ( ! class_exists( 'Atomic_WP_Custom_Table' ) ) {
 					throw new InvalidArgumentException(
 						sprintf(
 						// Translators: %s is a placeholder for the row ID.
-							esc_html__( '"%s" must be a valid column', 'atomic-wp-custom-table-and-query' ),
+							esc_html__( '"%s" must be a valid column', 'patterns-store' ),
 							$where
 						)
 					);
@@ -687,7 +687,7 @@ if ( ! class_exists( 'Atomic_WP_Custom_Table' ) ) {
 			try {
 				$row_id = absint( $row_id );
 				if ( ! $row_id ) {
-					throw new InvalidArgumentException( esc_html__( '$row_id must be a non-zero integer', 'atomic-wp-custom-table-and-query' ) );
+					throw new InvalidArgumentException( esc_html__( '$row_id must be a non-zero integer', 'patterns-store' ) );
 				}
 				global $wpdb;
 
@@ -880,7 +880,7 @@ if ( ! class_exists( 'Atomic_WP_Custom_Table' ) ) {
 				function () use ( $action, $column_name, $data_type, $suffix, $suffix_column ) {
 					try {
 						if ( ! in_array( $action, array( 'ADD', 'DROP', 'ALTER', 'MODIFY' ), true ) ) {
-							throw new Exception( esc_html__( 'Invalid ALTER TABLE action', 'atomic-wp-custom-table-and-query' ) );
+							throw new Exception( esc_html__( 'Invalid ALTER TABLE action', 'patterns-store' ) );
 						}
 
 						global $wpdb;
@@ -914,7 +914,7 @@ if ( ! class_exists( 'Atomic_WP_Custom_Table' ) ) {
                             error_log( "Altered {$this->table_name}: {$action} {$column_name}" ); // phpcs:ignore
 							return true;
 						} else {
-							throw new Exception( esc_html__( 'Invalid column or operation for ALTER TABLE', 'atomic-wp-custom-table-and-query' ) );
+							throw new Exception( esc_html__( 'Invalid column or operation for ALTER TABLE', 'patterns-store' ) );
 						}
 					} catch ( Exception $e ) {
 					    error_log( $e->getMessage() ); // phpcs:ignore
@@ -948,12 +948,12 @@ if ( ! class_exists( 'Atomic_WP_Custom_Table' ) ) {
 				function () use ( $columns ) {
 					try {
 						if ( empty( $columns ) ) {
-							throw new Exception( esc_html__( 'No columns provided for alteration.', 'atomic-wp-custom-table-and-query' ) );
+							throw new Exception( esc_html__( 'No columns provided for alteration.', 'patterns-store' ) );
 						}
 
 						foreach ( $columns as $column ) {
 							if ( ! isset( $column['action'], $column['column_name'] ) ) {
-								throw new Exception( esc_html__( 'Each column definition must have an action and column name.', 'atomic-wp-custom-table-and-query' ) );
+								throw new Exception( esc_html__( 'Each column definition must have an action and column name.', 'patterns-store' ) );
 							}
 
 							$action        = $column['action'];
@@ -994,7 +994,7 @@ if ( ! class_exists( 'Atomic_WP_Custom_Table' ) ) {
 			global $wpdb;
 			try {
 				if ( ! in_array( $action, array( 'ADD', 'DROP' ), true ) ) {
-					throw new Exception( esc_html__( 'Invalid INDEX action', 'atomic-wp-custom-table-and-query' ) );
+					throw new Exception( esc_html__( 'Invalid INDEX action', 'patterns-store' ) );
 				}
 
 				$sql = "ALTER TABLE {$this->table_name} ";
