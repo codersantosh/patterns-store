@@ -4,7 +4,7 @@ Tags: patterns, pattern kits, templates, gutenberg, blocks
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,6 +98,9 @@ After installation, activate the plugin through WordPress's 'Plugins' menu.
 
 
 == Changelog ==
+
+= 1.0.7 – 2026-12-12 =
+* Fixed: Aligned bundled library strings to the plugin text domain and escaped pattern-registration diagnostic messages.
 
 = 1.0.6 – 2026-12-09 =
 * Security: Theme JSON package uploads are now validated in a staging directory before replacing the live package (recursive extension/directory checks, `theme.json` required and validated, upload directories deny PHP execution). A failed upload no longer destroys the previously working package. Package paths are integer-cast centrally.

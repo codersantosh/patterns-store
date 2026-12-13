@@ -109,7 +109,7 @@ final class Patterns_Store_Plugin_Pattern {
 					__FUNCTION__,
 					sprintf(
 						/* translators: 1: file name. */
-						__( 'Could not register file "%s" as a block pattern ("Slug" field missing)', 'patterns-store' ),
+						esc_html__( 'Could not register file "%s" as a block pattern ("Slug" field missing)', 'patterns-store' ),
 						esc_html( $file )
 					),
 					'6.0.0'
@@ -122,7 +122,7 @@ final class Patterns_Store_Plugin_Pattern {
 					__FUNCTION__,
 					sprintf(
 						/* translators: 1: file name; 2: slug value found. */
-						__( 'Could not register file "%1$s" as a block pattern (invalid slug "%2$s")', 'patterns-store' ),
+						esc_html__( 'Could not register file "%1$s" as a block pattern (invalid slug "%2$s")', 'patterns-store' ),
 						esc_html( $file ),
 						esc_html( $pattern['slug'] )
 					),
@@ -137,7 +137,7 @@ final class Patterns_Store_Plugin_Pattern {
 					__FUNCTION__,
 					sprintf(
 						/* translators: 1: file name. */
-						__( 'Could not register file "%s" as a block pattern ("Title" field missing)', 'patterns-store' ),
+						esc_html__( 'Could not register file "%s" as a block pattern ("Title" field missing)', 'patterns-store' ),
 						esc_html( $file )
 					),
 					'6.0.0'
@@ -262,7 +262,7 @@ function patterns_store_register_block_pattern() { //phpcs:ignore
 		return; // Skip if the patterns directory does not exist.
 	}
 
-	$plugin_version = defined( 'PATTERNS_STORE_VERSION' ) ? PATTERNS_STORE_VERSION : '1.0.6';
+	$plugin_version = defined( 'PATTERNS_STORE_VERSION' ) ? PATTERNS_STORE_VERSION : '1.0.7';
 	$text_domain    = 'patterns-store';
 
 	// Initialize the Patterns_Store_Plugin_Pattern class.

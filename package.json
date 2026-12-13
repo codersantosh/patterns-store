@@ -1,6 +1,6 @@
 {
 	"name": "patterns-store",
-	"version": "1.0.6",
+	"version": "1.0.7",
 	"description": "Creates a store to manage and sell block patterns and pattern kits.",
 	"author": "codersantosh",
 	"license": "GPL-2.0-or-later",
